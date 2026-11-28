@@ -1,0 +1,56 @@
+{
+ "query": {
+  "id": "S102",
+  "cls": "P8",
+  "q": "",
+  "query": "Adaptive Batch Size Schedules for Distributed Training of Language Models with Data and Model Parallelism"
+ },
+ "utc": "2026-11-25T12:19:16+00:00",
+ "hits": [
+  {
+   "title": "Adaptive Batch Size Schedules for Distributed Training of Language Models with Data and Model Parallelism",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2412.21124",
+   "arxiv": "2412.21124",
+   "authors": [
+    "Tim Tsz-Kit Lau",
+    "Weijian Li",
+    "Chenwei Xu",
+    "Han Liu",
+    "Mladen Kolar"
+   ],
+   "abstract": "An appropriate choice of batch sizes in large-scale model training is crucial, yet it involves an intrinsic yet inevitable dilemma: large-batch training improves training efficiency in terms of memory utilization, while generalization performance often deteriorates due to small amounts of gradient noise. Despite this dilemma, the common practice of choosing batch sizes in language model training often prioritizes training efficiency -- employing either constant large sizes with data parallelism or implementing batch size warmup schedules. However, such batch size schedule designs remain heuristic and often fail to adapt to training dynamics, presenting the challenge of designing adaptive batch size schedules. Given the abundance of available datasets and the data-hungry nature of language models, data parallelism has become an indispensable distributed training paradigm, enabling the use of larger batch sizes for gradient computation. However, vanilla data parallelism requires replicas of model parameters, gradients, and optimizer states at each worker, which prohibits training larger models with billions of parameters. To optimize memory usage, more advanced parallelism strategies must be employed. In this work, we propose general-purpose and theoretically principled adaptive batch size schedules compatible with data parallelism and model parallelism. We develop a practical implementation with PyTorch Fully Sharded Data Parallel, facilitating the pretraining of language models of different sizes. We empirically demonstrate that our proposed approaches outperform constant batch sizes and heuristic batch size warmup schedules in the pretraining of models in the Llama 2 family, with particular focus on smaller models with up to 3 billion parameters. We also establish theoretical convergence guarantees for such adaptive batch size schedules with Adam for general smooth nonconvex objectives.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "An Empirical Model of Large-Batch Training",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1812.06162",
+   "arxiv": "1812.06162",
+   "authors": [
+    "Sam McCandlish",
+    "Jared Kaplan",
+    "Dario Amodei",
+    "OpenAI Dota Team"
+   ],
+   "abstract": "In an increasing number of domains it has been demonstrated that deep learning models can be trained using relatively large batch sizes without sacrificing data efficiency. However the limits of this massive data parallelism seem to differ from domain to domain, ranging from batches of tens of thousands in ImageNet to batches of millions in RL agents that play the game Dota 2. To our knowledge there is limited conceptual understanding of why these limits to batch size differ or how we might choose the correct batch size in a new domain. In this paper, we demonstrate that a simple and easy-to-measure statistic called the gradient noise scale predicts the largest useful batch size across many domains and applications, including a number of supervised learning datasets (MNIST, SVHN, CIFAR-10, ImageNet, Billion Word), reinforcement learning domains (Atari and Dota), and even generative model training (autoencoders on SVHN). We find that the noise scale increases as the loss decreases over a training run and depends on the model size primarily through improved model performance. Our empirically-motivated theory also describes the tradeoff between compute-efficiency and time-efficiency, and provides a rough model of the benefits of adaptive batch-size training.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Research on Model Parallelism and Data Parallelism Optimization Methods in Large Language Model—Based Recommendation Systems",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/icaita67588.2025.11137951",
+   "arxiv": "2506.17551",
+   "authors": [
+    "Huan Yang",
+    "Yu Tian",
+    "Zhongheng Yang",
+    "Zhao Wang",
+    "Chen Zhou",
+    "Dengshi Li"
+   ],
+   "abstract": "With the rapid adoption of large language models (LLMs) in recommendation systems, the computational and communication bottlenecks caused by their massive parameter sizes and large data volumes have become increasingly prominent. This paper systematically investigates two classes of optimization methods—model parallelism and data parallelism—for distributed training of LLMs in recommendation scenarios. For model parallelism, we implement both tensor parallelism and pipeline parallelism, and introduce an adaptive load-balancing mechanism to reduce cross-device communication overhead. For data parallelism, we compare synchronous and asynchronous modes, combining gradient compression and sparsification techniques with an efficient aggregation communication framework to significantly improve bandwidth utilization. Experiments conducted on a real-world recommendation dataset in a simulated service environment demonstrate that our proposed hybrid parallelism scheme increases training throughput by over 30% and improves resource utilization by approximately 20% compared to traditional single-mode parallelism, while maintaining strong scalability and robustness. Finally, we discuss trade-offs among different parallel strategies in online deployment and outline future directions involving heterogeneous hardware integration and automated scheduling technologies.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

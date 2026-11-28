@@ -1,0 +1,58 @@
+{
+ "id": "S008",
+ "spec": [
+  "a",
+  "Merrill",
+  2026,
+  "batch size learning rate"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Merrill,publication_year:2026",
+  "search": "batch size learning rate"
+ },
+ "hits": [
+  {
+   "title": "Why Are Linear RNNs More Parallelizable?",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2603.03612",
+   "authors": [
+    "William Merrill",
+    "Hongjian Jiang",
+    "Yanhong Li",
+    "Anthony Lin",
+    "Ashish Sabharwal"
+   ],
+   "abstract": "The community is increasingly exploring linear RNNs (LRNNs) as language models, motivated by their expressive power and parallelizability. While prior work establishes the expressivity benefits of LRNNs over transformers, it is unclear what makes LRNNs -- but not traditional, nonlinear RNNs -- as easy to parallelize in practice as transformers. We answer this question by providing a tight connection between types of RNNs and standard complexity classes. We show that LRNNs can be viewed as log-depth (bounded fan-in) arithmetic circuits, which represents only a slight depth overhead relative to log-depth boolean circuits that transformers admit. Furthermore, we show that nonlinear RNNs can solve $\\mathsf{L}$-complete problems (and even $\\mathsf{P}$-complete ones, under polynomial precision), revealing a fundamental barrier to parallelizing them as efficiently as transformers. Our theory also identifies fine-grained expressivity differences between recent popular LRNN variants: permutation-diagonal LRNNs are $\\mathsf{NC}^1$-complete whereas diagonal-plus-low-rank LRNNs are more expressive ($\\mathsf{PNC}^1$-complete). We provide further insight by associating each type of RNN with a corresponding automata-theoretic model that it can simulate. Together, our results reveal fundamental tradeoffs between nonlinear RNNs and different variants of LRNNs, providing a foundation for designing LLM architectures that achieve an optimal balance between expressivity and parallelism."
+  },
+  {
+   "title": "Context-Free Recognition with Transformers",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2601.01754",
+   "authors": [
+    "Selim Jerad",
+    "Anej Svete",
+    "Sophie Hao",
+    "Ryan Cotterell",
+    "William Merrill"
+   ],
+   "abstract": "Transformers excel empirically on tasks that process well-formed inputs according to some grammar, such as natural language and code. However, it remains unclear how they can process grammatical syntax. In fact, under standard complexity conjectures, standard transformers cannot recognize context-free languages (CFLs), a canonical formalism to describe syntax, or even regular languages, a subclass of CFLs. Past work has shown that $\\mathcal{O}(\\log(N))$ looping layers (w.r.t. input length $N$) allow transformers to recognize regular languages, but the question of context-free recognition with looped transformers remained open. In this work, we show that looped transformers with $\\mathcal{O}(\\log(N))$ looping layers and $\\mathcal{O}(N^6)$ padding symbols can recognize all CFLs. However, training and inference with $\\mathcal{O}(N^6)$ padding symbols is potentially impractical. Fortunately, we show that, for natural subclasses such as unambiguous CFLs, the recognition problem on transformers becomes more tractable, requiring $\\mathcal{O}(N^3)$ padding. Empirically, looped and padded transformers perform better than fixed-depth transformers in recognizing CFLs. Overall, our results shed light on the intricacy of CFL recognition by transformers: while general recognition may require an intractable amount of padding, natural constraints such as unambiguity yield efficient recognition algorithms."
+  },
+  {
+   "title": "IndusDiff: A Latent Diffusion Framework for Industrial Audio Generation for Data-Scarce PHM",
+   "year": 2026,
+   "doi": "https://doi.org/10.36001/phmconf.2026.v18i1.4817",
+   "authors": [
+    "Muhammad Areeb",
+    "Jida Huang",
+    "Sudhir Rajagopalan",
+    "Merrill Edmonds",
+    "Miao He",
+    "David He"
+   ],
+   "abstract": "Prognostics and Health Management (PHM) systems increasingly rely on data-driven models for fault diagnosis and anomaly detection, yet their effectiveness is fundamentally constrained by the scarcity and imbalance of labeled fault condition data. This challenge is particularly acute in industrial audio monitoring, where failure events are rare, hazardous to induce, and highly variable across operating conditions. While recent advances in generative modeling offer a promising pathway for data augmentation, existing audio generation methods either incur high computational cost in waveform-domain diffusion models or fail to preserve phase-sensitive characteristics critical for capturing transient fault signatures. To address these challenges, this paper proposes IndusDiff, a phase-aware latent diffusion framework for high-fidelity industrial audio generation tailored for PHM applications. The proposed approach combines a phase-aware convolutional autoencoder with a latent diffusion model to enable efficient and physically meaningful audio synthesis. The autoencoder is trained using a multi-resolution spectral loss that jointly enforces waveform fidelity, spectral consistency, and temporal phase coherence, thereby preserving diagnostically relevant features such as transients, harmonics, and high-frequency components in the latent representation. Diffusion is then performed in this compressed latent space, significantly reducing computational complexity while maintaining generation quality. Unlike conventional latent diffusion methods that primarily focus on perceptual realism, the proposed framework explicitly addresses the unique characteristics of industrial audio signals, including non-stationarity, multi-scale temporal dynamics, and phase-sensitive fault signatures. By preserving both magnitude and phase information, the model generates synthetic audio that is not only perceptually realistic but also structurally consistent with real machine signals, making it suitable for downstream PHM tasks. The framework is evaluated on two complementary datasets: a publicly available industrial motor dataset and an in-house dataset capturing multi-stage assembly operations. Generation quality is assessed using the Frechet Audio Distance (FAD) as the primary quantitative metric, along with waveform and spectrogram analyses for qualitative validation. Experimental results demonstrate that IndusDiff produces statistically consistent, high-fidelity industrial audio while achieving significant improvements in computational efficiency, generating 48 kHz audio samples lasting several seconds in just seconds on modern GPU hardware."
+  }
+ ],
+ "utc": "2026-11-25T12:45:53+00:00"
+}

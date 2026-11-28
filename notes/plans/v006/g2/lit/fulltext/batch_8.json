@@ -1,0 +1,443 @@
+[
+ {
+  "id": "M67",
+  "title": "On the Relative Impact of Optimizers on Convolutional Neural Networks with Varying Depth and Width for Image Classification",
+  "pages_total": 36,
+  "pages_read": "1-36 (pages 9-36 are mostly garbled table/figure overlays in the text layer; read as extracted)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none of the E2 benchmarks; uses Fashion-MNIST dataset with own simple CNNs (not JAHS-Bench-201)",
+  "claims": [
+   {
+    "pair": [
+     "optimizer choice",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Nine optimizers (default settings, LR 3e-4) crossed with simple/deeper/wider CNNs; the best optimizer and the size (and sign, e.g. SGDM on Cats and Dogs) of the gain from widening differ by optimizer, with ADAM best on the wider CNN; single run per cell, no interaction test.",
+    "model": "simple CNN, deeper/wider variants",
+    "dataset": "Natural Images (also Cats and Dogs, Fashion MNIST)",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 12,
+    "quote": "ADAM exhibited superior performance with the wider CNN models in terms of validation accuracy at 98.1%, closely followed by NADAM at 97.6%, but at the expense of higher convergence time."
+   }
+  ]
+ },
+ {
+  "id": "M82",
+  "title": "Measuring the Energy Consumption and Efficiency of Deep Neural Networks: An Empirical Analysis and Design Recommendations",
+  "pages_total": 25,
+  "pages_read": "1-25",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (mentions NAS-Bench-101/EC-NAS in related work only)",
+  "claims": [
+   {
+    "pair": [
+     "network width",
+     "batch size"
+    ],
+    "objective": "f2",
+    "type": "analytic_rule",
+    "state": "dependent_nonlinear",
+    "statement": "Fitted energy model for MLP training: the inter-layer working set is (units of layer + previous layer) x batch size, and energy rises in steps when working sets spill out of a cache level, so the energy cost of width depends on batch size; batch size itself was fixed at 256 in the measurements, so only width was varied empirically.",
+    "model": "MLPs (BUTTER-E, 8 shapes, 2-20 layers)",
+    "dataset": "13 PMLB datasets, CPU and V100 GPU",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 13,
+    "quote": "plus the number of units in the previous layer multiplied by the batch size."
+   },
+   {
+    "pair": [
+     "network width",
+     "batch size"
+    ],
+    "objective": "f2",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "Energy per datum is non-linear in parameter count/width (hardware-cache mediated); once the inter-layer working set (width x batch) exceeds cache, energy grows linearly with layer width.",
+    "model": "MLPs (BUTTER-E)",
+    "dataset": "13 PMLB datasets, CPU and V100 GPU",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 18,
+    "quote": "If the inter-layer activations or activation gradients do not fit into cache, energy consumption increases linearly with layer width."
+   }
+  ]
+ },
+ {
+  "id": "M02",
+  "title": "Don't Decay the Learning Rate, Increase the Batch Size",
+  "pages_total": 11,
+  "pages_read": "1-11",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "Noise scale g ~ eps*N/B implies the batch size should scale proportionally with the learning rate; experiments raising initial LR with B scaled proportionally keep test accuracy.",
+    "model": "Wide ResNet 16-4; Inception-ResNet-V2; ResNet-50",
+    "dataset": "CIFAR-10; ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 1,
+    "quote": "We can further reduce the number of parameter updates by increasing the learning rate and scaling the batch size B ∝ ."
+   },
+   {
+    "pair": [
+     "momentum",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "With momentum the noise scale is eps*N/(B(1-m)), so B should scale as 1/(1-m); doing so slightly reduces test accuracy (e.g. 94.3% vs 93.5% median on CIFAR-10).",
+    "model": "Wide ResNet 16-4; Inception-ResNet-V2",
+    "dataset": "CIFAR-10; ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 1,
+    "quote": "Finally, one can increase the momentum coefﬁcient m and scale B ∝ 1/(1 − m), although this tends to slightly reduce the test accuracy."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "momentum"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Effective learning rate is eps/(1-m), so LR and momentum act jointly through this quantity.",
+    "model": "SGD with momentum (analysis)",
+    "dataset": "n/a",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 3,
+    "quote": "is the effective learning rate."
+   },
+   {
+    "pair": [
+     "LR schedule",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Decaying the LR by a factor and increasing the batch size by the same factor give near-identical training and test curves (SGD, momentum, Nesterov, Adam), i.e. the schedule of LR and the schedule of batch size are interchangeable.",
+    "model": "Wide ResNet 16-4",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "We conclude that we can achieve all of the beneﬁts of decaying the learning rate in these experiments by instead increasing the batch size."
+   }
+  ]
+ },
+ {
+  "id": "M12",
+  "title": "Surge Phenomenon in Optimal Learning Rate and Batch Size Scaling",
+  "pages_total": 25,
+  "pages_read": "1-10 in full; 11-25 (references, proofs, appendix figures) keyword-searched",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none of the E2 benchmarks; Fashion-MNIST dataset with a 5-layer CNN (not JAHS-Bench-201)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent_nonlinear",
+    "statement": "For Adam-style (sign-of-gradient) optimizers the optimal LR first rises then falls as batch size grows (peak at B_noise, which moves to larger B during training), then tends to a non-zero value; confirmed by LR x batch grid searches.",
+    "model": "5-layer CNN; ResNet-18; DistilGPT2; MoE",
+    "dataset": "Fashion-MNIST; Tiny-ImageNet; ELI5-Category; RedPajama-v2",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 1,
+    "quote": "we prove that the optimal learning rate first rises and then falls as the batch size increases."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "The form of the optimal-LR vs batch-size rule depends on the optimizer: linear scaling for SGD at small B, square-root scaling for Adam at small B, and a surge (non-monotone) for Adam overall.",
+    "model": "SGD vs Adam (theory)",
+    "dataset": "n/a",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 2,
+    "quote": "The relationship between the optimal learning rate and the batch size is different between Adam and SGD."
+   }
+  ]
+ },
+ {
+  "id": "M25",
+  "title": "Reconciling Modern Deep Learning with Traditional Optimization Analyses: The Intrinsic Learning Rate",
+  "pages_total": 25,
+  "pages_read": "1-12 in full; 13-25 (references, appendix proofs and extra figures) keyword-searched",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "For scale-invariant (normalized) nets trained with SGD+WD, the equilibrium depends only on the product lambda*eta (intrinsic LR), not on eta and lambda separately; shown in theory (SDE) and experiments where LR/WD schedules with equal products converge to the same accuracy.",
+    "model": "4-layer CNN; PreResNet32; VGG16 (with BN)",
+    "dataset": "MNIST; CIFAR-10; CIFAR-100",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 9,
+    "quote": "In this subsection we aim to show that the equilibrium only depends on the intrinsic LR, λe = ηλ, and is independent of the initial distribution of the weights and individual values of η and λ."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Changing LR and WD while keeping their product fixed: number of steps to re-reach equilibrium scales as 1/(eta*lambda).",
+    "model": "VGG16 with BN",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 11,
+    "quote": "Then LR and WD were changed while maintaining their product (i.e., intrinsic LR). Number of steps to reach equilibrium again was measured. It scales inversely with intrinsic LR, supporting Fast Equilibrium Conjecture."
+   }
+  ]
+ },
+ {
+  "id": "M36",
+  "title": "Scaling Repeated-Data Pretraining: Batch Size, Regularization, and GPU-Time Tradeoffs",
+  "pages_total": 27,
+  "pages_read": "1-11 in full; 12-27 (references, appendices, hyperparameter tables) keyword-searched, page 15 and 24 read",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "weight decay",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "With LR, WD and epochs tuned per batch size, WD tuning matters strongly at large batches (B=512) but little near the batch optimum (B=64).",
+    "model": "decoder-only LMs 153M-1.5B (AdamW)",
+    "dataset": "1B-token unique-data pool, repeated",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 5,
+    "quote": "The importance of weight-decay tuning depends on batch size."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Selected peak LR in the per-batch-size tuning grows with batch size (1.5B model: 5e-4 at B=16-32, 1e-3 at B=64-128, 2e-3 at B=256-512).",
+    "model": "decoder-only LM 1.5B (AdamW)",
+    "dataset": "1B-token pool",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 24,
+    "quote": "16 5×10−4 32 5×10−4 64 10−3 128 10−3 256 2×10−3 512 2×10−3"
+   }
+  ]
+ },
+ {
+  "id": "M51",
+  "title": "Depthwise Hyperparameter Transfer in Residual Networks: Dynamics and Scaling Limit",
+  "pages_total": 41,
+  "pages_read": "1-10 and 15-19 in full; 11-14 references and 20-41 theory appendices keyword-searched",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "Under standard parameterization the optimal LR shifts with width (no transfer), whereas under muP (eta scaled with width, eta = eta0*gamma0^2*N) and the proposed muP+1/sqrt(L) the optimal LR is stable across width; so the LR-width relation depends on the parameterization rule.",
+    "model": "convolutional residual nets; ViT",
+    "dataset": "CIFAR-10; Tiny ImageNet; ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 16,
+    "quote": "Learning rates transfer across both depth and width in our proposed parameterization but not in standard parameterization (SP) or µP."
+   }
+  ]
+ },
+ {
+  "id": "M72",
+  "title": "Hafif evrişimli sinir ağlarında hiperparametre etkileşimlerinin ampirik analizi: optimizasyon, zamanlayıcı ve ilklendirme matrisi (An empirical analysis of hyperparameter interactions in lightweight convolutional neural networks: optimization, scheduler, and initialization matrix)",
+  "pages_total": 12,
+  "pages_read": "1-12 (pdftotext on original path returned nothing due to non-ASCII file name; text extracted from a byte-identical copy)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "optimizer choice",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "Full factorial 4 init x 5 optimizers x 4 schedulers x 3 seeds (240 runs, 10 epochs): 3-way ANOVA gives Optimizer x Scheduler interaction F=3677, eta^2=0.49 (largest source); OneCycleLR collapses RMSprop to ~10% but lifts SGD/SGD-momentum from 36-50% to 69%; interaction lines cross.",
+    "model": "shallow 2-conv CNN without BN/dropout",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 7,
+    "quote": "Klasik η² değerlerine göre, toplam varyansın en büyük kısmını Optimizer x Scheduler etkileşimi (%48,95) ve Optimizer ana etkisi (%32,62) açıklamaktadır; buna karşın Scheduler ana etkisinin payı ihmal edilebilir düzeydedir (%0,02)."
+   }
+  ]
+ },
+ {
+  "id": "S015",
+  "title": "Adaptive Batch Size and Learning Rate Scheduler for Stochastic Gradient Descent Based on Minimization of Stochastic First-order Oracle Complexity",
+  "pages_total": 8,
+  "pages_read": "1-8",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "LR schedule",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "Convergence bound of mini-batch SGD (bias and variance terms) depends jointly on the batch-size and LR schedules; exponentially increasing BS with LR growth factor below the BS factor gives faster rate; jointly increasing BS and LR converged faster than BS-only growth in experiments.",
+    "model": "ResNet-18; DenseNet",
+    "dataset": "CIFAR-10; CIFAR-100",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "The adaptive joint scheduler with exponentially increasing BS and LR achieved faster reduction in the full gradient norm across all stages."
+   }
+  ]
+ },
+ {
+  "id": "S044",
+  "title": "Tune the Baseline First: Most of Muon's Scaled Weight Decay Gain Is a Tuning Gap, but Its Small Real Advantage Grows With Model Size",
+  "pages_total": 10,
+  "pages_read": "1-10",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "LR and WD swept on a 2D grid in (LR, LR*WD) with quadratic fit; good settings lie on a narrow diagonal of the LR-WD plane, and the optimal LR*WD product moves with model scale (0.19->0.33 constant WD); coupling via the product is adopted from prior work and confirmed by the fits.",
+    "model": "MoE LMs 1.9M-15M active params (Muon + AdamW)",
+    "dataset": "FineWeb-Edu + CodeParrot + OpenWebMath",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 1,
+    "quote": "LR and WD are swept jointly on a grid in (LR, LR·WD), because good settings lie on a narrow diagonal of the (LR, WD) plane and a 2D quadratic fit gives the optimum."
+   },
+   {
+    "pair": [
+     "LR schedule",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "unclear",
+    "statement": "The ratio of optimal LR*WD products (scaled vs constant WD) is 1.41 under cosine but 0.29 under WSD, i.e. the WD optimum depends on the LR schedule; authors leave it as an unresolved anomaly.",
+    "model": "MoE LM L3 rung",
+    "dataset": "same mixture",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 6,
+    "quote": "Under WSD the ratio is 0.29 ([0.19, 0.43]), below every prediction."
+   }
+  ]
+ },
+ {
+  "id": "S092",
+  "title": "On the Width Scaling of Neural Optimizers Under Matrix Operator Norms I: Row/Column Normalization and Hyperparameter Transfer",
+  "pages_total": 29,
+  "pages_read": "1-4, 10, 16-23 in full; 5-9, 11-15, 24-29 (proofs, references) keyword-searched",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Mean-normalized operator-norm geometry yields width-independent smoothness and an explicit width-aware LR rescaling (recovering muP as special case); the optimal LR is governed by the smoothness constant, which for standard geometries (e.g. Muon) can grow with width.",
+    "model": "theory (deep nets, AdamW/Muon/row-col normalization)",
+    "dataset": "n/a",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 3,
+    "quote": "geometry induces a principled width-aware rescaling of the learning rate."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Optimal LR is width dependent for AdamW/Muon but invariant across widths (GPT-2 Small to XL) for the proposed MOGA optimizer, so whether LR transfers over width depends on the optimizer.",
+    "model": "GPT-2 Small-XL",
+    "dataset": "OpenWebText",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 20,
+    "quote": "This indicates that the optimal learning rate is effectively invariant to model width under the proposed optimizer."
+   }
+  ]
+ }
+]

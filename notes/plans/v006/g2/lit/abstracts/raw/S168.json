@@ -1,0 +1,51 @@
+{
+ "query": {
+  "id": "S168",
+  "cls": "metoda",
+  "q": "",
+  "query": "Goldbraikh hyperparameter importance"
+ },
+ "utc": "2026-11-25T12:22:06+00:00",
+ "hits": [
+  {
+   "title": "ExpOS: Explainable Open-Surgery Skills Assessment Using 3D Hand Reconstruction",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.23653",
+   "arxiv": "2605.23653",
+   "authors": [
+    "Roi Papo",
+    "Idan Smoller",
+    "Shlomi Laufer"
+   ],
+   "abstract": "Timely and transparent feedback is essential for effective surgical training, yet current assessment remains dependent on expert observation, limiting scalability and opportunities for autonomous practice. We present ExpOS, an explainable framework for data-driven assessment of open-surgery skills designed to enable automatic, feedback-oriented evaluation. Rather than relying on expert-defined metrics, ExpOS learns discriminative temporal patterns directly from motion data and identifies the segments and behaviors most predictive of skill level. We trained and evaluated the method on 221 videos of medical students performing three open-surgery tasks. Hand poses and tool detections were extracted from each frame to derive kinematic descriptors and global motion statistics. Spatiotemporal hand-tool dynamics were modeled using a temporal convolutional backbone with attention-based pooling to generate frame-level importance maps. These representations were fused with global motion statistics to predict skill level and to provide interpretable feedback. ExpOS provides multi-level explainability by identifying when informative events occur through attention weights and which motion characteristics most influence predictions through global feature analysis. Across tasks, the framework achieved strong correlation with expert ratings, with best performance on fascial closure (r = 0.778, R2 = 0.74). These results demonstrate that combining weakly-supervised temporal importance learning with interpretable motion statistics enables scalable and actionable surgical skill assessment.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Bounded Future MS-TCN++ for Surgical Gesture Recognition",
+   "year": 2023,
+   "doi": "https://doi.org/10.1007/978-3-031-25066-8_22",
+   "arxiv": "2209.14647",
+   "authors": [
+    "Adam Goldbraikh",
+    "Netanell Avisdris",
+    "Carla M. Pugh",
+    "Shlomi Laufer"
+   ],
+   "abstract": "In recent times there is a growing development of video based applications for surgical purposes. Part of these applications can work offline after the end of the procedure, other applications must react immediately. However, there are cases where the response should be done during the procedure but some delay is acceptable. In the literature, the online-offline performance gap is known. Our goal in this study was to learn the performance-delay trade-off and design an MS-TCN++-based algorithm that can utilize this trade-off. To this aim, we used our open surgery simulation data-set containing 96 videos of 24 participants that perform a suturing task on a variable tissue simulator. In this study, we used video data captured from the side view. The Networks were trained to identify the performed surgical gestures. The naive approach is to reduce the MS-TCN++ depth, as a result, the receptive field is reduced, and also the number of required future frames is also reduced. We showed that this method is sub-optimal, mainly in the small delay cases. The second method was to limit the accessible future in each temporal convolution. This way, we have flexibility in the network design and as a result, we achieve significantly better performance than in the naive approach.",
+   "abstract_src": "arxiv"
+  },
+  {
+   "title": "SFGANS Self-supervised Future Generator for human ActioN Segmentation",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2401.00438",
+   "arxiv": "2401.00438",
+   "authors": [
+    "Or Berman",
+    "Adam Goldbraikh",
+    "Shlomi Laufer"
+   ],
+   "abstract": "The ability to locate and classify action segments in long untrimmed video is of particular interest to many applications such as autonomous cars, robotics and healthcare applications. Today, the most popular pipeline for action segmentation is composed of encoding the frames into feature vectors, which are then processed by a temporal model for segmentation. In this paper we present a self-supervised method that comes in the middle of the standard pipeline and generated refined representations of the original feature vectors. Experiments show that this method improves the performance of existing models on different sub-tasks of action segmentation, even without additional hyper parameter tuning.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

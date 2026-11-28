@@ -1,0 +1,50 @@
+{
+ "query": {
+  "id": "S017",
+  "cls": "P3",
+  "q": "",
+  "query": "Stagewise Enlargement of Batch Size for SGD-based Learning"
+ },
+ "utc": "2026-11-25T12:15:22+00:00",
+ "hits": [
+  {
+   "title": "Stagewise Enlargement of Batch Size for SGD-based Learning",
+   "year": 2020,
+   "doi": "https://doi.org/10.48550/arxiv.2002.11601",
+   "arxiv": "2002.11601",
+   "authors": [
+    "Shen-Yi Zhao",
+    "Yin-Peng Xie",
+    "Wu-Jun Li"
+   ],
+   "abstract": "Existing research shows that the batch size can seriously affect the performance of stochastic gradient descent~(SGD) based learning, including training speed and generalization ability. A larger batch size typically results in less parameter updates. In distributed training, a larger batch size also results in less frequent communication. However, a larger batch size can make a generalization gap more easily. Hence, how to set a proper batch size for SGD has recently attracted much attention. Although some methods about setting batch size have been proposed, the batch size problem has still not been well solved. In this paper, we first provide theory to show that a proper batch size is related to the gap between initialization and optimum of the model parameter. Then based on this theory, we propose a novel method, called \\underline{s}tagewise \\underline{e}nlargement of \\underline{b}atch \\underline{s}ize~(\\mbox{SEBS}), to set proper batch size for SGD. More specifically, \\mbox{SEBS} adopts a multi-stage scheme, and enlarges the batch size geometrically by stage. We theoretically prove that, compared to classical stagewise SGD which decreases learning rate by stage, \\mbox{SEBS} can reduce the number of parameter updates without increasing generalization error. SEBS is suitable for \\mbox{SGD}, momentum \\mbox{SGD} and AdaGrad. Empirical results on real data successfully verify the theories of \\mbox{SEBS}. Furthermore, empirical results also show that SEBS can outperform other baselines.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Finetuning XLM-Roberta Pretrained Models For Question Answering In Hindi",
+   "year": 2025,
+   "doi": "https://doi.org/10.22399/ijcesen.2838",
+   "arxiv": "",
+   "authors": [
+    "ANirja D Shah",
+    "Jyoti Pareek"
+   ],
+   "abstract": "The paper intends to explore the development of a Hindi QA system using XLM-RoBERTa, trained on the Hindi subset of the chaii dataset. It tries to bridge the performance gap existing between low resource languages such as Hindi and high resource counterparts like English in the QA systems domain. We validate the model with systematic experimentation over a set of hyperparameters. The results reveal that relatively smaller learning rates, especially 0.00002, even with batch size 8, greatly enhance the performance with average BERTScore of 88.11. On the contrary, higher learning rates uniformly resulted in decreases in model performance. The batch size also mattered to performance but much less so than learning rate as lower batch sizes did not significantly degrade performance at lower learning rates. Further extensions to the above metrics depict good performance for smaller values of learning rates, with cases up to 21.07% above a BLEU score greater than 80 and 37.72% of cases with ROUGE1 F1 above 80. Such cases emphasize fine-tuning to be very important in QA tasks in low-resource languages. This paper contributes to understanding how QA systems can be optimized for Hindi and provides a benchmark for future research in this area",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Private Stochastic Non-convex Optimization with Improved Utility Rates",
+   "year": 2021,
+   "doi": "https://doi.org/10.24963/ijcai.2021/464",
+   "arxiv": "",
+   "authors": [
+    "Qiuchen Zhang",
+    "Jing Ma",
+    "Jian Lou",
+    "Li Xiong"
+   ],
+   "abstract": "We study the differentially private (DP) stochastic nonconvex optimization with a focus on its under-studied utility measures in terms of the expected excess empirical and population risks. While the excess risks are extensively studied for convex optimization, they are rarely studied for nonconvex optimization, especially the expected population risk. For the convex case, recent studies show that it is possible for private optimization to achieve the same order of excess population risk as to the nonprivate optimization under certain conditions. It still remains an open question for the nonconvex case whether such ideal excess population risk is achievable. In this paper, we progress towards an affirmative answer to this open problem: DP nonconvex optimization is indeed capable of achieving the same excess population risk as to the nonprivate algorithm in most common parameter regimes, under certain conditions (i.e., well-conditioned nonconvexity). We achieve such improved utility rates compared to existing results by designing and analyzing the stagewise DP-SGD with early momentum algorithm. We obtain both excess empirical risk and excess population risk to achieve differential privacy. Our algorithm also features the first known results of excess and population risks for DP-SGD with momentum. Experiment results on both shallow and deep neural networks when respectively applied to simple and complex real datasets corroborate the theoretical results.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

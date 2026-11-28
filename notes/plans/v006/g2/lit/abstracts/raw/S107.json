@@ -1,0 +1,54 @@
+{
+ "query": {
+  "id": "S107",
+  "cls": "P8",
+  "q": "",
+  "query": "Your LR Schedule May Not Be Principled: Effective Learning Rate Scheduling in Weight-Normalized Training"
+ },
+ "utc": "2026-11-25T12:19:30+00:00",
+ "hits": [
+  {
+   "title": "Your LR Schedule May Not Be Principled: Effective Learning Rate Scheduling in Weight-Normalized Training",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2610.40362",
+   "arxiv": "2610.40362",
+   "authors": [
+    "Qifan Yu",
+    "Xinyu Ma",
+    "Xingyan Bin",
+    "Di He"
+   ],
+   "abstract": "Weight-normalized (WN) training is emerging as a compelling alternative to conventional weight decay (WD), with recent studies reporting substantial pretraining loss gains. We find that the effective learning rate (ELR) trajectory accounts for most of the loss dynamics difference between WN and WD. Matching blockwise ELR trajectories step by step closely aligns their loss curves. Schedule design should therefore target ELR rather than the nominal learning rate (LR). Building on this principle, we model directional-alignment dynamics under WN and derive $1/\\sqrt{t}$ decay as the optimal schedule. For finite-horizon pretraining, we propose AIR (Affine Inverse-square-Root decay) to match prescribed peak and terminal LRs. Experiments on 128B- and 500B-token Mixture-of-Experts pretraining under WN show that AIR outperforms cosine and alternative schedules in loss, downstream performance, and hyperparameter robustness, reducing terminal training loss by 0.01 relative to cosine. We further identify late-stage scheduling as the primary source of this gain through controlled stage interventions, and demonstrate that a shared late schedule progressively attenuates alignment differences left by earlier LRs. Finally, transferring AIR's ELR trajectory to WD reproduces the same improved loss dynamics, demonstrating that these gains come from ELR scheduling itself and extend beyond fixed-norm training.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "How Learning Rate Decay Wastes Your Best Data in Curriculum-Based LLM Pretraining",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2511.18903",
+   "arxiv": "2511.18903",
+   "authors": [
+    "Luo, Kairong",
+    "Sun, Zhenbo",
+    "Wen, Haodong",
+    "Shi, Xinyu",
+    "Cui, Jiarui",
+    "Dang, Chenyi"
+   ],
+   "abstract": "Due to the scarcity of high-quality data, large language models (LLMs) are often trained on mixtures of data with varying quality levels, even after sophisticated data curation. A natural approach to better leverage high-quality data is curriculum-based pretraining, where the model is trained on data sorted in ascending order of quality as determined by a quality metric. However, prior studies have reported limited improvements from such curriculum-based pretraining strategies. This work identifies a critical factor constraining these methods: the incompatibility between the ascending data quality order and the decaying learning rate (LR) schedule. We find that while curriculum-based training substantially outperforms random shuffling when using a constant LR, its advantage diminishes under standard LR decay schedules. Our experiments show this incompatibility can be mitigated by two simple strategies: (1) employing a more moderate LR decay schedule, where the final LR is only moderately smaller than the peak LR, and (2) replacing LR decay with model averaging, i.e., computing a weighted average of the final few checkpoints. By combining these strategies, we improve the average score on a suite of standard benchmarks by 1.64% over random shuffling, without additional data refinement. Validated on 1.5B-parameter models trained over 30B tokens with various data-quality metrics, our findings call for a re-evaluation of curriculum-based LLM pretraining and underscore the potential of co-designing data curricula with optimization methods.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Efficient and Effective Augmentation Strategy for Adversarial Training",
+   "year": 2022,
+   "doi": "https://doi.org/10.52202/068431-0109",
+   "arxiv": "2210.15318",
+   "authors": [
+    "Sravanti Addepalli",
+    "Samyak Jain",
+    "Venkatesh Babu R"
+   ],
+   "abstract": "Adversarial training of Deep Neural Networks is known to be significantly more data-hungry when compared to standard training. Furthermore, complex data augmentations such as AutoAugment, which have led to substantial gains in standard training of image classifiers, have not been successful with Adversarial Training. We first explain this contrasting behavior by viewing augmentation during training as a problem of domain generalization, and further propose Diverse Augmentation-based Joint Adversarial Training (DAJAT) to use data augmentations effectively in adversarial training. We aim to handle the conflicting goals of enhancing the diversity of the training dataset and training with data that is close to the test distribution by using a combination of simple and complex augmentations with separate batch normalization layers during training. We further utilize the popular Jensen-Shannon divergence loss to encourage the joint learning of the diverse augmentations, thereby allowing simple augmentations to guide the learning of complex ones. Lastly, to improve the computational efficiency of the proposed method, we propose and utilize a two-step defense, Ascending Constraint Adversarial Training (ACAT), that uses an increasing epsilon schedule and weight-space smoothing to prevent gradient masking. The proposed method DAJAT achieves substantially better robustness-accuracy trade-off when compared to existing methods on the RobustBench Leaderboard on ResNet-18 and WideResNet-34-10. The code for implementing DAJAT is available here: https://github.com/val-iisc/DAJAT.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "S076",
+  "cls": "P6",
+  "q": "",
+  "query": "Huang data augmentation weight decay"
+ },
+ "utc": "2026-11-25T12:18:07+00:00",
+ "hits": [
+  {
+   "title": "Data augmentation instead of explicit regularization",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1806.03852",
+   "arxiv": "1806.03852",
+   "authors": [
+    "Álex Hernández-García",
+    "Peter König"
+   ],
+   "abstract": "Contrary to most machine learning models, modern deep artificial neural networks typically include multiple components that contribute to regularization. Despite the fact that some (explicit) regularization techniques, such as weight decay and dropout, require costly fine-tuning of sensitive hyperparameters, the interplay between them and other elements that provide implicit regularization is not well understood yet. Shedding light upon these interactions is key to efficiently using computational resources and may contribute to solving the puzzle of generalization in deep learning. Here, we first provide formal definitions of explicit and implicit regularization that help understand essential differences between techniques. Second, we contrast data augmentation with weight decay and dropout. Our results show that visual object categorization models trained with data augmentation alone achieve the same performance or higher than models trained also with weight decay and dropout, as is common practice. We conclude that the contribution on generalization of weight decay and dropout is not only superfluous when sufficient implicit regularization is provided, but also such techniques can dramatically deteriorate the performance if the hyperparameters are not carefully tuned for the architecture and data set. In contrast, data augmentation systematically provides large generalization gains and does not require hyperparameter re-tuning. In view of our results, we suggest to optimize neural networks without weight decay and dropout to save computational resources, hence carbon emissions, and focus more on data augmentation and other inductive biases to improve performance and robustness.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "The Effects of Regularization and Data Augmentation Are Class Dependent",
+   "year": 2022,
+   "doi": "https://doi.org/10.52202/068431-2745",
+   "arxiv": "2204.03632",
+   "authors": [
+    "Randall Balestriero",
+    "Léon Bottou",
+    "Yann LeCun"
+   ],
+   "abstract": "Regularization is a fundamental technique to prevent over-fitting and to improve generalization performances by constraining a model's complexity. Current Deep Networks heavily rely on regularizers such as Data-Augmentation (DA) or weight-decay, and employ structural risk minimization, i.e. cross-validation, to select the optimal regularization hyper-parameters. In this study, we demonstrate that techniques such as DA or weight decay produce a model with a reduced complexity that is unfair across classes. The optimal amount of DA or weight decay found from cross-validation leads to disastrous model performances on some classes e.g. on Imagenet with a resnet50, the \"barn spider\" classification test accuracy falls from $68\\%$ to $46\\%$ only by introducing random crop DA during training. Even more surprising, such performance drop also appears when introducing uninformative regularization techniques such as weight decay. Those results demonstrate that our search for ever increasing generalization performance -- averaged over all classes and samples -- has left us with models and regularizers that silently sacrifice performances on some classes. This scenario can become dangerous when deploying a model on downstream tasks e.g. an Imagenet pre-trained resnet50 deployed on INaturalist sees its performances fall from $70\\%$ to $30\\%$ on class \\#8889 when introducing random crop DA during the Imagenet pre-training phase. Those results demonstrate that designing novel regularizers without class-dependent bias remains an open research question.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Data Augmentation Can Improve Robustness",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2111.05328",
+   "arxiv": "2111.05328",
+   "authors": [
+    "Sylvestre-Alvise Rebuffi",
+    "Sven Gowal",
+    "Dan A. Calian",
+    "Florian Stimberg",
+    "Olivia Wiles",
+    "Timothy Mann"
+   ],
+   "abstract": "Adversarial training suffers from robust overfitting, a phenomenon where the robust test accuracy starts to decrease during training. In this paper, we focus on reducing robust overfitting by using common data augmentation schemes. We demonstrate that, contrary to previous findings, when combined with model weight averaging, data augmentation can significantly boost robust accuracy. Furthermore, we compare various augmentations techniques and observe that spatial composition techniques work the best for adversarial training. Finally, we evaluate our approach on CIFAR-10 against $\\ell_\\infty$ and $\\ell_2$ norm-bounded perturbations of size $ε= 8/255$ and $ε= 128/255$, respectively. We show large absolute improvements of +2.93% and +2.16% in robust accuracy compared to previous state-of-the-art methods. In particular, against $\\ell_\\infty$ norm-bounded perturbations of size $ε= 8/255$, our model reaches 60.07% robust accuracy without using any external data. We also achieve a significant performance boost with this approach while using other architectures and datasets such as CIFAR-100, SVHN and TinyImageNet.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

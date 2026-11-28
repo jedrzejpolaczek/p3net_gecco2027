@@ -1,0 +1,66 @@
+# Experiment plan v006, item EX1: selection of q* (KG) and q_r* (KG-random) on the sources of every fold (T, S)
+# (registry g1 A11a EX1, D-G8, R2-D13; interfaces §13.2 I-D8, §13.6 I-D20; W-D17). DRAFT until the v006
+# preregistration freezes it.
+#
+# Runs between G6a and G6b, in its own run root `<commit>-ex1` (I-D21; scripts/run_pipeline_v006.run_root_for).
+# 20 folds x 6 q (grid D-G7) x 2 arms x seeds 1-30 x b = 350 = 7 200 runs. A run on S of the fold (T, S) reads
+# the strengths file base_strengths_path(S, fold=(T, S)) (base = sources(T) \ {S}, never T); each space below has
+# `item: EX1` and `fold: [T, S]` (Q3-29). q comes from `params.q` of the method (§13.13, I2-23 (a)).
+# No target instance as a run instance: NB201 cifar10-valid / cifar10, NHB, II-Plus never (NHB / II-Plus take q by
+# transfer_q from NB201, D-G9). Before G6b the log goes only to a file covered by the hash; output = q*, q_r* and
+# the number of failures (A11 EX1, stages.closed_report).
+# No `checks` stage with a determinism run: every run of this root must be a run of A11a EX1.
+
+name: v006-selection
+
+search_spaces: &folds
+  - v006_ex1__NB201-cifar10-valid__NB201-cifar100
+  - v006_ex1__NB201-cifar10-valid__NB201-ImageNet16-120
+  - v006_ex1__JAHS-Bench-201-cifar10__JAHS-Bench-201-colorectal
+  - v006_ex1__JAHS-Bench-201-cifar10__JAHS-Bench-201-fashion
+  - v006_ex1__JAHS-Bench-201-colorectal__JAHS-Bench-201-cifar10
+  - v006_ex1__JAHS-Bench-201-colorectal__JAHS-Bench-201-fashion
+  - v006_ex1__JAHS-Bench-201-fashion__JAHS-Bench-201-cifar10
+  - v006_ex1__JAHS-Bench-201-fashion__JAHS-Bench-201-colorectal
+  - v006_ex1__FCNet-protein__FCNet-slice
+  - v006_ex1__FCNet-protein__FCNet-naval
+  - v006_ex1__FCNet-protein__FCNet-parkinsons
+  - v006_ex1__FCNet-slice__FCNet-protein
+  - v006_ex1__FCNet-slice__FCNet-naval
+  - v006_ex1__FCNet-slice__FCNet-parkinsons
+  - v006_ex1__FCNet-naval__FCNet-protein
+  - v006_ex1__FCNet-naval__FCNet-slice
+  - v006_ex1__FCNet-naval__FCNet-parkinsons
+  - v006_ex1__FCNet-parkinsons__FCNet-protein
+  - v006_ex1__FCNet-parkinsons__FCNet-slice
+  - v006_ex1__FCNet-parkinsons__FCNet-naval
+budgets: &budgets [350]
+
+method_groups:
+  kg: &kg  # q* (D-G8)
+    - v006q_kg_q05
+    - v006q_kg_q10
+    - v006q_kg_q20
+    - v006q_kg_q30
+    - v006q_kg_q50
+    - v006q_kg_q75
+  kg_random: &kg_random  # q_r* (D-G8, R2-D13)
+    - v006q_kg_random_q05
+    - v006q_kg_random_q10
+    - v006q_kg_random_q20
+    - v006q_kg_random_q30
+    - v006q_kg_random_q50
+    - v006q_kg_random_q75
+
+# As v005.yaml: one JAHS dataset ~12 GB.
+parallel:
+  workers: 6
+  jahs_max_datasets: 1
+
+stages:
+  - name: ex1
+    kind: grid
+    methods: [*kg, *kg_random]
+    search_spaces: *folds
+    budgets: *budgets
+    seeds: {from: 1, to: 30}

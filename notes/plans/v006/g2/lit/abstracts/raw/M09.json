@@ -1,0 +1,49 @@
+{
+ "query": {
+  "id": "M09",
+  "cls": "P3",
+  "q": "Q3",
+  "query": "Train longer, generalize better: closing the generalization gap in large batch training of neural networks"
+ },
+ "utc": "2026-11-25T12:06:55+00:00",
+ "hits": [
+  {
+   "title": "Train longer, generalize better: closing the generalization gap in large batch training of neural networks",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1705.08741",
+   "arxiv": "1705.08741",
+   "authors": [
+    "Elad Hoffer",
+    "Itay Hubara",
+    "Daniel Soudry"
+   ],
+   "abstract": "Background: Deep learning models are typically trained using stochastic gradient descent or one of its variants. These methods update the weights using their gradient, estimated from a small fraction of the training data. It has been observed that when using large batch sizes there is a persistent degradation in generalization performance - known as the \"generalization gap\" phenomena. Identifying the origin of this gap and closing it had remained an open problem. Contributions: We examine the initial high learning rate training phase. We find that the weight distance from its initialization grows logarithmically with the number of weight updates. We therefore propose a \"random walk on random landscape\" statistical model which is known to exhibit similar \"ultra-slow\" diffusion behavior. Following this hypothesis we conducted experiments to show empirically that the \"generalization gap\" stems from the relatively small number of updates rather than the batch size, and can be completely eliminated by adapting the training regime used. We further investigate different techniques to train models in the large-batch regime and present a novel algorithm named \"Ghost Batch Normalization\" which enables significant decrease in the generalization gap without increasing the number of updates. To validate our findings we conduct several additional experiments on MNIST, CIFAR-10, CIFAR-100 and ImageNet. Finally, we reassess common practices and beliefs concerning training of deep models and suggest they may not be optimal to achieve good generalization.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Revisiting Small Batch Training for Deep Neural Networks",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1804.07612",
+   "arxiv": "1804.07612",
+   "authors": [
+    "Dominic A. Masters",
+    "Carlo Luschi"
+   ],
+   "abstract": "Modern deep neural network training is typically based on mini-batch stochastic gradient optimization. While the use of large mini-batches increases the available computational parallelism, small batch training has been shown to provide improved generalization performance and allows a significantly smaller memory footprint, which might also be exploited to improve machine throughput. In this paper, we review common assumptions on learning rate scaling and training duration, as a basis for an experimental comparison of test performance for different mini-batch sizes. We adopt a learning rate that corresponds to a constant average weight update per gradient calculation (i.e., per unit cost of computation), and point out that this results in a variance of the weight updates that increases linearly with the mini-batch size $m$. The collected experimental results for the CIFAR-10, CIFAR-100 and ImageNet datasets show that increasing the mini-batch size progressively reduces the range of learning rates that provide stable convergence and acceptable test performance. On the other hand, small mini-batch sizes provide more up-to-date gradient calculations, which yields more stable and reliable training. The best performance has been consistently obtained for mini-batch sizes between $m = 2$ and $m = 32$, which contrasts with recent work advocating the use of mini-batch sizes in the thousands.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Large Batch Training of Convolutional Networks",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1708.03888",
+   "arxiv": "1708.03888",
+   "authors": [
+    "Yang You",
+    "Igor Gitman",
+    "Boris Ginsburg"
+   ],
+   "abstract": "A common way to speed up training of large convolutional networks is to add computational units. Training is then performed using data-parallel synchronous Stochastic Gradient Descent (SGD) with mini-batch divided between computational units. With an increase in the number of nodes, the batch size grows. But training with large batch size often results in the lower model accuracy. We argue that the current recipe for large batch training (linear learning rate scaling with warm-up) is not general enough and training may diverge. To overcome this optimization difficulties we propose a new training algorithm based on Layer-wise Adaptive Rate Scaling (LARS). Using LARS, we scaled Alexnet up to a batch size of 8K, and Resnet-50 to a batch size of 32K without loss in accuracy.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "query": {
+  "id": "S180",
+  "cls": "metoda",
+  "q": "",
+  "query": "AutoRL Hyperparameter Landscapes"
+ },
+ "utc": "2026-11-25T12:22:34+00:00",
+ "hits": [
+  {
+   "title": "AutoRL Hyperparameter Landscapes",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2304.02396",
+   "arxiv": "2304.02396",
+   "authors": [
+    "Aditya Mohan",
+    "Carolin Benjamins",
+    "Konrad Wienecke",
+    "Alexander Dockhorn",
+    "Marius Lindauer"
+   ],
+   "abstract": "Although Reinforcement Learning (RL) has shown to be capable of producing impressive results, its use is limited by the impact of its hyperparameters on performance. This often makes it difficult to achieve good results in practice. Automated RL (AutoRL) addresses this difficulty, yet little is known about the dynamics of the hyperparameter landscapes that hyperparameter optimization (HPO) methods traverse in search of optimal configurations. In view of existing AutoRL approaches dynamically adjusting hyperparameter configurations, we propose an approach to build and analyze these hyperparameter landscapes not just for one point in time but at multiple points in time throughout training. Addressing an important open question on the legitimacy of such dynamic AutoRL approaches, we provide thorough empirical evidence that the hyperparameter landscapes strongly vary over time across representative algorithms from RL literature (DQN, PPO, and SAC) in different kinds of environments (Cartpole, Bipedal Walker, and Hopper) This supports the theory that hyperparameters should be dynamically adjusted during training and shows the potential for more insights on AutoRL problems that can be gained through landscape analyses. Our code can be found at https://github.com/automl/AutoRL-Landscape",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Automated Reinforcement Learning (AutoRL): A Survey and Open Problems",
+   "year": 2022,
+   "doi": "https://doi.org/10.1613/jair.1.13596",
+   "arxiv": "2201.03916",
+   "authors": [
+    "Jack Parker-Holder",
+    "Raghu Rajan",
+    "Xingyou Song",
+    "André Biedenkapp",
+    "Yingjie Miao",
+    "Theresa Eimer"
+   ],
+   "abstract": "The combination of Reinforcement Learning (RL) with deep learning has led to a series of impressive feats, with many believing (deep) RL provides a path towards generally capable agents. However, the success of RL agents is often highly sensitive to design choices in the training process, which may require tedious and error-prone manual tuning. This makes it challenging to use RL for new problems and also limits its full potential. In many other areas of machine learning, AutoML has shown that it is possible to automate such design choices, and AutoML has also yielded promising initial results when applied to RL. However, Automated Reinforcement Learning (AutoRL) involves not only standard applications of AutoML but also includes additional challenges unique to RL, that naturally produce a different set of methods. As such, AutoRL has been emerging as an important area of research in RL, providing promise in a variety of applications from RNA design to playing games, such as Go. Given the diversity of methods and environments considered in RL, much of the research has been conducted in distinct subfields, ranging from meta-learning to evolution. In this survey, we seek to unify the field of AutoRL, provide a common taxonomy, discuss each area in detail and pose open problems of interest to researchers going forward.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Hyperparameters in Reinforcement Learning and How To Tune Them",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2306.01324",
+   "arxiv": "2306.01324",
+   "authors": [
+    "Theresa Eimer",
+    "Marius Lindauer",
+    "Roberta Răileanu"
+   ],
+   "abstract": "In order to improve reproducibility, deep reinforcement learning (RL) has been adopting better scientific practices such as standardized evaluation metrics and reporting. However, the process of hyperparameter optimization still varies widely across papers, which makes it challenging to compare RL algorithms fairly. In this paper, we show that hyperparameter choices in RL can significantly affect the agent's final performance and sample efficiency, and that the hyperparameter landscape can strongly depend on the tuning seed which may lead to overfitting. We therefore propose adopting established best practices from AutoML, such as the separation of tuning and testing seeds, as well as principled hyperparameter optimization (HPO) across a broad search space. We support this by comparing multiple state-of-the-art HPO tools on a range of RL algorithms and environments to their hand-tuned counterparts, demonstrating that HPO approaches often have higher performance and lower compute overhead. As a result of our findings, we recommend a set of best practices for the RL community, which should result in stronger empirical results with fewer computational costs, better reproducibility, and thus faster progress. In order to encourage the adoption of these practices, we provide plug-and-play implementations of the tuning algorithms used in this paper at https://github.com/facebookresearch/how-to-autorl.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

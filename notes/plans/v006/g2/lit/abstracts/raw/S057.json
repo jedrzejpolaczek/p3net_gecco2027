@@ -1,0 +1,57 @@
+{
+ "query": {
+  "id": "S057",
+  "cls": "P5",
+  "q": "",
+  "query": "Kumar optimizer momentum learning rate"
+ },
+ "utc": "2026-11-25T12:17:08+00:00",
+ "hits": [
+  {
+   "title": "Understanding Outer Optimizers in Local SGD: Learning Rates, Momentum, and Acceleration",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-3354",
+   "arxiv": "2509.10439",
+   "authors": [
+    "Ahmed Khaled",
+    "Satyen Kale",
+    "Arthur Douillard",
+    "Chi Jin",
+    "Rob Fergus",
+    "Manzil Zaheer"
+   ],
+   "abstract": "Modern machine learning often requires training with large batch size, distributed data, and massively parallel compute hardware (like mobile and other edge devices or distributed data centers). Communication becomes a major bottleneck in such settings but methods like Local Stochastic Gradient Descent (Local SGD) show great promise in reducing this additional communication overhead. Local SGD consists of three parts: a local optimization process, an aggregation mechanism, and an outer optimizer that uses the aggregated updates from the nodes to produce a new model. While there exists an extensive literature on understanding the impact of hyperparameters in the local optimization process, the choice of outer optimizer and its hyperparameters is less clear. We study the role of the outer optimizer in Local SGD, and prove new convergence guarantees for the algorithm. In particular, we show that tuning the outer learning rate allows us to (a) trade off between optimization error and stochastic gradient noise variance, and (b) make up for ill-tuning of the inner learning rate. Our theory suggests that the outer learning rate should sometimes be set to values greater than $1$. We extend our results to settings where we use momentum in the outer optimizer, and we show a similar role for the momentum-adjusted outer learning rate. We also study acceleration in the outer optimizer and show that it improves the convergence rate as a function of the number of communication rounds, improving upon the convergence rate of prior algorithms that apply acceleration locally. Finally, we also introduce a novel data-dependent analysis of Local SGD that yields further insights on outer learning rate tuning. We conduct comprehensive experiments with standard language models and various outer optimizers to validate our theory.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Adaptive Inertia: Disentangling the Effects of Adaptive Learning Rate and Momentum",
+   "year": 2022,
+   "doi": "https://doi.org/10.48550/arxiv.2006.15815",
+   "arxiv": "2006.15815",
+   "authors": [
+    "Zeke Xie",
+    "Xinrui Wang",
+    "Huishuai Zhang",
+    "Issei Sato",
+    "Masashi Sugiyama"
+   ],
+   "abstract": "Adaptive Moment Estimation (Adam), which combines Adaptive Learning Rate and Momentum, would be the most popular stochastic optimizer for accelerating the training of deep neural networks. However, it is empirically known that Adam often generalizes worse than Stochastic Gradient Descent (SGD). The purpose of this paper is to unveil the mystery of this behavior in the diffusion theoretical framework. Specifically, we disentangle the effects of Adaptive Learning Rate and Momentum of the Adam dynamics on saddle-point escaping and flat minima selection. We prove that Adaptive Learning Rate can escape saddle points efficiently, but cannot select flat minima as SGD does. In contrast, Momentum provides a drift effect to help the training process pass through saddle points, and almost does not affect flat minima selection. This partly explains why SGD (with Momentum) generalizes better, while Adam generalizes worse but converges faster. Furthermore, motivated by the analysis, we design a novel adaptive optimization framework named Adaptive Inertia, which uses parameter-wise adaptive inertia to accelerate the training and provably favors flat minima as well as SGD. Our extensive experiments demonstrate that the proposed adaptive inertia method can generalize significantly better than SGD and conventional adaptive gradient methods.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "The Marginal Value of Momentum for Small Learning Rate SGD",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2307.15196",
+   "arxiv": "2307.15196",
+   "authors": [
+    "Runzhe Wang",
+    "Sadhika Malladi",
+    "Tianhao Wang",
+    "Kaifeng Lyu",
+    "Zhiyuan Li"
+   ],
+   "abstract": "Momentum is known to accelerate the convergence of gradient descent in strongly convex settings without stochastic gradient noise. In stochastic optimization, such as training neural networks, folklore suggests that momentum may help deep learning optimization by reducing the variance of the stochastic gradient update, but previous theoretical analyses do not find momentum to offer any provable acceleration. Theoretical results in this paper clarify the role of momentum in stochastic settings where the learning rate is small and gradient noise is the dominant source of instability, suggesting that SGD with and without momentum behave similarly in the short and long time horizons. Experiments show that momentum indeed has limited benefits for both optimization and generalization in practical training regimes where the optimal learning rate is not very large, including small- to medium-batch training from scratch on ImageNet and fine-tuning language models on downstream tasks.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+# v006 G2 — decyzje autora przy kartach
+
+Rejestr decyzji podjętych w G2 (karty). Decyzje G1: `../g1/v006-g1-decisions.md`. Każda decyzja dostaje w karcie
+numer D-… i własność W-….
+
+**Status: G2 otwarte 2026-11-24.** ~~Otwarte: definicja szczegółów ramienia MO-LS w karcie (G2-D1), treść karty Q-1
+(G2-D3), karty N-1 i N-6 (bez decyzji, reguły stopu z U-2 i U-4 (3)).~~ → Decyzje G2-D1–G2-D12 podjęte 2026-11-24.
+Zostaje: pisanie kart (Claude), w tym sprawdzenie trzeciego seeda NB201 (G2-D2a) i rozbieżności MLP / XGBoost (G2-D12);
+decyzje warunkowe G2-D12 stosowane tylko przy regule stopu.
+
+## G2-D1. Ramię kontrolne z local search
+
+- **Stan:** decyzja autora 2026-11-24: opcja (b).
+- **Uzupełnia:** U-5 (2) (`../g1/v006-g1-decisions.md`), Plan (b-1).
+- **Kontekst.** M. Przewoźniczek (U-3a): local search może czasem dać tyle co test niemonotoniczności. W v005 istnieje
+  MO-LS (`implementation/lib/src/p3net/v005/baselines/mo_ls.py:1-9`) [SPR]: Den Ottelander i in., EMO 2021, karta
+  `notes/archive/v005/plans/v005-sources/mo-ls.md` (zatwierdzona 2026-10-16); losowy start, losowa skalaryzacja λ, jedna
+  runda po zmiennych, restart.
+- **Opcje.** (a) rekordy MO-LS z v005 (seedy 62–91), koszt 0, n = 30, wyniki oglądane; **(b) MO-LS, kod v005 bez zmian,
+  nowe runy na seedach testowych 122–181, te same przestrzenie i budżety co ramiona G;** (c) nowy local search (FIHC z P3
+  z restartami), nowy kod i karta.
+- **Treść.** MO-LS jako ramię toru G: kod v005 równy `c674c91e` co do AST (R2-D17), seedy 122–181, przestrzenie
+  i budżety ramion G, na II-Plus 60 runów. **Porównanie KG vs MO-LS eksploracyjne**: poza rodziną Holma, bez wpływu na
+  moc H1′; raport: efekt (δ Cliffa i surowa różnica), IQR, liczba runów i runów z wynikiem.
+- **Koszt.** ≈ +600 runów (9 × 60 + 60) [MÓJ RACHUNEK, analogicznie do 7 × 9 × 60 + 4 × 60 w Plan (b-1)]; ≈ +2,6–3,1
+  worker-h [SZACUNEK: średni koszt runu z Plan (b-1); MO-LS może być tańszy]. Runy główne 4 020 → 4 620; tor G
+  ≈ 17,4–20,9 → ≈ 20,0–24,0 worker-h [SZACUNEK].
+- **Literatura:** Den Ottelander i in., EMO 2021 (PDF w `notes/articles/NAS/`, klucz `denottelander2021localsearch`).
+- **Ryzyko.** Ramię eksploracyjne nie daje twierdzenia potwierdzającego; przejście na potwierdzające wymaga zmiany
+  rodziny Holma i nowego rachunku mocy.
+- **W:** (i) konfiguracja MO-LS bajtowo jak w v005 poza seedem, przestrzenią i budżetem; (ii) seedy 122–181; (iii)
+  porównanie KG vs MO-LS poza rodziną Holma w prerejestracji; (iv) log jak dla innych ramion.
+- **Źródło:** decyzja autora 2026-11-24. **Data:** 2026-11-24.
+
+## G2-D2a. Walidacja filtra B
+
+- **Stan:** decyzja autora 2026-11-24: opcja (a).
+- **Uzupełnia:** U-4 (4).
+- **Treść.** Kontrola mechanizmu (`CLAUDE.md` §3), tylko na źródłach. Wzorzec: graf z wartości uśrednionych po seedach
+  (to widzi bieg, U-4 (3)). Porównanie: graf z jednego seeda z dokładnym znakiem vs z filtrem B. Miary: odsetek
+  fałszywych niezależności (groźny błąd: pominięcie weryfikacji) i fałszywych zależności, z liczbami par. Kalibracja c
+  (U-4 (1)) i walidacja na rozłącznych seedach. JAHS pominięty (brak szumu, N = 0). Interpretacja zapisana
+  w prerejestracji przed danymi. **Reguła stopu:** jeśli B zwiększa odsetek fałszywych niezależności względem
+  dokładnego znaku, stop do decyzji autora przed zamrożeniem.
+- **Odrzucone:** (b) analiza potwierdzająca z testem i marginesem (brak źródła marginesu).
+- **Status wobec zakazu liczenia:** to nie są runy ramion G, więc nie wchodzi do listy EX1–EX6 (A11); to tani pomiar
+  CPU na danych nietestowych, dopisany do listy wyjątków `v006-plan.md:25`.
+- **[otwarte]:** czy NB201 ma trzeci seed obok 777 i 888 (NIESPRAWDZONE); bez niego kalibracja i walidacja na NB201
+  wymagają innego podziału (do karty).
+- **Koszt:** pomiary D i N na źródłach powstają w kroku 3 procedury G1-6; koszt dodatkowy mały [SZACUNEK,
+  NIESPRAWDZONE], podany przed startem.
+- **Źródło:** decyzja autora 2026-11-24. **Data:** 2026-11-24.
+
+## G2-D2b. Leave-one-source-out
+
+- **Stan:** decyzja autora 2026-11-24: opcja (a).
+- **Uzupełnia:** U-5 (1).
+- **Treść.** W rodzinach z co najmniej dwoma źródłami (JAHS 2, FCNet 3, NB201 2; G1-O7) graf z jednego źródła
+  przewiduje niezależności na drugim; nigdy z danymi instancji docelowej. NHB (jedno źródło, G1-15) pominięty. Miara:
+  odsetek przeniesionych niezależności potwierdzonych na odłożonym źródle, z liczbą par. Raport opisowy; interpretacja
+  zapisana w prerejestracji przed danymi: niska trafność osłabia w tekście twierdzenie o przeniesionej niezależności.
+- **Odrzucone:** (b) bramka z progiem (próg bez źródła).
+- **Status wobec zakazu liczenia:** jak G2-D2a (lista `v006-plan.md:25`, nie EX).
+- **Źródło:** decyzja autora 2026-11-24; M. Przewoźniczek, U-3a (potwierdzenie na źródłach wystarcza). **Data:**
+  2026-11-24.
+
+## G2-D3. Bramka kwantylowa (Q-1)
+
+- **Stan:** decyzja autora 2026-11-24: opcja (a), z dopowiedzeniem.
+- **Kontekst.** P3NetGate v005 (`implementation/lib/src/p3net/v005/methods.py:27-31`, `p3/engine.py:15-16`) [SPR]
+  wykonuje prawdziwą ewaluację, gdy predykcja zostaje przyjęta (porównanie, nie kwantyl). Reguła kwantylowa: Bartnik,
+  `bartnik.py:73-75` (α-kwantyl historii, wzór 6.2) [SPR].
+- **Treść.** Karta `v006-sources/p3net-gate-quantile.md` z dokumentów v005 (`p3net.md` D-3 a, `p3net-surrogate.md` §5,
+  prerejestracja v005 Q2 b). **Dopowiedzenie autora:** tam, gdzie dokumenty milczą, Claude odpowiada regułą Bartnik
+  (bez pytania); pytanie do autora tylko wtedy, gdy reguła Bartnik nie daje odpowiedzi. Każde takie uzupełnienie
+  oznaczone w karcie jako „z reguły Bartnik (G2-D3)”.
+- **Źródło:** decyzja autora 2026-11-24. **Data:** 2026-11-24.
+
+## G2-D5. Rozbieżności w kodowaniu tabeli par
+
+- **Stan:** decyzja autora 2026-11-24: opcja (b).
+- **Uzupełnia:** procedura G1-6, krok 5; G1-V16, G1-12.
+- **Treść.** Autor i M. Przewoźniczek kodują niezależnie; kappa liczona **przed** dyskusją; potem dyskusja;
+  przypadki nierozstrzygnięte dostają stan „brak źródła”, nigdy „niezależna”.
+- **Odrzucone:** (a) sam konsensus; (c) trzecia osoba.
+- **Uzasadnienie:** uwaga M. Przewoźniczka (U-3a): niezależność trudniej wykazać; asymetria kosztu błędu z G1-O7.
+- **Przypomnienie (`CLAUDE.md` §1):** przed krokiem 1 procedury G1-6 powtórzyć wyszukiwanie Scholar / DBLP.
+- **Źródło:** decyzja autora 2026-11-24. **Data:** 2026-11-24.
+
+## G2-D4. Karty II-Plus (N-1, N-6)
+
+- **Stan:** bez decyzji (decyzja autora 2026-11-24: „-”). Reguły stopu: U-2 (brak danych na granice f2), U-4 (3)
+  (determinizm adaptera II-Plus).
+
+## G2-D6. Wyszukiwanie literatury do tabeli par (procedura G1-6, krok 1)
+
+- **Stan:** decyzja autora 2026-11-24: opcja (a) (rekomendacja przyjęta).
+- **Treść.** Claude pisze protokół (zapytania, bazy, kryteria) i zapytania; autor uruchamia je w Scholar i DBLP
+  i przekazuje wyniki. Wyniki wyszukiwarki webowej Claude'a tylko jako „źródło wtórne” (`CLAUDE.md` §1).
+- **Odrzucone:** (b) wyszukiwanie przez Claude'a; (c) całość po stronie autora.
+- **Źródło:** decyzja autora 2026-11-24. **Data:** 2026-11-24.
+
+## G2-D7. Kryteria włączenia prac do tabeli par
+
+- **Stan:** decyzja autora 2026-11-24: opcja (b) (rekomendacja przyjęta).
+- **Treść.** Włączamy pomiary interakcji par (np. fANOVA, ablacje) i reguły analityczne łączące dwa HP (np. skalowanie
+  LR z batch size, Goyal i in., PDF w `notes/articles/HPO/hyperparameter interactions/`); typ źródła kodowany w tabeli.
+  Wykluczone: szara literatura (blogi, zalecenia bez pomiaru) oraz wyniki zmierzone na instancjach docelowych (G1-T6).
+- **Odrzucone:** (a) tylko pomiary; (c) z szarą literaturą.
+- **Źródło:** decyzja autora 2026-11-24. **Data:** 2026-11-24.
+
+## G2-D8. Reguły przełożenia tekstu źródła na stan pary (procedura G1-6, krok 2)
+
+- **Stan:** zatwierdzone przez autora i M. Przewoźniczka 2026-11-24 (wg autora, na czacie).
+- **Treść** (projekt Claude'a, [MÓJ WNIOSEK], przyjęty bez zmian):
+  - **R-1.** Zmierzona interakcja pary dla danego celu → „zależna (nieliniowo)”.
+  - **R-2.** Reguła analityczna łącząca dwa HP → „zależna”.
+  - **R-3.** Zmierzony brak interakcji danej pary → „niezależna”.
+  - **R-4** (dawne R1-e). Ta sama najlepsza wartość na różnych zbiorach ≠ zależność.
+  - **R-5.** Brak wzmianki → „brak źródła”.
+  - **Kodowanie zgodności.** Literatura mierzy zwykle interakcję nieliniową, a my zależność w sensie niemonotoniczności
+    (U-3a, pytanie 3). Brak nieliniowości oznacza brak niemonotoniczności, więc R-3 jest bezpieczne. Nieliniowość nie
+    oznacza niemonotoniczności (np. mnożenie przez stałą), więc „zależna” z literatury przy D > N = „zgodne”, przy
+    D ≤ N = „sprzeczne”, bez uznawania tego za błąd literatury. Dotyczy G1-13 (nasza interpretacja bez bezpośredniego
+    źródła).
+- **Źródło:** decyzja autora 2026-11-24; zatwierdzenie M. Przewoźniczka przekazane przez autora. **Data:** 2026-11-24.
+
+## G2-D9. Pozycje bloków N i Q w wierszach G2–G9 planu
+
+- **Stan:** decyzja autora 2026-11-24: opcja (b) (rekomendacja przyjęta).
+- **Treść.** Każdy wiersz G2–G9 w `v006-plan.md` wymienia ID pozycji N i Q; treść zostaje w blokach N i Q (jedna wersja
+  prawdy).
+- **Odrzucone:** (a) przeniesienie treści do wierszy i usunięcie bloków; (c) bez zmian.
+- **Data:** 2026-11-24.
+
+## G2-D10. Nazwa toru G
+
+- **Stan:** decyzja autora 2026-11-24 (rekomendacja przyjęta).
+- **Treść.** Litera G zostaje; tytuł: „Tor G — eksperyment główny (P3-eLyMPuS z wiedzą dziedzinową, bloki N i Q)”.
+  ID bez zmian.
+- **Data:** 2026-11-24.
+
+## G2-D11. Bramka kwantylowa: predykcje historii przy surogacie względnym (Q-1)
+
+- **Stan:** decyzja autora 2026-11-24: opcja (a) (rekomendacja przyjęta).
+- **Kontekst.** Bramka v005 nie ma kwantyla (`notes/archive/v005/plans/v005-sources/p3net.md`, Z-G1; prerejestracja v005
+  §8.5 pkt 5) [SPR]. Reguła Bartnik (G2-D3) progowała predykcje historii surogatu absolutnego (RF); surogat P3Net jest
+  względny (`predict_chain(anchor, …)`).
+- **Treść.** Przy każdym kroku cała historia prawdziwie ocenionych rozwiązań jest przewidywana względem tej samej kotwicy
+  co kandydat (bieżące rozwiązanie); kwantyl liczony z tych predykcji.
+- **Odrzucone:** (b) kwantyl prawdziwych wartości historii (błąd modelu przesuwa próg); (c) kotwica w samej pozycji
+  historii (zdegenerowane).
+- **Odpowiedzi z dokumentów lub reguły Bartnik (G2-D3), bez pytania:** kandydat przechodzi, gdy na każdym celu jego
+  predykcja jest lepsza niż (1 − α)-kwantyl predykcji ocenionych (Bartnik Z-B1′, `implementation/lib/src/p3net/v005/bartnik.py:13-16`);
+  α = 1 na starcie, × γ = 0,999 po iteracji bez zmiany archiwum, reset po zmianie (B5, `bartnik.py:7-8`); iteracja =
+  przejście nowego rozwiązania przez piramidę (analogia Z-B3); przeuczanie po każdej prawdziwej ewaluacji (karta S-7 a,
+  Bartnik B6; kod v005 przeuczał przed poziomem, karta wygrywa wg G2-D3); decyzja po ewaluacji na prawdziwych
+  wartościach wg D-1 b (D-3 a); bramka tylko dla kroków zmieniających rozwiązanie, z poprawnym genotypem, w mieszaniu
+  po pierwszym FIHC (Z-G1, W17); stop po 1 000 kolejnych iteracjach bez nowej prawdziwej ewaluacji (Bartnik B7).
+- **Koszt:** ≤ 350 predykcji na krok [SZACUNEK].
+- **Data:** 2026-11-24.
+
+## G2-D12. Decyzje warunkowe (stosowane tylko przy regule stopu)
+
+- **Stan:** decyzja autora 2026-11-24 (rekomendacje przyjęte z góry).
+- **C1, brak opublikowanych danych na granice f2 II-Plus (U-2):** najpierw zakresy z artykułu Hirose i in. (tabele,
+  rysunki); potem czasy treningu z NAS-HPO-Bench-II, z ujawnieniem. Granice z predykcji surogatu na siatce zakazane
+  (nowe spojrzenie na instancję docelową, `CLAUDE.md` §3).
+- **C2, niedeterministyczny adapter II-Plus (U-4 (3)):** wymusić determinizm (tryb eval, stały seed, CPU); jeśli się nie
+  da, cache pierwszej wartości genotypu w runie, z ujawnieniem. Odrzucone: traktowanie jako zaszumionego (s > 1).
+- **D1, NB201 bez trzeciego seeda (G2-D2a):** walidacja krzyżowa: c kalibrowane na szumie cifar100, walidacja na
+  ImageNet16-120, i odwrotnie. Odrzucone: kalibracja i walidacja na tych samych seedach.
+- **Do sprawdzenia w karcie N-1:** rozbieżność „surogat MLP” (`v006-plan.md`, N-1) vs „surogat XGBoost” (G1-V13 (i))
+  — NIESPRAWDZONE.
+- **Data:** 2026-11-24.

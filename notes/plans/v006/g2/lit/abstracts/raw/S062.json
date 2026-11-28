@@ -1,0 +1,53 @@
+{
+ "query": {
+  "id": "S062",
+  "cls": "P5",
+  "q": "",
+  "query": "MOMENT-DP: Momentum Aware Evaluation of Correlated Noise for Differentially Private Training"
+ },
+ "utc": "2026-11-25T12:17:20+00:00",
+ "hits": [
+  {
+   "title": "MOMENT-DP: Momentum Aware Evaluation of Correlated Noise for Differentially Private Training",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2611.11457",
+   "arxiv": "2611.11457",
+   "authors": [
+    "Sunny Gupta",
+    "Raja Viswanadha"
+   ],
+   "abstract": "Temporally correlated noise can substantially improve the utility of differentially private optimization, yet candidate mechanisms are commonly designed or evaluated using only partial information about the optimization process, such as workload structure, learning-rate schedules, or local curvature. We study whether persistent optimizer state provides additional information that can change the relative utility of privacy-valid correlated-noise mechanisms. We introduce MOMENT-DP, an optimizer-state-aware framework that models how temporally correlated privacy noise propagates through momentum-based optimization. For locally quadratic objectives, MOMENT-DP expresses privacy-induced final loss through an optimizer transfer operator that jointly captures curvature, learning-rate scheduling, momentum, and temporal noise covariance. NoiseCurve's curvature-aware quadratic criterion is recovered exactly as the zero-momentum, constant-learning-rate special case. Changing only momentum while holding curvature, schedule, privacy calibration, and candidate mechanisms fixed induces genuine mechanism-ranking reversals. The effect persists outside exact quadratic dynamics in per-example-clipped private logistic regression, while remaining unresolved in the neural regime we study. These results establish optimizer state as an under-modeled, decision-relevant axis in evaluating temporally correlated privacy noise.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "FIBER: A Differentially Private Optimizer with Filter-Aware Innovation Bias Correction",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.03425",
+   "arxiv": "2605.03425",
+   "authors": [
+    "Duc Dm",
+    "Thao Do",
+    "Minh Son Hoang",
+    "Anh Le Duc Tran",
+    "Daeyoung Kim",
+    "Huy Nguyen"
+   ],
+   "abstract": "Differentially private (DP) training protects individual examples by adding noise to gradients, but the injected noise interacts nontrivially with adaptive optimizers. Recent DP methods temporally filter privatized gradients to reduce variance; however, filtering also changes the DP noise statistics seen by AdamW's second-moment accumulator. As a result, bias corrections derived for unfiltered DP noise, such as subtracting sigma_w squared, can become miscalibrated when filtering is present. We propose FiBeR, a DP optimizer designed for temporally filtered privatized gradients. FiBeR (i) performs denoising in innovation space by filtering the residual stream and integrating it to form the filtered gradient estimate, (ii) decouples the two-point observation geometry from the innovation gain to enable independent tuning, and (iii) introduces a filter-aware second-moment calibration that subtracts the attenuated DP noise contribution A(omega) sigma_w squared, where A(omega) is derived in closed form for the innovation filter and can be computed for general stable linear filters. Across vision and language benchmarks, FiBeR consistently demonstrates substantial improvements in the performance of DP optimizers, surpassing state-of-the-art results under equivalent privacy constraints on multiple tasks.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "DP-FedAdamW: An Efficient Optimizer for Differentially Private Federated Large Models",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2602.19945",
+   "arxiv": "2602.19945",
+   "authors": [
+    "Jin Liu",
+    "Y. Miao",
+    "Ning Xi",
+    "Junkang Liu"
+   ],
+   "abstract": "Balancing convergence efficiency and robustness under Differential Privacy (DP) is a central challenge in Federated Learning (FL). While AdamW accelerates training and fine-tuning in large-scale models, we find that directly applying it to Differentially Private FL (DPFL) suffers from three major issues: (i) data heterogeneity and privacy noise jointly amplify the variance of second-moment estimator, (ii) DP perturbations bias the second-moment estimator, and (iii) DP amplify AdamW sensitivity to local overfitting, worsening client drift. We propose DP-FedAdamW, the first AdamW-based optimizer for DPFL. It restores AdamW under DP by stabilizing second-moment variance, removing DP-induced bias, and aligning local updates to the global descent to curb client drift. Theoretically, we establish an unbiased second-moment estimator and prove a linearly accelerated convergence rate without any heterogeneity assumption, while providing tighter $(\\varepsilon,δ)$-DP guarantees. Our empirical results demonstrate the effectiveness of DP-FedAdamW across language and vision Transformers and ResNet-18. On Tiny-ImageNet (Swin-Base, $\\varepsilon=1$), DP-FedAdamW outperforms the state-of-the-art (SOTA) by 5.83\\%. The code is available in Appendix.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

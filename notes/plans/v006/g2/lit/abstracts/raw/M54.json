@@ -1,0 +1,50 @@
+{
+ "query": {
+  "id": "M54",
+  "cls": "P7",
+  "q": "Q9",
+  "query": "Ghosh mechanisms of fast hyperparameter transfer"
+ },
+ "utc": "2026-11-25T12:09:00+00:00",
+ "hits": [
+  {
+   "title": "Understanding the Mechanisms of Fast Hyperparameter Transfer",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2512.22768",
+   "arxiv": "2512.22768",
+   "authors": [
+    "Nikhil Ghosh",
+    "Denny C.-Y. Wu",
+    "Alberto Bietti"
+   ],
+   "abstract": "The growing scale of deep learning models has rendered standard hyperparameter (HP) optimization prohibitively expensive. A promising solution is the use of scale-aware hyperparameters, which can enable direct transfer of optimal HPs from small-scale grid searches to large models with minimal performance loss. To understand the principles governing such transfer strategy, we develop a general conceptual framework for reasoning about HP transfer across scale, characterizing transfer as fast when the suboptimality it induces vanishes asymptotically faster than the finite-scale performance gap. We show formally that fast transfer is equivalent to useful transfer for compute-optimal grid search, meaning that transfer is asymptotically more compute-efficient than direct tuning. While empirical work has found that the Maximal Update Parameterization ($μ$P) exhibits fast transfer when scaling model width, the mechanisms remain poorly understood. We show that this property depends critically on problem structure by presenting synthetic settings where transfer either offers provable computational advantage or fails to outperform direct tuning even under $μ$P. To explain the fast transfer observed in practice, we conjecture that decomposing the optimization trajectory reveals two contributions to loss reduction: (1) a width-stable component that determines the optimal HPs, and (2) a width-sensitive component that improves with width but weakly perturbs the HP optimum. We present empirical evidence for this hypothesis across various settings, including large language model pretraining.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Hyperparameter Transfer with Mixture-of-Expert Layers",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2601.20205",
+   "arxiv": "2601.20205",
+   "authors": [
+    "Tianze Jiang",
+    "Blake Bordelon",
+    "Cengiz Pehlevan",
+    "Boris Hanin"
+   ],
+   "abstract": "Mixture-of-Experts (MoE) layers have emerged as an important tool in scaling up modern neural networks by decoupling total trainable parameters from activated parameters in the forward pass for each token. However, sparse MoEs add complexity to training due to (i) new trainable parameters (router weights) that, like all other parameter groups, require hyperparameter (HP) tuning; (ii) new architecture scale dimensions (number of and size of experts) that must be chosen and potentially taken large. To make HP selection cheap and reliable, we propose a new parameterization for transformer models with MoE layers when scaling model width, depth, number of experts, and expert (hidden) size. Our parameterization is justified by a novel dynamical mean-field theory (DMFT) analysis. When varying different model dimensions trained at a fixed token budget, we find empirically that our parameterization enables reliable HP transfer across models from 51M to over 2B total parameters. We further take HPs identified from sweeping small models on a short token horizon to train larger models on longer horizons and report performant model behaviors.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Quantifying Hyperparameter Transfer and the Importance of Embedding Layer Learning Rate",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.21486",
+   "arxiv": "2605.21486",
+   "authors": [
+    "Dayal Singh Kalra",
+    "Maissam Barkeshli"
+   ],
+   "abstract": "Hyperparameter transfer allows extrapolating optimal optimization hyperparameters from small to large scales, making it critical for training large language models (LLMs). This is done either by fitting a scaling law to the hyperparameters or by a judicious choice of parameterization, such as Maximal Update ($μ$P), that renders optimal hyperparameters approximately scale invariant. In this paper, we first develop a framework to quantify hyperparameter transfer through three metrics: (1) the quality of the scaling law fit, (2) the robustness to extrapolation errors, and (3) the asymptotic loss penalty due to choice of parameterization. Next, we investigate through a comprehensive series of ablations why $μ$P appears to offer high-quality learning rate transfer relative to standard parameterization (SP), as existing theory is inadequate. We find that the overwhelming benefit of $μ$P relative to SP when training with AdamW arises simply from maximizing the learning rate of the embedding layer. In SP, the embedding layer learning rate acts as a bottleneck that induces training instabilities; increasing it by a factor of width to match $μ$P dramatically smooths out training while improving hyperparameter transfer. We also find that weight decay improves the scaling law fits, while, in the fixed token-per-parameter setting, it hurts the robustness of the extrapolation.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

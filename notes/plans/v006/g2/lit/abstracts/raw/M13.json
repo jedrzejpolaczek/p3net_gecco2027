@@ -1,0 +1,56 @@
+{
+ "query": {
+  "id": "M13",
+  "cls": "P3/P5",
+  "q": "Q3",
+  "query": "Marek Adam batch size learning rate square root scaling"
+ },
+ "utc": "2026-11-25T12:07:06+00:00",
+ "hits": [
+  {
+   "title": "Scaling Law for Language Models Training Considering Batch Size",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2412.01505",
+   "arxiv": "2412.01505",
+   "authors": [
+    "Xian Shuai",
+    "Yiding Wang",
+    "Yimeng Wu",
+    "Xin Jiang",
+    "Xiaozhe Ren"
+   ],
+   "abstract": "Large language models (LLMs) have made remarkable advances in recent years, with scaling laws playing a critical role in this rapid progress. In this paper, we empirically investigate how a critical hyper-parameter, i.e., the global batch size, influences the LLM training prdocess. We begin by training language models ranging from 125 million to 2.6 billion parameters, using up to 300 billion high-quality tokens. Through these experiments, we establish a basic scaling law on model size and training data amount. We then examine how varying batch sizes and learning rates affect the convergence and generalization of these models. Our analysis yields batch size scaling laws under two different cases: with a fixed compute budget, and with a fixed amount of training data. Extrapolation experiments on models of increasing sizes validate our predicted laws, which provides guidance for optimizing LLM training strategies under specific resource constraints.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Power Lines: Scaling laws for weight decay and batch size in LLM pre-training",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-4171",
+   "arxiv": "2505.13738",
+   "authors": [
+    "Shane Bergsma",
+    "Nolan Dey",
+    "Gurpreet Gosal",
+    "Gavia Gray",
+    "Daria Soboleva",
+    "Joel Hestness"
+   ],
+   "abstract": "Efficient LLM pre-training requires well-tuned hyperparameters (HPs), including learning rate $η$ and weight decay $λ$. We study scaling laws for HPs: formulas for how to scale HPs as we scale model size N, dataset size D, and batch size B. Recent work suggests the AdamW timescale, $τ= B/(ηλD)$, should remain constant across training settings, and we verify the implication that optimal $λ$ scales linearly with B, for a fixed N and D. However, as N and D scale, we show optimal $τ$ obeys a precise power law in the tokens-per-parameter ratio, D/N. This law thus provides a method to accurately predict $λ$opt in advance of large-scale training. We also study scaling laws for optimal batch size Bopt (the B enabling lowest loss at a given N,D) and critical batch size Bcrit (the B beyond which further data parallelism becomes ineffective). In contrast to prior work, we find both Bopt and Bcrit scale as power laws in D, independent of model size, N. Finally, we analyze how these findings inform the real-world selection of Pareto-optimal N and D under dual training time and compute objectives. All experiments were run on Cerebras CS-3 systems.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Scaling Off-Policy Reinforcement Learning with Batch and Weight Normalization",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-2071",
+   "arxiv": "2502.07523",
+   "authors": [
+    "Daniel Palenicek",
+    "FLORIAN M. VOGT",
+    "Joe Watson",
+    "Jan Peters"
+   ],
+   "abstract": "Reinforcement learning has achieved significant milestones, but sample efficiency remains a bottleneck for real-world applications. Recently, CrossQ has demonstrated state-of-the-art sample efficiency with a low update-to-data (UTD) ratio of 1. In this work, we explore CrossQ's scaling behavior with higher UTD ratios. We identify challenges in the training dynamics, which are emphasized by higher UTD ratios. To address these, we integrate weight normalization into the CrossQ framework, a solution that stabilizes training, has been shown to prevent potential loss of plasticity and keeps the effective learning rate constant. Our proposed approach reliably scales with increasing UTD ratios, achieving competitive performance across 25 challenging continuous control tasks on the DeepMind Control Suite and Myosuite benchmarks, notably the complex dog and humanoid environments. This work eliminates the need for drastic interventions, such as network resets, and offers a simple yet robust pathway for improving sample efficiency and scalability in model-free reinforcement learning.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "S137",
+  "cls": "P1",
+  "q": "",
+  "query": "Li graph embedding neural architecture search"
+ },
+ "utc": "2026-11-25T12:20:47+00:00",
+ "hits": [
+  {
+   "title": "Graph HyperNetworks for Neural Architecture Search",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1810.05749",
+   "arxiv": "1810.05749",
+   "authors": [
+    "Zhang, Chris",
+    "Mengye Ren",
+    "Raquel Urtasun"
+   ],
+   "abstract": "Neural architecture search (NAS) automatically finds the best task-specific neural network topology, outperforming many manual architecture designs. However, it can be prohibitively expensive as the search requires training thousands of different networks, while each can last for hours. In this work, we propose the Graph HyperNetwork (GHN) to amortize the search cost: given an architecture, it directly generates the weights by running inference on a graph neural network. GHNs model the topology of an architecture and therefore can predict network performance more accurately than regular hypernetworks and premature early stopping. To perform NAS, we randomly sample architectures and use the validation accuracy of networks with GHN generated weights as the surrogate search signal. GHNs are fast -- they can search nearly 10 times faster than other random search methods on CIFAR-10 and ImageNet. GHNs can be further extended to the anytime prediction setting, where they have found networks with better speed-accuracy tradeoff than the state-of-the-art manual designs.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Neural Graph Embedding for Neural Architecture Search",
+   "year": 2020,
+   "doi": "https://doi.org/10.1609/aaai.v34i04.5903",
+   "arxiv": "",
+   "authors": [
+    "Wei Li",
+    "Shaogang Gong",
+    "Xiatian Zhu"
+   ],
+   "abstract": "Existing neural architecture search (NAS) methods often operate in discrete or continuous spaces directly, which ignores the graphical topology knowledge of neural networks. This leads to suboptimal search performance and efficiency, given the factor that neural networks are essentially directed acyclic graphs (DAG). In this work, we address this limitation by introducing a novel idea of neural graph embedding (NGE). Specifically, we represent the building block (i.e. the cell) of neural networks with a neural DAG, and learn it by leveraging a Graph Convolutional Network to propagate and model the intrinsic topology information of network architectures. This results in a generic neural network representation integrable with different existing NAS frameworks. Extensive experiments show the superiority of NGE over the state-of-the-art methods on image classification and semantic segmentation.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Auto-GNN: Neural architecture search of graph neural networks",
+   "year": 2022,
+   "doi": "https://doi.org/10.3389/fdata.2022.1029307",
+   "arxiv": "1909.03184",
+   "authors": [
+    "Kaixiong Zhou",
+    "Xiao Xia Huang",
+    "Qingquan Song",
+    "Rui Chen",
+    "Xia Hu"
+   ],
+   "abstract": "Graph neural networks (GNNs) have been widely used in various graph analysis tasks. As the graph characteristics vary significantly in real-world systems, given a specific scenario, the architecture parameters need to be tuned carefully to identify a suitable GNN. Neural architecture search (NAS) has shown its potential in discovering the effective architectures for the learning tasks in image and language modeling. However, the existing NAS algorithms cannot be applied efficiently to GNN search problem because of two facts. First, the large-step exploration in the traditional controller fails to learn the sensitive performance variations with slight architecture modifications in GNNs. Second, the search space is composed of heterogeneous GNNs, which prevents the direct adoption of parameter sharing among them to accelerate the search progress. To tackle the challenges, we propose an automated graph neural networks (AGNN) framework, which aims to find the optimal GNN architecture efficiently. Specifically, a reinforced conservative controller is designed to explore the architecture space with small steps. To accelerate the validation, a novel constrained parameter sharing strategy is presented to regularize the weight transferring among GNNs. It avoids training from scratch and saves the computation time. Experimental results on the benchmark datasets demonstrate that the architecture identified by AGNN achieves the best performance and search efficiency, comparing with existing human-invented models and the traditional search methods.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

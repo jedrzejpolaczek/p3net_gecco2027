@@ -1,0 +1,439 @@
+{
+ "id": "M35",
+ "title": "How to set AdamW’s weight decay as you scale model and dataset size",
+ "oa": "W4398795990",
+ "back": [
+  {
+   "id": "W2949736877",
+   "title": "AutoAugment: Learning Augmentation Strategies From Data",
+   "year": 2019
+  },
+  {
+   "id": "W2970206392",
+   "title": "When Does Label Smoothing Help?",
+   "year": 2019
+  },
+  {
+   "id": "W2946856970",
+   "title": "S4L: Self-Supervised Semi-Supervised Learning",
+   "year": 2019
+  },
+  {
+   "id": "W4320722432",
+   "title": "Scaling Vision Transformers to 22 Billion Parameters",
+   "year": 2023
+  },
+  {
+   "id": "W4221164116",
+   "title": "Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer",
+   "year": 2021
+  },
+  {
+   "id": "W2980844465",
+   "title": "An Exponential Learning Rate Schedule for Deep Learning",
+   "year": 2020
+  },
+  {
+   "id": "W2950581693",
+   "title": "Dissecting Adam: The Sign, Magnitude and Variance of Stochastic Gradients",
+   "year": 2018
+  },
+  {
+   "id": "W4387076505",
+   "title": "Small-scale proxies for large-scale Transformer training instabilities",
+   "year": 2024
+  },
+  {
+   "id": "W2959756691",
+   "title": "Which Algorithmic Choices Matter at Which Batch Sizes? Insights From a Noisy Quadratic Model",
+   "year": 2019
+  },
+  {
+   "id": "W7133238359",
+   "title": "On the SDEs and Scaling Rules for Adaptive Gradient Algorithms",
+   "year": 2022
+  },
+  {
+   "id": "W4415798365",
+   "title": "Why Do We Need Weight Decay in Modern Deep Learning?",
+   "year": 2024
+  },
+  {
+   "id": "W4400482212",
+   "title": "Scaling Exponents Across Parameterizations and Optimizers",
+   "year": 2024
+  },
+  {
+   "id": "W4415026574",
+   "title": "Don't be lazy: CompleteP enables compute-efficient deep transformers",
+   "year": 2025
+  },
+  {
+   "id": "W4387226075",
+   "title": "Depthwise Hyperparameter Transfer in Residual Networks: Dynamics and Scaling Limit",
+   "year": 2024
+  },
+  {
+   "id": "W3091985885",
+   "title": "Reconciling Modern Deep Learning with Traditional Optimization Analyses: The Intrinsic Learning Rate",
+   "year": 2020
+  },
+  {
+   "id": "W4404399462",
+   "title": "How Does Critical Batch Size Scale in Pre-training?",
+   "year": 2025
+  },
+  {
+   "id": "W4378768719",
+   "title": "Rotational Equilibrium: How Weight Decay Balances Learning Across Neural Networks",
+   "year": 2024
+  },
+  {
+   "id": "W4407093493",
+   "title": "The Surprising Agreement Between Convex Optimization Theory and Learning-Rate Scheduling for Large Model Training",
+   "year": 2025
+  },
+  {
+   "id": "W7196935208",
+   "title": "Power Lines: Scaling laws for weight decay and batch size in LLM pre-training",
+   "year": 2025
+  },
+  {
+   "id": "W4416042303",
+   "title": "Straight to Zero: Why Linearly Decaying the Learning Rate to Zero Works Best for LLMs",
+   "year": 2025
+  },
+  {
+   "id": "W4415795894",
+   "title": "Super Consistency of Neural Network Landscapes and Learning Rate Transfer",
+   "year": 2024
+  },
+  {
+   "id": "W7133201114",
+   "title": "How to Scale Your EMA",
+   "year": 2023
+  },
+  {
+   "id": "W4403883053",
+   "title": "Scaling Optimal LR Across Token Horizons",
+   "year": 2025
+  },
+  {
+   "id": "W4221161156",
+   "title": "Robust Training of Neural Networks Using Scale Invariant Architectures",
+   "year": 2022
+  },
+  {
+   "id": "W4407386106",
+   "title": "$μ$nit Scaling: Simple and Scalable FP8 LLM Training",
+   "year": 2025
+  },
+  {
+   "id": "W2908510526",
+   "title": "Decoupled Weight Decay Regularization",
+   "year": 2017
+  },
+  {
+   "id": "W4322718191",
+   "title": "LLaMA: Open and Efficient Foundation Language Models",
+   "year": 2023
+  },
+  {
+   "id": "W4384918448",
+   "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+   "year": 2023
+  },
+  {
+   "id": "W4229005866",
+   "title": "OPT: Open Pre-trained Transformer Language Models",
+   "year": 2022
+  },
+  {
+   "id": "W2741430497",
+   "title": "A Downsampled Variant of ImageNet as an Alternative to the CIFAR datasets",
+   "year": 2017
+  },
+  {
+   "id": "W2900167092",
+   "title": "Measuring the Effects of Data Parallelism on Neural Network Training",
+   "year": 2018
+  },
+  {
+   "id": "W2903697572",
+   "title": "An Empirical Model of Large-Batch Training",
+   "year": 2018
+  },
+  {
+   "id": "W2884711234",
+   "title": "Highly Scalable Deep Learning Training System with Mixed-Precision: Training ImageNet in Four Minutes",
+   "year": 2018
+  },
+  {
+   "id": "W2626017178",
+   "title": "L2 Regularization versus Batch and Weight Normalization",
+   "year": 2017
+  },
+  {
+   "id": "W2898564876",
+   "title": "Three Mechanisms of Weight Decay Regularization",
+   "year": 2018
+  },
+  {
+   "id": "W2904614653",
+   "title": "Theoretical Analysis of Auto Rate-Tuning by Batch Normalization",
+   "year": 2018
+  }
+ ],
+ "fwd": [
+  {
+   "id": "W4417511325",
+   "title": "Practical Efficiency of Muon for Pretraining",
+   "year": 2025
+  },
+  {
+   "id": "W4415026574",
+   "title": "Don't be lazy: CompleteP enables compute-efficient deep transformers",
+   "year": 2025
+  },
+  {
+   "id": "W7196935208",
+   "title": "Power Lines: Scaling laws for weight decay and batch size in LLM pre-training",
+   "year": 2025
+  },
+  {
+   "id": "W4416042303",
+   "title": "Straight to Zero: Why Linearly Decaying the Learning Rate to Zero Works Best for LLMs",
+   "year": 2025
+  },
+  {
+   "id": "W4416033158",
+   "title": "Communication-Efficient Language Model Training Scales Reliably and Robustly: Scaling Laws for DiLoCo",
+   "year": 2025
+  },
+  {
+   "id": "W7164920391",
+   "title": "Fantastic Pretraining Optimizers and Where to Find Them II: Hyperball Optimization",
+   "year": 2026
+  },
+  {
+   "id": "W4403781043",
+   "title": "Rethinking Conventional Wisdom in Machine Learning: From Generalization to Scaling",
+   "year": 2024
+  },
+  {
+   "id": "W7117782830",
+   "title": "Completed Hyperparameter Transfer across Modules, Width, Depth, Batch and Duration",
+   "year": 2026
+  },
+  {
+   "id": "W4403883053",
+   "title": "Scaling Optimal LR Across Token Horizons",
+   "year": 2025
+  },
+  {
+   "id": "W4415343372",
+   "title": "Scaling Collapse Reveals Universal Dynamics in Compute-Optimally Trained Neural Networks",
+   "year": 2025
+  },
+  {
+   "id": "W4416613133",
+   "title": "MuLoCo: Muon is a practical inner optimizer for DiLoCo",
+   "year": 2026
+  },
+  {
+   "id": "W4417143336",
+   "title": "Hyperparameter Transfer Enables Consistent Gains of Matrix-Preconditioned Optimizers Across Scales",
+   "year": 2025
+  },
+  {
+   "id": "W7111049549",
+   "title": "K2-V2: A 360-Open, Reasoning-Enhanced LLM",
+   "year": 2025
+  },
+  {
+   "id": "W4403893791",
+   "title": "How Much Can We Forget about Data Contamination?",
+   "year": 2025
+  },
+  {
+   "id": "W4416246402",
+   "title": "Weight Decay may matter more than muP for Learning Rate Transfer in Practice",
+   "year": 2026
+  },
+  {
+   "id": "W4414982525",
+   "title": "Training Dynamics Impact Post-Training Quantization Robustness",
+   "year": 2026
+  },
+  {
+   "id": "W7147008202",
+   "title": "Rethinking Language Model Scaling under Transferable Hypersphere Optimization",
+   "year": 2026
+  },
+  {
+   "id": "W4415137623",
+   "title": "Decoder-Hybrid-Decoder Architecture for Efficient Reasoning with Long Generation",
+   "year": 2025
+  },
+  {
+   "id": "W7126086621",
+   "title": "Hyperparameter Transfer with Mixture-of-Expert Layers",
+   "year": 2026
+  },
+  {
+   "id": "W7117703596",
+   "title": "Evaluating the Impact of Random Over Sampling on IndoBERT Performance for Indonesian Sentiment Analysis",
+   "year": 2025
+  },
+  {
+   "id": "W4406747045",
+   "title": "FOCUS: First Order Concentrated Updating Scheme",
+   "year": 2025
+  },
+  {
+   "id": "W7154493286",
+   "title": "VideoFlexTok: Flexible-Length Coarse-to-Fine Video Tokenization",
+   "year": 2026
+  },
+  {
+   "id": "W4415878270",
+   "title": "Robust Layerwise Scaling Rules by Proper Weight Decay Tuning",
+   "year": 2025
+  },
+  {
+   "id": "W4407386106",
+   "title": "$μ$nit Scaling: Simple and Scalable FP8 LLM Training",
+   "year": 2025
+  },
+  {
+   "id": "W7165948081",
+   "title": "Improving Neural Network Training by Decoupling the Magnitude and Direction of Weight Vectors",
+   "year": 2026
+  },
+  {
+   "id": "W7166877317",
+   "title": "How to Set the Learning Rate for Large-Scale Pre-training?",
+   "year": 2026
+  },
+  {
+   "id": "W7128739343",
+   "title": "Weight Decay Improves Language Model Plasticity",
+   "year": 2026
+  },
+  {
+   "id": "W4415337589",
+   "title": "Efficient Hyperparameter Tuning via Trajectory Invariance Principle",
+   "year": 2025
+  },
+  {
+   "id": "W4404404842",
+   "title": "Robust Real-Time Mortality Prediction in the Intensive Care Unit using Temporal Difference Learning",
+   "year": 2025
+  },
+  {
+   "id": "W7131302022",
+   "title": "AI‐Based Regional Emulation for Kilometer‐Scale Dynamical Downscaling",
+   "year": 2026
+  },
+  {
+   "id": "W4404405780",
+   "title": "Warmstarting for Scaling Language Models",
+   "year": 2024
+  },
+  {
+   "id": "W7163664995",
+   "title": "Double Preconditioning (DoPr): Optimization for Test-Time Performance, not Validation Loss",
+   "year": 2026
+  },
+  {
+   "id": "W7161786876",
+   "title": "A Two-Parameter Weibull Framework for Diagnosing Transformer Weight Distributions",
+   "year": 2026
+  },
+  {
+   "id": "W7211875977",
+   "title": "Optimizer Memory Schedules for Outscaling the Overtraining Axis",
+   "year": 2026
+  },
+  {
+   "id": "W7161976616",
+   "title": "Weight Decay Regimes in Grokking Transformers: Cheap Online Diagnostics",
+   "year": 2026
+  },
+  {
+   "id": "W7125835836",
+   "title": "Decoding Gender in Cough Sounds: A Transformer‐Based Analysis",
+   "year": 2026
+  },
+  {
+   "id": "W4416093173",
+   "title": "Development of a Tractor Hydrostatic Transmission Efficiency Prediction Model Using Novel Hybrid Deep Kernel Learning and Residual Radial Basis Function Interpolator Model",
+   "year": 2025
+  },
+  {
+   "id": "W7226004120",
+   "title": "Does a Model-Centred Clock Carry Information Beyond Optimizer Telemetry? Closure Report of Pilot 2",
+   "year": 2026
+  },
+  {
+   "id": "W7225711235",
+   "title": "A Stability Analysis of AdamW: Unstable Equilibria and Non-Convergence",
+   "year": 2026
+  },
+  {
+   "id": "W7167579582",
+   "title": "Hyperparameter Transfer in Graph Neural Networks",
+   "year": 2026
+  },
+  {
+   "id": "W7167234312",
+   "title": "How to Allocate Your Tokens? Scaling Laws with Training Steps and Batch Size",
+   "year": 2026
+  },
+  {
+   "id": "W7223765884",
+   "title": "Data Predictability Shapes Weibull Weight-Scale Growth in Transformer Training",
+   "year": 2026
+  },
+  {
+   "id": "W7161546206",
+   "title": "GQA-μP: The maximal parameterization update for grouped query attention",
+   "year": 2026
+  },
+  {
+   "id": "W7134970714",
+   "title": "Human Reliability vs. Machine Consistency: Evaluating AI-Based Grading in Language Education",
+   "year": 2026
+  },
+  {
+   "id": "W7106099956",
+   "title": "AdamHD: Decoupled Huber Decay Regularization for Language Model Pre-Training",
+   "year": 2025
+  },
+  {
+   "id": "W7115813930",
+   "title": "Deep Learning-Based Prediction of Daily Delivered Dose for Advanced Lung Cancer Radiotherapy",
+   "year": 2025
+  },
+  {
+   "id": "W7234754370",
+   "title": "Latent Feedback Is a Compute and Data Amplifier",
+   "year": 2026
+  },
+  {
+   "id": "W7235145952",
+   "title": "K2-Horizon: A Frontier Fleet of Open Source Language Models",
+   "year": 2026
+  },
+  {
+   "id": "W7225237479",
+   "title": "Scaling Laws For Data-Constrained Dense Retrieval",
+   "year": 2026
+  },
+  {
+   "id": "W7225186690",
+   "title": "Tune the Baseline First: Most of Muon's Scaled Weight Decay Gain Is a Tuning Gap, but Its Small Real Advantage Grows With Model Size",
+   "year": 2026
+  }
+ ]
+}

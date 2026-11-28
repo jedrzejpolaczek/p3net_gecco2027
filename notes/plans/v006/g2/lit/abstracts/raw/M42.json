@@ -1,0 +1,54 @@
+{
+ "query": {
+  "id": "M42",
+  "cls": "P5",
+  "q": "Q5",
+  "query": "Omnivore: An Optimizer for Multi-device Deep Learning on CPUs and GPUs"
+ },
+ "utc": "2026-11-25T12:08:27+00:00",
+ "hits": [
+  {
+   "title": "Omnivore: An Optimizer for Multi-device Deep Learning on CPUs and GPUs",
+   "year": 2016,
+   "doi": "https://doi.org/10.48550/arxiv.1606.04487",
+   "arxiv": "1606.04487",
+   "authors": [
+    "Stefan Hadjis",
+    "Ce Zhang",
+    "Ioannis Mitliagkas",
+    "Dan Iter",
+    "Christopher Ré"
+   ],
+   "abstract": "We study the factors affecting training time in multi-device deep learning systems. Given a specification of a convolutional neural network, our goal is to minimize the time to train this model on a cluster of commodity CPUs and GPUs. We first focus on the single-node setting and show that by using standard batching and data-parallel techniques, throughput can be improved by at least 5.5x over state-of-the-art systems on CPUs. This ensures an end-to-end training speed directly proportional to the throughput of a device regardless of its underlying hardware, allowing each node in the cluster to be treated as a black box. Our second contribution is a theoretical and empirical study of the tradeoffs affecting end-to-end training time in a multiple-device setting. We identify the degree of asynchronous parallelization as a key factor affecting both hardware and statistical efficiency. We see that asynchrony can be viewed as introducing a momentum term. Our results imply that tuning momentum is critical in asynchronous parallel configurations, and suggest that published results that have not been fully tuned might report suboptimal performance for some configurations. For our third contribution, we use our novel understanding of the interaction between system and optimization dynamics to provide an efficient hyperparameter optimizer. Our optimizer involves a predictive model for the total time to convergence and selects an allocation of resources to minimize that time. We demonstrate that the most popular distributed deep learning systems fall within our tradeoff space, but do not optimize within the space. By doing this optimization, our prototype runs 1.9x to 12x faster than the fastest state-of-the-art systems.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Adaptive Stochastic Gradient Descent for Deep Learning on Heterogeneous CPU+GPU Architectures",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/ipdpsw52791.2021.00012",
+   "arxiv": "",
+   "authors": [
+    "Yujing Ma",
+    "Florin Rusu",
+    "Kesheng John Wu",
+    "Alex Sim"
+   ],
+   "abstract": "The widely-adopted practice is to train deep learning models with specialized hardware accelerators, e.g., GPUs or TPUs, due to their superior performance on linear algebra operations. However, this strategy does not employ effectively the extensive CPU and memory resources – which are used only for preprocessing, data transfer, and scheduling – available by default on the accelerated servers. In this paper, we study training algorithms for deep learning on heterogeneous CPU+GPU architectures. Our two-fold objective – maximize convergence rate and resource utilization simultaneously – makes the problem challenging. In order to allow for a principled exploration of the design space, we first introduce a generic deep learning framework that exploits the difference in computational power and memory hierarchy between CPU and GPU through asynchronous message passing. Based on insights gained through experimentation with the framework, we design two heterogeneous asynchronous stochastic gradient descent (SGD) algorithms. The first algorithm – CPU+GPU Hogbatch – combines small batches on CPU with large batches on GPU in order to maximize the utilization of both resources. However, this generates an unbalanced model update distribution which hinders the statistical convergence. The second algorithm – Adaptive Hogbatch – assigns batches with continuously evolving size based on the relative speed of CPU and GPU. This balances the model updates ratio at the expense of a customizable decrease in utilization. We show that the implementation of these algorithms in the proposed CPU+GPU framework achieves both faster convergence and higher resource utilization than TensorFlow on several real datasets.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Synchronous Multi-GPU Deep Learning with Low-Precision Communication: An Experimental Study",
+   "year": 2018,
+   "doi": "https://doi.org/10.3929/ethz-b-000319485",
+   "arxiv": "",
+   "authors": [
+    "Demjan Grubic",
+    "Leo Tam",
+    "Dan Alistarh",
+    "Ce Zhang"
+   ],
+   "abstract": "Training deep learning models has received tremendous research interest recently. In particular, there has been intensive research on reducing the communication cost of training when using multiple computational devices, through reducing the precision of the underlying data representation. Naturally, such methods induce system trade-offs—lowering communication precision could decrease communication overheads and improve scalability; but, on the other hand, it can also reduce the accuracy of training. In this paper, we study this trade-off space, and ask: Can low-precision communication consistently improve the end-to-end performance of training modern neural networks, with no accuracy loss? From the performance point of view, the answer to this question may appear deceptively easy: compressing communication through low precision should help when the ratio between com- munication and computation is high. However, this answer is less straightforward when we try to generalize this principle across various neural network architectures (e.g., AlexNet vs. ResNet), number of GPUs (e.g., 2 vs. 8 GPUs), machine configurations (e.g., EC2 instances vs. NVIDIA DGX-1), communication primitives (e.g., MPI vs. NCCL), and even different GPU architectures (e.g., Kepler vs. Pascal). Currently, it is not clear how a realistic realization of all these factors maps to the speed up provided by low-precision communication. In this paper, we conduct an empirical study to answer this question and report the insights.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

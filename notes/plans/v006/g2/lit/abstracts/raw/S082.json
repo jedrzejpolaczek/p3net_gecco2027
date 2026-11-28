@@ -1,0 +1,57 @@
+{
+ "query": {
+  "id": "S082",
+  "cls": "P7",
+  "q": "",
+  "query": "Scaling Laws for Neural Language Models"
+ },
+ "utc": "2026-11-25T12:18:23+00:00",
+ "hits": [
+  {
+   "title": "Scaling Laws for Neural Language Models",
+   "year": 2020,
+   "doi": "https://doi.org/10.48550/arxiv.2001.08361",
+   "arxiv": "2001.08361",
+   "authors": [
+    "Jared Kaplan",
+    "Sam McCandlish",
+    "Tom Henighan",
+    "Brown, Tom B.",
+    "Benjamin Chess",
+    "Rewon Child"
+   ],
+   "abstract": "We study empirical scaling laws for language model performance on the cross-entropy loss. The loss scales as a power-law with model size, dataset size, and the amount of compute used for training, with some trends spanning more than seven orders of magnitude. Other architectural details such as network width or depth have minimal effects within a wide range. Simple equations govern the dependence of overfitting on model/dataset size and the dependence of training speed on model size. These relationships allow us to determine the optimal allocation of a fixed compute budget. Larger models are significantly more sample-efficient, such that optimally compute-efficient training involves training very large models on a relatively modest amount of data and stopping significantly before convergence.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Relative-Based Scaling Law for Neural Language Models",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2510.20387",
+   "arxiv": "2510.20387",
+   "authors": [
+    "Yue, Baoqing",
+    "Jinyuan Zhou",
+    "Zixi Wei",
+    "Jingtao Zhan",
+    "Qingyao Ai",
+    "Yiqun Liu"
+   ],
+   "abstract": "Scaling laws aim to accurately predict model performance across different scales. Existing scaling-law studies almost exclusively rely on cross-entropy as the evaluation metric. However, cross-entropy provides only a partial view of performance: it measures the absolute probability assigned to the correct token, but ignores the relative ordering between correct and incorrect tokens. Yet, relative ordering is crucial for language models, such as in greedy-sampling scenario. To address this limitation, we investigate scaling from the perspective of relative ordering. We first propose the Relative-Based Probability (RBP) metric, which quantifies the probability that the correct token is ranked among the top predictions. Building on this metric, we establish the Relative-Based Scaling Law, which characterizes how RBP improves with increasing model size. Through extensive experiments on four datasets and four model families spanning five orders of magnitude, we demonstrate the robustness and accuracy of this law. Finally, we illustrate the broad application of this law with two examples, namely providing a deeper explanation of emergence phenomena and facilitating finding fundamental theories of scaling laws. In summary, the Relative-Based Scaling Law complements the cross-entropy perspective and contributes to a more complete understanding of scaling large language models. Thus, it offers valuable insights for both practical development and theoretical exploration.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Large language model scaling laws for neural quantum states in quantum chemistry",
+   "year": 2026,
+   "doi": "https://doi.org/10.1088/2632-2153/ae538f",
+   "arxiv": "2509.12679",
+   "authors": [
+    "Oliver Knitter",
+    "Dan Zhao",
+    "Stefan Leichenauer",
+    "Shravan Veerapaneni"
+   ],
+   "abstract": "Scaling laws have been used to describe how large language model (LLM) performance scales with model size, training data size, or amount of computational resources. Motivated by the fact that the field of neural quantum states (NQS) has increasingly adopted LLM-based components, we seek to understand NQS scaling laws, thereby shedding light on the scalability and optimal performance-resource trade-offs of NQS ansätze. In particular, we identify scaling laws that predict the performance, as measured by absolute error and V -score, for transformer-based NQS as a function of problem size in second-quantized quantum chemistry applications. By performing analogous compute-constrained optimization of the obtained parametric curves using a simplified compute estimate model, we find that the relationship between model size and training time is highly dependent on loss metric and ansatz, and does not follow the approximately linear compute-optimal tradeoff found by the Chinchilla laws.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

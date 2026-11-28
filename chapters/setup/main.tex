@@ -20,7 +20,8 @@ NAS-Bench-201~\citep{dong2020nasbench201} with edge-GPU energy from HW-NAS-Bench
 descriptively. All problems are bi-objective and minimised: $f_1$ is validation error (FCNet: validation MSE) after
 full training, and $f_2$ a cost of the model---parameter count on JAHS-Bench-201, computed from the cell because the
 benchmark's own model-size output varies with the hyperparameters; training time on NHB and FCNet; inference energy on
-NAS-Bench-201. Cells without a path from input to output are rejected for every method.
+NAS-Bench-201. Cells without a path from input to output are rejected for every method, except inside P3-eLyMPuS,
+whose per-variable evaluations do not check validity (Section~\ref{sec:limitations}).
 
 \begin{table}[t]
     \centering
@@ -73,6 +74,7 @@ comparisons in that question, $\alpha = 0.05$, and Cliff's $\delta$, oriented so
 family has 17 arms at budgets 50 and 100 and 14 at 200 and 350; Q2 and Q4 have three and five. For the Q2 pairs,
 equivalence (Q3) is a two-one-sided test through the 90\,\% percentile bootstrap interval of $\delta$ (4\,000
 resamples): \emph{equivalent} if it lies within $(-m, m)$, \emph{different} if it excludes zero, and
-\emph{inconclusive} otherwise, with $m = 0.33$ (``small''~\citep{romano2006appropriate}) and, alongside, $m = 0.147$
-(``negligible''). Counts of significant comparisons across cells are descriptive; no $p$-values are combined across
-cells. No run was excluded.
+\emph{inconclusive} otherwise. The margins are the conventional Cliff's $\delta$ cut-offs of
+\citet{romano2006appropriate}: $m = 0.33$, which they associate with a medium effect, and, alongside, the stricter
+$m = 0.147$, their cut-off for a small effect. Counts of significant comparisons across cells are descriptive; no
+$p$-values are combined across cells. No run was excluded.

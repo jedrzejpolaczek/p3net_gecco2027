@@ -128,6 +128,12 @@ Wybory Claude'a w analizach: brak oczekujących.
       krok 2 (poprawki opisów) wykonany; rundy testów 10, 10b i 11 zakończone 2026-11-17 (C-48–C-52 ✅).
       F1 (przeliczenie gate z kwantylem): decyzja przy planowaniu P3-eLyMPuS z grafem (`v005-plan.md`).
 
+- [x] Końcowy przebieg testów poziomu 1 po zamknięciu v005 — 2026-11-17: `tests/v005/level1` w środowisku `lib`
+      — 332 passed, 38 skipped (brak bibliotek / danych w tym środowisku), 57 min; pominięte pliki
+      (`test_library_adapters`, `test_bag_of_baselines`, `test_benchmarks`) w środowisku `experiments` — 88 passed,
+      1 skipped (`test_benchmarks.py:388`, reset szczytu pamięci tylko na Linuksie — sprawdzany w bramce `checks` na
+      serwerze), 13.5 min. Wszystkie 370 testów poza tym jednym wykonane i zielone.
+
 - [ ] Sekcje dotąd z v003 (punkt 1) — szkice v005 2026-11-17: `chapters/{title,abstract,introduction,
       problem_formulation,proposed_optimizer,conclusions}/main.tex`; tytuł = propozycja (decyzja autora); plik główny
       wczytuje już tylko v005. Claimy: nowe C-51 (✅), C-52 (telescoping — test zlecony, runda 11). Czeka na przegląd

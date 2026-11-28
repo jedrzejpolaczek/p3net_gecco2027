@@ -1,0 +1,53 @@
+{
+ "id": "S076",
+ "spec": [
+  "a",
+  "Huang",
+  2026,
+  "data augmentation weight decay dropout"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Huang,publication_year:2026",
+  "search": "data augmentation weight decay dropout"
+ },
+ "hits": [
+  {
+   "title": "Less Is More: When Data Augmentation Hurts Small CNN Generalization",
+   "year": 2026,
+   "doi": "https://doi.org/10.4236/jcc.2026.147001",
+   "authors": [
+    "Rui Huang"
+   ],
+   "abstract": "Data augmentation is widely adopted as a default regularization strategy for training deep neural networks, yet its effectiveness in low-data regimes with capacity-constrained models remains poorly characterized despite its practical importance. We present a systematic empirical study of one cumulative augmentation hierarchy for small convolutional neural networks trained on limited subsets of CIFAR-10 and FashionMNIST. The study contains 35 experimental conditions, each evaluated with ten fixed random seeds, for 350 total model fits. These conditions cover seven progressively aggressive augmentation levels for CIFAR-10 SmallCNN at three training-set sizes, CIFAR-10 TinyCNN at n=1000 , and FashionMNIST SmallCNN at n=1000 . Augmentation beyond a single horizontal flip consistently and substantially degrades test accuracy in this hierarchy. On CIFAR-10 with 500 training samples, maximum augmentation reduces accuracy by 10.9 percentage points below the no-augmentation baseline, and on 5000 samples the degradation reaches 16.6 points. Statistical analysis confirms that the high-augmentation degradations are significant after Bonferroni correction (paired t-test, p0.001 , Cohen’s d>4.0 ) and appear across architectures and datasets. Our analysis reveals that aggressive augmentation causes a transition from overfitting to underfitting of the augmented training distribution. These findings challenge the common assumption that stacking augmentation transforms necessarily improves generalization and provide actionable guidance for practitioners working with limited labeled data and constrained model budgets in edge AI, medical imaging, and domain-specific applications."
+  },
+  {
+   "title": "Data Augmentation‐Driven Remaining Useful Life Prediction of Operational Amplifiers With Improved Conformal Uncertainty Quantification",
+   "year": 2026,
+   "doi": "https://doi.org/10.1002/qre.70453",
+   "authors": [
+    "Xin Huang",
+    "Jing Li",
+    "Ying Zeng",
+    "Tudi Huang",
+    "Hong‐Zhong Huang"
+   ],
+   "abstract": "Accurate remaining useful life prediction is critical to the reliable operation of operational amplifiers in modern electronic systems. However, existing methods face two key challenges: predictions typically lack statistical guarantees on uncertainty quantification (UQ), and randomly missing monitoring data caused by sensor or transmission failures further degrade model performance. To address these issues, this paper proposes a data augmentation‐driven RUL prediction and conformal UQ method, termed DiffUQ. First, an Electronic Component Degradation Pattern Encoder (ECDPE) is constructed by integrating contrastive learning into a variational autoencoder framework to extract discriminative degradation representations from multivariate monitoring data. Building on these representations, a diffusion‐based data generation framework (DiffGen) equipped with a specially designed ST‐Denoiser is developed to impute and augment data with missing values while capturing the underlying spatio‐temporal correlations. Finally, deep metric learning is combined with enhanced conformal prediction to construct prediction intervals that retain a coverage guarantee under departures from exchangeability, with the loss of coverage bounded explicitly. Experiments on the accelerated degradation dataset of SX8042MF operational amplifiers demonstrate that DiffUQ achieves superior point prediction accuracy and uncertainty quantification compared to several state‐of‐the‐art baselines under various missing‐data ratios. Moreover, DiffGen consistently improves multiple underlying prediction models and outperforms widely used data augmentation methods such as CGAN, WGAN‐GP, VAE, and TimeVAE."
+  },
+  {
+   "title": "Controllable Multi-Object Insertion for Detection Data Augmentation",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2610.26922",
+   "authors": [
+    "Jiyang Huang",
+    "Tianwei Zhang",
+    "Xiaoqin Zhang",
+    "Ling Shao",
+    "Shijian Lu"
+   ],
+   "abstract": "Controllable object insertion provides a targeted approach to augmenting object detection datasets that require category--count fidelity, annotation alignment, and source-content preservation beyond visual realism. Several approaches have been proposed to address this grand challenge, but most suffer from different constraints in precise category--count requests and visual consistency, limited coordination across categories and instances, and poor localization of multiple objects of specific category and count. We design SceneP2F, a two-stage trainable framework that connects scene-aware joint planning with layout-aligned generation leveraging explicit instance-level layouts. SceneP2F consists of two novel designs. The first is ScenePlan which allocates one class-labeled query per requested instance, jointly predicts scene-compatible object centers, and separately estimates box sizes conditioned on the planned centers and scene context. The second is SceneAlign-Fill which combines geometry- and appearance-aware conditioning, box--class-guided regional attention, and an annotation-region-weighted flow-matching objective to render the planned objects while limiting unintended changes to source content. Extensive experiments on three challenging benchmarks UAVDT, VisDrone, and BDD100K show that SceneP2F outperforms representative general-purpose editors and object-insertion methods consistently, demonstrating the value of coordinating instance-level planning and generation for category-targeted detection augmentation."
+  }
+ ],
+ "utc": "2026-11-25T12:46:55+00:00"
+}

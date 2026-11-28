@@ -1,0 +1,49 @@
+{
+ "query": {
+  "id": "M03",
+  "cls": "P3",
+  "q": "Q3",
+  "query": "Revisiting Small Batch Training for Deep Neural Networks"
+ },
+ "utc": "2026-11-25T12:06:38+00:00",
+ "hits": [
+  {
+   "title": "Revisiting Small Batch Training for Deep Neural Networks",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1804.07612",
+   "arxiv": "1804.07612",
+   "authors": [
+    "Dominic A. Masters",
+    "Carlo Luschi"
+   ],
+   "abstract": "Modern deep neural network training is typically based on mini-batch stochastic gradient optimization. While the use of large mini-batches increases the available computational parallelism, small batch training has been shown to provide improved generalization performance and allows a significantly smaller memory footprint, which might also be exploited to improve machine throughput. In this paper, we review common assumptions on learning rate scaling and training duration, as a basis for an experimental comparison of test performance for different mini-batch sizes. We adopt a learning rate that corresponds to a constant average weight update per gradient calculation (i.e., per unit cost of computation), and point out that this results in a variance of the weight updates that increases linearly with the mini-batch size $m$. The collected experimental results for the CIFAR-10, CIFAR-100 and ImageNet datasets show that increasing the mini-batch size progressively reduces the range of learning rates that provide stable convergence and acceptable test performance. On the other hand, small mini-batch sizes provide more up-to-date gradient calculations, which yields more stable and reliable training. The best performance has been consistently obtained for mini-batch sizes between $m = 2$ and $m = 32$, which contrasts with recent work advocating the use of mini-batch sizes in the thousands.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Revisiting Batch Normalization for Training Low-Latency Deep Spiking Neural Networks From Scratch",
+   "year": 2021,
+   "doi": "https://doi.org/10.3389/fnins.2021.773954",
+   "arxiv": "2010.01729",
+   "authors": [
+    "Youngeun Kim",
+    "Priyadarshini Panda"
+   ],
+   "abstract": "Spiking Neural Networks (SNNs) have recently emerged as an alternative to deep learning owing to sparse, asynchronous and binary event (or spike) driven processing, that can yield huge energy efficiency benefits on neuromorphic hardware. However, SNNs convey temporally-varying spike activation through time that is likely to induce a large variation of forward activation and backward gradients, resulting in unstable training. To address this training issue in SNNs, we revisit Batch Normalization (BN) and propose a temporal Batch Normalization Through Time (BNTT) technique. Different from previous BN techniques with SNNs, we find that varying the BN parameters at every time-step allows the model to learn the time-varying input distribution better. Specifically, our proposed BNTT decouples the parameters in a BNTT layer along the time axis to capture the temporal dynamics of spikes. We demonstrate BNTT on CIFAR-10, CIFAR-100, Tiny-ImageNet, event-driven DVS-CIFAR10 datasets, and Sequential MNIST and show near state-of-the-art performance. We conduct comprehensive analysis on the temporal characteristic of BNTT and showcase interesting benefits toward robustness against random and adversarial noise. Further, by monitoring the learnt parameters of BNTT, we find that we can do temporal early exit. That is, we can reduce the inference latency by ~5 - 20 time-steps from the original training latency. The code has been released at https://github.com/Intelligent-Computing-Lab-Yale/BNTT-Batch-Normalization-Through-Time.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Similarity of Neural Network Representations Revisited",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1905.00414",
+   "arxiv": "1905.00414",
+   "authors": [
+    "Simon Kornblith",
+    "Mohammad Norouzi",
+    "Honglak Lee",
+    "Geoffrey E. Hinton"
+   ],
+   "abstract": "Recent work has sought to understand the behavior of neural networks by comparing representations between layers and between different trained models. We examine methods for comparing neural network representations based on canonical correlation analysis (CCA). We show that CCA belongs to a family of statistics for measuring multivariate similarity, but that neither CCA nor any other statistic that is invariant to invertible linear transformation can measure meaningful similarities between representations of higher dimension than the number of data points. We introduce a similarity index that measures the relationship between representational similarity matrices and does not suffer from this limitation. This similarity index is equivalent to centered kernel alignment (CKA) and is also closely connected to CCA. Unlike CCA, CKA can reliably identify correspondences between representations in networks trained from different initializations.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

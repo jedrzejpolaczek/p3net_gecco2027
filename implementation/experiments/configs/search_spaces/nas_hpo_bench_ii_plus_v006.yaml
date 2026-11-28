@@ -1,0 +1,12 @@
+# v006 (track G): NAS-HPO-Bench-II-Plus (card notes/plans/v006/v006-sources/nashpobench2plus.md, D-N1-D-N8).
+# Genotype and objectives: p3net.v006.benchmarks.nhb2plus (12 variables, f1 = 100 - valid_acc of the MLP at
+# epoch 12, f2 = XGBoost total_time at epoch 12), through the process bridge of D-N7.
+# Harness (G4c, I2-14): `substrate: nhb2plus` and `search_space: nhb2plus_genotype` are registered in
+# scripts/run_experiment_v006.py (V006_SUBSTRATES, build_search_space_v006).
+
+instance: NAS-HPO-Bench-II-Plus/cifar10
+default_grid: false  # run only through configs/pipeline/v006*.yaml
+search_space: nhb2plus_genotype
+substrate: nhb2plus
+fidelity:
+  epochs: 12

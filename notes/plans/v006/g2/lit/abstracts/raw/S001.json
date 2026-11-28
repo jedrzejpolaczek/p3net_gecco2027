@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "S001",
+  "cls": "P3",
+  "q": "",
+  "query": "Shuai learning rate batch size scaling"
+ },
+ "utc": "2026-11-25T12:10:28+00:00",
+ "hits": [
+  {
+   "title": "Towards joint scaling laws with optimal batch size schedules",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2607.27731",
+   "arxiv": "2607.27731",
+   "authors": [
+    "Jiaxiang Li",
+    "Zhiqi Bu",
+    "Shiyun Xu"
+   ],
+   "abstract": "Modern deep learning typically keeps the batch size static throughout training, thus overlooking the joint effect of learning rate and batch size on the training dynamics. In this paper, we study the deep learning dynamics through the lens of convex optimization and derive a joint characterization of loss in terms of both schedules, applicable to general optimizers and model architectures. This characterization yields a closed-form optimal batch size schedule for any prescribed learning rate schedule, and further leads to joint scaling laws that consistently outperform static batch size baselines, highlighting the significance of dynamic batch size schedule in large language model training.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "How to Set the Batch Size for Large-Scale Pre-training?",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2601.05034",
+   "arxiv": "2601.05034",
+   "authors": [
+    "Yunhua Zhou",
+    "Junhao Huang",
+    "Shuhao Xin",
+    "Yechen Zhang",
+    "Runyu Peng",
+    "Qiping Guo"
+   ],
+   "abstract": "The concept of Critical Batch Size, as pioneered by OpenAI, has long served as a foundational principle for large-scale pre-training. However, with the paradigm shift towards the Warmup-Stable-Decay (WSD) learning rate scheduler, we observe that the original theoretical framework and its underlying mechanisms fail to align with new pre-training dynamics. To bridge this gap between theory and practice, this paper derives a revised E(S) relationship tailored for WSD scheduler, characterizing the trade-off between training data consumption E and steps S during pre-training. Our theoretical analysis reveals two fundamental properties of WSD-based pre-training: 1) B_min, the minimum batch size threshold required to achieve a target loss, and 2) B_opt, the optimal batch size that maximizes data efficiency by minimizing total tokens. Building upon these properties, we propose a dynamic Batch Size Scheduler. Extensive experiments demonstrate that our revised formula precisely captures the dynamics of large-scale pre-training, and the resulting scheduling strategy significantly enhances both training efficiency and final model quality.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Learning-Rate-Free Learning by D-Adaptation",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2301.07733",
+   "arxiv": "2301.07733",
+   "authors": [
+    "Aaron Defazio",
+    "Konstantin Mishchenko"
+   ],
+   "abstract": "D-Adaptation is an approach to automatically setting the learning rate which asymptotically achieves the optimal rate of convergence for minimizing convex Lipschitz functions, with no back-tracking or line searches, and no additional function value or gradient evaluations per step. Our approach is the first hyper-parameter free method for this class without additional multiplicative log factors in the convergence rate. We present extensive experiments for SGD and Adam variants of our method, where the method automatically matches hand-tuned learning rates across more than a dozen diverse machine learning problems, including large-scale vision and language problems. An open-source implementation is available.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

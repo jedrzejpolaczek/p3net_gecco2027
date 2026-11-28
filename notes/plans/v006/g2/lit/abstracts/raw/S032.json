@@ -1,0 +1,53 @@
+{
+ "query": {
+  "id": "S032",
+  "cls": "P4",
+  "q": "",
+  "query": "A Closer Look at Deep Learning Heuristics: Learning rate restarts, Warmup and Distillation"
+ },
+ "utc": "2026-11-25T12:16:04+00:00",
+ "hits": [
+  {
+   "title": "A Closer Look at Deep Learning Heuristics: Learning rate restarts, Warmup and Distillation",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1810.13243",
+   "arxiv": "1810.13243",
+   "authors": [
+    "Akhilesh Deepak Gotmare",
+    "Nitish Shirish Keskar",
+    "Caiming Xiong",
+    "Richard Socher"
+   ],
+   "abstract": "The convergence rate and final performance of common deep learning models have significantly benefited from heuristics such as learning rate schedules, knowledge distillation, skip connections, and normalization layers. In the absence of theoretical underpinnings, controlled experiments aimed at explaining these strategies can aid our understanding of deep learning landscapes and the training dynamics. Existing approaches for empirical analysis rely on tools of linear interpolation and visualizations with dimensionality reduction, each with their limitations. Instead, we revisit such analysis of heuristics through the lens of recently proposed methods for loss surface and representation analysis, viz., mode connectivity and canonical correlation analysis (CCA), and hypothesize reasons for the success of the heuristics. In particular, we explore knowledge distillation and learning rate heuristics of (cosine) restarts and warmup using mode connectivity and CCA. Our empirical analysis suggests that: (a) the reasons often quoted for the success of cosine annealing are not evidenced in practice; (b) that the effect of learning rate warmup is to prevent the deeper layers from creating training instability; and (c) that the latent knowledge shared by the teacher is primarily disbursed to the deeper layers.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Why Warmup the Learning Rate? Underlying Mechanisms and Improvements",
+   "year": 2024,
+   "doi": "https://doi.org/10.52202/079017-3549",
+   "arxiv": "2406.09405",
+   "authors": [
+    "Dayal Singh Kalra",
+    "Maissam Barkeshli"
+   ],
+   "abstract": "It is common in deep learning to warm up the learning rate $η$, often by a linear schedule between $η_{\\text{init}} = 0$ and a predetermined target $η_{\\text{trgt}}$. In this paper, we show through systematic experiments using SGD and Adam that the overwhelming benefit of warmup arises from allowing the network to tolerate larger $η_{\\text{trgt}}$ {by forcing the network to more well-conditioned areas of the loss landscape}. The ability to handle larger $η_{\\text{trgt}}$ makes hyperparameter tuning more robust while improving the final performance. We uncover different regimes of operation during the warmup period, depending on whether training starts off in a progressive sharpening or sharpness reduction phase, which in turn depends on the initialization and parameterization. Using these insights, we show how $η_{\\text{init}}$ can be properly chosen by utilizing the loss catapult mechanism, which saves on the number of warmup steps, in some cases completely eliminating the need for warmup. We also suggest an initialization for the variance in Adam which provides benefits similar to warmup.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "On the Variance of the Adaptive Learning Rate and Beyond",
+   "year": 2020,
+   "doi": "https://doi.org/10.48550/arxiv.1908.03265",
+   "arxiv": "1908.03265",
+   "authors": [
+    "Liyuan Liu",
+    "Haoming Jiang",
+    "Pengcheng He",
+    "Weizhu Chen",
+    "Xiaodong Liu",
+    "Jianfeng Gao"
+   ],
+   "abstract": "The learning rate warmup heuristic achieves remarkable success in stabilizing training, accelerating convergence and improving generalization for adaptive stochastic optimization algorithms like RMSprop and Adam. Here, we study its mechanism in details. Pursuing the theory behind warmup, we identify a problem of the adaptive learning rate (i.e., it has problematically large variance in the early stage), suggest warmup works as a variance reduction technique, and provide both empirical and theoretical evidence to verify our hypothesis. We further propose RAdam, a new variant of Adam, by introducing a term to rectify the variance of the adaptive learning rate. Extensive experimental results on image classification, language modeling, and neural machine translation verify our intuition and demonstrate the effectiveness and robustness of our proposed method. All implementations are available at: https://github.com/LiyuanLucasLiu/RAdam.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

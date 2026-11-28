@@ -1,0 +1,56 @@
+{
+ "query": {
+  "id": "S104",
+  "cls": "P8",
+  "q": "",
+  "query": "Training trajectories, mini-batch losses and the curious role of the learning rate"
+ },
+ "utc": "2026-11-25T12:19:22+00:00",
+ "hits": [
+  {
+   "title": "Training trajectories, mini-batch losses and the curious role of the learning rate",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2301.02312",
+   "arxiv": "2301.02312",
+   "authors": [
+    "Sandler, Mark",
+    "Andrey Zhmoginov",
+    "Max Vladymyrov",
+    "Miller, Nolan"
+   ],
+   "abstract": "Stochastic gradient descent plays a fundamental role in nearly all applications of deep learning. However its ability to converge to a global minimum remains shrouded in mystery. In this paper we propose to study the behavior of the loss function on fixed mini-batches along SGD trajectories. We show that the loss function on a fixed batch appears to be remarkably convex-like. In particular for ResNet the loss for any fixed mini-batch can be accurately modeled by a quadratic function and a very low loss value can be reached in just one step of gradient descent with sufficiently large learning rate. We propose a simple model that allows to analyze the relationship between the gradients of stochastic mini-batches and the full batch. Our analysis allows us to discover the equivalency between iterate aggregates and specific learning rate schedules. In particular, for Exponential Moving Average (EMA) and Stochastic Weight Averaging we show that our proposed model matches the observed training trajectories on ImageNet. Our theoretical model predicts that an even simpler averaging technique, averaging just two points a many steps apart, significantly improves accuracy compared to the baseline. We validated our findings on ImageNet and other datasets using ResNet architecture.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Training a Generally Curious Agent",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2502.17543",
+   "arxiv": "2502.17543",
+   "authors": [
+    "Fahim Tajwar",
+    "Yiding Jiang",
+    "Abitha Thankaraj",
+    "Rahman, Sumaita Sadia",
+    "J. Zico Kolter",
+    "Jeff Schneider"
+   ],
+   "abstract": "Efficient exploration is essential for intelligent systems interacting with their environment, but existing language models often fall short in scenarios that require strategic information gathering. In this paper, we present Paprika, a fine-tuning approach that enables language models to develop general decision-making capabilities that are not confined to particular environments. By training on synthetic interaction data from different tasks that require diverse strategies, Paprika teaches models to explore and adapt their behavior on a new task based on environment feedback in-context without more gradient updates. Experimental results show that models fine-tuned with Paprika can effectively transfer their learned decision-making capabilities to entirely unseen tasks without additional training. Unlike traditional training, our approach's primary bottleneck lies in sampling useful interaction data instead of model updates. To improve sample efficiency, we propose a curriculum learning strategy that prioritizes sampling trajectories from tasks with high learning potential. These results suggest a promising path towards AI systems that can autonomously solve novel sequential decision-making problems that require interactions with the external world.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Early Weight Averaging meets High Learning Rates for LLM Pre-training",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2306.03241",
+   "arxiv": "2306.03241",
+   "authors": [
+    "Sunny Sanyal",
+    "Neerkaje, Atula",
+    "Jean Kaddour",
+    "Abhishek Kumar",
+    "Sujay Sanghavi"
+   ],
+   "abstract": "Training Large Language Models (LLMs) incurs significant cost; hence, any strategy that accelerates model convergence is helpful. In this paper, we investigate the ability of a simple idea checkpoint averaging along the trajectory of a training run to improve both convergence and generalization quite early on during training. Here we show that models trained with high learning rates observe higher gains due to checkpoint averaging. Furthermore, these gains are amplified when checkpoints are sampled with considerable spacing in training steps. Our training recipe outperforms conventional training and popular checkpoint averaging baselines such as exponential moving average (EMA) and stochastic moving average (SWA). We evaluate our training recipe by pre-training LLMs, where high learning rates are inherently preferred due to extremely large batch sizes. Specifically, we pre-trained nanoGPT-2 models of varying sizes, small (125M), medium (335M), and large (770M)on the OpenWebText dataset, comprised of 9B tokens. Additionally, we present results for publicly available Pythia LLMs, ranging from 1B to 12B, which were trained on the PILE-deduped dataset containing 207B tokens.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

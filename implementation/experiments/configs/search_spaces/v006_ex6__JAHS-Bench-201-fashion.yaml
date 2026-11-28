@@ -1,0 +1,14 @@
+# v006 EX6 (registry g1 A11 EX6, A11a): cost pilot, inner layout of a fold -- run on JAHS-Bench-201/fashion, base
+# JAHS-Bench-201/cifar10 ((i + 1) mod 3), fold target JAHS-Bench-201/colorectal ((i + 2) mod 3).
+# Strengths file base_strengths_path(JAHS-Bench-201/fashion) (no fold field: fold only in EX1, Q3-29).
+# Copy of the JAHS-Bench-201/fashion configuration in configs/search_spaces/*_v006.yaml with `item`.
+# Run only through configs/pipeline/v006-pilots.yaml (after selection, before the G6b hash).
+
+instance: JAHS-Bench-201/fashion
+default_grid: false
+search_space: nas_genotype
+substrate: jahs_bench_201
+dataset: fashion_mnist
+fidelity: {epochs: 200, resolution: 1.0}
+f2_source: params
+item: EX6

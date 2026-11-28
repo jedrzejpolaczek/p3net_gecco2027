@@ -1,0 +1,59 @@
+{
+ "query": {
+  "id": "S008",
+  "cls": "P3",
+  "q": "",
+  "query": "Merrill batch size learning rate"
+ },
+ "utc": "2026-11-25T12:10:47+00:00",
+ "hits": [
+  {
+   "title": "Deriving Scaling Laws for OpenEuroLLM Models: Learning Rate, Batch Size and Loss",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2608.28308",
+   "arxiv": "2608.28308",
+   "authors": [
+    "Niccolò Ajroldi",
+    "Diana Alexandra Onutu",
+    "Haider Al-Tahan",
+    "Jörg Franke",
+    "Sampo Pyysalo",
+    "Jenia Jitsev"
+   ],
+   "abstract": "We study the scaling behavior of learning rate and batch size in pretraining dense large language models on English-prevalent corpora. Beyond scaling jointly optimal learning rates and batch sizes, we investigate their marginal evolution with model capacity and data scale and develop a model that captures these relationships. As we employ a Warmup-Stable-Decay learning rate schedule, we further investigate the gains from learning rate annealing over a broad range of hyperparameters settings, models and data budgets, and whether the optimal learning rate and batch size transfer between the stable and decay phases. Finally, we characterize the dependence of loss on model capacity and dataset size, evaluating recently proposed scaling forms that explicitly model their interaction. We find these approaches particularly effective at capturing both undertraining and overtraining regimes across our experiments. This study establishes a first baseline and scaling procedure for the development of future OpenEuroLLM models. We open-source the complete collection of pretraining runs used in this study.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Power Lines: Scaling laws for weight decay and batch size in LLM pre-training",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-4171",
+   "arxiv": "2505.13738",
+   "authors": [
+    "Shane Bergsma",
+    "Nolan Dey",
+    "Gurpreet Gosal",
+    "Gavia Gray",
+    "Daria Soboleva",
+    "Joel Hestness"
+   ],
+   "abstract": "Efficient LLM pre-training requires well-tuned hyperparameters (HPs), including learning rate $η$ and weight decay $λ$. We study scaling laws for HPs: formulas for how to scale HPs as we scale model size N, dataset size D, and batch size B. Recent work suggests the AdamW timescale, $τ= B/(ηλD)$, should remain constant across training settings, and we verify the implication that optimal $λ$ scales linearly with B, for a fixed N and D. However, as N and D scale, we show optimal $τ$ obeys a precise power law in the tokens-per-parameter ratio, D/N. This law thus provides a method to accurately predict $λ$opt in advance of large-scale training. We also study scaling laws for optimal batch size Bopt (the B enabling lowest loss at a given N,D) and critical batch size Bcrit (the B beyond which further data parallelism becomes ineffective). In contrast to prior work, we find both Bopt and Bcrit scale as power laws in D, independent of model size, N. Finally, we analyze how these findings inform the real-world selection of Pareto-optimal N and D under dual training time and compute objectives. All experiments were run on Cerebras CS-3 systems.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "When Do Larger Batches Help Scale LLM Reinforcement Learning?",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2608.29296",
+   "arxiv": "2608.29296",
+   "authors": [
+    "Ziniu Li",
+    "Jinbo Wang",
+    "Guanhua Huang",
+    "Feiyuan Zhang",
+    "Pengbo Li",
+    "Alex Chen"
+   ],
+   "abstract": "Larger batches reduce the variance of stochastic gradients per update and are therefore often expected to accelerate training. Yet whether this statistical benefit translates into lower wall-clock time-to-target remains unclear, because each update consumes more samples and may take longer to execute. We study this tradeoff in reinforcement learning for large language models. We separate its algorithmic and systems effects by comparing learning and execution along their natural axes. At the algorithmic level, we compare configurations at equal cumulative sample counts while retuning batch-dependent hyperparameters. Over a bounded range of batch sizes, this procedure yields an approximately batch-size-invariant family whose members follow similar sample-indexed learning trajectories. At the systems level, we exploit the computational asymmetry between rollout generation and training: autoregressive generation is often memory-bandwidth-bound at low concurrency, whereas training work scales approximately with the number of processed tokens. Combining these two views yields a direct decision rule: a larger-batch configuration reduces time-to-target only when its throughput gain exceeds its samples-to-target penalty. Experiments with GRPO and PPO support both sides of this decomposition. At the algorithmic level, square-root learning-rate scaling with Adam produces approximately batch-size-invariant learning curves over a bounded range of batch sizes. At the systems level, larger batches improve generation throughput by up to 2.29x on fixed hardware. In GRPO, combining higher throughput with learning-rate retuning reduces time-to-target by up to 29%, whereas increasing the batch without retuning is slower despite its higher throughput.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

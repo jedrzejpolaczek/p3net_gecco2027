@@ -1,0 +1,55 @@
+{
+ "query": {
+  "id": "S028",
+  "cls": "P4",
+  "q": "",
+  "query": "Amin weight decay learning rate"
+ },
+ "utc": "2026-11-25T12:15:55+00:00",
+ "hits": [
+  {
+   "title": "A Spectral Theory of Grokking: Weight Decay induces Feature Learning",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2609.26679",
+   "arxiv": "2609.26679",
+   "authors": [
+    "Lenz Pracher",
+    "Pascal de Jong",
+    "Oskar Lieshaus",
+    "Alan Jeffares",
+    "Steffen Rulands"
+   ],
+   "abstract": "In grokking an early fit to the training data separates from a much later improvement in generalization. During this delay, training can move from a fixed neural tangent kernel (NTK) regime to one in which task-relevant kernel eigendirections continue to evolve. We provide a quantitative theory for how this transition from lazy to rich learning can produce delayed generalization. For homogeneous networks trained with squared loss and $L_2$ weight decay, we show that a finite residual remains after memorization, with larger residual fractions in target components associated with smaller NTK eigenvalues. These residuals feed back into the dynamics of the NTK itself, and projecting the resulting dynamics onto task-relevant spectral directions yields a reduced system in which residual-driven kernel growth competes with weight decay. This system predicts that the grokking timescale is controlled by the product of learning rate and weight decay, that feature learning slows logarithmically near a critical decay above which task-aligned NTK structure can no longer support generalization, and that stronger decay can prevent fitting altogether. We test these predictions in modular addition. In a homogeneous MLP, task-aligned Fourier structure continues to emerge in the NTK after training accuracy has saturated, and an 84$\\times$90-grid of trained networks across varying learning rate and weight decay recovers the predicted phase geometry and inverse-product scaling of the generalization time with learning rate and weight decay. A one-block Transformer shows similar macroscopic phase structure in a 42$\\times$45-grid, as well as the same transition-time scaling despite violating exact homogeneity. Together, these results provide a mechanistic derivation connecting post-fit feature learning to both the onset of generalization and its phase structure in the learning rate and weight decay plane.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Learning to Forget: Continual Learning with Adaptive Weight Decay",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2604.27063",
+   "arxiv": "2604.27063",
+   "authors": [
+    "Aditya A. Ramesh",
+    "Alex Lewandowski",
+    "Jürgen Schmidhuber"
+   ],
+   "abstract": "Continual learning agents with finite capacity must balance acquiring new knowledge with retaining the old. This requires controlled forgetting of knowledge that is no longer needed, freeing up capacity to learn. Weight decay, viewed as a mechanism for forgetting, can serve this role by gradually discarding information stored in the weights. However, a fixed scalar weight decay drives this forgetting uniformly over time and uniformly across all parameters, even when some encode stable knowledge while others track rapidly changing targets. We introduce Forgetting through Adaptive Decay (FADE), which adapts per-parameter weight decay rates online via approximate meta-gradient descent. We derive FADE for the online linear setting and apply it to the final layer of neural networks. Our empirical analysis shows that FADE automatically discovers distinct decay rates for different parameters, complements step-size adaptation, and consistently improves over fixed weight decay across online tracking and streaming classification problems.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Cautious Weight Decay",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2510.12402",
+   "arxiv": "2510.12402",
+   "authors": [
+    "Lizhang Chen",
+    "Jonathan Li",
+    "Kaizhao Liang",
+    "Su, Baiyu",
+    "Cong Hua Xie",
+    "Nuo Wang Pierse"
+   ],
+   "abstract": "We introduce Cautious Weight Decay (CWD), a one-line, optimizer-agnostic modification that applies weight decay only to parameter coordinates whose signs align with the optimizer update. Unlike standard decoupled decay, which implicitly optimizes a regularized or constrained objective, CWD preserves the original loss and admits a bilevel interpretation: it induces sliding-mode behavior upon reaching the stationary manifold, allowing it to search for locally Pareto-optimal stationary points of the unmodified objective. In practice, CWD is a drop-in change for optimizers such as AdamW, Lion, and Muon, requiring no new hyperparameters or additional tuning. For language model pre-training and ImageNet classification, CWD consistently improves final loss and accuracy at million- to billion-parameter scales.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

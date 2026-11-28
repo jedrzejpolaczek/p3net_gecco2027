@@ -1,0 +1,55 @@
+{
+ "id": "S012",
+ "spec": [
+  "a",
+  "Zhang",
+  2026,
+  "survey batch size learning rate"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Zhang,publication_year:2026",
+  "search": "survey batch size learning rate"
+ },
+ "hits": [
+  {
+   "title": "A comprehensive survey on imbalanced data learning",
+   "year": 2026,
+   "doi": "https://doi.org/10.1007/s11704-025-50274-7",
+   "authors": [
+    "Xinyi Gao",
+    "Dongting Xie",
+    "Yihang Zhang",
+    "Zhengren Wang",
+    "Chong Chen",
+    "Conghui He"
+   ],
+   "abstract": "With the expansion of data availability, machine learning (ML) has achieved remarkable breakthroughs in both academia and industry. However, imbalanced data distributions are prevalent in various types of raw data and severely hinder the performance of ML by biasing the decision-making processes. To deepen the understanding of imbalanced data and facilitate the related research and applications, this survey systematically analyzes various real-world data formats and concludes existing researches for different data formats into four distinct categories: data re-balancing, feature representation, training strategy, and ensemble learning. This structured analysis helps researchers comprehensively understand the pervasive nature of imbalance across diverse data formats, thereby paving a clearer path toward achieving specific research goals. We provide an overview of relevant open-source libraries, spotlight current challenges, and offer novel insights aimed at fostering future advancements in this critical area of study."
+  },
+  {
+   "title": "Exact Fast Batch Simulation for Tabular Reinforcement Learning",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2610.04746",
+   "authors": [
+    "Haochen Zhang",
+    "Lingzhou Xue",
+    "Zhong Zheng"
+   ],
+   "abstract": "Simulation is a fundamental computational primitive in reinforcement learning (RL), yet conventional simulation explicitly generates individual trajectories even when downstream procedures use only aggregate statistics. To address this, we develop an exact fast-simulation framework for finite-horizon tabular Markov decision processes. Our framework has two complementary modes. In direct batch simulation, a batch is represented by its aggregate Markov flow. With sufficient parallel simulation resources, this flow can be obtained by trajectory aggregation; when such simulation is unavailable or costly but the initial state and transition distributions are directly accessible, we instead generate an identically distributed flow through forward Markov-flow sampling without materializing individual trajectories. The latter reduces the simulator-side computational dependence on batch size $m$ from $O(m)$ to $O(1)$. In adaptive batch simulation, when batch length is determined by a data-dependent condition, exact multivariate-hypergeometric splitting recursively refines a candidate Markov flow while preserving the conditional law, reducing the cost dependence on $m$ from $O(m)$ to $O(\\log m)$. Together, these modes accelerate simulation by keeping trajectories aggregated whenever possible and refining flows only when required to locate data-dependent boundaries. The framework applies broadly across simulator-based, offline, and online batch or stage-based RL, as illustrated with representative algorithms from each setting."
+  },
+  {
+   "title": "Federated Learning for Smart Grid: A Survey on Applications and Potential Vulnerabilities",
+   "year": 2026,
+   "doi": "https://doi.org/10.1145/3760788",
+   "authors": [
+    "Zikai Zhang",
+    "Suman Rath",
+    "Jiahao Xu",
+    "Tingsong Xiao"
+   ],
+   "abstract": "The Smart Grid (SG) is a critical energy infrastructure that collects real-time electricity usage data to forecast future energy demands using information and communication technologies (ICT). Due to growing concerns about data security and privacy in SGs, federated learning (FL) has emerged as a promising training framework. FL offers a balance between privacy, efficiency, and accuracy in SGs by enabling collaborative model training without sharing private data from IoT devices. In this survey, we thoroughly review recent advancements in designing FL-based SG systems across three stages: generation, transmission and distribution, and consumption. Additionally, we explore potential vulnerabilities that may arise when implementing FL in these stages. Furthermore, we discuss the gap between state-of-the-art (SOTA) FL research and its practical applications in SGs, and we propose future research directions. Unlike traditional surveys addressing security issues in centralized machine learning methods for SG systems, this survey is the first to specifically examine the applications and security concerns unique to FL-based SG systems. We also introduce FedGridShield, an open source framework featuring implementations of SOTA attack and defense methods. Our aim is to inspire further research into applications and improvements in the robustness of FL-based SG systems."
+  }
+ ],
+ "utc": "2026-11-25T12:46:02+00:00"
+}

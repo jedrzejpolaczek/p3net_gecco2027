@@ -1,0 +1,49 @@
+{
+ "id": "S161",
+ "spec": [
+  "a",
+  "Wang",
+  2026,
+  "hyperparameter importance interaction"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Wang,publication_year:2026",
+  "search": "hyperparameter importance interaction"
+ },
+ "hits": [
+  {
+   "title": "Importance-Aware Scheduling for High-Dimensional Hyperparameter Optimization",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/ijcnn69854.2026.11729923",
+   "authors": [
+    "Ruinan Wang",
+    "Ian T. Nabney",
+    "Mohammad Golbabaee"
+   ],
+   "abstract": "Hyperparameter Optimization (HPO) is essential for building high-performing ML/DL models, yet conventional optimizers often struggle in high-dimensional spaces where evaluations are costly and progress is diluted across many low-impact variables. We propose Greedy Importance First (GIF), an importance-aware scheduling strategy that uses a small-sample warm start to estimate hyperparameter importance, forms importance-based groups, allocates trials proportionally, and retains a full-space fallback. We evaluate GIF under fixed evaluation budgets on five anisotropic analytic functions, Bayesmark, and NAS-Bench-301. On the higher-dimensional benchmarks, GIF reaches better incumbents with faster convergence than TPE, BOHB, Random Search, and Sequential Grouping. On Bayesmark, where the effective dimensionality is smaller, GIF remains competitive but the margins are smaller. Ablation studies show that importance estimation, proportional allocation, and the fallback step all contribute to the gains. We also verify that the HIA component recovers the intended anisotropy on the analytic benchmarks. These results suggest that GIF is a simple and plug-compatible way to improve sample efficiency in high-dimensional HPO."
+  },
+  {
+   "title": "Towards Hyperparameter Transfer for Differentially Private Optimization",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2610.22976",
+   "authors": [
+    "Tianze Wang",
+    "Zhiqi Bu",
+    "Linjun Zhang"
+   ],
+   "abstract": "Scaling laws and hyperparameter tuning remain central challenges in training large-scale models, particularly under differential privacy (DP), where optimization is further complicated by noise injection and per-sample gradient clipping. While Maximal Update Parametrization ($μ$P) allows for zero-shot hyperparameter transfer in standard training, we show that it fails under DP constraints due to the distinct spectral properties of high-dimensional noise versus low-rank gradients. In this work, we introduce DP-$μ$P, a theoretically grounded framework that extends $μ$P to the privacy-preserving setting. By analyzing the interaction between gradient clipping, noise injection, and feature learning, we derive a Signal-to-Noise Ratio (SNR) condition that governs layer-wise learning rate scaling. Combining this with our proposed spectral scaling formulation, we provide specific scaling rules for DP-SGD, DP-Adam, and DP-Muon optimizers. Empirically, we demonstrate that DP-$μ$P enables effective zero-shot transfer of learning rates across model widths on diverse architectures (MLP, ViT, GPT-2), matching or exceeding the performance of individually tuned baselines while significantly reducing computational costs."
+  },
+  {
+   "title": "Explainable Machine Learning for E-Commerce Purchase Intention: From Feature Importance to Interaction Effects and User Heterogeneity",
+   "year": 2026,
+   "doi": "https://doi.org/10.54254/2755-2721/2026.gl34621",
+   "authors": [
+    "Xinyu Wang"
+   ],
+   "abstract": "Predicting online purchase intention is critical for e-commerce revenue optimization, yet existing approaches often sacrifice interpretability for marginal accuracy gains. This study proposes an interpretable prediction framework combining Random Forest with SHAP post-hoc analysis. Using the UCI Online Shoppers Intention dataset (N=12,330 sessions), Random Forest is benchmarked against Logistic Regression, XGBoost, and LightGBM, with statistical significance validated via McNemar test. Results show that Random Forest achieves the highest classification accuracy and best probability calibration, while gradient boosting models yield marginally higher AUC-ROC and F1-score. SHAP analysis reveals two counter-intuitive findings: (1) PageValues exhibits a saturation effect where marginal contribution to purchase probability plateaus beyond a threshold of approximately 50; (2) high PageValues buffers the negative effect of high ExitRates, suggesting that value-rich content retains users who would otherwise churn. To the best of knowledge in this domain, this is the first study to systematically quantify feature interactions, identify saturation thresholds, and assess user heterogeneity using SHAP on this widely adopted benchmark dataset."
+  }
+ ],
+ "utc": "2026-11-25T12:48:00+00:00"
+}

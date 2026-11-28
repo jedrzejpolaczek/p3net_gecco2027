@@ -1,0 +1,552 @@
+[
+ {
+  "id": "M28",
+  "title": "Three Mechanisms of Weight Decay Regularization",
+  "pages_total": 16,
+  "pages_read": "1-16",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (CIFAR-10, CIFAR-100, MNIST with VGG16/ResNet32; no target benchmark)",
+  "claims": [
+   {
+    "pair": [
+     "weight decay",
+     "optimizer choice"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "The mechanism by which weight decay helps generalization differs between SGD/Adam (effective LR) and K-FAC (Jacobian regularization, effective damping), and its benefit is especially strong for K-FAC without BN.",
+    "model": "VGG16, ResNet32",
+    "dataset": "CIFAR-10, CIFAR-100",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 2,
+    "quote": "Hence, we have identified three distinct mechanisms by which weight decay improves generalization, depending on the optimization algorithm and network architecture."
+   },
+   {
+    "pair": [
+     "weight decay",
+     "learning rate"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "For scale-invariant (BN) layers the effective learning rate is approximately eta/||theta||^2, so weight decay raises the effective LR; matching the effective LR without weight decay reproduces almost the full regularization effect.",
+    "model": "ResNet32 (BN)",
+    "dataset": "CIFAR-100",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "Hence, we conclude that for BN networks trained with SGD or Adam, weight decay achieves its regularization effect primarily through the effective learning rate."
+   },
+   {
+    "pair": [
+     "weight decay",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Tuned weight decay closes most of the generalization gap between small (128) and large (2000) batches for SGD and K-FAC, i.e. the effect of batch size depends on whether weight decay is used.",
+    "model": "VGG16, ResNet32",
+    "dataset": "CIFAR-10, CIFAR-100",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 14,
+    "quote": "Surprisingly, the generalization gap of SGD also disappears with well-tuned weight decay regularization."
+   }
+  ]
+ },
+ {
+  "id": "M70",
+  "title": "Finding One's Bearings in the Hyperparameter Landscape of a Wide-Kernel Convolutional Fault Detector",
+  "pages_total": 24,
+  "pages_read": "1-24",
+  "decision": "exclude",
+  "exclude_reason": "no_pair",
+  "e2_note": "none (bearing-fault vibration benchmarks CWRU, Paderborn, Gearbox, MFPT, XJTU, UoC, SEU)",
+  "exclude_quote": "In brief, the best order to tune one-at-a-time is: kernel size layer 1, number of filters layer 1, number of filters layers 3-5.",
+  "exclude_page": 15,
+  "note": "Measured pairwise 'influence' is only between first-layer kernel size (not one of our variables; not a NAS cell operation) and numbers of filters in different layers (width vs width, same variable type). LR, batch size, optimizer etc. are fixed (Adam).",
+  "claims": []
+ },
+ {
+  "id": "S069",
+  "title": "ResNet strikes back: An improved training procedure in timm",
+  "pages_total": 22,
+  "pages_read": "1-22",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (ImageNet-1k; CIFAR-10/100 only as fine-tuning transfer targets, not NAS-Bench/JAHS/FCNet)",
+  "claims": [
+   {
+    "pair": [
+     "optimizer choice",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "AdamW and SGD perform similarly at intermediate batch size (512), but at batch 2048 (with BCE and repeated augmentation) LAMB is needed for consistent results; SGD with BCE failed to converge.",
+    "model": "ResNet-50",
+    "dataset": "ImageNet-1k",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "This concurs with our observations for intermediate batch sizes (e.g., 512). We use larger batches, e.g., 2048."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Recommended LR scaling with batch size depends on optimizer: linear for RMSProp/SGD, square-root for AdamP (as for Adam and LAMB).",
+    "model": "ResNet-50",
+    "dataset": "ImageNet-1k",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 21,
+    "quote": "Note that unlike RMSProp or SGD (but similar to Adam and LAMB), it is recommended to use square root scaling when adjusting the learning rate for this recipe across different batch sizes."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "unclear",
+    "statement": "Small LR x WD grid (seed 0 only): at LR 2e-3/3e-3 WD 0.03 is better than 0.02, at LR 5e-3 WD 0.02 is best; differences are a few tenths of a point, near seed std 0.1, and no interaction analysis is given.",
+    "model": "ResNet-50 (A2 procedure, LAMB)",
+    "dataset": "ImageNet-1k",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 12,
+    "quote": "vary the learning rate LR and weight decay WD in ranges that our exploration phase has identified as being the most adapted"
+   }
+  ]
+ },
+ {
+  "id": "M04",
+  "title": "Learning Rates as a Function of Batch Size: A Random Matrix Theory Approach to Neural Network Training",
+  "pages_total": 55,
+  "pages_read": "1-18 read in full; 19-55 read by targeted keyword scan (scaling rules, experiments, appendices)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (CIFAR-100, ImageNet-32, ImageNet; VGG-16, WideResNet-28x10, PreResNet-110)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent_nonlinear",
+    "statement": "For SGD the maximal stable learning rate scales linearly with batch size only up to a threshold, after which it stagnates (derived from batch-Hessian spectral norm and validated experimentally).",
+    "model": "VGG-16, WideResNet-28x10",
+    "dataset": "CIFAR-100, ImageNet-32",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 2,
+    "quote": "Our rigorous theoretical results predicts initial perfect scaling, diminishing returns and stagnation when increasing the batch size of stochastic gradient descent training"
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "learning rate"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "The learning-rate-vs-batch-size scaling rule depends on the optimizer: linear for SGD, square-root for Adam with small epsilon; linear scaling diverges for Adam and square-root scaling fails for SGD.",
+    "model": "VGG-16",
+    "dataset": "CIFAR-100",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "whilst for SGD we expect a linear learning rate scaling to hold as we increase/decrease the batch size up to a threshold, for Adam with small numerical stability constant (as is typical in practice) we expect a square root scaling rule"
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Empirically, applying the SGD linear rule to Adam causes rapid divergence when batch size is doubled, supporting square-root LR-batch scaling for Adam.",
+    "model": "VGG-16",
+    "dataset": "CIFAR-100",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 31,
+    "quote": "We plot results from attempting to use the linear scaling rule for Adam in Figure 22. Note that there is rapid divergence upon using a doubled batch size."
+   }
+  ]
+ },
+ {
+  "id": "M15",
+  "title": "Towards joint scaling laws with optimal batch size schedules",
+  "pages_total": 29,
+  "pages_read": "1-3 read in full; 4-29 read by targeted keyword scan",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (LLM pre-training on Fineweb-edu: Llama3, Qwen3 MoE; VLM fine-tuning)",
+  "claims": [
+   {
+    "pair": [
+     "batch size",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "The closed-form optimal batch-size schedule is determined by the compute budget and the shape of the LR schedule (cosine, linear, WSD).",
+    "model": "Llama3, Qwen3 (MoE)",
+    "dataset": "Fineweb-edu",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 2,
+    "quote": "In summary, our answer is that the optimal batch size schedule is a function of total computational budget and learning rate schedule shape (cosine, linear, WSD), but independent of peak learning rate, weight decay, model size, model architecture, or optimizer."
+   },
+   {
+    "pair": [
+     "batch size",
+     "learning rate"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "independent",
+    "statement": "Derived optimal batch-size schedule does not depend on the peak learning rate, so batch scheduling is decoupled from LR tuning (derivation under a convex-loss model, checked with Muon and AdamW runs).",
+    "model": "Llama3, Qwen3 (MoE)",
+    "dataset": "Fineweb-edu",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 2,
+    "quote": "Notably, the optimal batch size schedule is independent of the peak learning rate, thus decoupled from the learning rate tuning."
+   },
+   {
+    "pair": [
+     "batch size",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "independent",
+    "statement": "Adding weight decay does not change the batch-dependent term, so the optimal batch-size schedule is the same with weight decay.",
+    "model": "theory (convex SGD model)",
+    "dataset": "none",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 18,
+    "quote": "Notice that weight decay does not impact the last term X/Bt, rendering the same minimization problem as (3.3) and hence the same solution Btoptim, i.e. our optimal batch size schedule."
+   },
+   {
+    "pair": [
+     "batch size",
+     "optimizer choice"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "independent",
+    "statement": "The optimal batch-size schedule is claimed independent of optimizer; tested with Muon-NSGD and AdamW.",
+    "model": "Llama3, Qwen3 (MoE)",
+    "dataset": "Fineweb-edu",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 11,
+    "quote": "Throughout the paper, we ablate the most representative configurations to test the optimal batch size schedule: optimizers (Muon-NSGD and AdamW), model families (Llama3 and Qwen3 MoE), model sizes and training horizons in Figure 5, and learning rate schedules in Figure 2 and Figure 4."
+   },
+   {
+    "pair": [
+     "LR schedule",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "An LR-schedule run and a batch-schedule run with identical LR/B ratio at every step do not reach the same loss; LR schedule and batch size are not interchangeable via their ratio.",
+    "model": "Qwen3-0.6B",
+    "dataset": "FineWeb-EDU",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 23,
+    "quote": "The LR-schedule run consistently achieves lower loss despite identical /B at every step."
+   }
+  ]
+ },
+ {
+  "id": "M27",
+  "title": "Weight Decay may matter more than muP for Learning Rate Transfer in Practice",
+  "pages_total": 37,
+  "pages_read": "1-3 read in full; 4-37 read by targeted keyword scan (incl. ResNet appendix E)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (LLaMA pre-training; ResNet on ImageNet)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Optimal learning rate shifts across widths depending on the weight-decay scaling used; independent weight decay transfers better, but optima still shift for ResNet.",
+    "model": "ResNet (Appendix E), LLaMA",
+    "dataset": "ImageNet, LLM pre-training data",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 22,
+    "quote": "Independent weight decay gives better transfer but there is a shift in the optimal learning rates for both scaling approaches."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "In equilibrium the relative update size is set by the product of learning rate and weight decay, so LR and WD act jointly.",
+    "model": "LLaMA, ResNet",
+    "dataset": "LLM pre-training data, ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 9,
+    "quote": "The use of weight decay allows specifying the size of relative updates twice, once at the start of training through the learning rate and again in equilibrium through the product of the learning rate and weight decay."
+   },
+   {
+    "pair": [
+     "batch size",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Update alignment (which governs how LR should scale with width) becomes width-dependent when batch size is large relative to width.",
+    "model": "single-neuron model; LLaMA",
+    "dataset": "none / LLM data",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "In Appendix C we show how the update alignment can become width-dependent when the batch size B is large compared to the input dimension C"
+   }
+  ]
+ },
+ {
+  "id": "M43",
+  "title": "Scaling Exponents Across Parameterizations and Optimizers",
+  "pages_total": 63,
+  "pages_read": "1-2 read in full; 3-63 read by targeted keyword scan",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (Transformer language models up to 26.8B parameters)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "Optimal per-layer learning rates follow power-law exponents in model width that depend on parameterization; with correct exponents the base LR is nearly width-invariant (fitted exponents near zero).",
+    "model": "Transformer LM",
+    "dataset": "LM pre-training",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 12,
+    "quote": "We find exponents for standard, NTK, and muP of -0.05, -0.02, and -0.06, respectively, where these exponents close to zero indicate that the base learning rate is almost perfectly scale-invariant."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "learning rate"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "The width-scaling rule for learning rate differs by optimizer (SGD, Adam, Adafactor represent distinct regimes).",
+    "model": "Transformer LM",
+    "dataset": "LM pre-training",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 3,
+    "quote": "We select optimizers that represent three distinct widthscaling regimes: Stochastic Gradient Descent (SGD), Adam (Kingma & Ba, 2014), and Adafactor (Shazeer & Stern, 2018) due to their varying relationships between the parameter, gradient, and update scales."
+   }
+  ]
+ },
+ {
+  "id": "M53",
+  "title": "Completed Hyperparameter Transfer across Modules, Width, Depth, Batch & Duration",
+  "pages_total": 26,
+  "pages_read": "1-2 read in full; 3-26 read by targeted keyword scan",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (LLM pre-training, 50M to 7.2B transformers)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "For AdamW, learning rates transfer across batch size only with the square-root rule (SDE scaling); without adjustment they do not transfer.",
+    "model": "Transformer LM",
+    "dataset": "LM pre-training",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 6,
+    "quote": "Left: Learning rates transfer when using the square-root rule in Equation (2) Right: Learning rates fail to transfer without adjustment."
+   },
+   {
+    "pair": [
+     "weight decay",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "AdamW weight decay must be rescaled with batch size (SDE-derived rule) to transfer; raw weight decay does not transfer.",
+    "model": "Transformer LM",
+    "dataset": "LM pre-training",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 6,
+    "quote": "Left: Weight decay fails to transfer with batch-size without any adjustments."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Under muP-type parameterisations learning rates are scaled per tensor with width (differently for embedding and hidden weights) to enable transfer.",
+    "model": "Transformer LM",
+    "dataset": "LM pre-training",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 2,
+    "quote": "the learning rates for the embedding layers have to be scaled differently from those for the hidden weights"
+   }
+  ]
+ },
+ {
+  "id": "S001",
+  "title": "Scaling Law for Language Models Training Considering Batch Size",
+  "pages_total": 13,
+  "pages_read": "1-2 read in full; 3-13 read by targeted keyword scan",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (GPT-style LMs 125M-7B)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "Optimal learning rate rises with batch size sub-linearly and then plateaus.",
+    "model": "GPT-style LM (125M-2.6B)",
+    "dataset": "curated 300B-token corpus",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 6,
+    "quote": "1) The optimal learning rate initially increases with batch size, but this growth gradually slows and eventually plateaus as batch size continues to increase."
+   }
+  ]
+ },
+ {
+  "id": "S020",
+  "title": "Interactive Effect of Learning Rate and Batch Size to Implement Transfer Learning for Brain Tumor Classification",
+  "pages_total": 23,
+  "pages_read": "1-2 read in full; 3-23 read by targeted keyword scan (method, ANOVA, results)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (brain MRI tumor dataset, fine-tuned ResNet18/50/101)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Two-way ANOVA over a grid of LR x BS (with SGDM, Adam, RMSProp) finds significant main effects and a significant LR x BS interaction on test accuracy.",
+    "model": "ResNet18, ResNet50, ResNet101 (transfer learning)",
+    "dataset": "brain tumor MRI",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 18,
+    "quote": "The statistical analysis has validated our experimental findings: (1) LR showed a significant impact on the model performance, (2) BS showed a significant impact on the model performance, and (3) there was an interaction effect of LR and BS on the model performance."
+   }
+  ]
+ },
+ {
+  "id": "S049",
+  "title": "Combining Learning Rate Decay and Weight Decay with Complexity Gradient Descent - Part I",
+  "pages_total": 10,
+  "pages_read": "1-2, 5-8 read in full; 3-4, 9-10 read by keyword scan",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (purely theoretical, no experiments)",
+  "claims": [
+   {
+    "pair": [
+     "weight decay",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "From a spin-glass complexity argument, the L2-regularization schedule should be matched to the learning-rate decay schedule (no empirical validation in this Part I).",
+    "model": "none (theory)",
+    "dataset": "none",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "suggests to match the regularization parameter schedule during the training of neural networks to the learning rate decay schedule"
+   }
+  ]
+ },
+ {
+  "id": "S094",
+  "title": "Power Scheduler: A Batch Size and Token Number Agnostic Learning Rate Scheduler",
+  "pages_total": 12,
+  "pages_read": "1 read in full; 2-12 read by targeted keyword scan",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (LLM pre-training, 12M-3B dense and MoE)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "With the WSD scheduler and muP, the optimal learning rate increases with batch size; the authors hypothesise LR_opt proportional to batch size, with the ratio following a power law in training tokens.",
+    "model": "Transformer LM (12M-121M proxies)",
+    "dataset": "LM pre-training",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 5,
+    "quote": "Figure 3: Batch Size v.s. Learning Rate for different numbers of training tokens. The optimal learning rate increases with respect to the batch size."
+   }
+  ]
+ }
+]

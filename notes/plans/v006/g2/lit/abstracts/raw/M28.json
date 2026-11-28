@@ -1,0 +1,48 @@
+{
+ "query": {
+  "id": "M28",
+  "cls": "P4/P6",
+  "q": "Q4",
+  "query": "Three Mechanisms of Weight Decay Regularization"
+ },
+ "utc": "2026-11-25T12:07:44+00:00",
+ "hits": [
+  {
+   "title": "Three Mechanisms of Weight Decay Regularization",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1810.12281",
+   "arxiv": "1810.12281",
+   "authors": [
+    "Guodong Zhang",
+    "Wang, Chaoqi",
+    "Bowen Xu",
+    "Roger Grosse"
+   ],
+   "abstract": "Weight decay is one of the standard tricks in the neural network toolbox, but the reasons for its regularization effect are poorly understood, and recent results have cast doubt on the traditional interpretation in terms of $L_2$ regularization. Literal weight decay has been shown to outperform $L_2$ regularization for optimizers for which they differ. We empirically investigate weight decay for three optimization algorithms (SGD, Adam, and K-FAC) and a variety of network architectures. We identify three distinct mechanisms by which weight decay exerts a regularization effect, depending on the particular optimization algorithm and architecture: (1) increasing the effective learning rate, (2) approximately regularizing the input-output Jacobian norm, and (3) reducing the effective damping coefficient for second-order optimization. Our results provide insight into how to improve the regularization of neural networks.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Decoupled Weight Decay Regularization",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1711.05101",
+   "arxiv": "1711.05101",
+   "authors": [
+    "Ilya Loshchilov",
+    "Frank Hutter"
+   ],
+   "abstract": "L$_2$ regularization and weight decay regularization are equivalent for standard stochastic gradient descent (when rescaled by the learning rate), but as we demonstrate this is \\emph{not} the case for adaptive gradient algorithms, such as Adam. While common implementations of these algorithms employ L$_2$ regularization (often calling it \"weight decay\" in what may be misleading due to the inequivalence we expose), we propose a simple modification to recover the original formulation of weight decay regularization by \\emph{decoupling} the weight decay from the optimization steps taken w.r.t. the loss function. We provide empirical evidence that our proposed modification (i) decouples the optimal choice of weight decay factor from the setting of the learning rate for both standard SGD and Adam and (ii) substantially improves Adam's generalization performance, allowing it to compete with SGD with momentum on image classification datasets (on which it was previously typically outperformed by the latter). Our proposed decoupled weight decay has already been adopted by many researchers, and the community has implemented it in TensorFlow and PyTorch; the complete source code for our experiments is available at https://github.com/loshchil/AdamW-and-SGDW",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Deep Learning with Eigenvalue Decay Regularizer",
+   "year": 2016,
+   "doi": "https://doi.org/10.48550/arxiv.1604.06985",
+   "arxiv": "1604.06985",
+   "authors": [
+    "Oswaldo Ludwig"
+   ],
+   "abstract": "This paper extends our previous work on regularization of neural networks using Eigenvalue Decay by employing a soft approximation of the dominant eigenvalue in order to enable the calculation of its derivatives in relation to the synaptic weights, and therefore the application of back-propagation, which is a primary demand for deep learning. Moreover, we extend our previous theoretical analysis to deep neural networks and multiclass classification problems. Our method is implemented as an additional regularizer in Keras, a modular neural networks library written in Python, and evaluated in the benchmark data sets Reuters Newswire Topics Classification, IMDB database for binary sentiment classification, MNIST database of handwritten digits and CIFAR-10 data set for image classification.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

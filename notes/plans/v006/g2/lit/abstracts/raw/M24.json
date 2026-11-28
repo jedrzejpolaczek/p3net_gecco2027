@@ -1,0 +1,51 @@
+{
+ "query": {
+  "id": "M24",
+  "cls": "P4",
+  "q": "Q4",
+  "query": "Rotational Equilibrium: How Weight Decay Balances Learning Across Neural Networks"
+ },
+ "utc": "2026-11-25T12:07:33+00:00",
+ "hits": [
+  {
+   "title": "Rotational Equilibrium: How Weight Decay Balances Learning Across Neural Networks",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2305.17212",
+   "arxiv": "2305.17212",
+   "authors": [
+    "Atli Kosson",
+    "Bettina Messmer",
+    "Martin Jaggi"
+   ],
+   "abstract": "This study investigates how weight decay affects the update behavior of individual neurons in deep neural networks through a combination of applied analysis and experimentation. Weight decay can cause the expected magnitude and angular updates of a neuron's weight vector to converge to a steady state we call rotational equilibrium. These states can be highly homogeneous, effectively balancing the average rotation -- a proxy for the effective learning rate -- across different layers and neurons. Our work analyzes these dynamics across optimizers like Adam, Lion, and SGD with momentum, offering a new simple perspective on training that elucidates the efficacy of widely used but poorly understood methods in deep learning. We demonstrate how balanced rotation plays a key role in the effectiveness of normalization like Weight Standardization, as well as that of AdamW over Adam with L2-regularization. Finally, we show that explicitly controlling the rotation provides the benefits of weight decay while substantially reducing the need for learning rate warmup.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Why Do We Need Weight Decay in Modern Deep Learning?",
+   "year": 2024,
+   "doi": "https://doi.org/10.52202/079017-0730",
+   "arxiv": "2310.04415",
+   "authors": [
+    "Francesco D'Angelo",
+    "Maksym Andriushchenko",
+    "Aditya Varre",
+    "Nicolas Flammarion"
+   ],
+   "abstract": "Weight decay is a broadly used technique for training state-of-the-art deep networks from image classification to large language models. Despite its widespread usage and being extensively studied in the classical literature, its role remains poorly understood for deep learning. In this work, we highlight that the role of weight decay in modern deep learning is different from its regularization effect studied in classical learning theory. For deep networks on vision tasks trained with multipass SGD, we show how weight decay modifies the optimization dynamics enhancing the ever-present implicit regularization of SGD via the loss stabilization mechanism. In contrast, for large language models trained with nearly one-epoch training, we describe how weight decay balances the bias-variance tradeoff in stochastic optimization leading to lower training loss and improved training stability. Overall, we present a unifying perspective from ResNets on vision tasks to LLMs: weight decay is never useful as an explicit regularizer but instead changes the training dynamics in a desirable way. The code is available at https://github.com/tml-epfl/why-weight-decay",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Rotation-equivariant graph neural networks for learning glassy liquids representations",
+   "year": 2024,
+   "doi": "https://doi.org/10.21468/scipostphys.16.5.136",
+   "arxiv": "2211.03226",
+   "authors": [
+    "Francesco Saverio Pezzicoli",
+    "Guillaume Charpiat",
+    "François P. Landes"
+   ],
+   "abstract": "The difficult problem of relating the static structure of glassy liquids and their dynamics is a good target for Machine Learning, an approach which excels at finding complex patterns hidden in data. Indeed, this approach is currently a hot topic in the glassy liquids community, where the state of the art consists in Graph Neural Networks (GNNs), which have great expressive power but are heavy models and lack interpretability. Inspired by recent advances in the field of Machine Learning group-equivariant representations, we build a GNN that learns a robust representation of the glass’ static structure by constraining it to preserve the roto-translation (SE(3)) equivariance. We show that this constraint significantly improves the predictive power at comparable or reduced number of parameters but most importantly, improves the ability to generalize to unseen temperatures. While remaining a Deep network, our model has improved interpretability compared to other GNNs, as the action of our basic convolution layer relates directly to well-known rotation-invariant expert features. Through transfer-learning experiments displaying unprecedented performance, we demonstrate that our network learns a robust representation, which allows us to push forward the idea of a learned structural order parameter for glasses.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

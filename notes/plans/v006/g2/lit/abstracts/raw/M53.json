@@ -1,0 +1,57 @@
+{
+ "query": {
+  "id": "M53",
+  "cls": "P7",
+  "q": "Q9",
+  "query": "Completed Hyperparameter Transfer across Modules, Width, Depth, Batch and Duration"
+ },
+ "utc": "2026-11-25T12:08:58+00:00",
+ "hits": [
+  {
+   "title": "Completed Hyperparameter Transfer across Modules, Width, Depth, Batch and Duration",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2512.22382",
+   "arxiv": "2512.22382",
+   "authors": [
+    "Bruno Mlodozeniec",
+    "Pierre Ablin",
+    "Louis Béthune",
+    "Dan Busbridge",
+    "Michal Klein",
+    "Jason Ramapuram"
+   ],
+   "abstract": "Hyperparameter tuning can dramatically impact training stability and final performance of large-scale models. Recent works on neural network parameterisations, such as $μ$P, have enabled transfer of optimal global hyperparameters across model sizes. These works propose an empirical practice of search for optimal global base hyperparameters at a small model size, and transfer to a large size. We extend these works in two key ways. To handle scaling along most important scaling axes, we propose the Complete$^{(d)}$ Parameterisation that unifies scaling in width and depth -- using an adaptation of CompleteP -- as well as in batch-size and training duration. Secondly, with our parameterisation, we investigate per-module hyperparameter optimisation and transfer. We characterise the empirical challenges of navigating the high-dimensional hyperparameter landscape, and propose practical guidelines for tackling this optimisation problem. We demonstrate that, with the right parameterisation, hyperparameter transfer holds even in the per-module hyperparameter regime. Our study covers an extensive range of optimisation hyperparameters of modern models: learning rates, AdamW parameters, weight decay, initialisation scales, and residual block multipliers. Our experiments demonstrate significant training speed improvements in Large Language Models with the transferred per-module hyperparameters.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Complete-muE: Optimal Hyperparameter Transfer and Scaling for MoE Models",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.23893",
+   "arxiv": "2605.23893",
+   "authors": [
+    "Hongwu Peng",
+    "Ohiremen Dibua",
+    "Yuanjun Xiong",
+    "Yifan Gong",
+    "Jianming Zhang",
+    "Lantao Yu"
+   ],
+   "abstract": "We propose Complete-muE, a framework which targets hyperparameter transfer across dense FFN and any Mixture-of-Experts (MoE) setups in transformer blocks. Existing tools such as $μ$P (requires fixed architectue) or SDE (requires fixed per-step token count) cannot directly solve the hyperparameter transfer problem in MoE setups because Dense to MoE transfer or MoE total experts scaling changes both architecture and tokens per expert. Complete-muE solves this challenge with a two-bridge system: Bridge~I maps between dense FFN and Dense MoE by active-width $μ$P with a normalized router scale. Bridge~II maps between Dense MoE and sparse MoE by activated-expert scaling, where the first-order SDE LR/WD correction cancels while a bounded residual $σ_0$ shift remains. The resulting transfer rule, which we term as Complete muE, covers changes in activated experts, total capacity, granularity, and shared/group-balanced hybrids for MoE models as well as network width/depth, batch size, and duration changes for general Transformer models. Extensive language model and diffusion model pretraining experiments confirm that complete-muE yields relatively stable hyperparameter optima across model architectures and parameter counts -- with only minor drift consistent with the non-strict SDE behavior of Bridge~II. In practice this drift is small enough that hyperparameters tuned on a single dense reference transfer near-optimally to all MoE configurations -- \\emph{tune dense once, transfer to all} is the practical recipe at the core of Complete-muE. This enables MoE models to achieve accelerated convergence speedup over dense models when scaling model capacity without costly hyperparameter search.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Hyperparameter Transfer with Mixture-of-Expert Layers",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2601.20205",
+   "arxiv": "2601.20205",
+   "authors": [
+    "Tianze Jiang",
+    "Blake Bordelon",
+    "Cengiz Pehlevan",
+    "Boris Hanin"
+   ],
+   "abstract": "Mixture-of-Experts (MoE) layers have emerged as an important tool in scaling up modern neural networks by decoupling total trainable parameters from activated parameters in the forward pass for each token. However, sparse MoEs add complexity to training due to (i) new trainable parameters (router weights) that, like all other parameter groups, require hyperparameter (HP) tuning; (ii) new architecture scale dimensions (number of and size of experts) that must be chosen and potentially taken large. To make HP selection cheap and reliable, we propose a new parameterization for transformer models with MoE layers when scaling model width, depth, number of experts, and expert (hidden) size. Our parameterization is justified by a novel dynamical mean-field theory (DMFT) analysis. When varying different model dimensions trained at a fixed token budget, we find empirically that our parameterization enables reliable HP transfer across models from 51M to over 2B total parameters. We further take HPs identified from sweeping small models on a short token horizon to train larger models on longer horizons and report performant model behaviors.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

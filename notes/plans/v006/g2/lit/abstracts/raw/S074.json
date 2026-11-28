@@ -1,0 +1,54 @@
+{
+ "query": {
+  "id": "S074",
+  "cls": "P6",
+  "q": "",
+  "query": "Samavati regularization"
+ },
+ "utc": "2026-11-25T12:18:01+00:00",
+ "hits": [
+  {
+   "title": "Autoencoder-based regularization methods for parametric and inverse projections",
+   "year": 2026,
+   "doi": "https://doi.org/10.1016/j.cag.2026.104552",
+   "arxiv": "",
+   "authors": [
+    "Frederik L. Dennig",
+    "Daniela Blumberg",
+    "Nina Geyer",
+    "Yannick Metz"
+   ],
+   "abstract": "Neural networks are used to create parametric and invertible multidimensional data projections. In this context, parametric projections enable the embedding of previously unseen data points without requiring a complete recomputation of the projection, while invertible projections allow for the reconstruction or generation of data in the original space. In this paper, we investigate the use of autoencoder (AE) architectures for simultaneously learning parametric and inverse mappings independent of the underlying dimensionality reduction method. We introduce and compare three regularization methods for autoencoder architectures designed to learn a forward mapping into two-dimensional space induced by the projection as well as inverse mappings back into the original feature space. To evaluate their performance, we conduct a systematic study on six datasets of varying dimensionality and structural complexity, using the established projection techniques t-SNE and UMAP as training targets. Our evaluation combines both quantitative metrics and qualitative assessments. The results demonstrate that AEs, particularly when trained with Kullback–Leibler divergence regularization, can achieve high-quality reconstructions while providing users with control over the degree of smoothing in the projection. Compared to disjoint neural networks, AE architectures yield superior generative capabilities for out-of-distribution samples, while still providing comparable reconstruction quality and parametric projection accuracy. This highlights their potential for interactive data generation in use cases such as classifier evaluation and counterfactual creation.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Compressed Sensing for Moving Imagery in Medical Imaging",
+   "year": 2012,
+   "doi": "https://doi.org/10.48550/arxiv.1203.5772",
+   "arxiv": "1203.5772",
+   "authors": [
+    "Çağdaş Bilen",
+    "Yao Wang",
+    "Ivan Selesnick"
+   ],
+   "abstract": "Numerous applications in signal processing have benefited from the theory of compressed sensing which shows that it is possible to reconstruct signals sampled below the Nyquist rate when certain conditions are satisfied. One of these conditions is that there exists a known transform that represents the signal with a sufficiently small number of non-zero coefficients. However when the signal to be reconstructed is composed of moving images or volumes, it is challenging to form such regularization constraints with traditional transforms such as wavelets. In this paper, we present a motion compensating prior for such signals that is derived directly from the optical flow constraint and can utilize the motion information during compressed sensing reconstruction. Proposed regularization method can be used in a wide variety of applications involving compressed sensing and images or volumes of moving and deforming objects. It is also shown that it is possible to estimate the signal and the motion jointly or separately. Practical examples from magnetic resonance imaging has been presented to demonstrate the benefit of the proposed method.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Dropping Anchor and Spherical Harmonics for Sparse-view Gaussian Splatting",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2602.20933",
+   "arxiv": "2602.20933",
+   "authors": [
+    "Shuangkang Fang",
+    "I‐Chao Shen",
+    "Xuanyang Zhang",
+    "Zesheng Wang",
+    "Yufeng Wang Yufeng Wang",
+    "Wenrui Ding"
+   ],
+   "abstract": "Recent 3D Gaussian Splatting (3DGS) Dropout methods address overfitting under sparse-view conditions by randomly nullifying Gaussian opacities. However, we identify a neighbor compensation effect in these approaches: dropped Gaussians are often compensated by their neighbors, weakening the intended regularization. Moreover, these methods overlook the contribution of high-degree spherical harmonic coefficients (SH) to overfitting. To address these issues, we propose DropAnSH-GS, a novel anchor-based Dropout strategy. Rather than dropping Gaussians independently, our method randomly selects certain Gaussians as anchors and simultaneously removes their spatial neighbors. This effectively disrupts local redundancies near anchors and encourages the model to learn more robust, globally informed representations. Furthermore, we extend the Dropout to color attributes by randomly dropping higher-degree SH to concentrate appearance information in lower-degree SH. This strategy further mitigates overfitting and enables flexible post-training model compression via SH truncation. Experimental results demonstrate that DropAnSH-GS substantially outperforms existing Dropout methods with negligible computational overhead, and can be readily integrated into various 3DGS variants to enhance their performances. Project Website: https://sk-fun.fun/DropAnSH-GS",
+   "abstract_src": "openalex"
+  }
+ ]
+}

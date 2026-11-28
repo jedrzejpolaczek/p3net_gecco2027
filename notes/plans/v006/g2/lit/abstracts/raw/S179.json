@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "S179",
+  "cls": "metoda",
+  "q": "",
+  "query": "The Shape of the DPO Hyperparameter Landscape"
+ },
+ "utc": "2026-11-25T12:22:32+00:00",
+ "hits": [
+  {
+   "title": "The Shape of the DPO Hyperparameter Landscape: What to Measure, How It Moves with Scale, and When Not to Transfer It",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2610.27895",
+   "arxiv": "2610.27895",
+   "authors": [
+    "Hannan Mahadik",
+    "David Salinas",
+    "Jacek R. Gołębiowski",
+    "Aaron Klein"
+   ],
+   "abstract": "Direct preference optimisation (DPO) is widely used for language model post-training, but its performance depends strongly on the choice of its hyperparameters, such as the learning rate and the reference-policy regularisation parameter $β$. To better understand the DPO hyperparameter landscape, we conduct extensive experiments using a dense hyperparameter grid across different model scales from the same family. This allows us to analyse how the optimal DPO hyperparameters evolve with model size and the number of update steps, with intermediate checkpoints providing an inexpensive signal to accelerate the hyperparameter optimisation process. Furthermore, by evaluating our models on both static and dynamic benchmarks, we identify which benchmarks provide the strongest signal for hyperparameter selection. Finally, we investigate how different state-of-the-art hyperparameter optimisation strategies perform in this setting. Our experiments show that the optimal learning rate varies with model size and that hyperparameters are not transferable across training datasets. We also find that validation loss is a poor proxy for hyperparameter optimisation, as hyperparameters that minimize validation loss only weakly correlate with optimal hyperparameters for downstream benchmarks. Therefore, DPO hyperparameters need to be tuned specifically for the target model, dataset, and evaluation objective. We also show that short candidate training runs can substantially reduce the cost of this selection. We release all our training configurations and evaluation results to support reproducible analysis of selection quality and training cost.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Bootstrapping Language Models with DPO Implicit Rewards",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2406.09760",
+   "arxiv": "2406.09760",
+   "authors": [
+    "Changyu Chen",
+    "Zichen Liu",
+    "Du, Chao",
+    "Tianyu Pang",
+    "Qian Liu",
+    "Arunesh Sinha"
+   ],
+   "abstract": "Human alignment in large language models (LLMs) is an active area of research. A recent groundbreaking work, direct preference optimization (DPO), has greatly simplified the process from past work in reinforcement learning from human feedback (RLHF) by bypassing the reward learning stage in RLHF. DPO, after training, provides an implicit reward model. In this work, we make a novel observation that this implicit reward model can by itself be used in a bootstrapping fashion to further align the LLM. Our approach is to use the rewards from a current LLM to construct a preference dataset, which is then used in subsequent DPO rounds. We incorporate two refinements to further improve our approach: 1) length-regularized reward shaping to make the preference dataset length-unbiased; 2) experience replay to enhance the quality of the preference dataset. Our approach, named self-alignment with DPO ImpliCit rEwards (DICE), shows great improvements in alignment. It achieves an increase of more than 8$\\\\%$ in lengthcontrolled win rate on AlpacaEval 2 for all the different base models that we tried, without relying on external feedback. Our code is available at https://github.com/sail-sg/dice.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Disentangling Optimization Scale from Preference Scale in DPO",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2608.27032",
+   "arxiv": "2608.27032",
+   "authors": [
+    "Ivan S. Kruzhilov"
+   ],
+   "abstract": "Direct Preference Optimization (DPO) is a widely used objective for aligning language models from preference data, with the coefficient $β$ commonly interpreted as controlling the KL constraint to a reference policy. We show that $β$ entangles two distinct roles: it governs the effective inverse preference-noise scale and simultaneously rescales the optimization dynamics, coupling this scale with the effective step size. As a consequence, at a fixed learning rate the achieved policy deviation is non-monotone in $β$: it vanishes in a dead zone at small $β$, reaches a peak at an intermediate value, and decreases again for larger $β$. Moreover, standard DPO loss values are not comparable across $β$: runs with nearly identical loss curves can differ several-fold in KL divergence from the reference model. This entanglement obscures the role of $β$, increases sensitivity to hyperparameter choices, and complicates learning-rate scheduling. We propose a centered-softplus reformulation that is argmin-equivalent to DPO for $β>0$, while making the inverse preference-noise-scale and learning-rate effects explicit and independently tunable. The normalized centered-softplus objective also admits a continuous $β\\to0$ endpoint that reduces to a linear preference-margin objective.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

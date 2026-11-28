@@ -1,0 +1,51 @@
+{
+ "id": "S152",
+ "spec": [
+  "a",
+  "Rakesh",
+  2026,
+  "hyperparameter interaction"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Rakesh,publication_year:2026",
+  "search": "hyperparameter interaction"
+ },
+ "hits": [
+  {
+   "title": "CT-EWS: graph-centric early warning for multi-protocol cyber campaigns using long-memory forecasting and explainable attribution",
+   "year": 2026,
+   "doi": "https://doi.org/10.3389/fcomp.2026.1897752",
+   "authors": [
+    "Rakesh Sehgal",
+    "Rakesh Matam"
+   ],
+   "abstract": "The growing exposure of IoT devices and industrial control systems (ICS) to the public Internet has significantly increased the attack surface. Most of the current systems still detect these threats only in retrospect. Honeypots are widely used to collect attack data, but they tend to surface only isolated alerts rather than the coordinated campaigns behind them. In this paper, we present CT-EWS, a cyber threat early warning system that treats adversarial activity as a dynamic multi-protocol campaign graph. Honeypot telemetry from heterogeneous protocols is aggregated centrally and fed into SOC-oriented workflows. Each interaction becomes a node, with edges drawn from temporal proximity, behavioral similarity, infrastructure overlap, and cross-protocol relationships. Community extraction over this graph reconstructs coordinated multi-stage campaigns and consolidates fragmented alerts into coherent campaigns. For campaign forecasting, we apply FARIMA-based long-memory modeling on the Largest Connected Component (LCC) of the campaign graph, gaining a lead time of 18–22 min over ARIMA baselines. SHAP-based attribution explains which behavioral signals contribute to each anomaly, with 91.4% rank-weighted feature relevance and an explanation fidelity of R 2 = 0.88. The detected subgraphs are mapped to MITRE ATT&CK for ICS, covering 100% of tactics and 84% of techniques. On real Internet-facing honeypot traffic, CT-EWS achieves a Normalized Mutual Information (NMI) of 0.87 and an F1 score of 0.89 for campaign reconstruction, and stays stable under graph perturbations of up to 10%–20%. Together, relational graph modeling, long-memory forecasting, explainability, and ATT&CK-aligned context turn passive honeypot infrastructure into a proactive early warning capability."
+  },
+  {
+   "title": "Analysis of hyperparameter optimization effects on lightweight deep models for real-time image classification",
+   "year": 2026,
+   "doi": "https://doi.org/10.1038/s41598-026-42748-w",
+   "authors": [
+    "Vineet Kumar Rakesh",
+    "Soumya Mazumdar",
+    "Tapas Samanta",
+    "Hemendra Kumar Pandey",
+    "A.K. Das",
+    "Sarbajit Pal"
+   ],
+   "abstract": "Lightweight convolutional and transformer-based networks are increasingly used for real-time image classification on resource-constrained hardware, yet their practical performance is highly sensitive to training hyperparameters. This work systematically quantifies how controlled hyperparameter choices affect both accuracy and deployability for seven modern lightweight backbones-ConvNeXt-Tiny, EfficientNetV2-S, MobileNetV3-L, MobileViT v2 (S/XS), RepVGG-A2, and TinyViT-21M trained from scratch on a class-balanced 90K/10K subset of ImageNet-1K under a standardized 300-epoch protocol. We isolate the effects of learning-rate magnitude and cosine scheduling, optimizer selection (SGD vs. AdamW where appropriate), and progressively stronger regularization via RandAugment, Mixup, CutMix, and label smoothing, complemented by constrained automated searches (Optuna and population-based training). Beyond training-time analysis, we add a deployment-focused evaluation: inference latency and throughput are benchmarked on an NVIDIA L40s GPU across batch sizes 1-512, and edge feasibility is examined via Edge CPU Platform under sustained workloads. Results show that hyperparameter tuning without architectural modification yields consistent accuracy gains ([Formula: see text] Top-1 over baseline) and reveals architecture-dependent stability regions. Several models deliver strong real-time operating points: MobileNetV3-L and RepVGG-A2 achieve very low latency with high throughput on GPU, while edge tests highlight the limited benefit of batching on low-power CPUs and the importance of latency-centric model choice. The code and logs may be seen at: https://github.com/VineetKumarRakesh/lcnn-opt ."
+  },
+  {
+   "title": "BQEB ForecastBench: Benchmarking AI Models for Smart Grid Forecasting Using BQEB-Data v1",
+   "year": 2026,
+   "doi": "https://doi.org/10.21203/rs.3.rs-10484554/v1",
+   "authors": [
+    "Rakesh Agrawal"
+   ],
+   "abstract": "The rapid transformation of modern power systems through renewable energy integration, distributed energy resources, battery energy storage, electric vehicle charging, and dynamic electricity markets has significantly increased the need for accurate, reproducible, and standardized forecasting methodologies. Although artificial intelligence has demonstrated strong potential for smart-grid forecasting, objective comparison across forecasting models remains challenging due to inconsistent datasets, heterogeneous experimental protocols, and limited availability of open benchmarking frameworks. This paper presents BQEB ForecastBench, an open benchmarking framework for evaluating artificial intelligence models on smart-grid forecasting tasks using the publicly available BQEB-Data v1 benchmark dataset. Developed as the forecasting evaluation component of the broader BIO-Quantum Energy Brain (BQEB) research initiative, the benchmark establishes standardized forecasting tasks, chronological data partitioning, transparent evaluation metrics, and reproducible experimental procedures. Two operationally significant forecasting problems are investigated: next-hour electricity load forecasting and day-ahead electricity price forecasting. Three baseline machine learning models—Linear Regression, Random Forest, and Gradient Boosting—are evaluated using Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), Mean Absolute Percentage Error (MAPE), and the coefficient of determination (R²). Experimental results demonstrate that Linear Regression achieves the best overall performance for both forecasting tasks, obtaining an RMSE of 9.94 MW and R² = 0.9288 for load forecasting, and an RMSE of 4.39 USD/MWh and R² = 0.2078 for electricity price forecasting. The results further highlight the greater stochastic complexity of electricity price prediction compared with demand forecasting. By providing publicly accessible benchmark data, standardized evaluation protocols, and reproducible baseline results, BQEB ForecastBench establishes a reusable reference framework for future research in machine learning, deep learning, intelligent energy forecasting, and trustworthy artificial intelligence for next-generation smart-grid systems."
+  }
+ ],
+ "utc": "2026-11-25T12:47:42+00:00"
+}

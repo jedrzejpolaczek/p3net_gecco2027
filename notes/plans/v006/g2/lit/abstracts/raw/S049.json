@@ -1,0 +1,47 @@
+{
+ "query": {
+  "id": "S049",
+  "cls": "P4",
+  "q": "",
+  "query": "Combining learning rate decay and weight decay with complexity gradient descent"
+ },
+ "utc": "2026-11-25T12:16:49+00:00",
+ "hits": [
+  {
+   "title": "Combining learning rate decay and weight decay with complexity gradient descent - Part I",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1902.02881",
+   "arxiv": "1902.02881",
+   "authors": [
+    "Pierre H. Richemond",
+    "Yike Guo"
+   ],
+   "abstract": "The role of $L^2$ regularization, in the specific case of deep neural networks rather than more traditional machine learning models, is still not fully elucidated. We hypothesize that this complex interplay is due to the combination of overparameterization and high dimensional phenomena that take place during training and make it unamenable to standard convex optimization methods. Using insights from statistical physics and random fields theory, we introduce a parameter factoring in both the level of the loss function and its remaining nonconvexity: the \\emph{complexity}. We proceed to show that it is desirable to proceed with \\emph{complexity gradient descent}. We then show how to use this intuition to derive novel and efficient annealing schemes for the strength of $L^2$ regularization when performing standard stochastic gradient descent in deep neural networks.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "A disciplined approach to neural network hyper-parameters: Part 1 -- learning rate, batch size, momentum, and weight decay",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1803.09820",
+   "arxiv": "1803.09820",
+   "authors": [
+    "Leslie N. Smith"
+   ],
+   "abstract": "Although deep learning has produced dazzling successes for applications of image, speech, and video processing in the past few years, most trainings are with suboptimal hyper-parameters, requiring unnecessarily long training times. Setting the hyper-parameters remains a black art that requires years of experience to acquire. This report proposes several efficient ways to set the hyper-parameters that significantly reduce training time and improves performance. Specifically, this report shows how to examine the training validation/test loss function for subtle clues of underfitting and overfitting and suggests guidelines for moving toward the optimal balance point. Then it discusses how to increase/decrease the learning rate/momentum to speed up training. Our experiments show that it is crucial to balance every manner of regularization for each dataset and architecture. Weight decay is used as a sample regularizer to show how its optimal value is tightly coupled with the learning rates and momentums. Files to help replicate the results reported here are available.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2609.07755",
+   "arxiv": "2609.07755",
+   "authors": [
+    "Yuqing Wang",
+    "Ioannis G. Kevrekidis",
+    "Mikhail Belkin"
+   ],
+   "abstract": "Understanding generalization remains a central challenge in machine learning because it requires jointly considering data, architecture, and training dynamics. In this paper, we develop a theoretical framework that characterizes how these factors jointly shape generalization performance throughout training. More precisely, we study a broad class of neural networks trained under the $\\ell^2$ loss by gradient descent (GD) with weight decay, and prove the convergence of GD to a neighbourhood of the global minimizers of the empirical loss. By partitioning the space based on the input data, we then decompose the population error into data error, optimization error, and prediction variation error, and bound them separately. In particular, for the prediction variation error, which measures the oscillations of the learned function, we propose (local) approximate homogeneity and derive explicit cellwise and layerwise bounds for its evolution along the training trajectory. These bounds yield two important implications: a necessary condition of improved generalization explains differences in layerwise generalization behavior; a sufficient condition describes delayed generalization and provides a theoretical characterization of grokking.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

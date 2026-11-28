@@ -1,0 +1,56 @@
+{
+ "query": {
+  "id": "S083",
+  "cls": "P7",
+  "q": "",
+  "query": "Revisiting ResNets: Improved Training and Scaling Strategies"
+ },
+ "utc": "2026-11-25T12:18:25+00:00",
+ "hits": [
+  {
+   "title": "Revisiting ResNets: Improved Training and Scaling Strategies",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2103.07579",
+   "arxiv": "2103.07579",
+   "authors": [
+    "Irwan Bello",
+    "William Fedus",
+    "Xianzhi Du",
+    "Ekin D. Cubuk",
+    "Aravind Srinivas",
+    "Tsung-Yi Lin"
+   ],
+   "abstract": "Novel computer vision architectures monopolize the spotlight, but the impact of the model architecture is often conflated with simultaneous changes to training methodology and scaling strategies. Our work revisits the canonical ResNet (He et al., 2015) and studies these three aspects in an effort to disentangle them. Perhaps surprisingly, we find that training and scaling strategies may matter more than architectural changes, and further, that the resulting ResNets match recent state-of-the-art models. We show that the best performing scaling strategy depends on the training regime and offer two new scaling strategies: (1) scale model depth in regimes where overfitting can occur (width scaling is preferable otherwise); (2) increase image resolution more slowly than previously recommended (Tan & Le, 2019). Using improved training and scaling strategies, we design a family of ResNet architectures, ResNet-RS, which are 1.7x - 2.7x faster than EfficientNets on TPUs, while achieving similar accuracies on ImageNet. In a large-scale semi-supervised learning setup, ResNet-RS achieves 86.2% top-1 ImageNet accuracy, while being 4.7x faster than EfficientNet NoisyStudent. The training techniques improve transfer performance on a suite of downstream tasks (rivaling state-of-the-art self-supervised algorithms) and extend to video classification on Kinetics-400. We recommend practitioners use these simple revised ResNets as baselines for future research.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "PointNeXt: Revisiting PointNet++ with Improved Training and Scaling Strategies",
+   "year": 2022,
+   "doi": "https://doi.org/10.48550/arxiv.2206.04670",
+   "arxiv": "2206.04670",
+   "authors": [
+    "Guocheng Qian",
+    "Yuchen Li",
+    "Houwen Peng",
+    "Jinjie Mai",
+    "Hasan Abed Al Kader Hammoud",
+    "Mohamed Elhoseiny"
+   ],
+   "abstract": "PointNet++ is one of the most influential neural architectures for point cloud understanding. Although the accuracy of PointNet++ has been largely surpassed by recent networks such as PointMLP and Point Transformer, we find that a large portion of the performance gain is due to improved training strategies, i.e. data augmentation and optimization techniques, and increased model sizes rather than architectural innovations. Thus, the full potential of PointNet++ has yet to be explored. In this work, we revisit the classical PointNet++ through a systematic study of model training and scaling strategies, and offer two major contributions. First, we propose a set of improved training strategies that significantly improve PointNet++ performance. For example, we show that, without any change in architecture, the overall accuracy (OA) of PointNet++ on ScanObjectNN object classification can be raised from 77.9% to 86.1%, even outperforming state-of-the-art PointMLP. Second, we introduce an inverted residual bottleneck design and separable MLPs into PointNet++ to enable efficient and effective model scaling and propose PointNeXt, the next version of PointNets. PointNeXt can be flexibly scaled up and outperforms state-of-the-art methods on both 3D classification and segmentation tasks. For classification, PointNeXt reaches an overall accuracy of 87.7 on ScanObjectNN, surpassing PointMLP by 2.3%, while being 10x faster in inference. For semantic segmentation, PointNeXt establishes a new state-of-the-art performance with 74.9% mean IoU on S3DIS (6-fold cross-validation), being superior to the recent Point Transformer. The code and models are available at https://github.com/guochengqian/pointnext.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "ResNet strikes back: An improved training procedure in timm",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2110.00476",
+   "arxiv": "2110.00476",
+   "authors": [
+    "Ross Wightman",
+    "Hugo Touvron",
+    "Hervé Jeǵou"
+   ],
+   "abstract": "The influential Residual Networks designed by He et al. remain the gold-standard architecture in numerous scientific publications. They typically serve as the default architecture in studies, or as baselines when new architectures are proposed. Yet there has been significant progress on best practices for training neural networks since the inception of the ResNet architecture in 2015. Novel optimization & data-augmentation have increased the effectiveness of the training recipes. In this paper, we re-evaluate the performance of the vanilla ResNet-50 when trained with a procedure that integrates such advances. We share competitive training settings and pre-trained models in the timm open-source library, with the hope that they will serve as better baselines for future work. For instance, with our more demanding training setting, a vanilla ResNet-50 reaches 80.4% top-1 accuracy at resolution 224x224 on ImageNet-val without extra data or distillation. We also report the performance achieved with popular models with our training procedure.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

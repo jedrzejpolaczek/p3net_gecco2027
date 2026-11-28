@@ -1,0 +1,72 @@
+# Experiment plan v006, N-5: baselines on NAS-HPO-Bench-II-Plus (plan N-5; registry g1 A8-II, N-4, R2-D6, R2-D17;
+# interfaces §13.6 I-D20; W-D17). DRAFT until the v006 preregistration freezes it.
+#
+# S14: this plan is written and committed BEFORE N-4; the N-4 manifest carries its sha256 (`n5_plan_sha256`) and
+# p3net.v006.stages.check_n4_start refuses N-4 unless the plan in its current form is in a commit older than the
+# manifest. N-4 must not change this file (N-4 W: N-5 configuration byte-identical for both results).
+# New runs on seeds 62-91 in a new run root `<commit>-n5` (A8-II; I-D21) -- not v005 records. Methods = the v005
+# grid (plan N-5: "te same ramiona, budżety (GP b = 50/100, Vizier osobno)"), code of the methods AST-equal to
+# c674c91e (R2-D17), the II-Plus adapter is the only new code. Canonical P3 of this plan gives the II-Plus targets
+# (R2-D6, after G6a, before G6b, in the G6b hash).
+# R7-B (decision of the author 2026-11-28, I2-26): method list = the v005 stages main + gp + elympus, 2 400 runs
+# (18 x 4 x 30 + 2 x 2 x 30 + 1 x 4 x 30); without the mf track (the II-Plus harness has a single fidelity, W-H5),
+# without OSS Vizier (separate plan as in v005-vizier.yaml); Q-3 on II-Plus in a separate plan (separate round).
+# No track-G arm here (W-D17).
+
+name: v006-nhb2plus-baselines
+
+search_spaces: &spaces
+  - nas_hpo_bench_ii_plus_v006
+budgets: &budgets [50, 100, 200, 350]
+
+method_groups:
+  main: &main
+    - v005_p3net
+    - v005_p3net_gate
+    - v005_p3net_nolink
+    - v005_p3_canonical
+    - v005_mo_dsa
+    - v005_mo_psa
+    - v005_nsga_net
+    - v005_nsganetv2
+    - v005_reinforce
+    - v005_regevo
+    - v005_mo_ls
+    - v005_shemoa
+    - v005_mobananas
+    - v005_motpe
+    - v005_nsga3
+    - v005_smac3_parego
+    - v005_moead
+    - v005_random_search
+  gp: &gp  # budgets 50, 100 only (plan A8 of v005)
+    - v005_qnehvi
+    - v005_qparego
+  elympus: &elympus
+    - v005_p3_elympus
+
+parallel:
+  workers: 6
+  jahs_max_datasets: 1
+
+stages:
+  - name: main
+    kind: grid
+    methods: [*main]
+    search_spaces: *spaces
+    budgets: *budgets
+    seeds: {from: 62, to: 91}
+
+  - name: gp
+    kind: grid
+    methods: [*gp]
+    search_spaces: *spaces
+    budgets: [50, 100]
+    seeds: {from: 62, to: 91}
+
+  - name: elympus
+    kind: grid
+    methods: [*elympus]
+    search_spaces: *spaces
+    budgets: *budgets
+    seeds: {from: 62, to: 91}

@@ -1,0 +1,47 @@
+{
+ "id": "S028",
+ "spec": [
+  "a",
+  "Amin",
+  2026,
+  "weight decay learning rate"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Amin,publication_year:2026",
+  "search": "weight decay learning rate"
+ },
+ "hits": [
+  {
+   "title": "When Does Scale-Invariant Optimization Become Unstable? An Exact Schedule Law with Weight Decay",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2609.09116",
+   "authors": [
+    "Hasan Amin",
+    "Wei-I Chang",
+    "Khanna, Rajiv"
+   ],
+   "abstract": "Normalization renders large parts of neural networks effectively scale invariant, inducing a hidden feedback loop in which learning-rate schedules and weight decay interact through the parameter norm to control the effective step taken by the optimizer. We show that this interaction is governed by an exact discrete-time law: a single scalar quantity captures all schedule and decay forcing, while norm growth induces an opposing geometric self-quenching effect. This yields a sharp boundary that cleanly separates contraction- and expansion-dominated effective learning rate regimes. To understand the underlying mechanism, we provide exact analysis of a fully solved normalized regression model where the dynamics reduce to two dimensions and show that the balance point is intrinsically unstable, implying that constant learning rate with weight decay cannot stably maintain an interior equilibrium and instead produces recurrent behavior driven by discrete-time Jacobian structure. We further extend this perspective across optimizers through unified homogeneous-optimizer framework that reveals a structural dichotomy in self-quenching strength, providing a first-principles explanation for why adaptive methods exhibit systematically weaker stabilization under normalization. Across dynamical systems and neural networks (MLP, CNN, GPT2 / MNIST, CIFAR, wikiText, OpenWebText), the predicted law holds with high precision and enables direct control of training via the identified scalar, with performance peaking sharply at the predicted boundary. Together, these results isolate a single governing quantity for scale-invariant optimization, providing a precise and actionable lens on training dynamics, optimizer behavior, and schedule design in modern deep learning. Code is available in https://github.com/shasanamin/normalized-optimization-dynamics."
+  },
+  {
+   "title": "Automated Classification of DFG Subject Areas with Deep Learning",
+   "year": 2026,
+   "doi": "https://doi.org/10.15488/21200",
+   "authors": [
+    "Amin Abdessalem"
+   ],
+   "abstract": "The TIB Knowledge Loom and the Open Research Knowledge Graph (ORKG) aim to organize and interlink scientific knowledge. A practical bottleneck in such knowledge graph construction is the assignment of research content to the correct subject areas, which is traditionally done through manual expert review. As the number of projects grows, this workflow becomes costly and difficult to scale. This thesis investigates whether transformer-based language models can automate DFG subject area classification from project descriptions. We compare traditional TF–IDF approaches with fine-tuned transformer encoders on a dataset of project titles and abstracts from the GEPRIS database. The results indicate that modern transformer models can support scalable and consistent subject area assignment, reducing the manual effort required for research management and knowledge graph construction."
+  },
+  {
+   "title": "Financial Sentiment Classification Using Traditional Machine Learning, BERT, FinBERT, and Zero-Shot FLAN-T5",
+   "year": 2026,
+   "doi": "https://doi.org/10.63329/av3nz12335",
+   "authors": [
+    "Noor Ul Amin"
+   ],
+   "abstract": "Financial sentiment classification is a challenging natural language processing task because financial text often combines specialized terminology, implicit sentiment, numerical information, and context that cannot always be captured by simple lexical patterns. This study presents a controlled comparison of five approaches for three-class financial sentiment classification: TF-IDF with Logistic Regression, TF-IDF with a Linear Support Vector Machine (SVM), BERT, FinBERT, and zero-shot FLAN-T5. The experiments use the Financial PhraseBank dataset, which contains 4,846 financial statements labeled as negative, neutral, or positive. The principal experiment uses a stratified 70/15/15 train-validation-test split with random seed 42, and all five models are evaluated on the same test partition. Logistic Regression obtains 73.31% accuracy and a 63.35% macro F1 score, while Linear SVM obtains 74.69% and 68.15%, respectively. BERT reaches 85.01% accuracy and 83.18% macro F1, whereas FinBERT achieves 88.72% accuracy and 87.43% macro F1. Zero-shot FLAN-T5 records 37.69% accuracy and 36.15% macro F1. To provide additional statistical context, bootstrap confidence intervals and exact McNemar tests are applied to the fixed test predictions. A separate three-seed robustness experiment is also conducted for FinBERT using seeds 42, 123, and 2024. Across these runs, FinBERT obtains a mean accuracy of 85.50% with a standard deviation of 1.53 percentage points and a mean macro F1 of 83.26% with a standard deviation of 2.33 percentage points. This robustness analysis is intentionally reported separately from the principal five-model comparison because equivalent multi-seed experiments were not completed for the other models. Overall, the results indicate that financial-domain language modeling can provide a meaningful advantage for this financial sentiment classification setting under the stated experimental protocol."
+  }
+ ],
+ "utc": "2026-11-25T12:46:11+00:00"
+}

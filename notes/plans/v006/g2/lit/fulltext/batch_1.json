@@ -1,0 +1,600 @@
+[
+ {
+  "id": "M38",
+  "title": "Time Matters in Regularizing Deep Networks: Weight Decay and Data Augmentation Affect Early Learning Dynamics, Matter Little Near Convergence",
+  "pages_total": 13,
+  "pages_read": "1-13",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (CIFAR-10/CIFAR-100 trained directly, ResNet-18/All-CNN; no tabular/NAS benchmark)",
+  "claims": [
+   {
+    "pair": [
+     "weight decay",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "independent",
+    "statement": "The critical-period effect of weight decay / data augmentation timing on final test accuracy is qualitatively the same under exponential and piecewise-constant LR schedules (constant LR inconclusive); evidence concerns timing of regularization, not the optimal WD value.",
+    "model": "ResNet-18, All-CNN",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "Networks trained with piecewise constant learning rate exhibit behavior that is qualitatively similar to the exponentially decaying learning rate."
+   }
+  ]
+ },
+ {
+  "id": "M73",
+  "title": "On the Hyperparameter Loss Landscapes of Machine Learning Models: An Exploratory Study",
+  "pages_total": 31,
+  "pages_read": "1-31 (pp. 11-26 references/appendix scanned by keyword search)",
+  "decision": "exclude",
+  "exclude_reason": "no_pair",
+  "exclude_quote": "For example, the depth-conv contributes a large",
+  "exclude_page": 9,
+  "e2_note": "NAS-Bench-201 (CIFAR-10, CIFAR-100, ImageNet16-120) used for landscape/fidelity analysis; own CNN grid (JAHS-like joint space, own training) on MNIST, Fashion-MNIST, K-MNIST, Q-MNIST, CIFAR-10, CIFAR-100; NAS-Bench-101, NAS-Bench-360. Only interaction reported for CNN is depth-conv x width-conv (depth is not our variable).",
+  "claims": []
+ },
+ {
+  "id": "S070",
+  "title": "Augment your batch: better training with larger batches",
+  "pages_total": 12,
+  "pages_read": "1-12",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (DARTS final model on CIFAR-10 trained directly, not NAS-Bench-201)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "SGD stability condition (lambda_max < 2/eta) links LR and batch: larger batches lower lambda_max and make high-variability minima reachable, which can be partially countered by raising LR.",
+    "model": "linearized SGD near a global minimum (theory)",
+    "dataset": "n/a",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 4,
+    "quote": "This issue can be partially mitigated by increasing the learning rate (Hoffer et al., 2017; Goyal et al., 2017), in a way which will make these new minima inaccessible again, while keeping the original minima accessible."
+   },
+   {
+    "pair": [
+     "batch size",
+     "data augmentation"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Enlarging the batch with M augmented copies helps more with a richer augmentation space (Cutout) than with crop+flip alone; evidence is a cross-model table, no formal interaction test.",
+    "model": "ResNet44, VGG, WRN-28-10, DARTS",
+    "dataset": "CIFAR-10, CIFAR-100",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "We therefore speculated that using a more aggressive augmentation technique, with larger option space, will yield more noticeable difference when batch augmentation is used."
+   }
+  ]
+ },
+ {
+  "id": "M05",
+  "title": "Large Batch Training of Convolutional Networks",
+  "pages_total": 8,
+  "pages_read": "1-8",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (ImageNet)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Restates the linear scaling rule (increase LR by k when batch grows by k, other HPs unchanged) as the standard large-batch recipe.",
+    "model": "AlexNet, ResNet-50",
+    "dataset": "ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 2,
+    "quote": "Krizhevsky (2014) suggested the following rules for training with large batches: when you increase the batch B by k, you should also increase LR by k while keeping other hyper-parameters (momentum, weight decay, etc) unchanged."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "Grid over base LR per batch size: for AlexNet the best LR does not grow linearly with batch (0.05 at 4K, 0.03 at 8K; divergence for larger LR), so linear scaling breaks; with BN best LR 0.18 at 4K and 0.3 at 8K.",
+    "model": "AlexNet (LRN) and AlexNet-BN",
+    "dataset": "ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 3,
+    "quote": "The best accuracy for B=4K is 53.1%, achieved for LR=0.05. For B=8K we couldn't scale-up LR either, and the best accuracy is 44.8% , achieved for LR=0.03 (see Table 1(a) )."
+   }
+  ]
+ },
+ {
+  "id": "M16",
+  "title": "The Best Optimizer Depends on Batch Size",
+  "pages_total": 101,
+  "pages_read": "1-101 (pp. 13-101 appendix: derivations and tables, scanned by keyword search)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (FineWeb/Modded-NanoGPT, CIFAR-5M, noisy quadratic models)",
+  "claims": [
+   {
+    "pair": [
+     "optimizer choice",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "With every optimizer independently tuned at every batch size, optimizer rankings cross: SOAP best at small batches, Shampoo best at 2M tokens.",
+    "model": "GPT-style LM (Modded-NanoGPT)",
+    "dataset": "FineWeb",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 2,
+    "quote": "We observe the optimizer crossover phenomenon: optimizer rankings reverse across batch sizes: SOAP performs best at smaller batches, whereas Shampoo performs best at the largest batch size tested."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent_nonlinear",
+    "statement": "In a noisy quadratic model the LR batch-size scaling that preserves performance is direction dependent, moving from square-root to linear as the curvature-to-noise ratio grows; one exponent cannot fit all directions.",
+    "model": "SignSGD-M on noisy quadratic model; Muon LM",
+    "dataset": "synthetic NQM; FineWeb",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 7,
+    "quote": "Specifically, increasing the curvature-to-noise ratio (CNR), defined below, shifts the best scaling rule for SignSGD with momentum from approximately square-root toward linear."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Best transfer rule differs by setting: on CIFAR-5M ResNet both LRs scale with sqrt(batch) and WD stays fixed, while for LM LRs stay fixed and matrix WD scales linearly with batch.",
+    "model": "ResNet with GroupNorm; MuonW LM",
+    "dataset": "CIFAR-5M; FineWeb",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "The selected CIFAR-5M rule instead scales both learning rates with the square root of batch size and keeps both weight decays fixed."
+   },
+   {
+    "pair": [
+     "weight decay",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "For LM pretraining the best rule scales matrix weight decay linearly with batch size (LR fixed); for CIFAR-5M WD is best kept fixed.",
+    "model": "MuonW-AdamW LM; ResNet with GroupNorm",
+    "dataset": "FineWeb; CIFAR-5M",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "The selected language-model rule keeps both learning rates fixed and scales matrix weight decay linearly with batch size."
+   },
+   {
+    "pair": [
+     "momentum",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "independent",
+    "statement": "Across the rule sweeps in both settings, keeping momentum coefficients fixed when batch size changes is generally preferable.",
+    "model": "MuonW-AdamW LM; ResNet with GroupNorm",
+    "dataset": "FineWeb; CIFAR-5M",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "Keeping momentum coefficients fixed is generally preferable in our sweeps."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Theorem 5.1: on a 2D noisy quadratic, optimally tuned SGD beats optimally tuned Newton at batch 1 but the ranking reverses at large batch, also with tuned momentum.",
+    "model": "SGD vs Newton on noisy quadratic model",
+    "dataset": "synthetic",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 9,
+    "quote": "This holds both without momentum and with optimally tuned momentum."
+   }
+  ]
+ },
+ {
+  "id": "M29",
+  "title": "Twin: Tuning Learning Rate and Weight Decay of Deep Homogeneous Classifiers without Validation",
+  "pages_total": 29,
+  "pages_read": "1-29 (appendix pp. 16-29 scanned by keyword search)",
+  "decision": "exclude",
+  "exclude_reason": "method_only",
+  "exclude_quote": "a simple and effective pipeline for tuning learning rate and weight decay of homogeneous classifiers without validation sets",
+  "exclude_page": 1,
+  "e2_note": "none (CIFAR-10/100, MedMNIST, CUB, Fashion-MNIST LeNet trained directly; no NAS/tabular benchmark). LR x WD grids are shown as heatmaps but no interaction is analysed or stated.",
+  "claims": []
+ },
+ {
+  "id": "M44",
+  "title": "Descending through a Crowded Valley - Benchmarking Deep Learning Optimizers",
+  "pages_total": 37,
+  "pages_read": "1-37 (appendix tables and references scanned)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (DeepOBS problems incl. Fashion-MNIST 2c2d and CIFAR-10 3c3d, not the target benchmarks)",
+  "claims": [
+   {
+    "pair": [
+     "optimizer choice",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Adding an untuned LR schedule helps in the median, but its effect varies strongly across the 15 optimizers and the problems.",
+    "model": "15 optimizers on 8 DeepOBS problems (CNNs, VAE, RNN, WRN)",
+    "dataset": "DeepOBS (MNIST, Fashion-MNIST, CIFAR-10/100, SVHN, Tolstoi)",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 2,
+    "quote": "(2) Using an additional untuned learning rate schedule helps on average, but its effect varies greatly depending on the optimizer and the problem."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Individual optimizer rankings change when an LR schedule is added, though high-level trends are stable.",
+    "model": "15 optimizers on 8 DeepOBS problems",
+    "dataset": "DeepOBS",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "We note in passing that the individual optimizer rankings changes when considering e.g. a smaller budget or an additional learning rate schedule (see Figures 14 to 16 in the appendix)."
+   }
+  ]
+ },
+ {
+  "id": "M54",
+  "title": "Understanding the Mechanisms of Fast Hyperparameter Transfer",
+  "pages_total": 43,
+  "pages_read": "1-43 (appendix pp. 15-43 scanned by keyword search)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (WikiText-103, FineWeb, CIFAR-10 MLP, synthetic)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Under width scaling the LR should be treated as a width-independent constant times a width scaling factor n^-a (muP framework).",
+    "model": "general (abcd-parameterizations)",
+    "dataset": "n/a",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 1,
+    "quote": "we should explicitly conceptualize the learning rate as the product of a scale-independent HP"
+   },
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "Even under muP, the optimal Adam LR of a two-layer ReLU network on a synthetic Gaussian k-index task shifts abruptly at large width.",
+    "model": "two-layer ReLU network (muP, Adam)",
+    "dataset": "synthetic Gaussian k-index model",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 4,
+    "quote": "The optimal HP exhibits an abrupt shift at n = 8192."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "independent",
+    "statement": "For two-layer MLPs on CIFAR-10 with momentum SGD under muP, the optimal (muP-scaled) LR is stable across widths, with imperfect transfer.",
+    "model": "two-layer MLP (muP, SGD with momentum)",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 13,
+    "quote": "In Figure 13 we can see that our linearization described in Section 4.1 is accurate and the optimal HP is stable across width"
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "The width-induced shift of the optimal LR (muP) is larger with Muon than with Adam, so LR transfer across width depends on the optimizer.",
+    "model": "4-layer Llama-style transformer",
+    "dataset": "WikiText-103",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 12,
+    "quote": "Figure 11a shows that the optimal learning rate shift is more pronounced with Muon than with Adam (see Figure 6a)."
+   }
+  ]
+ },
+ {
+  "id": "S002",
+  "title": "Time Transfer: On Optimal Learning Rate and Batch Size In The Infinite Data Limit",
+  "pages_total": 28,
+  "pages_read": "1-28",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (C4 LLM pretraining)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "For a fixed token budget the optimal LR vs batch size is bell shaped: it grows with batch up to the critical batch size and then decreases (surge), and the peak drifts with the token budget.",
+    "model": "MPT transformer, Decoupled AdamW",
+    "dataset": "C4",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 5,
+    "quote": "where the optimal learning rate for a fixed token budget scales inversely proportionally to the batch size scaling via the"
+   },
+   {
+    "pair": [
+     "learning rate",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "independent",
+    "statement": "Ablations: adding a decay phase or changing its type marginally affects the LR-optimum structure and does not move the optimal LR (warmup scaling, which is not our variable, does shift it).",
+    "model": "MPT transformer",
+    "dataset": "C4",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 18,
+    "quote": "We run additional ablations in our setup and also arrive at the same conclusions: the structure of the learning rate optimum is marginally affected by the decay phase of the schedule and its type."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "independent",
+    "statement": "Within a muP family, the optimal-LR-vs-batch curves do not change shape or peak position across model widths for a fixed token budget.",
+    "model": "MPT transformer (muP)",
+    "dataset": "C4",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 5,
+    "quote": "we observe no significant change of the curves' shapes and peak positions across dmodel values within the same"
+   }
+  ]
+ },
+ {
+  "id": "S021",
+  "title": "Accelerating SGDM via Learning Rate and Batch Size Schedules: A Lyapunov-Based Analysis",
+  "pages_total": 30,
+  "pages_read": "1-30 (proof appendix pp. 14-30 scanned)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (CIFAR-100 ResNet-18)",
+  "claims": [
+   {
+    "pair": [
+     "LR schedule",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Convergence bound for SGDM: constant batch with decaying LR does not guarantee convergence of the gradient norm, increasing batch does, and jointly increasing batch and LR gives faster (exponential) decay.",
+    "model": "SHB/NSHB (theory), ResNet-18 experiments",
+    "dataset": "CIFAR-100",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 13,
+    "quote": "Theoretically, we showed that an increasing batch-size schedule ensures convergence of SGDM. and that simultaneously increasing both the batch size and the learning rate can accelerate convergence."
+   },
+   {
+    "pair": [
+     "momentum",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "The admissible LR growth factor per step and the maximal LR in the bound shrink as the momentum coefficient approaches 1, a trade-off between momentum and aggressive LR increase.",
+    "model": "NSHB (theory)",
+    "dataset": "n/a",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "This presents a structural trade-off between momentum stability and aggressive"
+   }
+  ]
+ },
+ {
+  "id": "S050",
+  "title": "Empirical Study of Overfitting in Deep FNN Prediction Models for Breast Cancer Metastasis",
+  "pages_total": 14,
+  "pages_read": "1-14",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (EHR breast cancer dataset)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "momentum"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Paired grid: performance drops when large momentum combines with large LR; best test AUC (with high overfitting) for small LR with large momentum.",
+    "model": "deep feedforward NN",
+    "dataset": "EHR breast cancer metastasis",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 10,
+    "quote": "when a lot of momentum combines with large learning rates."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Paired grid of LR and iteration-based LR decay: large LR with large decay helps, large LR with low decay gives poor performance.",
+    "model": "deep feedforward NN (SGD)",
+    "dataset": "EHR breast cancer metastasis",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 10,
+    "quote": "Fig. 8c) and d) show that a combination of large learning rates and large values of decay may help improve results, while a large learning learn can result in poor prediction performance when decay is low."
+   }
+  ]
+ },
+ {
+  "id": "S095",
+  "title": "How to decay your learning rate",
+  "pages_total": 23,
+  "pages_read": "1-23",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (ImageNet, CIFAR-10/100, SVHN, WMT, GLUE, Atari)",
+  "claims": [
+   {
+    "pair": [
+     "LR schedule",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Complex LR schedules beat a simple constant-then-decay schedule only when L2/weight decay makes the weight norm bounce; without L2 they bring no benefit.",
+    "model": "ResNet-50, WRN-28-10, VGG, Transformer, ALBERT, PPO",
+    "dataset": "ImageNet, CIFAR-10/100, WMT, GLUE, Atari",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 7,
+    "quote": "In vision tasks with L2 regularization, learning rate schedules have a substantial impact on performance and tuning schedules or using ABEL should"
+   },
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Weight-norm bouncing (the condition for schedules to matter) requires both nonzero L2 and a large enough LR.",
+    "model": "WRN, VGG-16, ResNet-50",
+    "dataset": "CIFAR-10/100, ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "In our experience, the only necessary condition for a model to have a bouncing weight norm is that is has L2 regularization (or weight decay) and the learning rate is large enough."
+   },
+   {
+    "pair": [
+     "LR schedule",
+     "learning rate"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Cosine decay outperforms simple decay only at large base LR; at small LR (no bouncing) schedules do not matter.",
+    "model": "VGG-16",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 15,
+    "quote": "Cosine decay is only superior at large learning rates when there is a bouncing weight norm."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "The advantage of momentum SGD over Adam on vision tasks is significant only with L2; without it Adam seems better.",
+    "model": "ResNet-50, WRN-28-10",
+    "dataset": "ImageNet, CIFAR",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "These experiments also show that the well known advantage of momentum versus Adam for vision tasks is only significant in the presence of L2."
+   },
+   {
+    "pair": [
+     "LR schedule",
+     "data augmentation"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Without data augmentation WRNs reach zero training error with simple decay and cosine decay gives no advantage; with augmentation complex schedules help.",
+    "model": "WRN-28-10",
+    "dataset": "CIFAR-10/100",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 14,
+    "quote": "We see that in this case, simple decay reaches training error 0 at the end of training and there is no advantage of cosine decay."
+   }
+  ]
+ }
+]

@@ -1,0 +1,54 @@
+{
+ "query": {
+  "id": "S088",
+  "cls": "P7",
+  "q": "",
+  "query": "Sparse maximal update parameterization: A holistic approach to sparse training dynamics"
+ },
+ "utc": "2026-11-25T12:18:38+00:00",
+ "hits": [
+  {
+   "title": "Sparse maximal update parameterization: A holistic approach to sparse training dynamics",
+   "year": 2024,
+   "doi": "https://doi.org/10.52202/079017-1066",
+   "arxiv": "2405.15743",
+   "authors": [
+    "Nolan Dey",
+    "Shane Bergsma",
+    "Joel Hestness"
+   ],
+   "abstract": "Several challenges make it difficult for sparse neural networks to compete with dense models. First, setting a large fraction of weights to zero impairs forward and gradient signal propagation. Second, sparse studies often need to test multiple sparsity levels, while also introducing new hyperparameters (HPs), leading to prohibitive tuning costs. Indeed, the standard practice is to re-use the learning HPs originally crafted for dense models. Unfortunately, we show sparse and dense networks do not share the same optimal HPs. Without stable dynamics and effective training recipes, it is costly to test sparsity at scale, which is key to surpassing dense networks and making the business case for sparsity acceleration in hardware. A holistic approach is needed to tackle these challenges and we propose S$μ$Par as one such approach. For random unstructured static sparsity, S$μ$Par ensures activations, gradients, and weight updates all scale independently of sparsity level. Further, by reparameterizing the HPs, S$μ$Par enables the same HP values to be optimal as we vary both sparsity level and model width. HPs can be tuned on small dense networks and transferred to large sparse models, greatly reducing tuning costs. On large-scale language modeling, S$μ$Par shows increasing improvements over standard parameterization as sparsity increases, leading up to 11.9% relative loss improvement at 99.2% sparsity. A minimal implementation of S$μ$Par is available at https://github.com/EleutherAI/nanoGPT-mup/tree/supar.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Robust Training under Label Noise by Over-parameterization",
+   "year": 2022,
+   "doi": "https://doi.org/10.48550/arxiv.2202.14026",
+   "arxiv": "2202.14026",
+   "authors": [
+    "Sheng Liu",
+    "Zhihui Zhu",
+    "Qing Qu",
+    "Chong You"
+   ],
+   "abstract": "Recently, over-parameterized deep networks, with increasingly more network parameters than training samples, have dominated the performances of modern machine learning. However, when the training data is corrupted, it has been well-known that over-parameterized networks tend to overfit and do not generalize. In this work, we propose a principled approach for robust training of over-parameterized deep networks in classification tasks where a proportion of training labels are corrupted. The main idea is yet very simple: label noise is sparse and incoherent with the network learned from clean data, so we model the noise and learn to separate it from the data. Specifically, we model the label noise via another sparse over-parameterization term, and exploit implicit algorithmic regularizations to recover and separate the underlying corruptions. Remarkably, when trained using such a simple method in practice, we demonstrate state-of-the-art test accuracy against label noise on a variety of real datasets. Furthermore, our experimental results are corroborated by theory on simplified linear models, showing that exact separation between sparse noise and low-rank data can be achieved under incoherent conditions. The work opens many interesting directions for improving over-parameterized models by using sparse over-parameterization and implicit regularization.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Dynamic Sparse Training versus Dense Training: The Unexpected Winner in Image Corruption Robustness",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2410.03030",
+   "arxiv": "2410.03030",
+   "authors": [
+    "Boqian Wu",
+    "Qiao Xiao",
+    "Shunxin Wang",
+    "Nicola Strisciuglio",
+    "Mykola Pechenizkiy",
+    "Maurice van Keulen"
+   ],
+   "abstract": "It is generally perceived that Dynamic Sparse Training opens the door to a new era of scalability and efficiency for artificial neural networks at, perhaps, some costs in accuracy performance for the classification task. At the same time, Dense Training is widely accepted as being the \"de facto\" approach to train artificial neural networks if one would like to maximize their robustness against image corruption. In this paper, we question this general practice. Consequently, we claim that, contrary to what is commonly thought, the Dynamic Sparse Training methods can consistently outperform Dense Training in terms of robustness accuracy, particularly if the efficiency aspect is not considered as a main objective (i.e., sparsity levels between 10% and up to 50%), without adding (or even reducing) resource cost. We validate our claim on two types of data, images and videos, using several traditional and modern deep learning architectures for computer vision and three widely studied Dynamic Sparse Training algorithms. Our findings reveal a new yet-unknown benefit of Dynamic Sparse Training and open new possibilities in improving deep learning robustness beyond the current state of the art.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

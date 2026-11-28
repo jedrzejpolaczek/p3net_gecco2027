@@ -1,0 +1,56 @@
+{
+ "query": {
+  "id": "M32",
+  "cls": "P4",
+  "q": "Q4",
+  "query": "Small-scale proxies for large-scale Transformer training instabilities"
+ },
+ "utc": "2026-11-25T12:07:55+00:00",
+ "hits": [
+  {
+   "title": "Small-scale proxies for large-scale Transformer training instabilities",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2309.14322",
+   "arxiv": "2309.14322",
+   "authors": [
+    "Mitchell Wortsman",
+    "Peter J. Liu",
+    "Lechao Xiao",
+    "Katie Everett",
+    "Alex Alemi",
+    "Ben Adlam"
+   ],
+   "abstract": "Teams that have trained large Transformer-based models have reported training instabilities at large scale that did not appear when training with the same hyperparameters at smaller scales. Although the causes of such instabilities are of scientific interest, the amount of resources required to reproduce them has made investigation difficult. In this work, we seek ways to reproduce and study training stability and instability at smaller scales. First, we focus on two sources of training instability described in previous work: the growth of logits in attention layers (Dehghani et al., 2023) and divergence of the output logits from the log probabilities (Chowdhery et al., 2022). By measuring the relationship between learning rate and loss across scales, we show that these instabilities also appear in small models when training at high learning rates, and that mitigations previously employed at large scales are equally effective in this regime. This prompts us to investigate the extent to which other known optimizer and model interventions influence the sensitivity of the final loss to changes in the learning rate. To this end, we study methods such as warm-up, weight decay, and the $μ$Param (Yang et al., 2022), and combine techniques to train small models that achieve similar losses across orders of magnitude of learning rate variation. Finally, to conclude our exploration we study two cases where instabilities can be predicted before they emerge by examining the scaling behavior of model activation and gradient norms.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Scaling Rectified Flow Transformers for High-Resolution Image Synthesis",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2403.03206",
+   "arxiv": "2403.03206",
+   "authors": [
+    "Esser, Patrick",
+    "Sumith Kulal",
+    "Andreas Blattmann",
+    "Rahim Entezari",
+    "Jonas Müller",
+    "Harry Saini"
+   ],
+   "abstract": "Diffusion models create data from noise by inverting the forward paths of data towards noise and have emerged as a powerful generative modeling technique for high-dimensional, perceptual data such as images and videos. Rectified flow is a recent generative model formulation that connects data and noise in a straight line. Despite its better theoretical properties and conceptual simplicity, it is not yet decisively established as standard practice. In this work, we improve existing noise sampling techniques for training rectified flow models by biasing them towards perceptually relevant scales. Through a large-scale study, we demonstrate the superior performance of this approach compared to established diffusion formulations for high-resolution text-to-image synthesis. Additionally, we present a novel transformer-based architecture for text-to-image generation that uses separate weights for the two modalities and enables a bidirectional flow of information between image and text tokens, improving text comprehension, typography, and human preference ratings. We demonstrate that this architecture follows predictable scaling trends and correlates lower validation loss to improved text-to-image synthesis as measured by various metrics and human evaluations. Our largest models outperform state-of-the-art models, and we will make our experimental data, code, and model weights publicly available.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2101.03961",
+   "arxiv": "2101.03961",
+   "authors": [
+    "William Fedus",
+    "Barret Zoph",
+    "Noam Shazeer"
+   ],
+   "abstract": "In deep learning, models typically reuse the same parameters for all inputs. Mixture of Experts (MoE) defies this and instead selects different parameters for each incoming example. The result is a sparsely-activated model -- with outrageous numbers of parameters -- but a constant computational cost. However, despite several notable successes of MoE, widespread adoption has been hindered by complexity, communication costs and training instability -- we address these with the Switch Transformer. We simplify the MoE routing algorithm and design intuitive improved models with reduced communication and computational costs. Our proposed training techniques help wrangle the instabilities and we show large sparse models may be trained, for the first time, with lower precision (bfloat16) formats. We design models based off T5-Base and T5-Large to obtain up to 7x increases in pre-training speed with the same computational resources. These improvements extend into multilingual settings where we measure gains over the mT5-Base version across all 101 languages. Finally, we advance the current scale of language models by pre-training up to trillion parameter models on the \"Colossal Clean Crawled Corpus\" and achieve a 4x speedup over the T5-XXL model.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "query": {
+  "id": "S038",
+  "cls": "P4",
+  "q": "",
+  "query": "Hyperball weight decay"
+ },
+ "utc": "2026-11-25T12:16:18+00:00",
+ "hits": [
+  {
+   "title": "Fantastic Pretraining Optimizers and Where to Find Them II: Hyperball Optimization",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2606.16899",
+   "arxiv": "2606.16899",
+   "authors": [
+    "Kaiyue Wen",
+    "Xingyu Dang",
+    "Kaifeng Lyu",
+    "Tengyu Ma",
+    "Percy Liang"
+   ],
+   "abstract": "Matrix based optimizers such as Muon can substantially speed up language model pretraining, but their gains over AdamW are observed to shrink as model size and data scale grow when using standard constant decoupled weight decay. We propose Hyperball, a simple optimizer wrapper that addresses this issue. Given a base optimizer such as Adam or Muon, Hyperball sets the Frobenius norms of weight matrices and their corresponding optimizer updates to fixed constants. On Qwen3 style models up to 1.2B parameters, Muon Hyperball achieves 20--30% token equivalent speedup over weight decay baselines. Hyperball also improves learning rate transfer across widths and depths compared to decoupled weight decay. This method is motivated by prior theory showing that training with weight decay leads to an equilibrium weight norm that only depends on the training hyperparameters. Through this mechanism, the weight decay then decides the angular learning rate, i.e. how fast the direction of the weight matrix changes.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Hyperball May Not Be a Free Lunch",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2607.22444",
+   "arxiv": "2607.22444",
+   "authors": [
+    "Y H Xiao",
+    "Jialong Sun",
+    "Gao Z",
+    "Zeming Wei",
+    "Chutian Wang",
+    "Ran Tao"
+   ],
+   "abstract": "For scale-invariant deep networks, Hyperball-style optimizers have shown strong performance in large-scale training by fixing the norms of matrix-valued parameters and normalizing updates. However, the source of their advantage remains unclear. Starting from the angular displacement between consecutive parameter states, we derive an angular effective learning rate that accounts for the parameter-update angle, parameter norm, and update norm. We also show that the conventional norm-based measure is a special case under parameter-update orthogonality. We then decompose optimizer updates into radial and tangential components and analyze how radial updates affect one-step angular displacement. Under the training configurations considered, numerical results show that the radial component has only a limited direct effect on the angular effective learning rate. It therefore cannot explain why MuonH converges more slowly than MuonWD early in training but overtakes it later. To further isolate the underlying mechanism, we devise a heuristic experiment that modifies only the learning-rate schedule so that the dynamics of each optimizer reproduce those of the other. The results suggest that their main difference stems from the evolution of the effective step size rather than an intrinsically superior update direction induced by Hyperball. Our pretraining experiments further show that more aggressive learning-rate decay can accelerate MuonH early in training but may impair its later performance. Thus, maintaining a constant angular velocity does not eliminate the learning-rate-scheduling problem; careful scheduling remains essential to realizing the potential of Hyperball-style optimizers. Our code is publicly available at https://github.com/mangocrazz/hyperball-may-not-be-a-free-lunch.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "In-Core Computation of Geometric Centralities with HyperBall: A Hundred Billion Nodes and Beyond",
+   "year": 2013,
+   "doi": "https://doi.org/10.1109/icdmw.2013.10",
+   "arxiv": "1308.2144",
+   "authors": [
+    "Paolo Boldi",
+    "Sebastiano Vigna"
+   ],
+   "abstract": "Given a social network, which of its nodes are more central? This question has been asked many times in sociology, psychology and computer science, and a whole plethora of centrality measures (a.k.a. centrality indices, or rankings) were proposed to account for the importance of the nodes of a network. In this paper, we approach the problem of computing geometric centralities, such as closeness [1] and harmonic centrality [2], on very large graphs; traditionally this task requires an all-pairs shortest-path computation in the exact case, or a number of breadth-first traversals for approximated computations, but these techniques yield very weak statistical guarantees on highly disconnected graphs. We rather assume that the graph is accessed in a semi-streaming fashion, that is, that adjacency lists are scanned almost sequentially, and that a very small amount of memory (in the order of a dozen bytes) per node is available in core memory. We leverage the newly discovered algorithms based on HyperLogLog counters [3], making it possible to approximate a number of geometric centralities at a very high speed and with high accuracy. While the application of similar algorithms for the approximation of closeness was attempted in the MapReduce [4] framework [5], our exploitation of HyperLogLog counters reduces exponentially the memory footprint, paving the way for in-core processing of networks with a hundred billion nodes using \"just\" 2TiB of RAM. Moreover, the computations we describe are inherently parallelizable, and scale linearly with the number of available cores.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

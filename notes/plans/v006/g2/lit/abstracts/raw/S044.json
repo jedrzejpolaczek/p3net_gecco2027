@@ -1,0 +1,53 @@
+{
+ "query": {
+  "id": "S044",
+  "cls": "P4",
+  "q": "",
+  "query": "Xin weight decay"
+ },
+ "utc": "2026-11-25T12:16:36+00:00",
+ "hits": [
+  {
+   "title": "Temporal and spatial decays for the Navier–Stokes equations",
+   "year": 2005,
+   "doi": "https://doi.org/10.1017/s0308210500003966",
+   "arxiv": "",
+   "authors": [
+    "Hyeong‐Ohk Bae",
+    "Bum Ja Jin"
+   ],
+   "abstract": "We obtain spatial and temporal decay rates of weak solutions of the Navier–Stokes equations, and for strong solutions. For the spatial decay rate of the weak solutions, the power of the weight given by He and Xin in 2001 does not exceed 3/2;. However, we show the power can be extended up to 5/2;.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "On the Role of Weight Decay in Collaborative Filtering: A Popularity Perspective",
+   "year": 2025,
+   "doi": "https://doi.org/10.1145/3711896.3737068",
+   "arxiv": "2505.11318",
+   "authors": [
+    "Donald Loveland",
+    "Mingxuan Ju",
+    "Tong Zhao",
+    "Neil Shah",
+    "Danai Koutra"
+   ],
+   "abstract": "Collaborative filtering (CF) enables large-scale recommendation systems by encoding information from user-item interactions into dense ID-embedding tables. However, as embedding tables grow, closed-form solutions become impractical, necessitating the use of mini-batch gradient descent. Despite extensive work on loss function design, we argue that one core component of these pipelines is heavily overlooked: weight decay. Attaining high-performing models typically requires careful tuning of weight decay, regardless of loss, yet its necessity is not well understood. In this work, we question why weight decay is crucial in CF pipelines and how it impacts training. Through theoretical and empirical analysis, we uncover that weight decay's primary function is to encode popularity information into the magnitudes of the embedding vectors. Moreover, we find that tuning weight decay acts as a coarse, non-linear, knob to influence preference towards popular or unpopular items. Based on these findings, we propose PRISM (Popularity-awaRe Initialization Strategy for embedding Magnitudes), a straightforward yet effective solution to simplify the training of CF models. PRISM pre-encodes the popularity information typically learned through weight decay, eliminating its necessity. Our experiments show that PRISM improves performance by up to 4.77% and reduces training times by 38.48%, compared to state-of-the-art training strategies. Additionally, PRISM offers a cost-effective and meaningful strategy to mitigate popularity bias.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Fine-tuning LLMs with Cross-Attention-based Weight Decay for Bias Mitigation",
+   "year": 2025,
+   "doi": "https://doi.org/10.18653/v1/2025.findings-emnlp.854",
+   "arxiv": "",
+   "authors": [
+    "Farsheed Haque",
+    "Zhe Fu",
+    "Depeng Xu",
+    "Shuhan Yuan",
+    "Xi Niu"
+   ],
+   "abstract": "Large Language Models (LLMs) excel in Natural Language Processing (NLP) tasks but often propagate societal biases from their training data, leading to discriminatory outputs. These biases are amplified by the models’ self-attention mechanisms, which disproportionately emphasize biased correlations with sensitive tokens, like “he” or “she”, reflecting the sensitive attributes such as gender and race. To address this issue, we propose a novel fine-tuning method, called Cross-Attention-based Weight Decay (CrAWD), which modifies the LLM architecture to mitigate bias. CrAWD introduces a cross-attention mechanism between an input sequence and a sensitive token sequence, enabling the model to identify and selectively decay the attention weights of tokens associated with sensitive tokens. This reduces the influence of biased association on the model’s generation while maintaining task performance. Evaluations on real-world datasets demonstrate the effectiveness of our proposed CrAWD method. Notably, our method can handle multiple sensitive attributes by adjusting the sensitive token sequence, and it does not require full knowledge of sensitive tokens presented in the dataset, underscoring CrAWD’s versatility in promoting fair LLMs across various applications.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

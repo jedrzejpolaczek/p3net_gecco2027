@@ -1,0 +1,415 @@
+[
+ {
+  "id": "M68",
+  "title": "An Efficient Approach for Assessing Hyperparameter Importance",
+  "pages_total": 9,
+  "pages_read": "1-9",
+  "decision": "exclude",
+  "exclude_reason": "other",
+  "e2_note": "none",
+  "claims": [],
+  "exclude_quote": "Another 18% are due to an interaction effect between S and",
+  "exclude_page": 6,
+  "exclude_note": "Method paper (fANOVA). The only measured interaction among variables of ours is mini-batch size x forgetting rate of Online LDA (not a neural network); the CIFAR-10 neural-net experiment reports no pair."
+ },
+ {
+  "id": "S067",
+  "title": "Efficient and Effective Dropout for Deep Convolutional Neural Networks",
+  "pages_total": 12,
+  "pages_read": "1-12 (1, 7-11 read in full; 2-6, 12 keyword-searched)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "dropout",
+     "data augmentation"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Sweeping the dropout rate with and without standard augmentation on VGG-11/CIFAR-10 shows that the benefit and the best dropout variant depend on augmentation: drop-neuron is best without augmentation, drop-channel with it; their regularization effects overlap.",
+    "model": "VGG-11 (also WRN-16-8)",
+    "dataset": "CIFAR-10 (also SVHN)",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 9,
+    "quote": "These results show that the regularization effect of drop-neuron overlaps with data augmentation to some extent."
+   }
+  ]
+ },
+ {
+  "id": "M03",
+  "title": "Revisiting Small Batch Training for Deep Neural Networks",
+  "pages_total": 18,
+  "pages_read": "1-18 (1-6, 11, 14-16 read in full; rest keyword-searched)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "Grids over batch size and base learning rate show that increasing batch size shrinks the range of stable learning rates, and the optimal base LR is reachable only for small batches, so linear LR scaling does not preserve performance.",
+    "model": "AlexNet, ResNet-8/20/32/50",
+    "dataset": "CIFAR-10, CIFAR-100, ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 14,
+    "quote": "The results show that increasing the batch size progressively reduces the range of learning rates that provide stable convergence."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "With averaged gradients, keeping the mean weight update per example constant requires LR to grow linearly with batch size; equivalently a constant base LR (sum of gradients), which makes update variance grow linearly with batch size.",
+    "model": "SGD (generic)",
+    "dataset": "n/a",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 3,
+    "quote": "This implies that, when increasing the batch size, a linear increase of the learning rate"
+   }
+  ]
+ },
+ {
+  "id": "M14",
+  "title": "Is your batch size the problem? Revisiting the Adam-SGD gap in language modeling",
+  "pages_total": 20,
+  "pages_read": "1-20 (1-7, 12 read in full; rest keyword-searched)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "optimizer choice",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "With tuned LR and momentum at fixed token budget, SGD matches Adam at small batch sizes but the gap grows with batch size; Adam improves with batch size up to a critical size while SGD degrades.",
+    "model": "GPT-2-style Transformer LM",
+    "dataset": "language modeling corpora (e.g. SlimPajama, FineWeb)",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 6,
+    "quote": "The gap between Adam and SGD grows with batch size, but SGD improves significantly with more steps and can eventually match or even outperform Adam with long enough training."
+   },
+   {
+    "pair": [
+     "momentum",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Momentum matters little at small batch but becomes crucial for both SGD and Adam once the batch size is increased.",
+    "model": "GPT-2-style Transformer LM",
+    "dataset": "language modeling corpora",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 4,
+    "quote": "momentum becomes crucial once the batch size is increased"
+   }
+  ]
+ },
+ {
+  "id": "M26",
+  "title": "Why Do We Need Weight Decay in Modern Deep Learning?",
+  "pages_total": 33,
+  "pages_read": "1-33 (1-10, 15-18 read in full; rest keyword-searched)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Grids over LR and WD show that the test error minimum lies along a contour of constant product eta*lambda; for fixed lambda there is an optimal LR and vice versa.",
+    "model": "ResNet-18",
+    "dataset": "CIFAR-10, Tiny-ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "This observation suggests an optimal trade-off between the"
+   },
+   {
+    "pair": [
+     "weight decay",
+     "learning rate schedule"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "For LLMs trained with AdamW, weight decay acts as a modified effective learning rate schedule eta_t/||w_t||; matching this effective LR schedule without WD reproduces the effect.",
+    "model": "GPT-2-small",
+    "dataset": "OpenWebText",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 9,
+    "quote": "Thus, controlling parameter norms with WD allows implicit changes to the LR schedule"
+   }
+  ]
+ },
+ {
+  "id": "M37",
+  "title": "An Exponential Learning Rate Schedule for Deep Learning",
+  "pages_total": 29,
+  "pages_read": "1-29 (1-10 read in full; 11-29 keyword-searched)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "weight decay",
+     "learning rate schedule"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "For scale-invariant (normalized) nets, SGD with fixed LR, weight decay and momentum is proved equivalent to SGD without WD under an exponentially increasing LR schedule whose rate depends on WD and momentum; verified on PreResNet32.",
+    "model": "PreResNet32",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 1,
+    "quote": "This rigorous analysis yields the surprising conclusion that the original learning rate (LR) schedule and weight decay(WD) can be folded into a new exponential schedule for learning rate"
+   },
+   {
+    "pair": [
+     "momentum",
+     "learning rate schedule"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "The growth factor of the equivalent exponential LR schedule is a root of an equation in momentum and the product of LR and WD, so momentum enters the LR-schedule/WD equivalence.",
+    "model": "scale-invariant networks",
+    "dataset": "n/a",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 3,
+    "quote": "In Section 2.2 we give a more general analysis on the equivalence between Fixed LR + Fixed WD + Fixed Momentum Factor and Exponential LR + Fixed Momentum Factor."
+   }
+  ]
+ },
+ {
+  "id": "M52",
+  "title": "Robust Layerwise Scaling Rules by Proper Weight Decay Tuning",
+  "pages_total": 17,
+  "pages_read": "1-17 (1-10 read in full; 11-17 keyword-searched)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "LR x WD sweep shows a diagonal ridge: the optimal LR decreases as WD increases, so they are not independent.",
+    "model": "LLaMA-style Transformer",
+    "dataset": "FineWeb",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 9,
+    "quote": "This ridge indicates that the learning rate and weight decay are not independent hyperparameters but are closely correlated."
+   },
+   {
+    "pair": [
+     "weight decay",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "Under AdamW with muP learning rates, keeping sublayer gains width-invariant requires scaling matrix weight decay as lambda proportional to sqrt(d); validated by transfer across widths.",
+    "model": "LLaMA-style Transformer",
+    "dataset": "FineWeb",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 1,
+    "quote": "implies an empirical weight-decay scaling rule"
+   },
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "muP prescribes matrix-parameter learning rates scaling inversely with width (eta2 proportional to 1/d), while vector-like parameters keep constant LR.",
+    "model": "Transformer (muP)",
+    "dataset": "n/a",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 1,
+    "quote": "while matrix parameters in attention and feed-forward layers should have learning rates that scale inversely with width"
+   }
+  ]
+ },
+ {
+  "id": "M83",
+  "title": "Increasing Both Batch Size and Learning Rate Accelerates Stochastic Gradient Descent",
+  "pages_total": 37,
+  "pages_read": "1-37 (1-10 read in full; 11-37 keyword-searched)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "batch size",
+     "learning rate schedule"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "Convergence bounds and experiments show the choice of LR schedule interacts with the batch-size schedule: with increasing batch sizes, cosine and constant LR are robust whereas polynomial/linear decay become too small early; increasing both batch size and LR accelerates SGD.",
+    "model": "ResNet-18 (also WRN-28-10)",
+    "dataset": "CIFAR-100 (also Tiny ImageNet, ImageNet)",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 3,
+    "quote": "Meanwhile, the cosine-annealing and constant"
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "When batch size is multiplied by delta every stage, the learning rate may be multiplied by gamma>1 bounded by delta (gamma < sqrt(delta) in the theorem), giving a faster O(1/gamma^M) rate.",
+    "model": "mini-batch SGD (smooth nonconvex)",
+    "dataset": "n/a",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 3,
+    "quote": "increasing both batch size and learning rate accelerates mini-batch SGD."
+   }
+  ]
+ },
+ {
+  "id": "S018",
+  "title": "Adaptive Batch Size and Learning Rate Scheduler for Stochastic Gradient Descent Based on Minimization of Stochastic First-order Oracle Complexity",
+  "pages_total": 8,
+  "pages_read": "1-8 (1-6 read in full; 7-8 keyword-searched)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none. NOTE: the PDF in this slot is Umeda & Iiduka 2025 (arXiv 2508.05302), not the paper implied by the file name ('Automatic setting of learning rate and mini-batch size in momentum and AdaM stochastic gradient methods').",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Convergence analysis requires the LR growth factor gamma to be tied to the batch-size growth factor delta (gamma < sqrt(delta)) for fast convergence; the scheduler increases BS and LR jointly.",
+    "model": "mini-batch SGD; ResNet-18",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "The joint scheduling strategy couples the increases in BS and LR with"
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "The critical batch size minimizing SFO complexity is computed for a given constant LR (eta0 = 0.1 gives b* = 24 for ResNet-18 on CIFAR-10), i.e. the critical batch depends on LR.",
+    "model": "ResNet-18",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 4,
+    "quote": "must be computed using SGD with a constant LR"
+   }
+  ]
+ },
+ {
+  "id": "S045",
+  "title": "Weight-norm Criticality: A Mechanism for Loss Spikes Induced by the Normalization and Weight Decay",
+  "pages_total": 18,
+  "pages_read": "1-18 (1-7, 11-14 read in full; rest keyword-searched)",
+  "decision": "exclude",
+  "exclude_reason": "other",
+  "e2_note": "none",
+  "claims": [],
+  "exclude_quote": "These observations suggest that the loss spikes cannot be attributed to weight decay or normalization in isolation",
+  "exclude_page": 3,
+  "exclude_note": "The measured interaction is normalization x weight decay (normalization is not ours). LR enters only through a stability bound on the weight norm (c* = sqrt(eta*rho/2)); no LR x WD interaction is measured or stated as a rule."
+ },
+ {
+  "id": "S093",
+  "title": "Deep Linear Network Training Dynamics from Random Initialization: Data, Width, Depth, and Hyperparameter Transfer",
+  "pages_total": 30,
+  "pages_read": "1-30 (1-9, 21, 26 read in full; rest keyword-searched)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "DMFT theory and simulations of deep linear networks: in NTK parameterization the optimal LR increases with width, whereas under muP it stays approximately constant (LR transfer).",
+    "model": "deep linear networks",
+    "dataset": "synthetic (random / power-law features)",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "The optimal learning rate increases with model width"
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "For online SGD the early loss blow-up is an explicit function of learning rate, batch size and width: large LR with small batch and width causes an initial increase in test loss.",
+    "model": "deep linear networks",
+    "dataset": "synthetic",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 26,
+    "quote": "for sufficiently large learning rates and sufficiently small width and batch size, the test loss can initially increase with iterations t before subsequently recovering and converging at later time"
+   }
+  ]
+ }
+]

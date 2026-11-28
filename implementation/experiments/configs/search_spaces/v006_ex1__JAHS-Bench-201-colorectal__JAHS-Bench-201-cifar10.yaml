@@ -1,0 +1,15 @@
+# v006 EX1 (registry g1 A11a EX1, D-G8; interfaces §13.2 I-D8, §13.6 I-D20; Q3-29): selection run on
+# S = JAHS-Bench-201/cifar10 for the fold (T = JAHS-Bench-201/colorectal, S); base = sources(T) \ {S}, never T. Strengths file
+# base_strengths_path(S, fold=(T, S)) = "<T>__<S>__fold.json" (Q1-48). Same space and substrate as the
+# configuration of JAHS-Bench-201/cifar10 in configs/search_spaces/*_v006.yaml, plus `item` and `fold`.
+# Run only through configs/pipeline/v006-selection.yaml (between G6a and G6b).
+
+instance: JAHS-Bench-201/cifar10
+default_grid: false
+search_space: nas_genotype
+substrate: jahs_bench_201
+dataset: cifar10
+fidelity: {epochs: 200, resolution: 1.0}
+f2_source: params
+item: EX1
+fold: [JAHS-Bench-201/colorectal, JAHS-Bench-201/cifar10]

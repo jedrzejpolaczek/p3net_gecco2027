@@ -1,0 +1,48 @@
+{
+ "query": {
+  "id": "S023",
+  "cls": "P3",
+  "q": "",
+  "query": "Optimal Growth Schedules for Batch Size and Learning Rate in SGD that Reduce SFO Complexity"
+ },
+ "utc": "2026-11-25T12:15:40+00:00",
+ "hits": [
+  {
+   "title": "Convergence Bound and Critical Batch Size of Muon Optimizer",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2507.01598",
+   "arxiv": "2507.01598",
+   "authors": [
+    "Sato, Naoki",
+    "Hiroki Naganuma",
+    "Hideaki Iiduka"
+   ],
+   "abstract": "Muon, a recently proposed optimizer that leverages the inherent matrix structure of neural network parameters, has demonstrated strong empirical performance, indicating its potential as a successor to standard optimizers such as AdamW. This paper presents theoretical analysis to support its practical success. We provide convergence proofs for Muon across four practical settings, systematically examining its behavior with and without the inclusion of Nesterov momentum and weight decay. We then demonstrate that the addition of weight decay ensures almost-sure boundedness of the parameter and gradient norms -- without relying on the commonly imposed bounded-gradient assumption -- and clarify the interplay between the weight decay coefficient and the learning rate. Finally, we derive a lower bound on the critical batch size for Muon -- the batch size that minimizes the stochastic first-order oracle (SFO) complexity of training. Because the resulting formula involves problem-dependent quantities that are not directly observable (gradient variance, target precision, effective rank), it does not predict the critical batch size in absolute terms; rather, it reveals how the hyperparameters $β$ (momentum) and $λ$ (weight decay) govern the qualitative scaling of this value. Our experiments validate these hyperparameter-dependent predictions across workloads including image classification and language modeling.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Faster Convergence of Riemannian Stochastic Gradient Descent with Increasing Batch Size",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2501.18164",
+   "arxiv": "2501.18164",
+   "authors": [
+    "Kanata Oowada",
+    "Hideaki Iiduka"
+   ],
+   "abstract": "We theoretically analyzed the convergence behavior of Riemannian stochastic gradient descent (RSGD) and found that using an increasing batch size leads to faster convergence than using a constant batch size, not only with a constant learning rate but also with a decaying learning rate, such as cosine annealing decay and polynomial decay. The convergence rate improves from $O(T^{-1}+C)$ with a constant batch size to $O(T^{-1})$ with an increasing batch size, where $T$ denotes the total number of iterations and $C$ is a constant. Using principal component analysis and low-rank matrix completion, we investigated, both theoretically and numerically, how an increasing batch size affects computational time as quantified by stochastic first-order oracle (SFO) complexity. An increasing batch size was found to reduce the SFO complexity of RSGD. Furthermore, an increasing batch size was found to offer the advantages of both small and large constant batch sizes.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Increasing Batch Size Improves Convergence of Stochastic Gradient Descent with Momentum",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2501.08883",
+   "arxiv": "2501.08883",
+   "authors": [
+    "Kamo, Keisuke",
+    "Hideaki Iiduka"
+   ],
+   "abstract": "Stochastic gradient descent with momentum (SGDM), in which a momentum term is added to SGD, has been well studied in both theory and practice. The theoretical studies show that the settings of the learning rate and momentum weight affect the convergence of SGDM. Meanwhile, the practical studies have shown that the batch-size setting strongly affects the performance of SGDM. In this paper, we focus on mini-batch SGDM with a constant learning rate and constant momentum weight, which is frequently used to train deep neural networks. We show theoretically that using a constant batch size does not always minimize the expectation of the full gradient norm of the empirical loss in training a deep neural network, whereas using an increasing batch size definitely minimizes it; that is, an increasing batch size improves the convergence of mini-batch SGDM. We also provide numerical results supporting our analyses, indicating specifically that mini-batch SGDM with an increasing batch size converges to stationary points faster than with a constant batch size, while also reducing computational cost. Python implementations of the optimizers used in the numerical experiments are available at https://github.com/iiduka-researches/NSHB_increasing_batchsize_acml25/.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

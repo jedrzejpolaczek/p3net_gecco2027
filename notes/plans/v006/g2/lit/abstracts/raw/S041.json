@@ -1,0 +1,56 @@
+{
+ "query": {
+  "id": "S041",
+  "cls": "P4",
+  "q": "",
+  "query": "Savarese domain-independent dominance of adaptive methods"
+ },
+ "utc": "2026-11-25T12:16:29+00:00",
+ "hits": [
+  {
+   "title": "Domain-Independent Dominance of Adaptive Methods",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/cvpr46437.2021.01602",
+   "arxiv": "1912.01823",
+   "authors": [
+    "Pedro Savarese",
+    "David McAllester",
+    "Sudarshan Babu",
+    "Michael Maire"
+   ],
+   "abstract": "From a simplified analysis of adaptive methods, we derive AvaGrad, a new optimizer which outperforms SGD on vision tasks when its adaptability is properly tuned. We observe that the power of our method is partially explained by a decoupling of learning rate and adaptability, greatly simplifying hyperparameter search. In light of this observation, we demonstrate that, against conventional wisdom, Adam can also outperform SGD on vision tasks, as long as the coupling between its learning rate and adaptability is taken into account. In practice, AvaGrad matches the best results, as measured by generalization accuracy, delivered by any existing optimizer (SGD or adaptive) across image classification (CIFAR, ImageNet) and character-level language modelling (Penn Treebank) tasks. When training GANs, AvaGrad improves upon existing optimizers.1",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "One for Dozens: Adaptive REcommendation for All Domains with Counterfactual Augmentation",
+   "year": 2025,
+   "doi": "https://doi.org/10.1609/aaai.v39i12.33340",
+   "arxiv": "2412.11905",
+   "authors": [
+    "Huishi Luo",
+    "Yiwen Chen",
+    "Yiqing Wu",
+    "Fuzhen Zhuang",
+    "Deqing Wang"
+   ],
+   "abstract": "Multi-domain recommendation (MDR) aims to enhance recommendation performance across various domains. However, real-world recommender systems in online platforms often need to handle dozens or even hundreds of domains, far exceeding the capabilities of traditional MDR algorithms, which typically focus on fewer than five domains. Key challenges include a substantial increase in parameter count, high maintenance costs, and intricate knowledge transfer patterns across domains. Furthermore, minor domains often suffer from data sparsity, leading to inadequate training in classical methods. To address these issues, we propose Adaptive REcommendation for All Domains with counterfactual augmentation (AREAD). AREAD employs a hierarchical structure with a limited number of expert networks at several layers, to effectively capture domain knowledge at different granularities. To adaptively capture the knowledge transfer pattern across domains, we generate and iteratively prune a hierarchical expert network selection mask for each domain during training. Additionally, counterfactual assumptions are used to augment data in minor domains, supporting their iterative mask pruning. Our experiments on two public datasets, each encompassing over twenty domains, demonstrate AREAD's effectiveness, especially in data-sparse domains.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Navigating the Flatlands: Dual Adaptive Sharpness-Aware Minimization for Domain Generalization",
+   "year": 2026,
+   "doi": null,
+   "arxiv": "",
+   "authors": [
+    "Junwen He",
+    "Yang He",
+    "Lebing Zheng",
+    "Zirui Yin",
+    "Hong-Yu Zhang",
+    "Yulong Wang"
+   ],
+   "abstract": "Finding flat minima in the loss landscape is a key strategy for Domain Generalization (DG). However, its effectiveness is often limited by two crucial challenges. 1) Domain Shift: Existing methods like Sharpness-Aware Minimization (SAM) apply a uniform optimization strategy across all domains, overlooking the differences of the learning difficulties among multiple domains and thus performing poorly on challenging domains. 2) Anisotropic Sharpness: By perturbing parameters along a single gradient direction, SAM and its variants ignore multi-directional flatness, making the model converge to minima that remain sharp in other directions. The combined challenges make it more difficult for the model to find truly robust solutions in multi-domain scenarios. To overcome these limitations, we propose the Dual Adaptive Sharpness-Aware Minimization (DA-SAM), which comprises two key modules: Dynamic Adaptive Scaling (DAS) module and Adaptive Multi-Directional Flattening (AMDF) module. First, to tackle the domain shift problem, the DAS module computes the real-time loss on each domain to adaptively generate domain-specific scaling factors that guide the generation of perturbation directions. Second, the AMDF module calculates local flatness by generating multiple directions to simulate perturbations in the parameter space. Based on the learned local flatness metric, it dynamically adjusts the perturbation step size to guide the model parameters to be away from anisotropic sharp regions. Crucially, DAS provides domain-level guidance that makes AMDF’s multi-directional geometric exploration more targeted and effective. Extensive experiments on five DG benchmarks demonstrate the effectiveness of our DA-SAM algorithm.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

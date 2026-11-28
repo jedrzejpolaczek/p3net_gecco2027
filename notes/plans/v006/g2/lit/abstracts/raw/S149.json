@@ -1,0 +1,48 @@
+{
+ "query": {
+  "id": "S149",
+  "cls": "P9",
+  "q": "",
+  "query": "A Study on the Impact of Hyperparameters on the Temporal Convolutional Network Model for Electric Load Forecasting"
+ },
+ "utc": "2026-11-25T12:21:18+00:00",
+ "hits": [
+  {
+   "title": "A Study on the Impact of Hyperparameters on the Temporal Convolutional Network Model for Electric Load Forecasting",
+   "year": 2026,
+   "doi": "https://doi.org/10.31763/ijrcs.v6i1.2532",
+   "arxiv": "",
+   "authors": [
+    "Tuan Anh Nguyen",
+    "Trung Dung Nguyen"
+   ],
+   "abstract": "Electric load forecasting is essential for reliable power-system planning and operation. Temporal Convolutional Networks (TCNs) have gained attention for time-series prediction due to causal and dilated convolutions with residual connections, which help capture long-range temporal dependencies. However, TCN accuracy is highly sensitive to hyperparameter settings, and systematic evidence on which hyperparameters matter most for load forecasting remains limited. This study investigates major architectural and training hyperparameters in a TCN-based short-term load forecasting pipeline using 30-minute electricity-load data from New South Wales (NSW), Australia (2015-2021). The task is one-day-ahead forecasting with a 48-step horizon, and performance is evaluated primarily using Mean Absolute Percentage Error (MAPE) under a controlled experimental protocol with a fixed reference configuration. Results show that training hyperparameters-especially the learning rate-have the most substantial impact on accuracy and stability: a learning rate of achieves the lowest median MAPE of 2.375%, improving the reference configuration’s median MAPE of 3.212% by approximately 26% (relative). Architectural choices such as the dilation schedule and input window length have moderate effects, while encoder-decoder capacity parameters are comparatively less sensitive within the tested ranges. These findings provide practical guidance on prioritizing hyperparameters when configuring TCNs for short-term load forecasting, balancing forecasting accuracy and computational efficiency.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Evaluating Hyperparameter Sensitivity in Temporal Convolutional Networks for Short-Term Electric Load Forecasting Using Grid Search",
+   "year": 2026,
+   "doi": "https://doi.org/10.21203/rs.3.rs-10330697/v1",
+   "arxiv": "",
+   "authors": [
+    "Tuan Dung Nguyen",
+    "Thanh N. Tran"
+   ],
+   "abstract": "Short-term electric load forecasting is essential for the reliable and efficient operation of modern power systems. Although Temporal Convolutional Networks have demonstrated strong capabilities for modeling sequential patterns, their forecasting performance can vary considerably with different hyperparameter settings. This study presents a systematic grid-search-based sensitivity analysis of Temporal Convolutional Network hyperparameters for one-day-ahead electric load forecasting using half-hourly demand data from Queensland, Australia. A reproducible forecasting framework implemented using the NeuralForecast library with a PyTorch backend evaluates 243 configurations generated from three candidate values for each of five hyperparameters: input size, learning rate, encoder hidden size, decoder hidden size, and batch size. All configurations are evaluated under the same chronological data partition and 48-step forecasting horizon using Mean Absolute Percentage Error as the selection criterion. The evaluated configurations produce MAPE values ranging from 1.841% to 5.455%, with an average of 3.499%. The best configuration, consisting of an input size of 336, a learning rate of 0.0005, an encoder hidden size of 64, a decoder hidden size of 128, and a batch size of 16, achieves a MAPE of 1.841%. This result represents a 55.05% reduction in error compared with the reference configuration, which yields a MAPE of 4.096%. The learning rate shows the clearest marginal effect, whereas increasing the number of hidden dimensions does not consistently improve forecasting accuracy. The results demonstrate that effective TCN performance depends on coordinated hyperparameter settings rather than simply increasing model capacity, providing practical guidance for configuring TCN-based short-term load forecasting models.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Deep learning for time series forecasting: The electric load case",
+   "year": 2021,
+   "doi": "https://doi.org/10.1049/cit2.12060",
+   "arxiv": "1907.09207",
+   "authors": [
+    "Alberto Gasparin",
+    "Slobodan Luković",
+    "Cesare Alippi"
+   ],
+   "abstract": "Management and efficient operations in critical infrastructures such as smart grids take huge advantage of accurate power load forecasting, which, due to its non‐linear nature, remains a challenging task. Recently, deep learning has emerged in the machine learning field achieving impressive performance in a vast range of tasks, from image classification to machine translation. Applications of deep learning models to the electric load forecasting problem are gaining interest among researchers as well as the industry, but a comprehensive and sound comparison among different—also traditional—architectures is not yet available in the literature. This work aims at filling the gap by reviewing and experimentally evaluating four real world datasets on the most recent trends in electric load forecasting, by contrasting deep learning architectures on short‐term forecast (one‐day‐ahead prediction). Specifically, the focus is on feedforward and recurrent neural networks, sequence‐to‐sequence models and temporal convolutional neural networks along with architectural variants, which are known in the signal processing community but are novel to the load forecasting one.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

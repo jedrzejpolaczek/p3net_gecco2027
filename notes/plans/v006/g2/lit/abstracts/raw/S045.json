@@ -1,0 +1,54 @@
+{
+ "query": {
+  "id": "S045",
+  "cls": "P4",
+  "q": "",
+  "query": "Weight-norm Criticality: A Mechanism for Loss Spikes Induced by the Normalization and Weight Decay"
+ },
+ "utc": "2026-11-25T12:16:39+00:00",
+ "hits": [
+  {
+   "title": "Weight-norm Criticality: A Mechanism for Loss Spikes Induced by the Normalization and Weight Decay",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2607.21005",
+   "arxiv": "2607.21005",
+   "authors": [
+    "Xiaolong Li",
+    "Zhangchen Zhou",
+    "Zhi‐Qin John Xu"
+   ],
+   "abstract": "Most explanations of training instability focus on learning-rate criticality, typically characterized by the Edge of Stability, beyond which optimization becomes unstable. We argue that, in practical deep neural network training, there is an additional and often overlooked weight-norm criticality. This criticality is induced by the interaction between normalization (which introduces scale-invariant components) and weight decay (which persistently shrinks parameter norms). As the weight decay coefficient increases, the norms of scale-invariant weights are progressively driven toward zero. Meanwhile, the sharpness of the loss landscape increases rapidly, destabilizing the optimization dynamics and resulting in abrupt loss spikes. This perspective provides a rationale for why weight penalties can improve generalization yet cannot be made arbitrarily strong: excessive decay drives scale-invariant weight norms past a critical boundary and destabilizes training. Our work provides a new mechanistic understanding of loss spikes through the lens of weight-norm criticality. Moreover, weight-norm criticality yields testable predictions that we validate empirically in networks with scale-invariant components, providing empirical support for the proposed mechanism.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Cautious Weight Decay",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2510.12402",
+   "arxiv": "2510.12402",
+   "authors": [
+    "Lizhang Chen",
+    "Jonathan Li",
+    "Kaizhao Liang",
+    "Su, Baiyu",
+    "Cong Hua Xie",
+    "Nuo Wang Pierse"
+   ],
+   "abstract": "We introduce Cautious Weight Decay (CWD), a one-line, optimizer-agnostic modification that applies weight decay only to parameter coordinates whose signs align with the optimizer update. Unlike standard decoupled decay, which implicitly optimizes a regularized or constrained objective, CWD preserves the original loss and admits a bilevel interpretation: it induces sliding-mode behavior upon reaching the stationary manifold, allowing it to search for locally Pareto-optimal stationary points of the unmodified objective. In practice, CWD is a drop-in change for optimizers such as AdamW, Lion, and Muon, requiring no new hyperparameters or additional tuning. For language model pre-training and ImageNet classification, CWD consistently improves final loss and accuracy at million- to billion-parameter scales.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Why Do We Need Weight Decay in Modern Deep Learning?",
+   "year": 2024,
+   "doi": "https://doi.org/10.52202/079017-0730",
+   "arxiv": "2310.04415",
+   "authors": [
+    "Francesco D'Angelo",
+    "Maksym Andriushchenko",
+    "Aditya Varre",
+    "Nicolas Flammarion"
+   ],
+   "abstract": "Weight decay is a broadly used technique for training state-of-the-art deep networks from image classification to large language models. Despite its widespread usage and being extensively studied in the classical literature, its role remains poorly understood for deep learning. In this work, we highlight that the role of weight decay in modern deep learning is different from its regularization effect studied in classical learning theory. For deep networks on vision tasks trained with multipass SGD, we show how weight decay modifies the optimization dynamics enhancing the ever-present implicit regularization of SGD via the loss stabilization mechanism. In contrast, for large language models trained with nearly one-epoch training, we describe how weight decay balances the bias-variance tradeoff in stochastic optimization leading to lower training loss and improved training stability. Overall, we present a unifying perspective from ResNets on vision tasks to LLMs: weight decay is never useful as an explicit regularizer but instead changes the training dynamics in a desirable way. The code is available at https://github.com/tml-epfl/why-weight-decay",
+   "abstract_src": "openalex"
+  }
+ ]
+}

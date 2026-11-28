@@ -1,0 +1,49 @@
+{
+ "query": {
+  "id": "M68",
+  "cls": "metoda",
+  "q": "Q2",
+  "query": "An Efficient Approach for Assessing Hyperparameter Importance"
+ },
+ "utc": "2026-11-25T12:09:41+00:00",
+ "hits": [
+  {
+   "title": "An Efficient Approach for Assessing Hyperparameter Importance",
+   "year": 2014,
+   "doi": null,
+   "arxiv": "",
+   "authors": [
+    "Frank Hutter",
+    "Holger H. Hoos",
+    "Kevin Leyton‐Brown"
+   ],
+   "abstract": "The performance of many machine learning methods depends critically on hyperparameter settings. Sophisticated Bayesian optimization methods have recently achieved considerable successes in optimizing these hyperparameters, in several cases surpassing the performance of human experts. However, blind reliance on such methods can leave end users without insight into the relative importance of different hyperparameters and their interactions. This paper describes efficient methods that can be used to gain such insight, leveraging random forest models fit on the data already gathered by Bayesian optimization. We first introduce a novel, linear-time algorithm for computing marginals of random forest predictions and then show how to leverage these predictions within a functional ANOVA framework, to quantify the importance of both single hyperparameters and of interactions between hyperparameters. We conducted experiments with prominent machine learning frameworks and state-of-the-art solvers for combinatorial problems. We show that our methods provide insight into the relationship between hyperparameter settings and performance, and demonstrate that—even in very high-dimensional cases—most performance variation is attributable to just a few hyperparameters.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Hyperparameter Importance Across Datasets",
+   "year": 2018,
+   "doi": "https://doi.org/10.1145/3219819.3220058",
+   "arxiv": "1710.04725",
+   "authors": [
+    "Jan N. van Rijn",
+    "Frank Hutter"
+   ],
+   "abstract": "With the advent of automated machine learning, automated hyperparameter optimization methods are by now routinely used in data mining. However, this progress is not yet matched by equal progress on automatic analyses that yield information beyond performance-optimizing hyperparameter settings. In this work, we aim to answer the following two questions: Given an algorithm, what are generally its most important hyperparameters, and what are typically good values for these? We present methodology and a framework to answer these questions based on meta-learning across many datasets. We apply this methodology using the experimental meta-data available on OpenML to determine the most important hyperparameters of support vector machines, random forests and Adaboost, and to infer priors for all their hyperparameters. The results, obtained fully automatically, provide a quantitative basis to focus efforts in both manual algorithm design and in automated hyperparameter optimization. The conducted experiments confirm that the hyperparameters selected by the proposed method are indeed the most important ones and that the obtained priors also lead to statistically significant improvements in hyperparameter optimization.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Tunability: Importance of Hyperparameters of Machine Learning Algorithms",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1802.09596",
+   "arxiv": "1802.09596",
+   "authors": [
+    "Philipp Probst",
+    "Bernd Bischl",
+    "Anne‐Laure Boulesteix"
+   ],
+   "abstract": "Modern supervised machine learning algorithms involve hyperparameters that have to be set before running them. Options for setting hyperparameters are default values from the software package, manual configuration by the user or configuring them for optimal predictive performance by a tuning procedure. The goal of this paper is two-fold. Firstly, we formalize the problem of tuning from a statistical point of view, define data-based defaults and suggest general measures quantifying the tunability of hyperparameters of algorithms. Secondly, we conduct a large-scale benchmarking study based on 38 datasets from the OpenML platform and six common machine learning algorithms. We apply our measures to assess the tunability of their parameters. Our results yield default values for hyperparameters and enable users to decide whether it is worth conducting a possibly time consuming tuning strategy, to focus on the most important hyperparameters and to chose adequate hyperparameter spaces for tuning.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

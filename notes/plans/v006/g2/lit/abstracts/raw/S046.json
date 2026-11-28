@@ -1,0 +1,46 @@
+{
+ "query": {
+  "id": "S046",
+  "cls": "P4",
+  "q": "",
+  "query": "Duality, Weight Decay, and Metrized Deep Learning"
+ },
+ "utc": "2026-11-25T12:16:41+00:00",
+ "hits": [
+  {
+   "title": "Duality, Weight Decay, and Metrized Deep Learning",
+   "year": 2025,
+   "doi": null,
+   "arxiv": "",
+   "authors": [
+    "Newhouse, Laker"
+   ],
+   "abstract": "The Muon optimizer has shown convincing evidence that it is faster and more scalable than AdamW for deep learning training, setting speed records for training NanoGPT and scaling up to models with 16B parameters. The theory that led to Muon is called metrized deep learning, a method that suggests assigning norms to each part of a neural network. Chapter 1 begins with an accessible explanation of metrized deep learning, including one of its recurring tools: odd polynomial iterations that act directly on singular values. Chapter 2 reviews duality, a way to modify the gradient that seeks to decrease the loss the most while disturbing the model the least. Pedagogically, duality links four popular optimizers—SGD, Adam, Shampoo, and Muon—under a common framework, steepest descent under a norm. Practically, experiments suggest that duality-based optimizers train faster than AdamW and transfer learning rate across width. Chapter 3 develops tools to enforce weight norm constraints during training, conferring provable and upfront Lipschitz guarantees for transformers. We find that optimizer dynamics matter: switching from AdamW to Muon improves standard weight regularization methods—weight decay and spectral normalization—allowing models to reach equal performance with a lower Lipschitz bound. Leveraging that Muon’s update has a fixed spectral norm, we co-design a weight constraint method called spectral cap that improves the Lipschitz vs. performance tradeoff for MLPs and 2M parameter transformers. Our 4-Lipschitz transformer on Shakespeare text reaches validation accuracy 60%. Scaling to 145M parameters, our 600-Lipschitz transformer reaches 21% accuracy on internet text. However, to match the NanoGPT baseline validation accuracy of 39.4%, our Lipschitz upper bound increases to 10^274. Nonetheless, our Lipschitz transformers train without stability measures such as layer norm, QK norm, and tanh logit softcapping.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "A survey of deep learning approaches for WiFi-based indoor positioning",
+   "year": 2021,
+   "doi": "https://doi.org/10.1080/24751839.2021.1975425",
+   "arxiv": "",
+   "authors": [
+    "Xu Feng",
+    "Khuong An Nguyen",
+    "Zhiyuan Luo"
+   ],
+   "abstract": "One of the most popular approaches for indoor positioning is WiFi fingerprinting, which has been intrinsically tackled as a traditional machine learning problem since the beginning, to achieve a few metres of accuracy on average. In recent years, deep learning has emerged as an alternative approach, with a large number of publications reporting sub-metre positioning accuracy. Therefore, this survey presents a timely, comprehensive review of the most interesting deep learning methods being used for WiFi fingerprinting. In doing so, we aim to identify the most efficient neural networks, under a variety of positioning evaluation metrics for different readers. We will demonstrate that despite the new emerging WiFi signal measures (i.e. CSI and RTT), RSS produces competitive performances under deep learning. We will also show that simple neural networks outperform more complex ones in certain environments.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Deep learning and optimal transport : learning from one another",
+   "year": 2021,
+   "doi": "https://doi.org/10.70675/b3f2db9ez4c65z45b5z926ez5392e0c51a94",
+   "arxiv": "",
+   "authors": [
+    "Kilian Fatras"
+   ],
+   "abstract": "Apprentissage profond et transport optimal : apprendre l'un de l'autre Les modèles d'apprentissage profond sont des réseaux de neurones artificiels et sont très compétitifs dans le cadre de problèmes décisionnels. En classification, ces réseaux permettent par exemple une représentation plus complexe des données et donc des décisions plus pertinentes elles aussi. Cependant, l'essor des réseaux de neurones est aussi lié au développement de plusieurs champs des mathématiques : cette thèse porte sur l'interaction des réseaux de neurones avec l'un de ces champs appelé Transport Optimal (TO). Le TO est en particulier adapté à la mesure de distance entre distributions de probabilité, en calculant le coût minimal pour déplacer une distribution vers une autre. Sa force consiste en l'utilisation de la géométrie des espaces de probabilité à travers différentes fonctions de coût possibles. Plusieurs modèles d'apprentissage profond se basent sur le TO. Cette thèse explore les deux faces de l'interaction entre transport optimal et apprentissage profond. D'abord, nous travaillerons sur comment le TO peut définir des fonctions de coût pertinentes pour les réseaux de neurones. Nous nous concentrerons sur la définition d'une régularisation basée sur le TO pour l'apprentissage en présence de labels corrompus et sur l'utilisation du TO pour la génération de données mal classifiées pour un réseau pré-entrainé. Nous étudierons ensuite le TO au travers de son utilisation dans l'apprentissage profond avec un focus particulier sur l'utilisation de sous lots. Nous analyserons alors les gains et pertes tant théoriques que pratiques de cette méthode.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

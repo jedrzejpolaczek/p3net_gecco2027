@@ -1,0 +1,539 @@
+{
+ "id": "M56",
+ "title": "How Does Critical Batch Size Scale in Pre-training?",
+ "oa": "W4404399462",
+ "back": [
+  {
+   "id": "W1994616650",
+   "title": "A Stochastic Approximation Method",
+   "year": 1951
+  },
+  {
+   "id": "W2086161653",
+   "title": "Acceleration of Stochastic Approximation by Averaging",
+   "year": 1992
+  },
+  {
+   "id": "W2792287754",
+   "title": "Averaging Weights Leads to Wider Optima and Better Generalization",
+   "year": 2018
+  },
+  {
+   "id": "W3172942063",
+   "title": "Scaling Vision Transformers",
+   "year": 2022
+  },
+  {
+   "id": "W2012501405",
+   "title": "Optimal Rates for the Regularized Least-Squares Algorithm",
+   "year": 2006
+  },
+  {
+   "id": "W4320722432",
+   "title": "Scaling Vision Transformers to 22 Billion Parameters",
+   "year": 2023
+  },
+  {
+   "id": "W4402671236",
+   "title": "OLMo: Accelerating the Science of Language Models",
+   "year": 2024
+  },
+  {
+   "id": "W4402716152",
+   "title": "Analyzing and Improving the Training Dynamics of Diffusion Models",
+   "year": 2024
+  },
+  {
+   "id": "W4221164116",
+   "title": "Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer",
+   "year": 2021
+  },
+  {
+   "id": "W4415799054",
+   "title": "The Road Less Scheduled",
+   "year": 2024
+  },
+  {
+   "id": "W3110116503",
+   "title": "Feature Learning in Infinite-Width Neural Networks",
+   "year": 2021
+  },
+  {
+   "id": "W4324311371",
+   "title": "Stabilizing Transformer Training by Preventing Attention Entropy Collapse",
+   "year": 2023
+  },
+  {
+   "id": "W4387076505",
+   "title": "Small-scale proxies for large-scale Transformer training instabilities",
+   "year": 2024
+  },
+  {
+   "id": "W2604744755",
+   "title": "Why Momentum Really Works.",
+   "year": 2017
+  },
+  {
+   "id": "W2959756691",
+   "title": "Which Algorithmic Choices Matter at Which Batch Sizes? Insights From a Noisy Quadratic Model",
+   "year": 2019
+  },
+  {
+   "id": "W4391555764",
+   "title": "A Dynamical Model of Neural Scaling Laws",
+   "year": 2024
+  },
+  {
+   "id": "W4387425703",
+   "title": "Tensor Programs VI: Feature Learning in Infinite-Depth Neural Networks",
+   "year": 2024
+  },
+  {
+   "id": "W4415798592",
+   "title": "4+3 Phases of Compute-Optimal Neural Scaling Laws",
+   "year": 2024
+  },
+  {
+   "id": "W4415796118",
+   "title": "Resolving Discrepancies in Compute-Optimal Scaling of Language Models",
+   "year": 2024
+  },
+  {
+   "id": "W3130298903",
+   "title": "On the Validity of Modeling SGD with Stochastic Differential Equations (SDEs)",
+   "year": 2021
+  },
+  {
+   "id": "W4387226075",
+   "title": "Depthwise Hyperparameter Transfer in Residual Networks: Dynamics and Scaling Limit",
+   "year": 2024
+  },
+  {
+   "id": "W4415797471",
+   "title": "Scaling Laws in Linear Regression: Compute, Parameters, and Data",
+   "year": 2024
+  },
+  {
+   "id": "W4378768719",
+   "title": "Rotational Equilibrium: How Weight Decay Balances Learning Across Neural Networks",
+   "year": 2024
+  },
+  {
+   "id": "W4399911984",
+   "title": "Reconciling Kaplan and Chinchilla Scaling Laws",
+   "year": 2024
+  },
+  {
+   "id": "W4407423019",
+   "title": "Gemstones: A Model Suite for Multi-Faceted Scaling Laws",
+   "year": 2025
+  },
+  {
+   "id": "W2964121744",
+   "title": "Adam: A Method for Stochastic Optimization",
+   "year": 2015
+  },
+  {
+   "id": "W2908510526",
+   "title": "Decoupled Weight Decay Regularization",
+   "year": 2017
+  },
+  {
+   "id": "W2981852735",
+   "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+   "year": 2019
+  },
+  {
+   "id": "W4322718191",
+   "title": "LLaMA: Open and Efficient Foundation Language Models",
+   "year": 2023
+  },
+  {
+   "id": "W3001279689",
+   "title": "Scaling Laws for Neural Language Models",
+   "year": 2020
+  },
+  {
+   "id": "W2622263826",
+   "title": "Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour",
+   "year": 2017
+  },
+  {
+   "id": "W2973727699",
+   "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+   "year": 2019
+  },
+  {
+   "id": "W2775461895",
+   "title": "Deep Learning Scaling is Predictable, Empirically",
+   "year": 2017
+  },
+  {
+   "id": "W4390690464",
+   "title": "DeepSeek LLM: Scaling Open-Source Language Models with Longtermism",
+   "year": 2024
+  },
+  {
+   "id": "W2757910899",
+   "title": "Large Batch Training of Convolutional Networks",
+   "year": 2017
+  },
+  {
+   "id": "W2766164908",
+   "title": "Don't Decay the Learning Rate, Increase the Batch Size",
+   "year": 2017
+  },
+  {
+   "id": "W4221167110",
+   "title": "Using DeepSpeed and Megatron to Train Megatron-Turing NLG 530B, A Large-Scale Generative Language Model",
+   "year": 2022
+  },
+  {
+   "id": "W4394709684",
+   "title": "MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies",
+   "year": 2024
+  },
+  {
+   "id": "W3095645723",
+   "title": "Scaling Laws for Autoregressive Generative Modeling",
+   "year": 2020
+  },
+  {
+   "id": "W2900167092",
+   "title": "Measuring the Effects of Data Parallelism on Neural Network Training",
+   "year": 2018
+  },
+  {
+   "id": "W2903697572",
+   "title": "An Empirical Model of Large-Batch Training",
+   "year": 2018
+  },
+  {
+   "id": "W2765733029",
+   "title": "A Bayesian Perspective on Generalization and Stochastic Gradient Descent",
+   "year": 2017
+  },
+  {
+   "id": "W2962712496",
+   "title": "The Power of Interpolation: Understanding the Effectiveness of SGD in Modern Over-parametrized Learning",
+   "year": 2017
+  },
+  {
+   "id": "W4362707004",
+   "title": "Cerebras-GPT: Open Compute-Optimal Language Models Trained on the Cerebras Wafer-Scale Cluster",
+   "year": 2023
+  },
+  {
+   "id": "W4389708455",
+   "title": "LLM360: Towards Fully Transparent Open-Source LLMs",
+   "year": 2023
+  },
+  {
+   "id": "W4394907038",
+   "title": "Chinchilla Scaling: A replication attempt",
+   "year": 2024
+  },
+  {
+   "id": "W2902280036",
+   "title": "On the Computational Inefficiency of Large Batch Sizes for Stochastic Gradient Descent",
+   "year": 2018
+  },
+  {
+   "id": "W4386977302",
+   "title": "BTLM-3B-8K: 7B Parameter Performance in a 3B Parameter Model",
+   "year": 2023
+  },
+  {
+   "id": "W4407186698",
+   "title": "Connections between Schedule-Free Optimizers, AdEMAMix, and Accelerated SGD Variants",
+   "year": 2025
+  },
+  {
+   "id": "W4403347080",
+   "title": "Time Transfer: On Optimal Learning Rate and Batch Size In The Infinite Data Limit",
+   "year": 2024
+  },
+  {
+   "id": "W7133225605",
+   "title": "Training Compute-Optimal Large Language Models",
+   "year": 2022
+  },
+  {
+   "id": "W7133188041",
+   "title": "Scaling Data-Constrained Language Models",
+   "year": 2023
+  },
+  {
+   "id": "W7133223833",
+   "title": "Adam Can Converge Without Any Modification on Update Rules",
+   "year": 2022
+  },
+  {
+   "id": "W7133243783",
+   "title": "Self-Consistent Dynamical Field Theory of Kernel Evolution in Wide Neural Networks",
+   "year": 2022
+  },
+  {
+   "id": "W7133224629",
+   "title": "Feature-Learning Networks Are Consistent Across Widths At Realistic Scales",
+   "year": 2023
+  },
+  {
+   "id": "W7133235758",
+   "title": "Batch Size-Invariance for Policy Optimization",
+   "year": 2022
+  }
+ ],
+ "fwd": [
+  {
+   "id": "W4414757763",
+   "title": "Fantastic Pretraining Optimizers and Where to Find Them",
+   "year": 2026
+  },
+  {
+   "id": "W4417511325",
+   "title": "Practical Efficiency of Muon for Pretraining",
+   "year": 2025
+  },
+  {
+   "id": "W7204879777",
+   "title": "On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability",
+   "year": 2026
+  },
+  {
+   "id": "W4414990853",
+   "title": "Predictable Scale: Part I, Step Law -- Optimal Hyperparameter Scaling Law in Large Language Model Pretraining",
+   "year": 2025
+  },
+  {
+   "id": "W4416692582",
+   "title": "Benchmarking Optimizers for Large Language Model Pretraining",
+   "year": 2025
+  },
+  {
+   "id": "W4400611281",
+   "title": "Deconstructing What Makes a Good Optimizer for Language Models",
+   "year": 2025
+  },
+  {
+   "id": "W4398795990",
+   "title": "How to set AdamW's weight decay as you scale model and dataset size",
+   "year": 2025
+  },
+  {
+   "id": "W4416105450",
+   "title": "Small Batch Size Training for Language Models: When Vanilla SGD Works, and Why Gradient Accumulation is Wasteful",
+   "year": 2025
+  },
+  {
+   "id": "W4417156118",
+   "title": "Convergence Bound and Critical Batch Size of Muon Optimizer",
+   "year": 2025
+  },
+  {
+   "id": "W7196935208",
+   "title": "Power Lines: Scaling laws for weight decay and batch size in LLM pre-training",
+   "year": 2025
+  },
+  {
+   "id": "W7196960531",
+   "title": "1000 Layer Networks for Self-Supervised RL: Scaling Depth Can Enable New Goal-Reaching Capabilities",
+   "year": 2025
+  },
+  {
+   "id": "W4416042303",
+   "title": "Straight to Zero: Why Linearly Decaying the Learning Rate to Zero Works Best for LLMs",
+   "year": 2025
+  },
+  {
+   "id": "W4416046408",
+   "title": "In Search of Adam’s Secret Sauce",
+   "year": 2025
+  },
+  {
+   "id": "W4407093430",
+   "title": "Scaling Laws for Differentially Private Language Models",
+   "year": 2025
+  },
+  {
+   "id": "W4417297081",
+   "title": "Scaling Behavior of Discrete Diffusion Language Models",
+   "year": 2026
+  },
+  {
+   "id": "W4414681901",
+   "title": "Critical Batch Size Revisited: A Simple Empirical Approach to Large-Batch Language Model Training",
+   "year": 2025
+  },
+  {
+   "id": "W4416430221",
+   "title": "Functional Scaling Laws in Kernel Regression: Loss Dynamics and Learning Rate Schedules",
+   "year": 2025
+  },
+  {
+   "id": "W4414884200",
+   "title": "WSM: Decay-Free Learning Rate Schedule via Checkpoint Merging for LLM Pre-training",
+   "year": 2026
+  },
+  {
+   "id": "W4416613133",
+   "title": "MuLoCo: Muon is a practical inner optimizer for DiLoCo",
+   "year": 2026
+  },
+  {
+   "id": "W4415278947",
+   "title": "The Potential of Second-Order Optimization for LLMs: A Study with Full Gauss-Newton",
+   "year": 2026
+  },
+  {
+   "id": "W4416654762",
+   "title": "Larger Datasets Can Be Repeated More: A Theoretical Analysis of Multi-Epoch Scaling in Linear Regression",
+   "year": 2026
+  },
+  {
+   "id": "W4414988195",
+   "title": "Language Models Improve When Pretraining Data Matches Target Tasks",
+   "year": 2025
+  },
+  {
+   "id": "W4415111888",
+   "title": "Is your batch size the problem? Revisiting the Adam-SGD gap in language modeling",
+   "year": 2025
+  },
+  {
+   "id": "W7196962008",
+   "title": "Dimension-adapted Momentum Outscales SGD",
+   "year": 2025
+  },
+  {
+   "id": "W4417537694",
+   "title": "EvoLM: In Search of Lost Language Model Training Dynamics",
+   "year": 2025
+  },
+  {
+   "id": "W7171459003",
+   "title": "A Defense of the Quadratic Model",
+   "year": 2026
+  },
+  {
+   "id": "W7148570849",
+   "title": "Training and Inference Efficiency of Encoder-Decoder Speech Models",
+   "year": 2025
+  },
+  {
+   "id": "W7139099463",
+   "title": "Deriving Hyperparameter Scaling Laws via Modern Optimization Theory",
+   "year": 2026
+  },
+  {
+   "id": "W4416373215",
+   "title": "Optimal Scaling Needs Optimal Norm",
+   "year": 2025
+  },
+  {
+   "id": "W7135187191",
+   "title": "IsoCompute Playbook: Optimally Scaling Sampling Compute for LLM RL",
+   "year": 2026
+  },
+  {
+   "id": "W7129512498",
+   "title": "Fast Catch-Up, Late Switching: Optimal Batch Size Scheduling via Functional Scaling Laws",
+   "year": 2026
+  },
+  {
+   "id": "W7161805535",
+   "title": "ScheduleFree+: Scaling Learning-Rate-Free & Schedule-Free Learning to Large Language Models",
+   "year": 2026
+  },
+  {
+   "id": "W7127646912",
+   "title": "Anytime Pretraining: Horizon-Free Learning-Rate Schedules with Weight Averaging",
+   "year": 2026
+  },
+  {
+   "id": "W4405957912",
+   "title": "Adaptive Batch Size Schedules for Distributed Training of Language Models with Data and Model Parallelism",
+   "year": 2025
+  },
+  {
+   "id": "W4414699552",
+   "title": "Through the River: Understanding the Benefit of Schedule-Free Methods for Language Model Training",
+   "year": 2025
+  },
+  {
+   "id": "W7155494834",
+   "title": "The Recurrent Transformer: Greater Effective Depth and Efficient Decoding",
+   "year": 2026
+  },
+  {
+   "id": "W7114781741",
+   "title": "Revisiting the Scaling Properties of Downstream Metrics in Large Language Model Training",
+   "year": 2026
+  },
+  {
+   "id": "W7140166410",
+   "title": "On the Role of Batch Size in Stochastic Conditional Gradient Methods",
+   "year": 2026
+  },
+  {
+   "id": "W7154493286",
+   "title": "VideoFlexTok: Flexible-Length Coarse-to-Fine Video Tokenization",
+   "year": 2026
+  },
+  {
+   "id": "W7154745746",
+   "title": "Benchmarking Optimizers for MLPs in Tabular Deep Learning",
+   "year": 2026
+  },
+  {
+   "id": "W7128647874",
+   "title": "Beware of the Batch Size: Hyperparameter Bias in Evaluating LoRA",
+   "year": 2026
+  },
+  {
+   "id": "W4416438542",
+   "title": "A Proof of Learning Rate Transfer under $μ$P",
+   "year": 2026
+  },
+  {
+   "id": "W4415333373",
+   "title": "Optimal Embedding Learning Rate in LLMs: The Effect of Vocabulary Size",
+   "year": 2025
+  },
+  {
+   "id": "W7127378957",
+   "title": "The Effect of Mini-Batch Noise on the Implicit Bias of Adam",
+   "year": 2026
+  },
+  {
+   "id": "W4416548347",
+   "title": "EMA Without the Lag: Bias-Corrected Iterate Averaging Schemes",
+   "year": 2025
+  },
+  {
+   "id": "W4407806354",
+   "title": "Understanding SGD with Exponential Moving Average: A Case Study in Linear Regression",
+   "year": 2025
+  },
+  {
+   "id": "W7128739343",
+   "title": "Weight Decay Improves Language Model Plasticity",
+   "year": 2026
+  },
+  {
+   "id": "W7202263617",
+   "title": "Cracks in the Foundation: Seemingly Minor Architectural Choices Impact Long Context Extension",
+   "year": 2026
+  },
+  {
+   "id": "W7133309390",
+   "title": "Adam Converges Without Any Modification On Update Rules",
+   "year": 2026
+  },
+  {
+   "id": "W4415337589",
+   "title": "Efficient Hyperparameter Tuning via Trajectory Invariance Principle",
+   "year": 2025
+  }
+ ]
+}

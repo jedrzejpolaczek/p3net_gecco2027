@@ -1,0 +1,51 @@
+{
+ "query": {
+  "id": "M62",
+  "cls": "P8",
+  "q": "Q3",
+  "query": "Demystifying Learning Rate Policies for High Accuracy Training of Deep Neural Networks"
+ },
+ "utc": "2026-11-25T12:09:23+00:00",
+ "hits": [
+  {
+   "title": "Demystifying Learning Rate Policies for High Accuracy Training of Deep Neural Networks",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/bigdata47090.2019.9006104",
+   "arxiv": "1908.06477",
+   "authors": [
+    "Yanzhao Wu",
+    "Ling Liu",
+    "Juhyun Bae",
+    "Ka-Ho Chow",
+    "Arun Iyengar",
+    "Calton Pu"
+   ],
+   "abstract": "Learning Rate (LR) is an important hyper-parameter to tune for effective training of deep neural networks (DNNs). Even for the baseline of a constant learning rate, it is non-trivial to choose a good constant value for training a DNN. Dynamic learning rates involve multi-step tuning of LR values at various stages of the training process and offer high accuracy and fast convergence. However, they are much harder to tune. In this paper, we present a comprehensive study of 13 learning rate functions and their associated LR policies by examining their range parameters, step parameters, and value update parameters. We propose a set of metrics for evaluating and selecting LR policies, including the classification confidence, variance, cost, and robustness, and implement them in LRBench, an LR benchmarking system. LRBench can assist end-users and DNN developers to select good LR policies and avoid bad LR policies for training their DNNs. We tested LRBench on Caffe, an open source deep learning framework, to showcase the tuning optimization of LR policies. Evaluated through extensive experiments, we attempt to demystify the tuning of LR policies by identifying good LR policies with effective LR value ranges and step sizes for LR update schedules.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Selecting and Composing Learning Rate Policies for Deep Neural Networks",
+   "year": 2023,
+   "doi": "https://doi.org/10.1145/3570508",
+   "arxiv": "2210.12936",
+   "authors": [
+    "Yanzhao Wu",
+    "Ling Liu"
+   ],
+   "abstract": "The choice of learning rate (LR) functions and policies has evolved from a simple fixed LR to the decaying LR and the cyclic LR, aiming to improve the accuracy and reduce the training time of Deep Neural Networks (DNNs). This article presents a systematic approach to selecting and composing an LR policy for effective DNN training to meet desired target accuracy and reduce training time within the pre-defined training iterations. It makes three original contributions. First, we develop an LR tuning mechanism for auto-verification of a given LR policy with respect to the desired accuracy goal under the pre-defined training time constraint. Second, we develop an LR policy recommendation system (LRBench) to select and compose good LR policies from the same and/or different LR functions through dynamic tuning, and avoid bad choices, for a given learning task, DNN model, and dataset. Third, we extend LRBench by supporting different DNN optimizers and show the significant mutual impact of different LR policies and different optimizers. Evaluated using popular benchmark datasets and different DNN models (LeNet, CNN3, ResNet), we show that our approach can effectively deliver high DNN test accuracy, outperform the existing recommended default LR policies, and reduce the DNN training time by 1.6-6.7× to meet a targeted model accuracy.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Demystifying Parallel and Distributed Deep Learning: An In-depth Concurrency Analysis",
+   "year": 2019,
+   "doi": "https://doi.org/10.1145/3320060",
+   "arxiv": "1802.09941",
+   "authors": [
+    "Tal Ben‐Nun",
+    "Torsten Hoefler"
+   ],
+   "abstract": "Deep Neural Networks (DNNs) are becoming an important tool in modern computing applications. Accelerating their training is a major challenge and techniques range from distributed algorithms to low-level circuit design. In this survey, we describe the problem from a theoretical perspective, followed by approaches for its parallelization. We present trends in DNN architectures and the resulting implications on parallelization strategies. We then review and model the different types of concurrency in DNNs: from the single operator, through parallelism in network inference and training, to distributed deep learning. We discuss asynchronous stochastic optimization, distributed system architectures, communication schemes, and neural architecture search. Based on those approaches, we extrapolate potential directions for parallelism in deep learning.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": "S010",
+ "spec": [
+  "a",
+  "Wang",
+  2024,
+  "batch size invariant Adam"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Wang,publication_year:2024",
+  "search": "batch size invariant Adam"
+ },
+ "hits": [
+  {
+   "title": "Time Transfer: On Optimal Learning Rate and Batch Size In The Infinite Data Limit",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2410.05838",
+   "authors": [
+    "Filatov, Oleg",
+    "Jan Ebert",
+    "Jiangtao Wang",
+    "Stefan Kesselheim"
+   ],
+   "abstract": "One of the main challenges in optimal scaling of large language models (LLMs) is the prohibitive cost of hyperparameter tuning, particularly learning rate $η$ and batch size $B$. While techniques like $μ$P (Yang et al., 2022) provide scaling rules for optimal $η$ transfer in the infinite model size limit, the optimal scaling behavior in the infinite data size limit remains unknown. We fill in this gap by observing for the first time an intricate dependence of optimal $η$ scaling on the pretraining token budget $T$, $B$ and its relation to the critical batch size $B_\\mathrm{crit}$, which we measure to evolve as $B_\\mathrm{crit} \\propto T$. Furthermore, we show that the optimal batch size is positively correlated with $B_\\mathrm{crit}$: keeping it fixed becomes suboptimal over time even if learning rate is scaled optimally. Surprisingly, our results demonstrate that the observed optimal $η$ and $B$ dynamics are preserved with $μ$P model scaling, challenging the conventional view of $B_\\mathrm{crit}$ dependence solely on loss value. Complementing optimality, we examine the sensitivity of loss to changes in learning rate, where we find the sensitivity to decrease with increase of $T$ and to remain constant with $μ$P model scaling. We hope our results make the first step towards a unified picture of the joint optimal data and model scaling."
+  },
+  {
+   "title": "MedM2G: Unifying Medical Multi-Modal Generation via Cross-Guided Diffusion with Visual Invariant",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/cvpr52733.2024.01093",
+   "authors": [
+    "Chenlu Zhan",
+    "Yu Rong Lin",
+    "Gaoang Wang",
+    "Hongwei Wang",
+    "Jian Wu"
+   ],
+   "abstract": "Medical generative models, acknowledged for their high-quality sample generation ability, have accelerated the fast growth of medical applications. However, recent works concentrate on separate medical generation models for dis-tinct medical tasks and are restricted to inadequate medi-cal multimodal knowledge, constraining medical compre-hensive diagnosis. In this paper, we propose MedM2G, a Medical Multi-Modal Generative framework, with the key innovation to align, extract, and generate medical multimodal within a unified model. Extending beyond single or two medical modalities, we efficiently align medical multimodal through the central alignment approach in the unified space. Significantly, our framework extracts valuable clini-cal knowledge by preserving the medical visual invariant of each imaging modal, thereby enhancing specific medical information for multimodal generation. By conditioning the adaptive cross-guided parameters into the multi-flow diffusion framework, our model promotes flexible interactions among medical multimodalfor generation. MedM2G is the first medical generative model that unifies medical generation tasks of text-to-image, image-to-text, and unified generation of medical modalities (CT, MRI, X-ray). It performs 5 medical generation tasks across 10 datasets, consistently outperforming various state-of-the-art works."
+  },
+  {
+   "title": "Invariant Risk Minimization Is A Total Variation Model",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2405.01389",
+   "authors": [
+    "Zhao‐Rong Lai",
+    "Weiwen Wang"
+   ],
+   "abstract": "Invariant risk minimization (IRM) is an arising approach to generalize invariant features to different environments in machine learning. While most related works focus on new IRM settings or new application scenarios, the mathematical essence of IRM remains to be properly explained. We verify that IRM is essentially a total variation based on $L^2$ norm (TV-$\\ell_2$) of the learning risk with respect to the classifier variable. Moreover, we propose a novel IRM framework based on the TV-$\\ell_1$ model. It not only expands the classes of functions that can be used as the learning risk and the feature extractor, but also has robust performance in denoising and invariant feature preservation based on the coarea formula. We also illustrate some requirements for IRM-TV-$\\ell_1$ to achieve out-of-distribution generalization. Experimental results show that the proposed framework achieves competitive performance in several benchmark machine learning scenarios."
+  }
+ ],
+ "utc": "2026-11-25T12:45:59+00:00"
+}

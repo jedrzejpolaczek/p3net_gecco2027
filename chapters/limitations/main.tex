@@ -35,6 +35,11 @@ workers instead of six. Holm correction is applied within each (space, budget) c
 descriptive. On JAHS the 90 and 95\,\% cost-to-target levels saturate, as hypervolume differences between arms are small
 and nearly every run reaches them within a few evaluations; only the 99\,\% level separates arms. The surrogate decision-quality analysis planned in the pre-registration could not be run because the
 records do not log surrogate decisions; we report the number of surrogate-screened mixing steps instead.
+P3-eLyMPuS evaluates every value of a variable, and the intermediate points of its linkage search, without the
+validity check that all other steps apply, so 0.2--1.9\,\% of its evaluations, depending on the space, go to cells
+with no input--output path (NAS-Bench-201 1.5--1.9\,\%, JAHS-Bench-201 0.2--0.9\,\%, NAS-HPO-Bench-II 0.3--0.7\,\%).
+This was found after the run and nothing is rerun; its comparison with canonical P3, which evaluates no such cells,
+is therefore slightly biased against P3-eLyMPuS (supplement, Table~\ref{tab:deviations}).
 
 \paragraph{What the surrogate results cover.} Up to 350 evaluations P3Net takes few mixing steps, and with none it
 equals canonical P3 apart from its random stream; equivalence verdicts in that range are largely mechanical. The

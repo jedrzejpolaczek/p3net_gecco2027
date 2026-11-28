@@ -1,0 +1,45 @@
+{
+ "id": "M36",
+ "spec": [
+  "a",
+  "Min",
+  2026,
+  "learning rate weight decay batch size"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Min,publication_year:2026",
+  "search": "learning rate weight decay batch size"
+ },
+ "hits": [
+  {
+   "title": "Scaling Repeated-Data Pretraining: Batch Size, Regularization, and GPU-Time Tradeoffs",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2610.15965",
+   "authors": [
+    "Sewon Min"
+   ],
+   "abstract": "We study pretraining when compute is abundant but unique training data are finite, requiring repeated training on the same data. We first revisit infinite-compute pretraining (Kim et al. 2026) and show that its frontier depends critically on choices previously fixed or studied only in isolation. In particular, optimizing batch size together with epoch counts reveals a U-shaped relationship between validation loss and batch size, favoring smaller batches than typical pretraining, likely because small-batch gradient noise provides implicit regularization. We further find that training recipes, previously optimized under a single-pass assumption, can be tuned, e.g., repacking documents into new sequences every epoch, weight tying, and positive embedding weight decay. We then relax the infinite-compute assumption. In particular, smaller-than-typical batch sizes can require prohibitively long sequential training, motivating to treat GPUs and time as separate resources. Tighter deadlines favor larger batches, and latency-oriented parallelism can trade additional GPUs for shorter training. Nevertheless, even under a fixed time budget, a smaller batch with fewer GPUs can achieve lower validation loss than a larger batch with more GPUs, challenging the common practice of increasing data parallelism to maximize GPU utilization under a deadline. Together, our results identify underexplored factors in repeated-data training and provide concrete guidance on how training recipes and resource allocation should change from single-pass pretraining."
+  },
+  {
+   "title": "A multi‑modal recognition method for building structural materials integrating structured text description and adaptive decision weighting",
+   "year": 2026,
+   "doi": "https://doi.org/10.1007/s44163-026-02462-y",
+   "authors": [
+    "Min Ma"
+   ],
+   "abstract": "Accurate identification of building structural materials is a critical step in structural safety assessment and damage detection. Traditional image‑based classification methods are limited by factors such as illumination, occlusion, and surface treatment, making it difficult to effectively distinguish different materials using visual features alone. To address this problem, an intelligent recognition method for building structural materials based on multi‑modal data fusion is proposed. First, a prompting method based on a multi‑modal large language model is designed to generate structured text descriptions tailored to material classification tasks, covering discriminative information such as surface characteristics, geometric details, signs of degradation, and material inference. Second, a multi‑modal neural network named MRNet is proposed. It introduces a lightweight text feature transformer that reshapes the global vector from the Contrastive Language‑Image Pre‑training (CLIP) text encoder into a sequence and adds positional encoding. A lightweight text-feature encoder further refines the CLIP global text embedding through nonlinear transformation and channel mixing, alleviating the information compression caused by the original CLIP global pooling. The model adopts a decision‑level learnable weighted fusion strategy, where the decision results from the image and text modalities are fused through a learnable linear layer, enabling efficient cross‑modal integration without complex feature alignment. Furthermore, Bayesian optimization is introduced to automatically tune key hyperparameters such as learning rate, batch size, and weight decay coefficient. Experimental results on the PEER dataset show that MRNet achieves 96.00% in accuracy, precision, recall, and F1 score, significantly outperforming mainstream image classification models such as AlexNet, MobileNet‑v3, ResNet, and VGG. The proposed method provides a high‑accuracy, high‑efficiency multi‑modal solution for building structural material identification."
+  },
+  {
+   "title": "Deep learning based optimization of personalized psychological counseling strategies",
+   "year": 2026,
+   "doi": "https://doi.org/10.1007/s44163-026-01877-x",
+   "authors": [
+    "Min Zhang"
+   ],
+   "abstract": "Personalized psychological counseling is essential for tailoring therapeutic strategies to individual needs. However, existing methods often rely on static approaches that fail to dynamically adapt responses based on emotional and contextual changes in client conversations. The primary objective is to improve personalized psychological counseling for college students experiencing academic stress, social adjustment challenges, and emotional well-being concerns. The proposed model is termed the Grizzly Bear Fat-Increase Optimization–Driven Encoder–Decoder Long Short-Term Memory (GBFI–EDLSTM) architecture to dynamically adjust counseling strategies. The model utilizes an Encoder–Decoder LSTM to process and generate personalized counseling responses. GBFI fine-tunes these responses by analyzing emotional cues, ensuring that the generated strategies are tailored to the client’s evolving needs within a college academic and social environment. The model is trained on a curated dataset consisting of mental health conversation dialogues collected from college students and university counseling sessions, which contain text-based interactions between student clients and professional counselors. Preprocessing steps such as tokenization, stop-word removal, lemmatization, and punctuation removal to standardize the input. BERT embeddings are used for feature extraction, enabling the model to capture meaningful semantic relationships. These features assist the model in generating contextually appropriate and emotionally relevant responses. The model is implemented using Python, with Tensorflow and Keras for DL, and NLTK and spaCy for text preprocessing. The model accuracy (0.936), precision (0.93), recall (0.92), and F1-score (0.92), along with a PHQ-9 reduction (4.3) and dropout rate (8.8%). It outperforms traditional models in terms of emotional engagement and therapeutic progress prediction."
+  }
+ ],
+ "utc": "2026-11-25T12:45:22+00:00"
+}

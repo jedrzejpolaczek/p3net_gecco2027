@@ -1,0 +1,15 @@
+# v006 EX1 (registry g1 A11a EX1, D-G8; interfaces §13.2 I-D8, §13.6 I-D20; Q3-29): selection run on
+# S = FCNet/parkinsons for the fold (T = FCNet/protein, S); base = sources(T) \ {S}, never T. Strengths file
+# base_strengths_path(S, fold=(T, S)) = "<T>__<S>__fold.json" (Q1-48). Same space and substrate as the
+# configuration of FCNet/parkinsons in configs/search_spaces/*_v006.yaml, plus `item` and `fold`.
+# Run only through configs/pipeline/v006-selection.yaml (between G6a and G6b).
+
+instance: FCNet/parkinsons
+search_space: fcnet_genotype
+substrate: fcnet
+task: parkinsons_telemonitoring
+fidelity: {epochs: 100}
+default_grid: false
+f2_at_fidelity: observed
+item: EX1
+fold: [FCNet/protein, FCNet/parkinsons]

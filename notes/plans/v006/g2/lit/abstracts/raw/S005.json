@@ -1,0 +1,53 @@
+{
+ "query": {
+  "id": "S005",
+  "cls": "P3",
+  "q": "",
+  "query": "AdaScale SGD: A User-Friendly Algorithm for Distributed Training"
+ },
+ "utc": "2026-11-25T12:10:38+00:00",
+ "hits": [
+  {
+   "title": "AdaScale SGD: A User-Friendly Algorithm for Distributed Training",
+   "year": 2020,
+   "doi": "https://doi.org/10.48550/arxiv.2007.05105",
+   "arxiv": "2007.05105",
+   "authors": [
+    "Tyler B. Johnson",
+    "Agrawal, Pulkit",
+    "Haijie Gu",
+    "Carlos Guestrin"
+   ],
+   "abstract": "When using large-batch training to speed up stochastic gradient descent, learning rates must adapt to new batch sizes in order to maximize speed-ups and preserve model quality. Re-tuning learning rates is resource intensive, while fixed scaling rules often degrade model quality. We propose AdaScale SGD, an algorithm that reliably adapts learning rates to large-batch training. By continually adapting to the gradient's variance, AdaScale automatically achieves speed-ups for a wide range of batch sizes. We formally describe this quality with AdaScale's convergence bound, which maintains final objective values, even as batch sizes grow large and the number of iterations decreases. In empirical comparisons, AdaScale trains well beyond the batch size limits of popular \"linear learning rate scaling\" rules. This includes large-batch training with no model degradation for machine translation, image classification, object detection, and speech recognition tasks. AdaScale's qualitative behavior is similar to that of \"warm-up\" heuristics, but unlike warm-up, this behavior emerges naturally from a principled mechanism. The algorithm introduces negligible computational overhead and no new hyperparameters, making AdaScale an attractive choice for large-scale training in practice.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "KungFu: Making Training in Distributed Machine Learning Adaptive",
+   "year": 2020,
+   "doi": null,
+   "arxiv": "",
+   "authors": [
+    "Luo Mai",
+    "Li Guo",
+    "Marcel Wagenländer",
+    "Konstantinos Fertakis",
+    "Andrei-Octavian Brabete",
+    "Peter R. Pietzuch"
+   ],
+   "abstract": "When using distributed machine learning (ML) systems to train models on a cluster of worker machines, users must configure a large number of parameters: hyper-parameters (e.g. the batch size and the learning rate) affect model convergence; system parameters (e.g. the number of workers and their communication topology) impact training performance. In current systems, adapting such parameters during training is ill-supported. Users must set system parameters at deployment time, and provide fixed adaptation schedules for hyper-parameters in the training program. We describe KungFu, a distributed ML library for Tensor-Flow that is designed to enable adaptive training. KungFu allows users to express high-level Adaptation Policies (APs) that describe how to change hyper- and system parameters during training. APs take real-time monitored metrics (e.g. signal-to-noise ratios and noise scale) as input and trigger control actions (e.g. cluster rescaling or synchronisation strategy updates). For execution, APs are translated into monitoring and control operators, which are embedded in the data flowgraph. APs exploit an efficient asynchronous collective communication layer, which ensures concurrency and consistency of monitoring and adaptation operations.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "SHAT: A Novel Asynchronous Training Algorithm That Provides Fast Model Convergence in Distributed Deep Learning",
+   "year": 2021,
+   "doi": "https://doi.org/10.3390/app12010292",
+   "arxiv": "",
+   "authors": [
+    "Yunyong Ko",
+    "Sang‐Wook Kim"
+   ],
+   "abstract": "The recent unprecedented success of deep learning (DL) in various fields is underlied by its use of large-scale data and models. Training a large-scale deep neural network (DNN) model with large-scale data, however, is time-consuming. To speed up the training of massive DNN models, data-parallel distributed training based on the parameter server (PS) has been widely applied. In general, a synchronous PS-based training suffers from the synchronization overhead, especially in heterogeneous environments. To reduce the synchronization overhead, asynchronous PS-based training employs the asynchronous communication between PS and workers so that PS processes the request of each worker independently without waiting. Despite the performance improvement of asynchronous training, however, it inevitably incurs the difference among the local models of workers, where such a difference among workers may cause slower model convergence. Fro addressing this problem, in this work, we propose a novel asynchronous PS-based training algorithm, SHAT that considers (1) the scale of distributed training and (2) the heterogeneity among workers for successfully reducing the difference among the local models of workers. The extensive empirical evaluation demonstrates that (1) the model trained by SHAT converges to the higher accuracy up to 5.22% than state-of-the-art algorithms, and (2) the model convergence of SHAT is robust under various heterogeneous environments.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "query": {
+  "id": "S034",
+  "cls": "P4",
+  "q": "",
+  "query": "Why Warmup the Learning Rate? Underlying Mechanisms and Improvements"
+ },
+ "utc": "2026-11-25T12:16:09+00:00",
+ "hits": [
+  {
+   "title": "Why Warmup the Learning Rate? Underlying Mechanisms and Improvements",
+   "year": 2024,
+   "doi": "https://doi.org/10.52202/079017-3549",
+   "arxiv": "2406.09405",
+   "authors": [
+    "Dayal Singh Kalra",
+    "Maissam Barkeshli"
+   ],
+   "abstract": "It is common in deep learning to warm up the learning rate $η$, often by a linear schedule between $η_{\\text{init}} = 0$ and a predetermined target $η_{\\text{trgt}}$. In this paper, we show through systematic experiments using SGD and Adam that the overwhelming benefit of warmup arises from allowing the network to tolerate larger $η_{\\text{trgt}}$ {by forcing the network to more well-conditioned areas of the loss landscape}. The ability to handle larger $η_{\\text{trgt}}$ makes hyperparameter tuning more robust while improving the final performance. We uncover different regimes of operation during the warmup period, depending on whether training starts off in a progressive sharpening or sharpness reduction phase, which in turn depends on the initialization and parameterization. Using these insights, we show how $η_{\\text{init}}$ can be properly chosen by utilizing the loss catapult mechanism, which saves on the number of warmup steps, in some cases completely eliminating the need for warmup. We also suggest an initialization for the variance in Adam which provides benefits similar to warmup.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Theoretical Analysis on how Learning Rate Warmup Accelerates Convergence",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2509.07972",
+   "arxiv": "2509.07972",
+   "authors": [
+    "Yuxing Liu",
+    "Yuze Ge",
+    "Rui Pan",
+    "Kang, An",
+    "Tong Zhang"
+   ],
+   "abstract": "Learning rate warmup is a popular and practical technique in training large-scale deep neural networks. Despite the huge success in practice, the theoretical advantages of this strategy of gradually increasing the learning rate at the beginning of the training process have not been fully understood. To resolve this gap between theory and practice, we first propose a novel family of generalized smoothness assumptions, and validate its applicability both theoretically and empirically. Under the novel smoothness assumption, we study the convergence properties of gradient descent (GD) in both deterministic and stochastic settings. It is shown that learning rate warmup consistently accelerates GD, and GD with warmup can converge at most $Θ(T)$ times faster than with a non-increasing learning rate schedule in some specific cases, providing insights into the benefits of this strategy from an optimization theory perspective.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Understanding Warmup-Stable-Decay Learning Rates: A River Valley Loss Landscape Perspective",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2410.05192",
+   "arxiv": "2410.05192",
+   "authors": [
+    "Kaiyue Wen",
+    "Zhiyuan Li",
+    "Jason Wang",
+    "David Hall",
+    "Percy Liang",
+    "Tengyu Ma"
+   ],
+   "abstract": "Training language models currently requires pre-determining a fixed compute budget because the typical cosine learning rate schedule depends on the total number of steps. In contrast, the Warmup-Stable-Decay (WSD) schedule uses a constant learning rate to produce a main branch of iterates that can in principle continue indefinitely without a pre-specified compute budget. Then, given any compute budget, one can branch out from the main branch at a proper time with a rapidly decaying learning rate to produce a strong model. Empirically, WSD generates a non-traditional loss curve: the loss remains elevated during the stable phase but sharply declines during the decay phase. Towards explaining this phenomenon, we conjecture that pretraining loss exhibits a river valley landscape, which resembles a deep valley with a river at its bottom. Under this assumption, we show that during the stable phase, the iterate undergoes large oscillations due to the high learning rate, yet it progresses swiftly along the river. During the decay phase, the rapidly dropping learning rate minimizes the iterate's oscillations, moving it closer to the river and revealing true optimization progress. Therefore, the sustained high learning rate phase and fast decaying phase are responsible for progress in the river and the mountain directions respectively, and are both critical. Our analysis predicts phenomenons consistent with empirical observations and shows that this landscape can emerge from pretraining on a simple bi-gram dataset. Inspired by the theory, we introduce WSD-S, a variant of WSD that reuses previous checkpoints' decay phases and keeps only one main branch, where we resume from a decayed checkpoint. WSD-S empirically outperforms WSD and Cyclic-Cosine in obtaining multiple language model checkpoints across various compute budgets in a single run for parameters scaling from 0.1B to 1.2B.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

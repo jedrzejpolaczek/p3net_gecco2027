@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "S157",
+  "cls": "metoda",
+  "q": "",
+  "query": "Huang batch size hyperparameter interaction language model"
+ },
+ "utc": "2026-11-25T12:21:38+00:00",
+ "hits": [
+  {
+   "title": "Critical Batch Size Revisited: A Simple Empirical Approach to Large-Batch Language Model Training",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-3898",
+   "arxiv": "2505.23971",
+   "authors": [
+    "William Merrill",
+    "Shane Arora",
+    "Dirk Groeneveld",
+    "Hannaneh Hajishirzi"
+   ],
+   "abstract": "The right batch size is important when training language models at scale: a large batch size is necessary for fast training, but a batch size that is too large will harm token efficiency. To navigate this tradeoff, McCandlish et al. (2018) suggest that a critical batch size (CBS), below which training will not substantially degrade loss, can be estimated based on the gradient noise scale during training. While their method has been adopted in practice, e.g., when training GPT-3, strong assumptions are required to justify gradient noise as a proxy for the CBS, which makes it unclear whether their approach should be trusted in practice, limiting its applicability. In this paper, we introduce a simple, empirical approach to directly measure the CBS and show how the CBS evolves over training. Applying our approach to the OLMo models, we find that CBS is near 0 at initialization, increases rapidly at first, and then plateaus as training progresses. Furthermore, we find that this trend holds across different model sizes (1B and 7B), suggesting CBS from small training runs can inform larger-scale training runs. Our findings about how the CBS changes over training motivate batch size warmup as a natural way to reliably train language models at large batch size: start the batch size small and increase it as the CBS grows. To validate this claim, we use batch size warmup to train OLMo 1B to slightly better loss than the original training run with 43% fewer gradient steps. This shows how our framework can be applied to reliably train language models at larger batch sizes, increasing data parallelism without compromising performance.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Small Batch Size Training for Language Models: When Vanilla SGD Works, and Why Gradient Accumulation is Wasteful",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-4978",
+   "arxiv": "2507.07101",
+   "authors": [
+    "Martin Marek",
+    "Sanae Lotfi",
+    "Aditya Somasundaram",
+    "Andrew Gordon Wilson",
+    "Micah Goldblum"
+   ],
+   "abstract": "Conventional wisdom dictates that small batch sizes make language model pretraining and fine-tuning unstable, motivating gradient accumulation, which trades off the number of optimizer steps for a proportional increase in batch size. While it is common to decrease the learning rate for smaller batch sizes, other hyperparameters are often held fixed. In this work, we revisit small batch sizes all the way down to batch size one, and we propose a rule for scaling Adam hyperparameters to small batch sizes. In particular, rather than holding the decay rate of the second moment fixed across batch sizes, we propose to hold its half-life fixed in terms of tokens. We find that small batch sizes (1) train stably, (2) are consistently more robust to hyperparameter choices, (3) achieve equal or better per-FLOP performance than larger batch sizes, and (4) notably enable stable language model training with vanilla SGD, even without momentum, despite storing no optimizer state. Building on these results, we provide practical recommendations for selecting a batch size and setting optimizer hyperparameters. We further recommend against gradient accumulation unless training on multiple devices with multiple model replicas. Finally, we show that a small batch size combined with an optimizer with a small state size can provide the performance benefits of full fine-tuning while maintaining a similar memory footprint to LoRA.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Hyperparameter Optimization",
+   "year": 2019,
+   "doi": "https://doi.org/10.1007/978-3-030-05318-5_1",
+   "arxiv": "",
+   "authors": [
+    "Matthias Feurer",
+    "Frank Hutter"
+   ],
+   "abstract": "Recent interest in complex and computationally expensive machine learning models with many hyperparameters, such as automated machine learning (AutoML) frameworks and deep neural networks, has resulted in a resurgence of research on hyperparameter optimization (HPO). In this chapter, we give an overview of the most prominent approaches for HPO. We first discuss blackbox function optimization methods based on model-free methods and Bayesian optimization. Since the high computational demand of many modern machine learning applications renders pure blackbox optimization extremely costly, we next focus on modern multi-fidelity methods that use (much) cheaper variants of the blackbox function to approximately assess the quality of hyperparameter settings. Lastly, we point to open problems and future research directions.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

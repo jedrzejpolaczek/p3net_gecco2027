@@ -1,0 +1,13 @@
+# v006 (track G; notes/plans/v006/g3/v006-interfaces.md §11.2-§11.4): copy of nas_bench_201_v005.yaml with the field
+# `instance` ("<space>/<dataset>", I-S7, I-C2) that the v006 bridge (methods/v006_adapter.py) reads.
+# The v005 file stays unchanged (CLAUDE.md §4).
+
+instance: NB201/cifar10-valid
+default_grid: false
+search_space: nas_bench_201_genotype
+substrate: nas_bench_201
+dataset: cifar10
+fidelity:
+  epochs: 200
+f1_source: valid
+f2_source: energy

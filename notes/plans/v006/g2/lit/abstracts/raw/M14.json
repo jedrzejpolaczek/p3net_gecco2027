@@ -1,0 +1,56 @@
+{
+ "query": {
+  "id": "M14",
+  "cls": "P3/P5",
+  "q": "Q3",
+  "query": "Sreckovic batch size Adam SGD gap"
+ },
+ "utc": "2026-11-25T12:07:08+00:00",
+ "hits": [
+  {
+   "title": "Beyond a Single Explanation of the Adam--SGD Gap",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2606.14259",
+   "arxiv": "2606.14259",
+   "authors": [
+    "Chenxiang Zhang",
+    "Rustem Islamov",
+    "Enea Monzio Compagnoni",
+    "Jun Pang",
+    "Aurélien Lucchi",
+    "Antonio Orvieto"
+   ],
+   "abstract": "Prior work has identified several factors that can contribute to the performance gap between Adam and SGD, spanning data aspects, architecture design, and optimization properties. Yet these explanations are often studied in isolation, leaving their relative importance unclear. In this work, we revisit these hypotheses through a controlled empirical study across vision, language, genomics, and graph tasks, spanning modern and classical architectures, and carefully designed training setups. Our results suggest that no single factor consistently explains the Adam--SGD gap. For instance, the Adam advantage can (1) persist under a uniform vocabulary distribution yet nearly disappear under a heavy-tailed one; (2) reverse in favor of SGD in softmax-attention models; and (3) become larger under soft architectural modifications, e.g., when ReLU is replaced by a GeLU nonlinearity. This suggests that the gap arises from nontrivial data and architecture interactions, rather than from a single common factor. Yet, we observe a pattern across our settings: a \\emph{crossover batch size} at which the relative advantage shifts from SGD to Adam as the batch size scales. These empirical results are captured by our theoretical gap model, which predicts this batch-size-dependent crossover. Our perspective helps reconcile several existing hypotheses while offering practical insights across domains.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Revisiting the Adam-SGD Gap in LLM Pre-Training: The Role of Large Effective Learning Rates",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.17787",
+   "arxiv": "2605.17787",
+   "authors": [
+    "Athanasios Glentis",
+    "Dawei Li",
+    "Chung-Yiu Yau",
+    "Mingyi Hong"
+   ],
+   "abstract": "It is widely believed that stochastic gradient descent (SGD) performs significantly worse than adaptive optimizers such as Adam in pre-training Large Language Models (LLMs). Yet the underlying reason for this gap remains unclear. In this work, we attribute a large part of the discrepancy to SGD's inability to sustain learning rates comparable to Adam's much larger effective learning rates. Through empirical and theoretical analysis of LLM pre-training dynamics, we identify that training is characterized by small gradient norms and large weight-to-gradient ratios, an effect that becomes more pronounced with larger batch sizes typical in pre-training, necessitating such large effective learning rates. However, we find that output-layer gradient magnitudes become highly uneven across token classes, and that large gradient spikes frequently occur during training. Together, these effects severely restrict the admissible learning rate of SGD. Guided by this understanding, we show that simple clipping mechanisms that stabilize SGD at large learning rates enable it to recover most of Adam's performance. In our large-scale experiments, the validation loss gap between large-learning-rate SGD and Adam shrinks from more than 50% to only about 3.5% when pre-training a 1B-parameter LLaMA model with a 1M-token batch size.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Do We Need Adam? Surprisingly Strong and Sparse Reinforcement Learning with SGD in LLMs",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2602.07729",
+   "arxiv": "2602.07729",
+   "authors": [
+    "Sagnik Mukherjee",
+    "Lifan Yuan",
+    "Pavan Jayasinha",
+    "Dilek Z. Hakkani-Tur",
+    "Hao Peng"
+   ],
+   "abstract": "Reinforcement learning (RL), particularly RL from verifiable reward (RLVR), has become a crucial phase of training large language models (LLMs) and a key focus of current scaling efforts. However, optimization practices in RL largely follow those of next-token prediction stages (e.g., pretraining and supervised fine-tuning), despite fundamental differences between RL and these stages highlighted by recent work. One such practice is the use of the AdamW optimizer, which is widely adopted for training large-scale transformers despite its high memory overhead. Our analysis shows that both momentum and adaptive learning rates in AdamW are less influential in RL than in SFT, leading us to hypothesize that RL benefits less from Adam-style per-parameter adaptive learning rates and momentum. Confirming this hypothesis, our experiments demonstrate that the substantially more memory-efficient SGD, which is known to perform poorly in supervised learning of large-scale transformers, matches or even outperforms AdamW in RL for LLMs. Remarkably, full fine-tuning with SGD updates fewer than 0.02% of model parameters without any sparsity-promoting regularization, more than 1000 times fewer than AdamW. Our analysis offers potential reasons for this update sparsity. These findings provide new insights into the optimization dynamics of RL in LLMs and show that RL can be substantially more parameter-efficient than previously recognized.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "query": {
+  "id": "M26",
+  "cls": "P4",
+  "q": "Q4",
+  "query": "Why Do We Need Weight Decay in Modern Deep Learning?"
+ },
+ "utc": "2026-11-25T12:07:39+00:00",
+ "hits": [
+  {
+   "title": "Why Do We Need Weight Decay in Modern Deep Learning?",
+   "year": 2024,
+   "doi": "https://doi.org/10.52202/079017-0730",
+   "arxiv": "2310.04415",
+   "authors": [
+    "Francesco D'Angelo",
+    "Maksym Andriushchenko",
+    "Aditya Varre",
+    "Nicolas Flammarion"
+   ],
+   "abstract": "Weight decay is a broadly used technique for training state-of-the-art deep networks from image classification to large language models. Despite its widespread usage and being extensively studied in the classical literature, its role remains poorly understood for deep learning. In this work, we highlight that the role of weight decay in modern deep learning is different from its regularization effect studied in classical learning theory. For deep networks on vision tasks trained with multipass SGD, we show how weight decay modifies the optimization dynamics enhancing the ever-present implicit regularization of SGD via the loss stabilization mechanism. In contrast, for large language models trained with nearly one-epoch training, we describe how weight decay balances the bias-variance tradeoff in stochastic optimization leading to lower training loss and improved training stability. Overall, we present a unifying perspective from ResNets on vision tasks to LLMs: weight decay is never useful as an explicit regularizer but instead changes the training dynamics in a desirable way. The code is available at https://github.com/tml-epfl/why-weight-decay",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Do deep nets really need weight decay and dropout?",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1802.07042",
+   "arxiv": "1802.07042",
+   "authors": [
+    "Álex Hernández-García",
+    "Peter König"
+   ],
+   "abstract": "The impressive success of modern deep neural networks on computer vision tasks has been achieved through models of very large capacity compared to the number of available training examples. This overparameterization is often said to be controlled with the help of different regularization techniques, mainly weight decay and dropout. However, since these techniques reduce the effective capacity of the model, typically even deeper and wider architectures are required to compensate for the reduced capacity. Therefore, there seems to be a waste of capacity in this practice. In this paper we build upon recent research that suggests that explicit regularization may not be as important as widely believed and carry out an ablation study that concludes that weight decay and dropout may not be necessary for object recognition if enough data augmentation is introduced.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Why do tree-based models still outperform deep learning on tabular data?",
+   "year": 2022,
+   "doi": "https://doi.org/10.48550/arxiv.2207.08815",
+   "arxiv": "2207.08815",
+   "authors": [
+    "Léo Grinsztajn",
+    "Edouard Oyallon",
+    "Gael P. Varoquaux"
+   ],
+   "abstract": "While deep learning has enabled tremendous progress on text and image datasets, its superiority on tabular data is not clear. We contribute extensive benchmarks of standard and novel deep learning methods as well as tree-based models such as XGBoost and Random Forests, across a large number of datasets and hyperparameter combinations. We define a standard set of 45 datasets from varied domains with clear characteristics of tabular data and a benchmarking methodology accounting for both fitting models and finding good hyperparameters. Results show that tree-based models remain state-of-the-art on medium-sized data ($\\sim$10K samples) even without accounting for their superior speed. To understand this gap, we conduct an empirical investigation into the differing inductive biases of tree-based models and Neural Networks (NNs). This leads to a series of challenges which should guide researchers aiming to build tabular-specific NNs: 1. be robust to uninformative features, 2. preserve the orientation of the data, and 3. be able to easily learn irregular functions. To stimulate research on tabular architectures, we contribute a standard benchmark and raw data for baselines: every point of a 20 000 compute hours hyperparameter search for each learner.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

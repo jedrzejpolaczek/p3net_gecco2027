@@ -1,0 +1,54 @@
+{
+ "query": {
+  "id": "M05",
+  "cls": "P3",
+  "q": "Q3",
+  "query": "Large Batch Training of Convolutional Networks You Gitman Ginsburg"
+ },
+ "utc": "2026-11-25T12:06:44+00:00",
+ "hits": [
+  {
+   "title": "An Empirical Model of Large-Batch Training",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1812.06162",
+   "arxiv": "1812.06162",
+   "authors": [
+    "Sam McCandlish",
+    "Jared Kaplan",
+    "Dario Amodei",
+    "OpenAI Dota Team"
+   ],
+   "abstract": "In an increasing number of domains it has been demonstrated that deep learning models can be trained using relatively large batch sizes without sacrificing data efficiency. However the limits of this massive data parallelism seem to differ from domain to domain, ranging from batches of tens of thousands in ImageNet to batches of millions in RL agents that play the game Dota 2. To our knowledge there is limited conceptual understanding of why these limits to batch size differ or how we might choose the correct batch size in a new domain. In this paper, we demonstrate that a simple and easy-to-measure statistic called the gradient noise scale predicts the largest useful batch size across many domains and applications, including a number of supervised learning datasets (MNIST, SVHN, CIFAR-10, ImageNet, Billion Word), reinforcement learning domains (Atari and Dota), and even generative model training (autoencoders on SVHN). We find that the noise scale increases as the loss decreases over a training run and depends on the model size primarily through improved model performance. Our empirically-motivated theory also describes the tradeoff between compute-efficiency and time-efficiency, and provides a rough model of the benefits of adaptive batch-size training.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Train longer, generalize better: closing the generalization gap in large batch training of neural networks",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1705.08741",
+   "arxiv": "1705.08741",
+   "authors": [
+    "Elad Hoffer",
+    "Itay Hubara",
+    "Daniel Soudry"
+   ],
+   "abstract": "Background: Deep learning models are typically trained using stochastic gradient descent or one of its variants. These methods update the weights using their gradient, estimated from a small fraction of the training data. It has been observed that when using large batch sizes there is a persistent degradation in generalization performance - known as the \"generalization gap\" phenomena. Identifying the origin of this gap and closing it had remained an open problem. Contributions: We examine the initial high learning rate training phase. We find that the weight distance from its initialization grows logarithmically with the number of weight updates. We therefore propose a \"random walk on random landscape\" statistical model which is known to exhibit similar \"ultra-slow\" diffusion behavior. Following this hypothesis we conducted experiments to show empirically that the \"generalization gap\" stems from the relatively small number of updates rather than the batch size, and can be completely eliminated by adapting the training regime used. We further investigate different techniques to train models in the large-batch regime and present a novel algorithm named \"Ghost Batch Normalization\" which enables significant decrease in the generalization gap without increasing the number of updates. To validate our findings we conduct several additional experiments on MNIST, CIFAR-10, CIFAR-100 and ImageNet. Finally, we reassess common practices and beliefs concerning training of deep models and suggest they may not be optimal to achieve good generalization.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Large-batch training for LSTM and beyond",
+   "year": 2019,
+   "doi": "https://doi.org/10.1145/3295500.3356137",
+   "arxiv": "1901.08256",
+   "authors": [
+    "Yang You",
+    "Jonathan Hseu",
+    "Chris Ying",
+    "James Weldon Demmel",
+    "Kurt Keutzer",
+    "Cho‐Jui Hsieh"
+   ],
+   "abstract": "Large-batch training approaches have enabled researchers to utilize distributed processing and greatly accelerate deep neural networks training. However, there are three problems in current large-batch research: (1) Although RNN approaches like LSTM have been widely used in many applications, current large-batch research is principally focused on CNNs. (2) Even for CNNs, there is no automated technique for extending the batch size beyond 8K. (3) To keep the variance in the gradient expectation constant, theory suggests that a Sqrt Scaling scheme should be used in large-batch training. Unfortunately, there are not many successful applications. In this paper, we propose Dynamic Adaptive-Tuning Engine (DATE) for better large-batch training. DATE achieves a 5.3x average speedup over the baselines for four LSTM-based applications on the same hardware. We finish the ImageNet training with ResNet-50 in two minutes on 1024 v3 TPUs (76.7% top-1 accuracy), which is the fastest version as of June of 2019.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

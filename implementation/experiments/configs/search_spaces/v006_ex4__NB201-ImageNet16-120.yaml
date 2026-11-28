@@ -1,0 +1,16 @@
+# v006 EX4 (registry g1 A11a after R5-A; interfaces §13.6 I-D20): run instance NB201/ImageNet16-120, base from the
+# other NB201 source (A10, EX4: "baza z drugiego źródła"; EX5: "baza zastępcza"); strengths file
+# base_strengths_path(NB201/ImageNet16-120) (no fold, Q3-29). Copy of nb201_source_imagenet16_120_v006.yaml with `item`.
+# `source_seed: null` (mean over seeds 777 / 888): R7-A (decision of the author 2026-11-28, I2-22).
+# Run only through configs/pipeline/v006-pilots.yaml.
+
+instance: NB201/ImageNet16-120
+default_grid: false
+search_space: nas_bench_201_genotype
+fidelity: {epochs: 200}
+f1_source: valid
+f2_source: energy
+substrate: nb201_source
+dataset: ImageNet16-120
+source_seed: null
+item: EX4

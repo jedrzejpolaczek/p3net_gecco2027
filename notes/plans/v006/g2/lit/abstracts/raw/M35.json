@@ -1,0 +1,51 @@
+{
+ "query": {
+  "id": "M35",
+  "cls": "P4",
+  "q": "Q3",
+  "query": "How to set AdamW's weight decay as you scale model and dataset size"
+ },
+ "utc": "2026-11-25T12:08:06+00:00",
+ "hits": [
+  {
+   "title": "How to set AdamW's weight decay as you scale model and dataset size",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2405.13698",
+   "arxiv": "2405.13698",
+   "authors": [
+    "Wang, Xi",
+    "Laurence Aitchison"
+   ],
+   "abstract": "The scaling of the optimal AdamW weight decay hyperparameter with model and dataset size is critical as we seek to build larger models, but is poorly understood. We show that weights learned by AdamW can be understood as an exponential moving average (EMA) of recent updates. This gives critical insights for how to set the weight decay in AdamW, and how the weight decay should scale with model and dataset size. In particular, the key hyperparameter for an exponential moving average is the EMA timescale. Intuitively, the EMA timescale can be understood as the number of recent iterations the EMA averages over. We find that the optimal timescale, measured in epochs, is roughly constant as we change model and dataset size. Moreover, given a learning rate, there is a one-to-one mapping from the EMA timescale to the weight decay hyperparameter. Thus, if the optimal EMA timescale is constant, that implies that as the dataset size increases, the optimal weight decay should fall and as the model size increases, the optimal weight decay should increase (if we follow the muP recommendation for scaling the learning rate). We validate these scaling rules on ResNet-18 and Vision Transformers trained on CIFAR-10 and ImageNet, and on NanoGPT pre-training on OpenWebText. Finally, we found that as training progresses, muP's learning rate scaling breaks down for AdamW unless weight decay is scaled appropriately.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Power Lines: Scaling laws for weight decay and batch size in LLM pre-training",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-4171",
+   "arxiv": "2505.13738",
+   "authors": [
+    "Shane Bergsma",
+    "Nolan Dey",
+    "Gurpreet Gosal",
+    "Gavia Gray",
+    "Daria Soboleva",
+    "Joel Hestness"
+   ],
+   "abstract": "Efficient LLM pre-training requires well-tuned hyperparameters (HPs), including learning rate $η$ and weight decay $λ$. We study scaling laws for HPs: formulas for how to scale HPs as we scale model size N, dataset size D, and batch size B. Recent work suggests the AdamW timescale, $τ= B/(ηλD)$, should remain constant across training settings, and we verify the implication that optimal $λ$ scales linearly with B, for a fixed N and D. However, as N and D scale, we show optimal $τ$ obeys a precise power law in the tokens-per-parameter ratio, D/N. This law thus provides a method to accurately predict $λ$opt in advance of large-scale training. We also study scaling laws for optimal batch size Bopt (the B enabling lowest loss at a given N,D) and critical batch size Bcrit (the B beyond which further data parallelism becomes ineffective). In contrast to prior work, we find both Bopt and Bcrit scale as power laws in D, independent of model size, N. Finally, we analyze how these findings inform the real-world selection of Pareto-optimal N and D under dual training time and compute objectives. All experiments were run on Cerebras CS-3 systems.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Decoupled Weight Decay Regularization",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1711.05101",
+   "arxiv": "1711.05101",
+   "authors": [
+    "Ilya Loshchilov",
+    "Frank Hutter"
+   ],
+   "abstract": "L$_2$ regularization and weight decay regularization are equivalent for standard stochastic gradient descent (when rescaled by the learning rate), but as we demonstrate this is \\emph{not} the case for adaptive gradient algorithms, such as Adam. While common implementations of these algorithms employ L$_2$ regularization (often calling it \"weight decay\" in what may be misleading due to the inequivalence we expose), we propose a simple modification to recover the original formulation of weight decay regularization by \\emph{decoupling} the weight decay from the optimization steps taken w.r.t. the loss function. We provide empirical evidence that our proposed modification (i) decouples the optimal choice of weight decay factor from the setting of the learning rate for both standard SGD and Adam and (ii) substantially improves Adam's generalization performance, allowing it to compete with SGD with momentum on image classification datasets (on which it was previously typically outperformed by the latter). Our proposed decoupled weight decay has already been adopted by many researchers, and the community has implemented it in TensorFlow and PyTorch; the complete source code for our experiments is available at https://github.com/loshchil/AdamW-and-SGDW",
+   "abstract_src": "openalex"
+  }
+ ]
+}

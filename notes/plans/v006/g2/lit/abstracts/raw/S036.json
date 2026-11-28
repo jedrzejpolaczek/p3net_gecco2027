@@ -1,0 +1,51 @@
+{
+ "query": {
+  "id": "S036",
+  "cls": "P4",
+  "q": "",
+  "query": "Nakamura weight decay"
+ },
+ "utc": "2026-11-25T12:16:14+00:00",
+ "hits": [
+  {
+   "title": "AlphaDecay: Module-Wise Weight Decay for Heavy-Tailed Balancing in LLMs",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-0997",
+   "arxiv": "2506.14562",
+   "authors": [
+    "Di He",
+    "Songjun Tu",
+    "Ajay Kumar Jaiswal",
+    "Yulong Pei",
+    "Li Shen",
+    "Shiwei Liu"
+   ],
+   "abstract": "Weight decay is a standard regularization technique for training large language models (LLMs), but using a uniform decay rate across layers ignores architectural diversity and module-specific spectral differences. We propose AlphaDecay, a simple approach that adaptively assigns weight decay strengths at the module level. Guided by Heavy-Tailed Self-Regularization (HT-SR) theory, we analyze the empirical spectral density (ESD) of weight correlation matrices to quantify heavy-tailedness. Modules with more heavy-tailed ESDs— indicative of stronger feature learning — are assigned weaker decay, while modules with lighter-tailed spectra receive stronger decay. By tailoring decay to module-wise spectral properties, AlphaDecay better balances regularization and improves training outcomes. Extensive pre-training experiments across model sizes from 60M to 1B show that AlphaDecay yields lower perplexity and better generalization than uniform decay and existing adaptive decay baselines. Code is available at https://github.com/hed-ucas/AlphaDecay .",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Weight Decay Regimes in Grokking Transformers: Cheap Online Diagnostics",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.20441",
+   "arxiv": "2605.20441",
+   "authors": [
+    "Lucky Verma"
+   ],
+   "abstract": "Transformers trained on modular arithmetic exhibit sharp transitions between memorization, generalization, and collapse. We show that weight decay acts as a scalar empirical control parameter for these regimes, and introduce two cheap online diagnostics, mean pairwise attention-head cosine similarity and entropy standard deviation, that track training dynamics from attention activations alone and complement loss-landscape diagnostics at lower compute cost. Across eleven experimental conditions and three model scales (0.82M to 85M parameters), the weight-decay axis separates memorization, developmental grokking, and collapse. A near-transition logistic fit localizes the memorization-to-developmental boundary at $λ_c=0.0158$ (95% CI [0.0109, 0.0200], N=210); a power-law fit gives an empirical exponent $ν=0.757$ (CI [0.725, 0.799]). Reference exponents $ν=1/2$ and 3D Ising $ν\\approx 0.63$ lie outside this empirical CI under our four-bin grid, so we report $ν$ as empirical and defer universality-class identification to denser finite-size-scaling work. A horizon-matched multi-task replication (n=280, four modular operations) preserves the weight-decay control pattern; a paired attention-head re-initialization experiment at $λ=0.05$ changes Phase-2 amplitude (Cohen's $d=-1.190$, n=10, $p_t=4.5 \\times 10^{-3}$), while matched weight-norm clipping does not. Three cross-architecture probes (4L MLP, 4L LSTM, and 4L Mamba; each n=70) replicate the weight-decay-controlled transition with architecture-specific $λ_c$ values. Main diagnostic claims are scoped to modular arithmetic in small transformer attention models; the non-attention experiments are scope probes, and architecture-wide, language-model, and universality-class claims are out of scope.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Improving Robustness with Adaptive Weight Decay",
+   "year": 2023,
+   "doi": "https://doi.org/10.52202/075280-3458",
+   "arxiv": "2210.00094",
+   "authors": [
+    "MohammadAmin Ghiasi",
+    "Ali Shafahi",
+    "Reza Dehestani Ardekani"
+   ],
+   "abstract": "We propose adaptive weight decay, which automatically tunes the hyper-parameter for weight decay during each training iteration. For classification problems, we propose changing the value of the weight decay hyper-parameter on the fly based on the strength of updates from the classification loss (i.e., gradient of cross-entropy), and the regularization loss (i.e., $\\ell_2$-norm of the weights). We show that this simple modification can result in large improvements in adversarial robustness -- an area which suffers from robust overfitting -- without requiring extra data across various datasets and architecture choices. For example, our reformulation results in $20\\%$ relative robustness improvement for CIFAR-100, and $10\\%$ relative robustness improvement on CIFAR-10 comparing to the best tuned hyper-parameters of traditional weight decay resulting in models that have comparable performance to SOTA robustness methods. In addition, this method has other desirable properties, such as less sensitivity to learning rate, and smaller weight norms, which the latter contributes to robustness to overfitting to label noise, and pruning.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

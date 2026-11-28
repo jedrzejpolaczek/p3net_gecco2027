@@ -1,0 +1,48 @@
+{
+ "query": {
+  "id": "S022",
+  "cls": "P3",
+  "q": "",
+  "query": "Relationship between Batch Size and Number of Steps Needed for Nonconvex Optimization of Stochastic Gradient Descent using Armijo-Line-Search Learning Rate"
+ },
+ "utc": "2026-11-25T12:15:37+00:00",
+ "hits": [
+  {
+   "title": "Relationship between Batch Size and Number of Steps Needed for Nonconvex Optimization of Stochastic Gradient Descent using Armijo Line Search",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2307.13831",
+   "arxiv": "2307.13831",
+   "authors": [
+    "Yuki Tsukada",
+    "Hideaki Iiduka"
+   ],
+   "abstract": "While stochastic gradient descent (SGD) can use various learning rates, such as constant or diminishing rates, the previous numerical results showed that SGD performs better than other deep learning optimizers using when it uses learning rates given by line search methods. In this paper, we perform a convergence analysis on SGD with a learning rate given by an Armijo line search for nonconvex optimization indicating that the upper bound of the expectation of the squared norm of the full gradient becomes small when the number of steps and the batch size are large. Next, we show that, for SGD with the Armijo-line-search learning rate, the number of steps needed for nonconvex optimization is a monotone decreasing convex function of the batch size; that is, the number of steps needed for nonconvex optimization decreases as the batch size increases. Furthermore, we show that the stochastic first-order oracle (SFO) complexity, which is the stochastic gradient computation cost, is a convex function of the batch size; that is, there exists a critical batch size that minimizes the SFO complexity. Finally, we provide numerical results that support our theoretical results. The numerical results indicate that the number of steps needed for training deep neural networks decreases as the batch size increases and that there exist the critical batch sizes that can be estimated from the theoretical results.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "A Stochastic Line Search Method with Expected Complexity Analysis",
+   "year": 2020,
+   "doi": "https://doi.org/10.1137/18m1216250",
+   "arxiv": "1807.07994",
+   "authors": [
+    "Courtney Paquette",
+    "Katya Scheinberg"
+   ],
+   "abstract": "For deterministic optimization, line search methods augment algorithms by providing stability and improved efficiency. Here we adapt a classical backtracking Armijo line search to the stochastic optimization setting. While traditional line search relies on exact computations of the gradient and values of the objective function, our method assumes that these values are available up to some dynamically adjusted accuracy which holds with some sufficiently large, but fixed, probability. We bound the expected number of iterations to reach a desired first-order accuracy in the nonconvex, convex, and strongly convex cases and show that this bound matches the complexity bound of deterministic gradient descent up to constants.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Stochastic three-term conjugate gradient: a tensor correction algorithmic framework for nonconvex optimization in machine learning",
+   "year": 2026,
+   "doi": "https://doi.org/10.3934/era.2026311",
+   "arxiv": "",
+   "authors": [
+    "Jiazhen Li",
+    "Gonglin Yuan",
+    "Jiahuan Tang"
+   ],
+   "abstract": "In large-scale, nonconvex optimization for machine learning, such as the training of spine large models, the balance between efficient high-order geometric features of nonconvex landscapes identification and computational stability remains challenging. This paper proposes a tensor stochastic three-term conjugate gradient (TSTCG) algorithm to address two issues under a stochastic CG framework, the insufficient curvature awareness of the stochastic gradient descent and the heavy reliance on line searches. By introducing an implicit correction mechanism based on third-order tensor information, the algorithm fuses function values and gradient differences to reconstruct evolution vectors, effectively enhancing search precision in ill-conditioned curvature regions. Simultaneously, leveraging a specially designed three-term denominator structure allows the algorithm to process sufficient descent property, line search reliance reduction, and efficient fixed step-size updates. Finally, the nonconvexity proofs and numerical experiments demonstrate that TSTCG outperforms other mainstream stochastic optimization algorithms in terms of convergence efficiency and stability.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

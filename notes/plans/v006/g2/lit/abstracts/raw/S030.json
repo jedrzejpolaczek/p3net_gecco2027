@@ -1,0 +1,57 @@
+{
+ "query": {
+  "id": "S030",
+  "cls": "P4",
+  "q": "",
+  "query": "AlphaDecay: Module-wise Weight Decay for Heavy-Tailed Balancing in LLMs"
+ },
+ "utc": "2026-11-25T12:16:00+00:00",
+ "hits": [
+  {
+   "title": "AlphaDecay: Module-Wise Weight Decay for Heavy-Tailed Balancing in LLMs",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-0997",
+   "arxiv": "2506.14562",
+   "authors": [
+    "Di He",
+    "Songjun Tu",
+    "Ajay Kumar Jaiswal",
+    "Yulong Pei",
+    "Li Shen",
+    "Shiwei Liu"
+   ],
+   "abstract": "Weight decay is a standard regularization technique for training large language models (LLMs), but using a uniform decay rate across layers ignores architectural diversity and module-specific spectral differences. We propose AlphaDecay, a simple approach that adaptively assigns weight decay strengths at the module level. Guided by Heavy-Tailed Self-Regularization (HT-SR) theory, we analyze the empirical spectral density (ESD) of weight correlation matrices to quantify heavy-tailedness. Modules with more heavy-tailed ESDs— indicative of stronger feature learning — are assigned weaker decay, while modules with lighter-tailed spectra receive stronger decay. By tailoring decay to module-wise spectral properties, AlphaDecay better balances regularization and improves training outcomes. Extensive pre-training experiments across model sizes from 60M to 1B show that AlphaDecay yields lower perplexity and better generalization than uniform decay and existing adaptive decay baselines. Code is available at https://github.com/hed-ucas/AlphaDecay .",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "One LR Doesn't Fit All: Heavy-Tail Guided Layerwise Learning Rates for LLMs",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.22297",
+   "arxiv": "2605.22297",
+   "authors": [
+    "Di He",
+    "Songjun Tu",
+    "Keyu Wang",
+    "Lu Yin",
+    "Shiwei Liu"
+   ],
+   "abstract": "Learning rate configuration is a fundamental aspect of modern deep learning. The prevailing practice of applying a uniform learning rate across all layers overlooks the structural heterogeneity of Transformers, potentially limiting their effectiveness as the backbone of Large Language Models (LLMs). In this paper, we introduce Layerwise Learning Rate (LLR), an adaptive scheme that assigns distinct learning rates to individual Transformer layers. Our method is grounded in Heavy-Tailed Self-Regularization (HT-SR) theory, which characterizes the empirical spectral density (ESD) of weight correlation matrices to quantify heavy-tailedness. Layers with weaker heavy-tailedness are assigned larger learning rates to accelerate training, while layers with stronger heavy-tailedness receive smaller learning rates. By tailoring learning rates in this manner, LLR promotes more balanced training across layers, leading to faster convergence and improved generalization. Extensive experiments across architectures ranging from LLaMA to GPT-nano, optimizers including AdamW and Muon, and model scales from 60M to 3B parameters with up to 100B training tokens demonstrate the effectiveness of LLR. LLR achieves up to 1.5x training speedup and consistently outperforms uniform-learning-rate baselines. In particular, it improves the average zero-shot accuracy of 1B models from 47.09% to 49.02%, and that of 3B models from 48.58% to 50.61%. A key advantage of LLR is its low tuning overhead: it can transfer nearly optimal learning-rate settings directly from the uniform baseline. Code is available at https://github.com/hed-ucas/Layer-wise-Learning-Rate.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Approaching Shannon Bound with Lossless LLM Weight Compression",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/isca66397.2026.00024",
+   "arxiv": "2606.15789",
+   "authors": [
+    "Hongshi Tan",
+    "Yao Chen",
+    "Gustavo Alonso",
+    "Weng‐Fai Wong",
+    "Bingsheng He"
+   ],
+   "abstract": "Large language models (LLMs) now scale to trillions of parameters, driving weight storage into the terabyte regime and creating an acute mismatch with GPU memory capacity. Although lossless compression is widely effective in other domains, it remains underutilized in LLM systems. Through a comprehensive entropy study across models from 1.5B to 405B parameters and numeric formats ranging from bf16 to int4 and AWQ/SQ8, we find that LLM weights contain far less intrinsic randomness than their stored bitwidth implies, their effective entropy is 2-10× lower, indicating that up to a$\\mathbf{1 0} \\times$footprint reduction is theoretically achievable without altering any weight values. Leveraging this insight, we introduce a tile-level, on-thefly lossless decompression framework based on Asymmetric Numeral Systems that aligns decoding with the GEMM tiling pattern of GPU inference. Our design achieves bit-rates within 0.01-0.1 bits of the Shannon limit across a wide range of LLM numerical formats, demonstrating that nearly all statistical redundancy is eliminated. Integrated into the SGLang serving framework with multi-GPU support, our approach increases the maximum batch size of Qwen-14B from 47 to 75, improving throughput by up to$\\mathbf{1. 2} \\times$. On Mixtral-176B, the feasible batch size increases from 20 to 95 (4.8×), yielding up to$\\mathbf{1. 6} \\times$throughput improvement. Compared to state-of-the-art lossless compression approaches NeuZip and DFloat11, our design further improves throughput by up to$\\mathbf{1 1} \\times$.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

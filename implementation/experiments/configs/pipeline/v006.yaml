@@ -1,0 +1,90 @@
+# Experiment plan v006, track G, main runs (notes/plans/v006/g3/v006-interfaces.md §11.3; card
+# notes/plans/v006/v006-sources/elympus-domain-graph.md §2). DRAFT until the v006 preregistration freezes it.
+#
+# Consumed by scripts/run_pipeline.py (unchanged) like v005.yaml: one file = one plan = one run root
+# (Q-G4b-1: selection runs and the II-Plus baselines are separate plans). Main runs = 4 740
+# [(4 x 10 + 3 x 9) x 60 + 10 x 60 + 2 x 60]: V0, KG, KG-random, oracle-KG, MO-LS on the 10 target instances;
+# V0-v005-order, weak, bad on 9 (without II-Plus, card §2, Q1-22); the exploratory arms KG-f1, KG-f2 only on
+# NB201/cifar10-valid (G4d, interfaces §13.1 I-D7, §13.8 Q1-47; registry g1 R4 S22; outside H1' / H2',
+# descriptive, I-D19). Budget 350 only (G1-V3); test seeds
+# 122-181 (G1-V11). MO-LS = configs/methods/v005_mo_ls.yaml unchanged (W-C3, G2-D1).
+# Only target instances here; no source instance and no NB201 cifar10 (G1-T6, W-C4).
+
+name: v006
+
+search_spaces: &spaces
+  - nas_bench_201_v006
+  - jahs_bench_201_v006
+  - jahs_bench_201_colorectal_v006
+  - jahs_bench_201_fashion_v006
+  - fcnet_protein_structure_v006
+  - fcnet_slice_localization_v006
+  - fcnet_naval_propulsion_v006
+  - fcnet_parkinsons_telemonitoring_v006
+  - nas_hpo_bench_ii_v006
+  - nas_hpo_bench_ii_plus_v006
+spaces_without_iiplus: &spaces9
+  - nas_bench_201_v006
+  - jahs_bench_201_v006
+  - jahs_bench_201_colorectal_v006
+  - jahs_bench_201_fashion_v006
+  - fcnet_protein_structure_v006
+  - fcnet_slice_localization_v006
+  - fcnet_naval_propulsion_v006
+  - fcnet_parkinsons_telemonitoring_v006
+  - nas_hpo_bench_ii_v006
+budgets: &budgets [350]
+
+method_groups:
+  on_all: &on_all  # card §2: on the 10 instances
+    - v006_v0
+    - v006_kg
+    - v006_kg_random
+    - v006_oracle_kg
+    - v005_mo_ls
+  without_iiplus: &without_iiplus  # card §2, Q1-22: not on II-Plus
+    - v006_v0_v005_order
+    - v006_weak
+    - v006_bad
+  exploratory: &exploratory  # I-D7, R4 S22: EXPLORATORY_ARMS, only NB201/cifar10-valid
+    - v006_kg_f1
+    - v006_kg_f2
+
+# As v005.yaml: one JAHS dataset ~12 GB.
+parallel:
+  workers: 6
+  jahs_max_datasets: 1
+
+stages:
+  - name: checks
+    kind: checks
+    # v005-verification-protocol §5 (W-C7): lib and experiments test suites (v006 level 1 and the v005 AST
+    # test, W-C8), determinism (every method twice on the same seed), source cards.
+    # Seed from the development pool 1-60 (Q3-10 (a), CLAUDE.md §3); budget 350 because the v006 bridge runs
+    # the arms only at b = 350 (G1-V3).
+    cards: true
+    determinism:
+      search_space: nas_hpo_bench_ii_v006
+      budget: 350
+      seed: 1
+
+  - name: main
+    kind: grid
+    methods: [*on_all]
+    search_spaces: *spaces
+    budgets: *budgets
+    seeds: {from: 122, to: 181}
+
+  - name: main-without-iiplus
+    kind: grid
+    methods: [*without_iiplus]
+    search_spaces: *spaces9
+    budgets: *budgets
+    seeds: {from: 122, to: 181}
+
+  - name: exploratory-kg-f
+    kind: grid
+    methods: [*exploratory]
+    search_spaces: [nas_bench_201_v006]
+    budgets: *budgets
+    seeds: {from: 122, to: 181}

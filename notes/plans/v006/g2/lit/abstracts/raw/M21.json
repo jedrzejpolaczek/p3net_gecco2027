@@ -1,0 +1,57 @@
+{
+ "query": {
+  "id": "M21",
+  "cls": "P3/P8",
+  "q": "Q10",
+  "query": "Fast catch-up, late switching: batch size scheduling"
+ },
+ "utc": "2026-11-25T12:07:26+00:00",
+ "hits": [
+  {
+   "title": "Fast Catch-Up, Late Switching: Optimal Batch Size Scheduling via Functional Scaling Laws",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2602.14208",
+   "arxiv": "2602.14208",
+   "authors": [
+    "Jinbo Wang",
+    "Binghui Li",
+    "Zhanpeng Zhou",
+    "Mingze Wang",
+    "Yuxuan Sun",
+    "Jiaqi Zhang"
+   ],
+   "abstract": "Batch size scheduling (BSS) plays a critical role in large-scale deep learning training, influencing both optimization dynamics and computational efficiency. Yet, its theoretical foundations remain poorly understood. In this work, we show that the functional scaling law (FSL) framework introduced in Li et al. (2025a) provides a principled lens for analyzing BSS. Specifically, we characterize the optimal BSS under a fixed data budget and show that its structure depends sharply on task difficulty. For easy tasks, optimal schedules keep increasing batch size throughout. In contrast, for hard tasks, the optimal schedule maintains small batch sizes for most of training and switches to large batches only in a late stage. To explain the emergence of late switching, we uncover a dynamical mechanism -- the fast catch-up effect -- which also manifests in large language model (LLM) pretraining. After switching from small to large batches, the loss rapidly aligns with the constant large-batch trajectory. Using FSL, we show that this effect stems from rapid forgetting of accumulated gradient noise, with the catch-up speed determined by task difficulty. Crucially, this effect implies that large batches can be safely deferred to late training without sacrificing performance, while substantially reducing data consumption. Finally, extensive LLM pretraining experiments -- covering both Dense and MoE architectures with up to 1.1B parameters and 1T tokens -- validate our theoretical predictions. Across all settings, late-switch schedules consistently outperform constant-batch and early-switch baselines.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "A batching and scheduling algorithm for the diffusion area in semiconductor manufacturing",
+   "year": 2011,
+   "doi": "https://doi.org/10.1080/00207543.2011.575090",
+   "arxiv": "",
+   "authors": [
+    "Claude Yugma",
+    "Stéphane Dauzère‐Pérès",
+    "Christian Artigues",
+    "Alexandre Derreumaux",
+    "Olivier Sibille"
+   ],
+   "abstract": "This paper proposes an efficient heuristic algorithm for solving a complex batching and scheduling problem in a diffusion area of a semiconductor plant. Diffusion is frequently the bottleneck in the plant and also one of the most complex areas in terms of number of machines, constraints to satisfy and the large number of lots to manage. The purpose of this study is to investigate an approach to group lots in batches and to schedule these batches on machines. The problem is modelled and solved using a disjunctive graph representation. A constructive algorithm is proposed and improvement procedures based on iterative sampling and Simulated Annealing are developed. Computational experiments, carried out on actual industrial problem instances, show the ability of the iterative sampling algorithms to significantly improve the initial solution, and that Simulated Annealing enhances the results. Furthermore, our algorithm compares favourably to an algorithm reported in the literature for a simplified version of our problem. The constructive algorithm has been embedded in software and is currently being used in a semiconductor plant.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "A Batch Optimization Solver for diffusion area scheduling in semiconductor manufacturing",
+   "year": 2007,
+   "doi": null,
+   "arxiv": "",
+   "authors": [
+    "Claude Yugma",
+    "Christian Artigues",
+    "Stéphane Dauzère‐Pérès",
+    "Alexandre Derreumaux",
+    "Olivier Sibille"
+   ],
+   "abstract": "This paper presents a method and a software for solving a batching and scheduling problem in the diffusion area of a semiconductor plant, the ATMEL fabrication unit in Rousset, France. The diffusion area is one of the most complex area in the fab. A significant number of lots has to be processed while satisfying complex equipment process and line management constraints. The purpose of this study is to investigate approaches to group lots in batches, to assign the batches on the equipment and to sequence these batches. Three indicators are used to evaluate the quality of a solution: the total number of moves, the batching coefficient and the X-factor. The problem is modeled through the disjunctive graph formulation. A constructive algorithm is proposed and improvement procedures based on iterative sampling and simulated annealing are developed. Computational experiments, carried out on actual industrial problem instances, show the ability of iterative sampling to improve significantly the initial solution. The proposed simulated annealing method brings in turn important enhancements to the results of iterative sampling. The software based on these methods, named Batch Optimization Solver (BOS), is currently used in the diffusion area of ATMEL. The disjunctive graph model allows in addition a high level of interactivity with the decision makers.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

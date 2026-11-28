@@ -1,0 +1,51 @@
+{
+ "query": {
+  "id": "S015",
+  "cls": "P3",
+  "q": "",
+  "query": "Adaptive Batch Size and Learning Rate Scheduler for Stochastic Gradient Descent Based on Minimization of Stochastic First-order Oracle Complexity"
+ },
+ "utc": "2026-11-25T12:11:05+00:00",
+ "hits": [
+  {
+   "title": "Stochastic Gradient Descent with Polyak’s Learning Rate",
+   "year": 2021,
+   "doi": "https://doi.org/10.1007/s10915-021-01628-3",
+   "arxiv": "1903.08688",
+   "authors": [
+    "Mariana Prazeres",
+    "Adam M. Oberman"
+   ],
+   "abstract": "Stochastic gradient descent (SGD) for strongly convex functions converges at the rate $\\bO(1/k)$. However, achieving good results in practice requires tuning the parameters (for example the learning rate) of the algorithm. In this paper we propose a generalization of the Polyak step size, used for subgradient methods, to Stochastic gradient descent. We prove a non-asymptotic convergence at the rate $\\bO(1/k)$ with a rate constant which can be better than the corresponding rate constant for optimally scheduled SGD. We demonstrate that the method is effective in practice, and on convex optimization problems and on training deep neural networks, and compare to the theoretical rate.",
+   "abstract_src": "arxiv"
+  },
+  {
+   "title": "Scheduled Restart Momentum for Accelerated Stochastic Gradient Descent",
+   "year": 2022,
+   "doi": "https://doi.org/10.1137/21m1453311",
+   "arxiv": "2002.10583",
+   "authors": [
+    "Bao Wang",
+    "Tan M. Nguyen",
+    "Tao Sun",
+    "Andrea Louise Bertozzi",
+    "Richard G. Baraniuk",
+    "Stanley Osher"
+   ],
+   "abstract": "Stochastic gradient descent (SGD) algorithms, with constant momentum and its variants such as Adam, are the optimization methods of choice for training deep neural networks (DNNs). There is great interest in speeding up the convergence of these methods due to their high computational expense. Nesterov accelerated gradient with a time-varying momentum (NAG) improves the convergence rate of gradient descent for convex optimization using a specially designed momentum; however, it accumulates error when the stochastic gradient is used, slowing convergence at best and diverging at worst. In this paper, we propose scheduled restart SGD (SRSGD), a new NAG-style scheme for training DNNs. SRSGD replaces the constant momentum in SGD by the increasing momentum in NAG but stabilizes the iterations by resetting the momentum to zero according to a schedule. Using a variety of models and benchmarks for image classification, we demonstrate that, in training DNNs, SRSGD significantly improves convergence and generalization; for instance, in training ResNet-200 for ImageNet classification, SRSGD achieves an error rate of 20.93% versus the benchmark of 22.13%. These improvements become more significant as the network grows deeper. Furthermore, on both CIFAR and ImageNet, SRSGD reaches similar or even better error rates with significantly fewer training epochs compared to the SGD baseline. Our implementation of SRSGD is available at https://github.com/minhtannguyen/SRSGD.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Increasing Batch Size Improves Convergence of Stochastic Gradient Descent with Momentum",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2501.08883",
+   "arxiv": "2501.08883",
+   "authors": [
+    "Kamo, Keisuke",
+    "Hideaki Iiduka"
+   ],
+   "abstract": "Stochastic gradient descent with momentum (SGDM), in which a momentum term is added to SGD, has been well studied in both theory and practice. The theoretical studies show that the settings of the learning rate and momentum weight affect the convergence of SGDM. Meanwhile, the practical studies have shown that the batch-size setting strongly affects the performance of SGDM. In this paper, we focus on mini-batch SGDM with a constant learning rate and constant momentum weight, which is frequently used to train deep neural networks. We show theoretically that using a constant batch size does not always minimize the expectation of the full gradient norm of the empirical loss in training a deep neural network, whereas using an increasing batch size definitely minimizes it; that is, an increasing batch size improves the convergence of mini-batch SGDM. We also provide numerical results supporting our analyses, indicating specifically that mini-batch SGDM with an increasing batch size converges to stationary points faster than with a constant batch size, while also reducing computational cost. Python implementations of the optimizers used in the numerical experiments are available at https://github.com/iiduka-researches/NSHB_increasing_batchsize_acml25/.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

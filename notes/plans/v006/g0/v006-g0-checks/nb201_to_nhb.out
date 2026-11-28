@@ -1,0 +1,25 @@
+c10v filled 4096 of 4096
+c100 filled 4096 of 4096
+in16 filled 4096 of 4096
+
+TEST 1: Spearman of valid acc @12 across cells, NB201 vs NHB(lr=0.1, bs=256, 3-seed mean)
+  c10v: all cells rho=0.996 (n=4096), cells with path rho=0.995 (n=3927)
+  c100: all cells rho=0.981 (n=4096), cells with path rho=0.978 (n=3927)
+  in16: all cells rho=0.946 (n=4096), cells with path rho=0.939 (n=3927)
+
+TEST 2: edge-edge D (30 ordered pairs), source vs NHB target; values: corr over pairs, mean |diff|
+  NHB target (3-seed mean, lr0.1 bs256): D_rank mean 0.560, D_argmin mean 0.275
+  c10v: D_rank mean 0.685; vs NHB: pearson 0.682, mean|diff| 0.128 | D_argmin vs NHB: pearson 0.680, mean|diff| 0.110
+  c100: D_rank mean 0.698; vs NHB: pearson 0.653, mean|diff| 0.140 | D_argmin vs NHB: pearson 0.762, mean|diff| 0.099
+  in16: D_rank mean 0.699; vs NHB: pearson 0.645, mean|diff| 0.142 | D_argmin vs NHB: pearson 0.672, mean|diff| 0.103
+  reference, NHB seed222 vs NHB 3-seed mean (same data, noise only): D_rank pearson 0.993, mean|diff| 0.027; D_argmin pearson 0.990
+  NHB all lr/bs contexts, seed 222 (v005 view): D_rank mean 0.584; corr with lr0.1/bs256 slice 0.994
+  c10v vs NHB all-context view: D_rank pearson 0.700, mean|diff| 0.105
+  c100 vs NHB all-context view: D_rank pearson 0.671, mean|diff| 0.118
+  in16 vs NHB all-context view: D_rank pearson 0.665, mean|diff| 0.123
+
+MIN / count of D_rank == 0 (edge absent under threshold D > 0):
+  NHB lr0.1/bs256 3-seed: min 0.260, zeros 0/30; NHB all-context seed222: min 0.294, zeros 0/30
+  c10v: min 0.315, zeros 0/30
+  c100: min 0.311, zeros 0/30
+  in16: min 0.286, zeros 0/30

@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "S067",
+  "cls": "P6",
+  "q": "",
+  "query": "Effective and Efficient Dropout for Deep Convolutional Neural Networks"
+ },
+ "utc": "2026-11-25T12:17:41+00:00",
+ "hits": [
+  {
+   "title": "Effective and Efficient Dropout for Deep Convolutional Neural Networks",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1904.03392",
+   "arxiv": "1904.03392",
+   "authors": [
+    "Shaofeng Cai",
+    "Shu, Yao",
+    "Gang Chen",
+    "Beng Chin Ooi",
+    "Wang, Wei",
+    "Meihui Zhang"
+   ],
+   "abstract": "Convolutional Neural networks (CNNs) based applications have become ubiquitous, where proper regularization is greatly needed. To prevent large neural network models from overfitting, dropout has been widely used as an efficient regularization technique in practice. However, many recent works show that the standard dropout is ineffective or even detrimental to the training of CNNs. In this paper, we revisit this issue and examine various dropout variants in an attempt to improve existing dropout-based regularization techniques for CNNs. We attribute the failure of standard dropout to the conflict between the stochasticity of dropout and its following Batch Normalization (BN), and propose to reduce the conflict by placing dropout operations right before the convolutional operation instead of BN, or totally address this issue by replacing BN with Group Normalization (GN). We further introduce a structurally more suited dropout variant Drop-Conv2d, which provides more efficient and effective regularization for deep CNNs. These dropout variants can be readily integrated into the building blocks of CNNs and implemented in existing deep learning platforms. Extensive experiments on benchmark datasets including CIFAR, SVHN and ImageNet are conducted to compare the existing building blocks and the proposed ones with dropout training. Results show that our building blocks improve over state-of-the-art CNNs significantly, which is mainly due to the better regularization and implicit model ensemble effect.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "ImageNet classification with deep convolutional neural networks",
+   "year": 2017,
+   "doi": "https://doi.org/10.1145/3065386",
+   "arxiv": "",
+   "authors": [
+    "Alex Krizhevsky",
+    "Ilya Sutskever",
+    "Geoffrey E. Hinton"
+   ],
+   "abstract": "We trained a large, deep convolutional neural network to classify the 1.2 million high-resolution images in the ImageNet LSVRC-2010 contest into the 1000 different classes. On the test data, we achieved top-1 and top-5 error rates of 37.5% and 17.0%, respectively, which is considerably better than the previous state-of-the-art. The neural network, which has 60 million parameters and 650,000 neurons, consists of five convolutional layers, some of which are followed by max-pooling layers, and three fully connected layers with a final 1000-way softmax. To make training faster, we used non-saturating neurons and a very efficient GPU implementation of the convolution operation. To reduce overfitting in the fully connected layers we employed a recently developed regularization method called \"dropout\" that proved to be very effective. We also entered a variant of this model in the ILSVRC-2012 competition and achieved a winning top-5 test error rate of 15.3%, compared to 26.2% achieved by the second-best entry.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Towards dropout training for convolutional neural networks",
+   "year": 2015,
+   "doi": "https://doi.org/10.1016/j.neunet.2015.07.007",
+   "arxiv": "1512.00242",
+   "authors": [
+    "Haibing Wu",
+    "Xiaodong Gu"
+   ],
+   "abstract": "Recently, dropout has seen increasing use in deep learning. For deep convolutional neural networks, dropout is known to work well in fully-connected layers. However, its effect in convolutional and pooling layers is still not clear. This paper demonstrates that max-pooling dropout is equivalent to randomly picking activation based on a multinomial distribution at training time. In light of this insight, we advocate employing our proposed probabilistic weighted pooling, instead of commonly used max-pooling, to act as model averaging at test time. Empirical evidence validates the superiority of probabilistic weighted pooling. We also empirically show that the effect of convolutional dropout is not trivial, despite the dramatically reduced possibility of over-fitting due to the convolutional architecture. Elaborately designing dropout training simultaneously in max-pooling and fully-connected layers, we achieve state-of-the-art performance on MNIST, and very competitive results on CIFAR-10 and CIFAR-100, relative to other approaches without data augmentation. Finally, we compare max-pooling dropout and stochastic pooling, both of which introduce stochasticity based on multinomial distributions at pooling stage.",
+   "abstract_src": "arxiv"
+  }
+ ]
+}

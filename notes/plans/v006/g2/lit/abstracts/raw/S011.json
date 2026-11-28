@@ -1,0 +1,53 @@
+{
+ "query": {
+  "id": "S011",
+  "cls": "P3",
+  "q": "",
+  "query": "AdaBatch: Adaptive Batch Sizes for Training Deep Neural Networks"
+ },
+ "utc": "2026-11-25T12:10:53+00:00",
+ "hits": [
+  {
+   "title": "AdaBatch: Adaptive Batch Sizes for Training Deep Neural Networks",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1712.02029",
+   "arxiv": "1712.02029",
+   "authors": [
+    "Aditya Devarakonda",
+    "Maxim Naumov",
+    "Michael Garland"
+   ],
+   "abstract": "Training deep neural networks with Stochastic Gradient Descent, or its variants, requires careful choice of both learning rate and batch size. While smaller batch sizes generally converge in fewer training epochs, larger batch sizes offer more parallelism and hence better computational efficiency. We have developed a new training approach that, rather than statically choosing a single batch size for all epochs, adaptively increases the batch size during the training process. Our method delivers the convergence rate of small batch sizes while achieving performance similar to large batch sizes. We analyse our approach using the standard AlexNet, ResNet, and VGG networks operating on the popular CIFAR-10, CIFAR-100, and ImageNet datasets. Our results demonstrate that learning with adaptive batch sizes can improve performance by factors of up to 6.25 on 4 NVIDIA Tesla P100 GPUs while changing accuracy by less than 1% relative to training with fixed batch sizes.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "DIVEBATCH: Accelerating Model Training Through Gradient-Diversity Aware Batch Size Adaptation",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2509.16173",
+   "arxiv": "2509.16173",
+   "authors": [
+    "Chen, Yuen",
+    "Wang, Yian",
+    "Hari Sundaram"
+   ],
+   "abstract": "The goal of this paper is to accelerate the training of machine learning models, a critical challenge since the training of large-scale deep neural models can be computationally expensive. Stochastic gradient descent (SGD) and its variants are widely used to train deep neural networks. In contrast to traditional approaches that focus on tuning the learning rate, we propose a novel adaptive batch size SGD algorithm, DiveBatch, that dynamically adjusts the batch size. Adapting the batch size is challenging: using large batch sizes is more efficient due to parallel computation, but small-batch training often converges in fewer epochs and generalizes better. To address this challenge, we introduce a data-driven adaptation based on gradient diversity, enabling DiveBatch to maintain the generalization performance of small-batch training while improving convergence speed and computational efficiency. Gradient diversity has a strong theoretical justification: it emerges from the convergence analysis of SGD. Evaluations of DiveBatch on synthetic and CiFar-10, CiFar-100, and Tiny-ImageNet demonstrate that DiveBatch converges significantly faster than standard SGD and AdaBatch (1.06 -- 5.0x), with a slight trade-off in performance.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Large Batch Optimization for Deep Learning: Training BERT in 76 minutes",
+   "year": 2020,
+   "doi": "https://doi.org/10.48550/arxiv.1904.00962",
+   "arxiv": "1904.00962",
+   "authors": [
+    "Yang You",
+    "Jing Li",
+    "Sashank Jakkam Reddi",
+    "Jonathan Hseu",
+    "Sanjiv Kumar",
+    "Srinadh Bhojanapalli"
+   ],
+   "abstract": "Training large deep neural networks on massive datasets is computationally very challenging. There has been recent surge in interest in using large batch stochastic optimization methods to tackle this issue. The most prominent algorithm in this line of research is LARS, which by employing layerwise adaptive learning rates trains ResNet on ImageNet in a few minutes. However, LARS performs poorly for attention models like BERT, indicating that its performance gains are not consistent across tasks. In this paper, we first study a principled layerwise adaptation strategy to accelerate training of deep neural networks using large mini-batches. Using this strategy, we develop a new layerwise adaptive large batch optimization technique called LAMB; we then provide convergence analysis of LAMB as well as LARS, showing convergence to a stationary point in general nonconvex settings. Our empirical results demonstrate the superior performance of LAMB across various tasks such as BERT and ResNet-50 training with very little hyperparameter tuning. In particular, for BERT training, our optimizer enables use of very large batch sizes of 32868 without any degradation of performance. By increasing the batch size to the memory limit of a TPUv3 Pod, BERT training time can be reduced from 3 days to just 76 minutes (Table 1). The LAMB implementation is available at https://github.com/tensorflow/addons/blob/master/tensorflow_addons/optimizers/lamb.py",
+   "abstract_src": "openalex"
+  }
+ ]
+}

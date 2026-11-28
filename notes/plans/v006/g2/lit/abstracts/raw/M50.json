@@ -1,0 +1,54 @@
+{
+ "query": {
+  "id": "M50",
+  "cls": "P7",
+  "q": "Q9",
+  "query": "Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer"
+ },
+ "utc": "2026-11-25T12:08:50+00:00",
+ "hits": [
+  {
+   "title": "Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2203.03466",
+   "arxiv": "2203.03466",
+   "authors": [
+    "Greg Yang",
+    "J. Edward Hu",
+    "I. Babuschkin",
+    "Szymon Sidor",
+    "Xiaodong Liu",
+    "Farhi, David"
+   ],
+   "abstract": "Hyperparameter (HP) tuning in deep learning is an expensive process, prohibitively so for neural networks (NNs) with billions of parameters. We show that, in the recently discovered Maximal Update Parametrization (muP), many optimal HPs remain stable even as model size changes. This leads to a new HP tuning paradigm we call muTransfer: parametrize the target model in muP, tune the HP indirectly on a smaller model, and zero-shot transfer them to the full-sized model, i.e., without directly tuning the latter at all. We verify muTransfer on Transformer and ResNet. For example, 1) by transferring pretraining HPs from a model of 13M parameters, we outperform published numbers of BERT-large (350M parameters), with a total tuning cost equivalent to pretraining BERT-large once; 2) by transferring from 40M parameters, we outperform published numbers of the 6.7B GPT-3 model, with tuning cost only 7% of total pretraining cost. A Pytorch implementation of our technique can be found at github.com/microsoft/mup and installable via `pip install mup`.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Tensor Programs VI: Feature Learning in Infinite-Depth Neural Networks",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2310.02244",
+   "arxiv": "2310.02244",
+   "authors": [
+    "Greg Yang",
+    "Dingli Yu",
+    "Zhu, Chen",
+    "Soufiane Hayou"
+   ],
+   "abstract": "By classifying infinite-width neural networks and identifying the *optimal* limit, Tensor Programs IV and V demonstrated a universal way, called $μ$P, for *widthwise hyperparameter transfer*, i.e., predicting optimal hyperparameters of wide neural networks from narrow ones. Here we investigate the analogous classification for *depthwise parametrizations* of deep residual networks (resnets). We classify depthwise parametrizations of block multiplier and learning rate by their infinite-width-then-depth limits. In resnets where each block has only one layer, we identify a unique optimal parametrization, called Depth-$μ$P that extends $μ$P and show empirically it admits depthwise hyperparameter transfer. We identify *feature diversity* as a crucial factor in deep networks, and Depth-$μ$P can be characterized as maximizing both feature learning and feature diversity. Exploiting this, we find that absolute value, among all homogeneous nonlinearities, maximizes feature diversity and indeed empirically leads to significantly better performance. However, if each block is deeper (such as modern transformers), then we find fundamental limitations in all possible infinite-depth limits of such parametrizations, which we illustrate both theoretically and empirically on simple networks as well as Megatron transformer trained on Common Crawl.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Maximal Update Parametrization and Zero-Shot Hyperparameter Transfer for Fourier Neural Operators",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2506.19396",
+   "arxiv": "2506.19396",
+   "authors": [
+    "Shanda Li",
+    "Shinjae Yoo",
+    "Yiming Yang"
+   ],
+   "abstract": "Fourier Neural Operators (FNOs) offer a principled approach for solving complex partial differential equations (PDEs). However, scaling them to handle more complex PDEs requires increasing the number of Fourier modes, which significantly expands the number of model parameters and makes hyperparameter tuning computationally impractical. To address this, we introduce $μ$Transfer-FNO, a zero-shot hyperparameter transfer technique that enables optimal configurations, tuned on smaller FNOs, to be directly applied to billion-parameter FNOs without additional tuning. Building on the Maximal Update Parametrization ($μ$P) framework, we mathematically derive a parametrization scheme that facilitates the transfer of optimal hyperparameters across models with different numbers of Fourier modes in FNOs, which is validated through extensive experiments on various PDEs. Our empirical study shows that Transfer-FNO reduces computational cost for tuning hyperparameters on large FNOs while maintaining or improving accuracy.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

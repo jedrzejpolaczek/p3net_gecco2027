@@ -1,0 +1,56 @@
+{
+ "id": "S157",
+ "spec": [
+  "a",
+  "Huang",
+  2026,
+  "batch size hyperparameter interaction"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Huang,publication_year:2026",
+  "search": "batch size hyperparameter interaction"
+ },
+ "hits": [
+  {
+   "title": "Vibrational Spectroscopy Predicts Antimicrobial Activity of Orange Peels: A Case Study on Batch‐to‐Batch Variation in Food By‐Product Valorization",
+   "year": 2026,
+   "doi": "https://doi.org/10.1111/1750-3841.71308",
+   "authors": [
+    "Xinyuan Zhang",
+    "Chi Shu",
+    "Zhongwei Huang",
+    "Dan Li"
+   ],
+   "abstract": "Citrus peel is a major agro-industrial by-product rich in bioactive metabolites, but batch-to-batch variation in antimicrobial activity limits its consistent valorization. This study developed a rapid machine learning-assisted spectroscopic approach to predict the antimicrobial activity of orange peel by-products. Fifteen citrus cultivars, including 10 sweet oranges and 5 mandarins, were analyzed using attenuated total reflectance Fourier-transform infrared spectroscopy (ATR-FTIR) and Raman spectroscopy. Antimicrobial activity was classified into high- and low-activity groups, and five classification models were developed, including support vector machine, k-nearest neighbor, decision tree, naïve Bayes, and bagged tree algorithms. ATR-FTIR spectroscopy showed stronger predictive performance than Raman spectroscopy. The best ATR-FTIR model was SVM, achieving an accuracy of 0.91, sensitivity of 0.87, specificity of 0.95, precision of 0.93, and F1-score of 0.90. Its high specificity indicates a low risk of falsely selecting weak antimicrobial batches, which is critical for practical screening. In contrast, Raman-based models performed less effectively, with the highest accuracy of 0.59 from BT and the highest F1-score of 0.58 from SVM; the latter showed a sensitivity of 0.83 and a specificity of 0.23. Variable importance analysis identified spectral regions associated with functional groups related to phenolics, flavonoids, and carbohydrates as important contributors to antimicrobial prediction. Ultra-performance liquid chromatography coupled with quadrupole time-of-flight mass spectrometry (UPLC-Q-TOF-MS) further supported the spectral interpretation by showing that flavonoids, phenolic acids, and related metabolites were enriched in high-activity samples. These findings demonstrate that vibrational spectroscopy combined with machine learning can provide a rapid and scalable screening strategy for evaluating antimicrobial potential in orange peel by-products. PRACTICAL APPLICATIONS: This study provides a rapid screening approach to evaluate the antimicrobial potential of orange peel by-products using vibrational spectroscopy and machine learning. The method could help citrus-processing and food industries identify promising batches of citrus peel for value-added applications, such as natural antimicrobial ingredients or food safety-related product development, while reducing reliance on time-consuming bioassays."
+  },
+  {
+   "title": "Scalable Hyperparameter-Divergent Ensemble Training with Automatic Learning Rate Exploration for Large Models",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2604.24708",
+   "authors": [
+    "Hailing Cheng",
+    "Tao Huang",
+    "Chen Zhu",
+    "Antonio Alonso"
+   ],
+   "abstract": "Training large neural networks with data-parallel stochastic gradient descent allocates N GPU replicas to compute effectively identical updates -- a practice that leaves the rich space of learning rate configurations entirely unexplored during training. We propose Hyperparameter-Divergent Ensemble Training (HDET), a method that repurposes these replicas for simultaneous learning rate exploration at negligible communication overhead. HDET operates in alternating phases: a fan-out stage in which replicas train independently under a structured, symmetric spread of learning rates, and a converge stage in which parameters are averaged across all replicas via AllReduce every T steps. Building on this ensemble substrate, we further propose an automatic learning rate (auto-LR) controller that treats the relative training loss across replicas as a performance signal, updating the shared base schedule toward higher-performing configurations via a momentum-based gradient-free meta-update. The combined method produces a self-adapting learning rate schedule that improves both optimization quality and generalization without additional hyperparameter sweeps or training budget. Crucially, the framework generalizes beyond learning rate: any scalar hyperparameter that does not alter model architecture -- such as dropout rate, attention scale temperature, or weight-decay coefficient -- can be explored across replicas using the same fan-out/converge protocol, with inter-replica loss differences serving as zero-order hypergradients that guide the search direction. HDET is implemented as a drop-in replacement for PyTorch's OneCycleLR scheduler, requiring no changes to model architecture, optimizer, or data pipeline."
+  },
+  {
+   "title": "Loop-$μ$P: Residual Scaling and Hyperparameter Transfer in Looped Transformers",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2606.18524",
+   "authors": [
+    "Shaowen Wang",
+    "Bingrui Li",
+    "Tansheng Zhu",
+    "Ge Zhang",
+    "Wenhao Huang",
+    "Shen Yan"
+   ],
+   "abstract": "Looped Transformers have drawn growing attention because looping improves multi-step reasoning and increases the executed depth of a model without adding parameters. They achieve this by reusing a stack of $L$ layers for $N$ loops. However, increasing the loop count $N$ not only destabilizes training but also shifts the best hyperparameters, so they must be searched again for every loop count. Inspired by Depth-$μ$P (Yang et al., 2024), which multiplies each residual branch by $L^{-1/2}$ for depth $L$ so that a learning rate tuned on a shallow untied network transfers to a deep one, we study how the residual branches and the learning rate should scale with the loop count $N$. We find that loops cannot simply be treated as extra depth, because the loops share weights. At initialization, distinct layers add nearly uncorrelated increments to the residual stream, so their sum grows as $\\sqrt{L}$, whereas a shared layer adds positively correlated increments at every loop, so their sum grows linearly in $N$. For a single layer looped $N$ times, we show in the infinite-width limit that multiplying the residual branch by $1/N$ and keeping the learning rate independent of $N$ is the only parameterization with both a stable forward pass and maximal residual-stream updates. We then generalize the analysis to a stack of $L$ distinct layers looped $N$ times to obtain a parameterization we call Loop-$μ$P, in which the loop factor $1/N$ combines with the depth factor $L^{-1/2}$. Empirically, we find in language modeling that the base learning rate tuned on the smallest model stays best under Loop-$μ$P for loop counts up to $8$ and executed depths up to $384$ layers. These results make Loop-$μ$P a practical recipe for scaling looped Transformers."
+  }
+ ],
+ "utc": "2026-11-25T12:47:51+00:00"
+}

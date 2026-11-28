@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "M27",
+  "cls": "P4/P7",
+  "q": "Q4",
+  "query": "Weight Decay may matter more than muP for Learning Rate Transfer in Practice"
+ },
+ "utc": "2026-11-25T12:07:42+00:00",
+ "hits": [
+  {
+   "title": "Weight Decay may matter more than muP for Learning Rate Transfer in Practice",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2510.19093",
+   "arxiv": "2510.19093",
+   "authors": [
+    "Atli Kosson",
+    "Jeremy Welborn",
+    "Yang Liu",
+    "Martin Jaggi",
+    "Chen, Xi"
+   ],
+   "abstract": "Transferring the optimal learning rate from small to large neural networks can enable efficient training at scales where hyperparameter tuning is otherwise prohibitively expensive. To this end, the Maximal Update Parameterization (muP) proposes a learning rate scaling designed to keep the update dynamics of internal representations stable across different model widths. However, the scaling rules of muP rely on strong assumptions, particularly about the geometric alignment of a layer's inputs with both its weights and gradient updates. In this large-scale empirical investigation, we show that these assumptions hold only briefly at the start of training in the practical setups where learning rate transfer is most valuable, such as LLM training. For the remainder of training it is weight decay rather than muP that correctly stabilizes the update dynamics of internal representations across widths, facilitating learning rate transfer. This suggests muP's scaling primarily acts as a form of implicit learning rate warmup, allowing us to largely replace it with modified warmup schedules. Together these findings fundamentally challenge prevailing beliefs about learning rate transfer and can explain empirical observations such as why muP requires the independent weight decay variant for good transfer.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "How to set AdamW's weight decay as you scale model and dataset size",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2405.13698",
+   "arxiv": "2405.13698",
+   "authors": [
+    "Wang, Xi",
+    "Laurence Aitchison"
+   ],
+   "abstract": "The scaling of the optimal AdamW weight decay hyperparameter with model and dataset size is critical as we seek to build larger models, but is poorly understood. We show that weights learned by AdamW can be understood as an exponential moving average (EMA) of recent updates. This gives critical insights for how to set the weight decay in AdamW, and how the weight decay should scale with model and dataset size. In particular, the key hyperparameter for an exponential moving average is the EMA timescale. Intuitively, the EMA timescale can be understood as the number of recent iterations the EMA averages over. We find that the optimal timescale, measured in epochs, is roughly constant as we change model and dataset size. Moreover, given a learning rate, there is a one-to-one mapping from the EMA timescale to the weight decay hyperparameter. Thus, if the optimal EMA timescale is constant, that implies that as the dataset size increases, the optimal weight decay should fall and as the model size increases, the optimal weight decay should increase (if we follow the muP recommendation for scaling the learning rate). We validate these scaling rules on ResNet-18 and Vision Transformers trained on CIFAR-10 and ImageNet, and on NanoGPT pre-training on OpenWebText. Finally, we found that as training progresses, muP's learning rate scaling breaks down for AdamW unless weight decay is scaled appropriately.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Does Weight Decay Enhance Training Stability?",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.16622",
+   "arxiv": "2605.16622",
+   "authors": [
+    "Marius Saether",
+    "Amir Kolic",
+    "Tomaso Poggio",
+    "Pierfrancesco Beneventano"
+   ],
+   "abstract": "In modern deep learning, weight decay is often credited with \"stabilizing\" training dynamics, diverging from its classical role as a static regularization penalty. We investigate a fundamental question: *does weight decay stabilize training dynamics, and if so, through which mechanism?* Indeed, training stability is understood through different but related notions in the literature. We consider how weight decay affects the parameter-space dynamics and loss sharpness by analyzing its effects at the \\emph{Edge of Stability} (EoS). We show that weight decay robustly slows *progressive sharpening}. Furthermore, we uncover a striking architecture-dependent phase transition. In CNNs, weight decay dampens the oscillations at the EoS, while in MLPs, increasing weight decay causes a phase transition in which the sharpness stabilizes at a threshold significantly below the theoretical $\\frac{2}η$ boundary. We develop a mathematical framework that accurately models these phenomena and identify the global alignment of the parameter vector and the sharpness gradient as the mechanistic driver of the phase transition. Importantly, we show that these phenomena translate into stability in terms of search in function-space (NTK). Last, this shows that curvature thresholds obtained from convex/quadratic heuristics may not be reliable stability diagnostics under regularization.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

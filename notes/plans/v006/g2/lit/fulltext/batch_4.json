@@ -1,0 +1,494 @@
+[
+ {
+  "id": "M63",
+  "title": "Towards Automated Deep Learning: Eﬃcient Joint Neural Architecture and Hyperparameter Search",
+  "pages_total": 11,
+  "pages_read": "1-11 (full)",
+  "decision": "exclude",
+  "exclude_reason": "no_pair",
+  "e2_note": "none (CIFAR-10 with own multi-branch ResNet space, BOHB; not a listed target benchmark)",
+  "exclude_note": "The only pairwise interaction measured (fANOVA) is number of residual blocks (depth, not ours) x CutOut length; other interactions are with the time budget (not ours). LR, batch, momentum, L2 and width factors are tuned jointly, but no interaction between two of our variables is reported.",
+  "exclude_page": 7,
+  "exclude_quote": "For the CutOut length and the number of residual blocks in the ﬁrst block we ﬁnd an interesting pattern (see plots on the right of Fig. 2).",
+  "claims": []
+ },
+ {
+  "id": "M78",
+  "title": "Fitness Landscape Footprint: A Framework to Compare Neural Architecture Search Problems",
+  "pages_total": 13,
+  "pages_read": "1-13 (full)",
+  "decision": "exclude",
+  "exclude_reason": "no_pair",
+  "e2_note": "NAS-Bench-101 search space (CIFAR-10 tabular data + own So2Sat LCZ42 training); not a listed target benchmark. NOTE: PDF content does not match the file name ('A Fitness Landscape Analysis of Multi-Objective Neural Architecture Search'); this PDF is Traore, Camero, Zhu, arXiv 2111.01584.",
+  "exclude_note": "Fitness landscape analysis over cell operations only; no second variable of ours and no interaction analysis.",
+  "exclude_page": 11,
+  "exclude_quote": "For both, we consider the NAS problem of optimizing convolutional neural networks based on the well-known search space of NASBench-101 [7].",
+  "claims": []
+ },
+ {
+  "id": "S130",
+  "title": "Efficient and Joint Hyperparameter and Architecture Search for Collaborative Filtering",
+  "pages_total": 12,
+  "pages_read": "1-9, 11-12 (full); 10 references (keyword-searched)",
+  "decision": "exclude",
+  "exclude_reason": "other",
+  "e2_note": "none (MovieLens-100K/1M, Yelp, Amazon-Book; collaborative filtering models)",
+  "exclude_note": "Dependency is measured only for each hyperparameter against all others together (SRCC 'consistency' of rankings when one HP varies: embedding dim 0.49, LR 0.24, optimizer 0.03, batch 0.012, weight decay 0.010, Fig. 3), never for a specific pair. The domain is collaborative filtering, and embedding dimension is not layer width.",
+  "exclude_page": 5,
+  "exclude_quote": "Thus, this HP can be tuning separately neglecting its relation with other HPs in HP set.",
+  "claims": []
+ },
+ {
+  "id": "M08",
+  "title": "Which Algorithmic Choices Matter at Which Batch Sizes? Insights From a Noisy Quadratic Model",
+  "pages_total": 21,
+  "pages_read": "1-9 (full); 13-21 appendix (read as normalized text); 10-12 references",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (MNIST, Fashion MNIST, CIFAR-10, LM1B)",
+  "claims": [
+   {
+    "pair": [
+     "optimizer choice",
+     "batch size"
+    ],
+    "objective": "f2",
+    "type": "both",
+    "state": "dependent_nonlinear",
+    "statement": "The critical batch size (beyond which larger batches stop reducing steps to target) depends on the optimizer: K-FAC > Adam > momentum SGD > SGD. The NQM predicts this and the experiments measure it.",
+    "model": "Simple CNN, ResNet8, ResNet32, VGG11, 2-layer Transformer",
+    "dataset": "MNIST, Fashion MNIST, CIFAR-10, LM1B",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 8,
+    "quote": "K-FAC has the largest critical batch size in all cases, highlighting the usefulness of preconditioning."
+   },
+   {
+    "pair": [
+     "momentum",
+     "batch size"
+    ],
+    "objective": "f2",
+    "type": "both",
+    "state": "dependent_nonlinear",
+    "statement": "Momentum gives no speedup over plain SGD at small batch sizes, but it extends perfect scaling to larger batch sizes, so the benefit appears only above the plain-SGD critical batch size.",
+    "model": "Simple CNN, ResNet8, ResNet32, VGG11, 2-layer Transformer",
+    "dataset": "MNIST, Fashion MNIST, CIFAR-10, LM1B",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 8,
+    "quote": "Momentum SGD extends perfect scaling to larger batch sizes than plain SGD, but for batch sizes smaller than the plain SGD critical batch size, momentum SGD requires as many steps as plain SGD to reach the target."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f2",
+    "type": "both",
+    "state": "dependent_nonlinear",
+    "statement": "The optimal constant (effective) learning rate scales linearly with batch size up to a point and then levels off. The NQM predicts this, confirmed on Simple CNN/MNIST and ResNet8/CIFAR-10.",
+    "model": "Simple CNN, ResNet8",
+    "dataset": "MNIST, CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 9,
+    "quote": "The NQM predicts that the optimal constant learning rate for plain SGD (or effective learning rate for momentum SGD) scales linearly with batch size initially, and then levels off after a certain batch size."
+   },
+   {
+    "pair": [
+     "momentum",
+     "learning rate"
+    ],
+    "objective": "f2",
+    "type": "both",
+    "state": "dependent",
+    "statement": "At small batch sizes, momentum acts through an effective learning rate alpha/(1-beta), so momentum and learning rate are interchangeable there. They diverge at large batch sizes (p. 9).",
+    "model": "NQM; Simple CNN, ResNet8",
+    "dataset": "MNIST, CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 7,
+    "quote": "In the small batch regime, the optimal effective learning rate for momentum SGD matches the optimal plain SGD learning rate, suggesting that the momentum and learning rate are interchangeable in the small batch regime."
+   },
+   {
+    "pair": [
+     "LR schedule",
+     "batch size"
+    ],
+    "objective": "f2",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "In the NQM, optimized LR schedules help substantially at small batch sizes but give no improvement over a fixed learning rate in the large-batch regime.",
+    "model": "noisy quadratic model (simulation)",
+    "dataset": "NQM",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 7,
+    "quote": "However, learning rate schedules do not improve at all over ﬁxed learning rates in the large batch regime."
+   }
+  ]
+ },
+ {
+  "id": "M20",
+  "title": "Seesaw: Accelerating Training by Balancing Learning Rate and Batch Size Scheduling",
+  "pages_total": 25,
+  "pages_read": "1-8 (full); 9-25 theory and appendix keyword-searched (equivalence, weight decay, wall-clock)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (C4 LLM pretraining)",
+  "claims": [
+   {
+    "pair": [
+     "LR schedule",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "The paper proves a finite-sample equivalence for SGD on noisy linear regression: decaying the LR by a factor and increasing the batch size by the same factor give excess risk within a constant factor (alpha1*beta1 = alpha2*beta2).",
+    "model": "SGD on linear regression (theory)",
+    "dataset": "noisy linear regression",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 2,
+    "quote": "We theoretically prove, to the best our knowledge, the first non-asymptotic equivalence result between learning rate decay and batch size ramp up in SGD in linear regression with additive noise."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "For normalized SGD (a proxy for Adam) the rule changes: instead of halving the LR, multiply it by 1/sqrt(2) and double the batch size (alpha*sqrt(beta) held constant). The LR-batch rule therefore depends on the optimizer. Empirically it matches the cosine-schedule loss.",
+    "model": "OLMo-style LLM 150M/300M/600M, AdamW",
+    "dataset": "C4",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 1,
+    "quote": "Seesaw instead multiplies it by 1/ 2 and doubles the batch size, preserving loss dynamics while reducing serial steps."
+   },
+   {
+    "pair": [
+     "LR schedule",
+     "batch size"
+    ],
+    "objective": "f2",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Replacing LR decay with the Seesaw batch ramp keeps the loss at equal FLOPs while cutting serial steps and wall-clock time by about 36%.",
+    "model": "OLMo-style LLM 150M/300M/600M, AdamW",
+    "dataset": "C4",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 1,
+    "quote": "Seesaw matches cosine decay at equal FLOPs while reducing wall-clock time by ≈ 36%, approaching the theoretical limit implied by our analysis."
+   },
+   {
+    "pair": [
+     "LR schedule",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "The equivalence breaks beyond the critical batch size: at large batch sizes no batch-ramp schedule matches cosine LR decay, and the gap grows with batch size.",
+    "model": "OLMo-style LLM 150M, AdamW",
+    "dataset": "C4",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 7,
+    "quote": "In Figure 3, we can see that at sufficiently large batch sizes, indeed Seesaw starts to perform worse as compared to the underlying cosine schedule."
+   }
+  ]
+ },
+ {
+  "id": "M32",
+  "title": "Small-scale proxies for large-scale Transformer training instabilities",
+  "pages_total": 26,
+  "pages_read": "1-10 (full); 11-26 references and appendix keyword-searched (figure captions E.2-E.10 read)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (C4 language-model pretraining, small Transformers)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "Under standard parameterization the optimal LR and LR sensitivity change with model size and width. muParam (LR scaled by base-fan-in/fan-in) keeps the optimal LR stable across widths but does not reduce LR sensitivity.",
+    "model": "decoder-only Transformers 2.4M-1.2B",
+    "dataset": "C4",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 7,
+    "quote": "In our setting µParam succeeds in stabilizing the optimal LR, though it does not improve loss or reduce LR sensitivity."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Increasing (independent/decoupled) weight decay slightly shifts the optimal LR to the right, and decoupling weight decay from the LR reduces LR sensitivity (Fig. 6).",
+    "model": "decoder-only Transformers",
+    "dataset": "C4",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 8,
+    "quote": "appears to slightly shift the optimal LR right."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "independent",
+    "statement": "Increasing the batch size from 256 to 512 or 1024 (at constant data) does not change the shape of the LR-vs-loss curves at the tested scales.",
+    "model": "decoder-only Transformers",
+    "dataset": "C4",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 22,
+    "quote": "Figure E.9: Increasing the batch size from 256 to 512 or 1024 does not have a large effect on the shape of the learning rate vs. loss curves at the scales we test."
+   }
+  ]
+ },
+ {
+  "id": "M47",
+  "title": "Modeling the Machine Learning Multiverse",
+  "pages_total": 20,
+  "pages_read": "1-9 (full); 10-20 references and supplement keyword-searched",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (CIFAR-10, CIFAR-100, Tiny ImageNet; SVM example)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "A multiverse analysis with a GP surrogate, a Bayes-factor interaction test (K=0.58) and Sobol total vs main effects finds an LR x batch size interaction: test accuracy holds as long as batch size scales up with the LR. This supports linear LR-batch scaling.",
+    "model": "AlexNet, VGG-16, ResNet-18",
+    "dataset": "CIFAR-10, CIFAR-100 (Tiny ImageNet runs failed)",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 7,
+    "quote": "This implies that batch size alone does not explain generalization, but batch size and learning rate together."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "learning rate"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Whether SGD with momentum or Adam is better depends on the learning rate: SGD wins in a mid-range of LR, Adam outside it.",
+    "model": "VGG-16 with BN and dropout",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "instead ﬁnding that learning rate determines which optimizer performs best."
+   }
+  ]
+ },
+ {
+  "id": "M59",
+  "title": "SCALING WITH COLLAPSE: EFFICIENT AND PREDICTABLE TRAINING OF LLM FAMILIES",
+  "pages_total": 34,
+  "pages_read": "1-10 (full); 11-34 references and appendix keyword-searched (B.1-B.3 and C read at hits)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (SlimPajama LLM pretraining)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "The AdamW timescale tau = 1/(eta*lambda*T), with T = D/B, is set jointly by LR, weight decay and batch size, and it governs the shape of the training loss curve: runs with matching tau have similar curves whichever of eta, lambda or B is swept.",
+    "model": "GPT2-like LLM 610M (AdamW, muP)",
+    "dataset": "SlimPajama",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 4,
+    "quote": "Across hyperparameters, TLCs with matching τ exhibit very similar shapes, reflecting consistent timescale control."
+   },
+   {
+    "pair": [
+     "batch size",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "Fixing weight decay while sweeping batch size unintentionally changes tau and makes the final loss hard to predict. Fixing tau by adjusting lambda along with B preserves the ordering of the curves.",
+    "model": "GPT2-like LLM (AdamW, muP)",
+    "dataset": "SlimPajama",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 7,
+    "quote": "These studies typically fix weight decay λ, which unintentionally varies τ —and hence TLC shape."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Under muP the base LR is adjusted by the width ratio d_proxy/d_model (LR proportional to 1/width) to transfer across widths. The rule is taken from muP, not derived in this paper.",
+    "model": "GPT2-like LLM (muP)",
+    "dataset": "SlimPajama",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 19,
+    "quote": "Calculation of τ (Sec. 2) requires the adjusted LR (i.e., multiplying by dproxy/dmodel)."
+   }
+  ]
+ },
+ {
+  "id": "S009",
+  "title": "Increasing Batch Size Improves Convergence of Stochastic Gradient Descent with Momentum",
+  "pages_total": 34,
+  "pages_read": "1-13 (full); 14-34 references, proofs and appendix keyword-searched",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (CIFAR-100, Tiny-ImageNet, ResNet-18)",
+  "claims": [
+   {
+    "pair": [
+     "LR schedule",
+     "batch size"
+    ],
+    "objective": "both",
+    "type": "both",
+    "state": "dependent",
+    "statement": "The convergence bound for mini-batch SGDM with a constant LR has a variance term L*eta*sigma^2/b that does not vanish for a constant batch size. Increasing the batch size, instead of decaying the LR, gives O(1/sqrt(T)) convergence and a lower SFO cost.",
+    "model": "ResNet-18 (SGDM, NSHB, SHB)",
+    "dataset": "CIFAR-100, Tiny-ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 13,
+    "quote": "We showed that, unlike prior studies that assume a decaying learning rate to ensure convergence, increasing the batch size under a constant learning rate and momentum not only guarantees convergence but also achieves faster convergence."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "unclear",
+    "statement": "Empirically, among SGD, SHB, NSHB, Adam, AdamW and RMSprop, an increasing batch size helped Adam reduce the full gradient norm fastest. The paper gives no theory for Adam.",
+    "model": "ResNet-18",
+    "dataset": "CIFAR-100",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 11,
+    "quote": "A particularly interesting result in Figures 2–3 is that an increasing batch size is applicable for Adam in the sense of it helping to minimize the full gradient norm of f fastest."
+   }
+  ]
+ },
+ {
+  "id": "S025",
+  "title": "SmolTulu: Higher Learning Rate to Batch Size Ratios Can Lead to Better Reasoning in SLMs",
+  "pages_total": 10,
+  "pages_read": "1-10 (full)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (Tulu 3 SFT/DPO data; LLM benchmarks)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "A contour grid over LR and batch size in SFT of SmolLM2-135M shows that the best LR/batch-size ratio depends on the task: reasoning tasks prefer higher ratios, pattern-recognition tasks lower ones. The pattern shifts at 1.7B.",
+    "model": "SmolLM2-135M / 1.7B (SFT, DPO)",
+    "dataset": "Tulu 3 SFT mixture; ARC, GSM8K, HellaSwag, IFEval",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 4,
+    "quote": "The patterns reveal task-dependent optimal ratios between learning rate and batch size."
+   }
+  ]
+ },
+ {
+  "id": "S056",
+  "title": "Enhanced Fine-Tuning Optimization for Real-Time Fire and Smoke Detection Using a YOLOv9 Architecture with a Comprehensive Ablation Analysis",
+  "pages_total": 11,
+  "pages_read": "1-11 (keyword pass over all pages; Table II page read in full)",
+  "decision": "exclude",
+  "exclude_reason": "claim_without_evidence",
+  "e2_note": "none (own fire/smoke dataset, YOLOv9c)",
+  "exclude_note": "The claimed 'positive interaction' among optimizer, augmentation, layer freezing and LR schedule comes from a sequential (cumulative) ablation, not a factorial design, so no pairwise interaction can be identified. Table II is internally inconsistent [MY CALC]: the listed dF1 values sum to 4.2+2.8+1.7+0.9 = 9.6 pp, the total is 77.0-70.7 = 6.3 pp, and the row-to-row F1 differences are 4.2, 0.5, 0.7 and 0.9. Its own numbers contradict the claim that the cumulative effect exceeds the sum.",
+  "exclude_page": 7,
+  "exclude_quote": "Notably, the cumulative effect of all components (+6.3% F1-score) exceeds the sum of the individually measured contributions, suggesting positive interaction effects among the optimization components.",
+  "claims": []
+ },
+ {
+  "id": "S108",
+  "title": "Same Loss, Same Noise, Opposite Schedules: Noise Structure and Optimizer Normalization Jointly Determine Whether Learning-Rate Cooldown Helps",
+  "pages_total": 11,
+  "pages_read": "1-2, 7 (full); 3-6, 8-11 theory, experiments and appendix keyword-searched",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (quadratic/deep linear simulations; scikit-learn digits)",
+  "claims": [
+   {
+    "pair": [
+     "LR schedule",
+     "optimizer choice"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Proved: under multiplicative gradient noise, SGD self-anneals at a constant LR, so cooldown does not help. Sign and normalized methods (Adam surrogates) sit on an O(eta^2) floor that only LR decay removes. With additive noise, cooldown helps all methods.",
+    "model": "strongly convex quadratic, deep linear net (theory + simulation)",
+    "dataset": "synthetic",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 7,
+    "quote": "Whether learning-rate cooldown helps is a joint property of the gradient noise and the optimizer."
+   },
+   {
+    "pair": [
+     "LR schedule",
+     "optimizer choice"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "On real data, WSD cooldown hurt SGD and Adam and helped only signSGD (5 seeds, peak LR tuned per point).",
+    "model": "two-layer ReLU MLP 64-128-10",
+    "dataset": "scikit-learn digits",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "Cooldown hurts SGD and Adam here and helps only signSGD."
+   }
+  ]
+ }
+]

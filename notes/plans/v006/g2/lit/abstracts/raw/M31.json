@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "M31",
+  "cls": "P4/P8",
+  "q": "Q4",
+  "query": "Defazio weight decay normalization learning rate schedule gradients increase end of training"
+ },
+ "utc": "2026-11-25T12:07:53+00:00",
+ "hits": [
+  {
+   "title": "Optimal Linear Decay Learning Rate Schedules and Further Refinements",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2310.07831",
+   "arxiv": "2310.07831",
+   "authors": [
+    "Aaron Defazio",
+    "Ashok Cutkosky",
+    "Harsh Mehta",
+    "Konstantin Mishchenko"
+   ],
+   "abstract": "Learning rate schedules used in practice bear little resemblance to those recommended by theory. We close much of this theory/practice gap, and as a consequence are able to derive new problem-adaptive learning rate schedules. Our main technical contribution is a refined analysis of learning rate schedules for a wide class of optimization algorithms (including SGD). When considering only worst-case analysis, our theory predicts that the optimal choice is the linear decay schedule where the step-size is set proportional to 1 - t/T, where t is the current iteration and T is the total number of steps. To go beyond this worst-case analysis, we use the observed gradient norms to derive schedules refined for any particular task. These refined schedules exhibit learning rate warm-up and rapid learning rate annealing near the end of training. Ours is the first systematic approach to automatically yield both of these properties. We perform the most comprehensive evaluation of learning rate schedules to date, evaluating across 10 diverse deep learning problems, a series of LLMs, and a suite of logistic regression problems. We validate that overall, the linear-decay schedule outperforms all commonly used default schedules including cosine annealing. Our adaptive schedule refinement method gives further improvements.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Why Gradients Rapidly Increase Near the End of Training",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2506.02285",
+   "arxiv": "2506.02285",
+   "authors": [
+    "Aaron Defazio"
+   ],
+   "abstract": "During long-duration Large Language Model (LLM) training runs the gradient norm increases rapidly near the end of training. In this short note, we show that this increase is due to an unintended interaction between weight decay, normalization layers, and the learning rate schedule. We propose a simple correction that fixes this behavior while also resulting in lower loss values throughout training.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Straight to Zero: Why Linearly Decaying the Learning Rate to Zero Works Best for LLMs",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2502.15938",
+   "arxiv": "2502.15938",
+   "authors": [
+    "Shane Bergsma",
+    "Dey, Nolan",
+    "Gurpreet Gosal",
+    "Gavia Gray",
+    "Daria Soboleva",
+    "Joel Hestness"
+   ],
+   "abstract": "LLMs are commonly trained with a learning rate (LR) warmup, followed by cosine decay to 10% of the maximum (10x decay). In a large-scale empirical study, we show that under an optimal peak LR, a simple linear decay-to-zero (D2Z) schedule consistently outperforms other schedules when training at compute-optimal dataset sizes. D2Z is superior across a range of model sizes, batch sizes, datasets, and vocabularies. Benefits increase as dataset size increases. Leveraging a novel interpretation of AdamW as an exponential moving average of weight updates, we show how linear D2Z optimally balances the demands of early training (moving away from initial conditions) and late training (averaging over more updates in order to mitigate gradient noise). In experiments, a 610M-parameter model trained for 80 tokens-per-parameter (TPP) using D2Z achieves lower loss than when trained for 200 TPP using 10x decay, corresponding to an astonishing 60% compute savings. Models such as Llama2-7B, trained for 286 TPP with 10x decay, could likely have saved a majority of compute by training with D2Z.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+# v006 (track G; notes/plans/v006/g3/v006-interfaces.md §11.1, §12.1, §13.6 I-D20, §13.9 I-D23): space configuration
+# of the source runs on NB201 cifar100 (G1-O6) -- the NB201 genotype space of nas_bench_201_v006.yaml with the
+# substrate p3net.v006.benchmarks.nb201_source.NB201SourceSubstrate (`substrate: nb201_source`,
+# scripts/run_experiment_v006.py V006_SUBSTRATES). Closes I2-16: fields `dataset` and `source_seed` (required).
+# `source_seed: null` = mean over the seeds 777 / 888 (§11.1) -- R7-A (decision of the author 2026-11-28, I2-22):
+# null in every run on an NB201 source and in the front I-D23 built from this file (one front per source).
+# Not in configs/pipeline/v006.yaml (source instance, G1-T6); per-item copies: v006_ex*__*.yaml.
+
+instance: NB201/cifar100
+default_grid: false
+search_space: nas_bench_201_genotype
+fidelity: {epochs: 200}
+f1_source: valid
+f2_source: energy
+substrate: nb201_source
+dataset: cifar100
+source_seed: null

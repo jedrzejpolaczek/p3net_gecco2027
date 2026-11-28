@@ -1,0 +1,52 @@
+{
+ "id": "M49",
+ "spec": [
+  "a",
+  "Wang",
+  2026,
+  "momentum large batch training"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Wang,publication_year:2026",
+  "search": "momentum large batch training"
+ },
+ "hits": [
+  {
+   "title": "Momentum in large-batch training: Polyak enlarges the critical batch size, Nesterov improves data efficiency",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2609.02728",
+   "authors": [
+    "Jia-Nan Wang",
+    "Zixun Huang",
+    "Kairui Li",
+    "Zilin Wang",
+    "Lei Wu"
+   ],
+   "abstract": "We study when and how momentum improves large-batch training in the one-pass regime, using power-law kernel regression as a tractable setting. We first characterize stochastic stability through the \\emph{critical learning rate}, defined as the largest learning rate for stable training, and obtain $η_{\\mathrm{SGD}}^{\\mathrm{crit}}\\eqsim 1$, $η_{\\mathrm{Polyak}}^{\\mathrm{crit}}\\eqsim \\min\\{1,B(1-β)\\}$, and $η_{\\mathrm{Nesterov}}^{\\mathrm{crit}}\\eqsim \\min\\{1,B^q(1-β)\\}$, where $B$ is the batch size, $β\\in[0,1)$ is the momentum factor, and \\(q>1\\) is the capacity exponent governing spectral decay. Within the stable region, we derive scaling laws for the full risk dynamics, capturing the progression from an early transient through power-law decay to a noise floor. We then optimize the final-step risk under a fixed data budget, obtaining a three-regime phase diagram that reveals how the benefits of momentum change with batch size. Notably, Polyak enlarges the critical batch size, the largest batch size preserving the optimal small-batch data-scaling exponent, thereby allowing fewer sequential updates without sacrificing data efficiency. In contrast, Nesterov improves the optimal data-scaling exponent in the large-batch regime through look-ahead-induced suppression of noise amplification. Experiments on PLK regression quantitatively support the theoretical scaling predictions, while neural-network experiments provide qualitative evidence for the predicted batch-size dependence and stability behavior."
+  },
+  {
+   "title": "Tula: Optimizing Time, Cost, and Generalization in Distributed Large-Batch Training",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/ccgrid68966.2026.00032",
+   "authors": [
+    "Sahil Tyagi",
+    "Feiyi Wang"
+   ],
+   "abstract": "Distributed training increases the number of batches processed per iteration either by scaling-out (adding more nodes) or scaling-up (increasing the batch-size). However, the largest configuration does not necessarily yield the best performance. Horizontal scaling introduces additional communication overhead, while vertical scaling is constrained by computation cost and device memory limits. Thus, simply increasing the batch-size leads to diminishing returns: training time and cost decrease initially but eventually plateaus, creating a knee-point in the time/cost vs. batch-size pareto curve. The optimal batch-size therefore depends on the underlying model, data and available compute resources. Large batches also suffer from worse model quality due to the well-known “generalization gap”. In this paper, we present Tula, an online service that automatically optimizes time, cost, and convergence quality for large-batch training of convolutional models. It combines parallel-systems modeling with statistical performance prediction to identify the optimal batchsize. Tula predicts training time and cost within$\\mathbf{7. 5 - 1 4 \\%}$error across multiple models, and achieves up to$\\mathbf{2 0} \\times$overall speedup and improves test accuracy by$\\approx \\mathbf{9 \\%}$on average over standard large-batch training on various vision tasks, thus successfully mitigating the generalization gap and accelerating training at the same time."
+  },
+  {
+   "title": "Musec: MomentUm SpEctral Clipping for Stable Muon-type Training",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2609.11655",
+   "authors": [
+    "Zhuanghua Liu",
+    "Menglian Wang",
+    "Luo Luo"
+   ],
+   "abstract": "Muon has emerged as a highly effective optimizer for large language model training, often achieving superior convergence and performance compared with the widely adopted Adam and AdamW optimizers. Nevertheless, Muon is prone to training instability due to its spectral flattening, manifested by loss spikes and unbounded growth of model weights. Existing approaches primarily rely on weight or attention-logit clipping, which require architecture-specific modifications and do not directly address instability across all model components. We propose MomentUm SpEctral Clipping (Musec), which replaces Muon's spectral flattening with spectral clipping: rather than setting all singular values of the momentum matrix to approximately one, Musec clips singular values that exceed a threshold while preserving the underlying spectral structure of the momentum. Our strategy provides an optimizer-level, architecture-agnostic mechanism for stabilizing Muon training. Theoretically, we establish convergence guarantees for Musec in nonconvex nonsmooth stochastic optimization. Practically, we develop Soft Musec, an efficient implementation that uses a smooth spectral saturation function approximated by coupled Newton-Schulz iterations. Empirically, Soft Musec consistently improves training stability over existing Muon variants across a wide range of learning rates and model sizes, remaining stable in settings where existing Muon variants diverge while matching their performance under well-tuned configurations."
+  }
+ ],
+ "utc": "2026-11-25T12:45:27+00:00"
+}

@@ -1,0 +1,55 @@
+{
+ "query": {
+  "id": "S151",
+  "cls": "P9",
+  "q": "",
+  "query": "On Latency Predictors for Neural Architecture Search"
+ },
+ "utc": "2026-11-25T12:21:25+00:00",
+ "hits": [
+  {
+   "title": "On Latency Predictors for Neural Architecture Search",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2403.02446",
+   "arxiv": "2403.02446",
+   "authors": [
+    "Yash Akhauri",
+    "Mohamed S. Abdelfattah"
+   ],
+   "abstract": "Efficient deployment of neural networks (NN) requires the co-optimization of accuracy and latency. For example, hardware-aware neural architecture search has been used to automatically find NN architectures that satisfy a latency constraint on a specific hardware device. Central to these search algorithms is a prediction model that is designed to provide a hardware latency estimate for a candidate NN architecture. Recent research has shown that the sample efficiency of these predictive models can be greatly improved through pre-training on some \\textit{training} devices with many samples, and then transferring the predictor on the \\textit{test} (target) device. Transfer learning and meta-learning methods have been used for this, but often exhibit significant performance variability. Additionally, the evaluation of existing latency predictors has been largely done on hand-crafted training/test device sets, making it difficult to ascertain design features that compose a robust and general latency predictor. To address these issues, we introduce a comprehensive suite of latency prediction tasks obtained in a principled way through automated partitioning of hardware device sets. We then design a general latency predictor to comprehensively study (1) the predictor architecture, (2) NN sample selection methods, (3) hardware device representations, and (4) NN operation encoding schemes. Building on conclusions from our study, we present an end-to-end latency predictor training strategy that outperforms existing methods on 11 out of 12 difficult latency prediction tasks, improving latency prediction by 22.5\\% on average, and up to to 87.6\\% on the hardest tasks. Focusing on latency prediction, our HW-Aware NAS reports a $5.8\\times$ speedup in wall-clock time. Our code is available on \\href{https://github.com/abdelfattah-lab/nasflat_latency}{https://github.com/abdelfattah-lab/nasflat\\_latency}.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Fine-grained complexity-driven latency predictor in hardware-aware neural architecture search using composite loss",
+   "year": 2024,
+   "doi": "https://doi.org/10.1016/j.ins.2024.120783",
+   "arxiv": "",
+   "authors": [
+    "Cheng-Min Lin",
+    "Pengfei Yang",
+    "Chengcheng Li",
+    "Fei Cheng",
+    "Wenkai Lv",
+    "Zhenyi Wang"
+   ],
+   "abstract": "",
+   "abstract_src": ""
+  },
+  {
+   "title": "Neural Predictor for Neural Architecture Search",
+   "year": 2020,
+   "doi": "https://doi.org/10.1007/978-3-030-58526-6_39",
+   "arxiv": "1912.00848",
+   "authors": [
+    "Wei Wen",
+    "Hanxiao Liu",
+    "Yiran Chen",
+    "Hai Li",
+    "Gabriel Bender",
+    "Pieter-Jan Kindermans"
+   ],
+   "abstract": "Neural Architecture Search methods are effective but often use complex algorithms to come up with the best architecture. We propose an approach with three basic steps that is conceptually much simpler. First we train N random architectures to generate N (architecture, validation accuracy) pairs and use them to train a regression model that predicts accuracy based on the architecture. Next, we use this regression model to predict the validation accuracies of a large number of random architectures. Finally, we train the top-K predicted architectures and deploy the model with the best validation result. While this approach seems simple, it is more than 20 times as sample efficient as Regularized Evolution on the NASBench-101 benchmark and can compete on ImageNet with more complex approaches based on weight sharing, such as ProxylessNAS.",
+   "abstract_src": "arxiv"
+  }
+ ]
+}

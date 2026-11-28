@@ -1,0 +1,11 @@
+# v006 (track G; notes/plans/v006/g3/v006-interfaces.md §11.2-§11.4): copy of nas_hpo_bench_ii_v005.yaml with the field
+# `instance` ("<space>/<dataset>", I-S7, I-C2) that the v006 bridge (methods/v006_adapter.py) reads.
+# The v005 file stays unchanged (CLAUDE.md §4).
+
+instance: NAS-HPO-Bench-II/cifar10
+default_grid: false  # run only through configs/pipeline/v006*.yaml
+search_space: nas_hpo_bench_ii_genotype
+substrate: nas_hpo_bench_ii
+fidelity:
+  epochs: 12
+f2_at_fidelity: observed

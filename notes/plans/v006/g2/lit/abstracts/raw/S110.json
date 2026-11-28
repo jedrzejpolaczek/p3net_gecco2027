@@ -1,0 +1,55 @@
+{
+ "query": {
+  "id": "S110",
+  "cls": "P8",
+  "q": "",
+  "query": "Wide-minima Density Hypothesis and the Explore-Exploit Learning Rate Schedule"
+ },
+ "utc": "2026-11-25T12:19:37+00:00",
+ "hits": [
+  {
+   "title": "Wide-minima Density Hypothesis and the Explore-Exploit Learning Rate Schedule",
+   "year": 2020,
+   "doi": "https://doi.org/10.48550/arxiv.2003.03977",
+   "arxiv": "2003.03977",
+   "authors": [
+    "Nikhil Iyer",
+    "V Thejas",
+    "Nipun Kwatra",
+    "Ramachandran Ramjee",
+    "Muthian Sivathanu"
+   ],
+   "abstract": "Several papers argue that wide minima generalize better than narrow minima. In this paper, through detailed experiments that not only corroborate the generalization properties of wide minima, we also provide empirical evidence for a new hypothesis that the density of wide minima is likely lower than the density of narrow minima. Further, motivated by this hypothesis, we design a novel explore-exploit learning rate schedule. On a variety of image and natural language datasets, compared to their original hand-tuned learning rate baselines, we show that our explore-exploit schedule can result in either up to 0.84% higher absolute accuracy using the original training budget or up to 57% reduced training time while achieving the original reported accuracy. For example, we achieve state-of-the-art (SOTA) accuracy for IWSLT'14 (DE-EN) dataset by just modifying the learning rate schedule of a high performing model.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "LRTuner: A Learning Rate Tuner for Deep Neural Networks",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2105.14526",
+   "arxiv": "2105.14526",
+   "authors": [
+    "Nikhil Iyer",
+    "V Thejas",
+    "Nipun Kwatra",
+    "Ramachandran Ramjee",
+    "Muthian Sivathanu"
+   ],
+   "abstract": "One very important hyperparameter for training deep neural networks is the learning rate schedule of the optimizer. The choice of learning rate schedule determines the computational cost of getting close to a minima, how close you actually get to the minima, and most importantly the kind of local minima (wide/narrow) attained. The kind of minima attained has a significant impact on the generalization accuracy of the network. Current systems employ hand tuned learning rate schedules, which are painstakingly tuned for each network and dataset. Given that the state space of schedules is huge, finding a satisfactory learning rate schedule can be very time consuming. In this paper, we present LRTuner, a method for tuning the learning rate as training proceeds. Our method works with any optimizer, and we demonstrate results on SGD with Momentum, and Adam optimizers. We extensively evaluate LRTuner on multiple datasets, models, and across optimizers. We compare favorably against standard learning rate schedules for the given dataset and models, including ImageNet on Resnet-50, Cifar-10 on Resnet-18, and SQuAD fine-tuning on BERT. For example on ImageNet with Resnet-50, LRTuner shows up to 0.2% absolute gains in test accuracy compared to the hand-tuned baseline schedule. Moreover, LRTuner can achieve the same accuracy as the baseline schedule in 29% less optimization steps.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Randomness Helps Rigor: A Probabilistic Learning Rate Scheduler Bridging Theory and Deep Learning Practice",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2407.07613",
+   "arxiv": "2407.07613",
+   "authors": [
+    "Dahlia Devapriya",
+    "Thulasi Tholeti",
+    "Janani Suresh",
+    "Sheetal Kalyani"
+   ],
+   "abstract": "Learning rate schedulers have shown great success in speeding up the convergence of learning algorithms in practice. However, their convergence to a minimum has not been proven theoretically. This difficulty mainly arises from the fact that, while traditional convergence analysis prescribes to monotonically decreasing (or constant) learning rates, schedulers opt for rates that often increase and decrease through the training epochs. In this work, we aim to bridge the gap by proposing a probabilistic learning rate scheduler (PLRS) that does not conform to the monotonically decreasing condition, with provable convergence guarantees. To cement the relevance and utility of our work in modern day applications, we show experimental results on deep neural network architectures such as ResNet, WRN, VGG, and DenseNet on CIFAR-10, CIFAR-100, and Tiny ImageNet datasets. We show that PLRS performs as well as or better than existing state-of-the-art learning rate schedulers in terms of convergence as well as accuracy. For example, while training ResNet-110 on the CIFAR-100 dataset, we outperform the state-of-the-art knee scheduler by $1.56\\%$ in terms of classification accuracy. Furthermore, on the Tiny ImageNet dataset using ResNet-50 architecture, we show a significantly more stable convergence than the cosine scheduler and a better classification accuracy than the existing schedulers.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "M41",
+  "cls": "P5",
+  "q": "Q5",
+  "query": "Asynchrony begets Momentum, with an Application to Deep Learning"
+ },
+ "utc": "2026-11-25T12:08:25+00:00",
+ "hits": [
+  {
+   "title": "Asynchrony begets momentum, with an application to deep learning",
+   "year": 2016,
+   "doi": "https://doi.org/10.1109/allerton.2016.7852343",
+   "arxiv": "1605.09774",
+   "authors": [
+    "Ioannis Mitliagkas",
+    "Ce Zhang",
+    "Stefan Hadjis",
+    "Christopher Ré"
+   ],
+   "abstract": "Asynchronous methods are widely used in deep learning, but have limited theoretical justification when applied to non-convex problems. We show that running stochastic gradient descent (SGD) in an asynchronous manner can be viewed as adding a momentum-like term to the SGD iteration. Our result does not assume convexity of the objective function, so it is applicable to deep learning systems. We observe that a standard queuing model of asynchrony results in a form of momentum that is commonly used by deep learning practitioners. This forges a link between queuing theory and asynchrony in deep learning systems, which could be useful for systems builders. For convolutional neural networks, we experimentally validate that the degree of asynchrony directly correlates with the momentum, confirming our main result. An important implication is that tuning the momentum parameter is important when considering different levels of asynchrony. Furthermore, our theory suggests ways of counter-acting the adverse effects of asynchrony. We see that a simple mechanism like using negative algorithmic momentum can be beneficial under high asynchrony. Since asynchronous methods have better hardware efficiency, this result may shed light on when asynchronous execution is more efficient for deep learning systems.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Quasi-hyperbolic momentum and Adam for deep learning",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1810.06801",
+   "arxiv": "1810.06801",
+   "authors": [
+    "Jerry Ma",
+    "Denis Yarats"
+   ],
+   "abstract": "Momentum-based acceleration of stochastic gradient descent (SGD) is widely used in deep learning. We propose the quasi-hyperbolic momentum algorithm (QHM) as an extremely simple alteration of momentum SGD, averaging a plain SGD step with a momentum step. We describe numerous connections to and identities with other algorithms, and we characterize the set of two-state optimization algorithms that QHM can recover. Finally, we propose a QH variant of Adam called QHAdam, and we empirically demonstrate that our algorithms lead to significantly improved training in a variety of settings, including a new state-of-the-art result on WMT16 EN-DE. We hope that these empirical results, combined with the conceptual and practical simplicity of QHM and QHAdam, will spur interest from both practitioners and researchers. Code is immediately available.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Towards Understanding Acceleration Tradeoff between Momentum and Asynchrony in Nonconvex Stochastic Optimization",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1806.01660",
+   "arxiv": "1806.01660",
+   "authors": [
+    "Tianyi Liu",
+    "Shiyang Li",
+    "Jianping Shi",
+    "Enlu Zhou",
+    "Tuo Zhao"
+   ],
+   "abstract": "Asynchronous momentum stochastic gradient descent algorithms (Async-MSGD) is one of the most popular algorithms in distributed machine learning. However, its convergence properties for these complicated nonconvex problems is still largely unknown, because of the current technical limit. Therefore, in this paper, we propose to analyze the algorithm through a simpler but nontrivial nonconvex problem - streaming PCA, which helps us to understand Aync-MSGD better even for more general problems. Specifically, we establish the asymptotic rate of convergence of Async-MSGD for streaming PCA by diffusion approximation. Our results indicate a fundamental tradeoff between asynchrony and momentum: To ensure convergence and acceleration through asynchrony, we have to reduce the momentum (compared with Sync-MSGD). To the best of our knowledge, this is the first theoretical attempt on understanding Async-MSGD for distributed nonconvex stochastic optimization. Numerical experiments on both streaming PCA and training deep neural networks are provided to support our findings for Async-MSGD.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

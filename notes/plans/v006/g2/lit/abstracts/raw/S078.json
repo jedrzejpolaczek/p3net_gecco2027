@@ -1,0 +1,59 @@
+{
+ "query": {
+  "id": "S078",
+  "cls": "P6",
+  "q": "",
+  "query": "Towards automated distillation: A systematic study of knowledge distillation in natural language processing"
+ },
+ "utc": "2026-11-25T12:18:12+00:00",
+ "hits": [
+  {
+   "title": "A Survey on Knowledge Distillation of Large Language Models",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2402.13116",
+   "arxiv": "2402.13116",
+   "authors": [
+    "Xiaohan Xu",
+    "Li, Ming",
+    "Chongyang Tao",
+    "Shen, Tao",
+    "Reynold Cheng",
+    "Li, Jinyang"
+   ],
+   "abstract": "In the era of Large Language Models (LLMs), Knowledge Distillation (KD) emerges as a pivotal methodology for transferring advanced capabilities from leading proprietary LLMs, such as GPT-4, to their open-source counterparts like LLaMA and Mistral. Additionally, as open-source LLMs flourish, KD plays a crucial role in both compressing these models, and facilitating their self-improvement by employing themselves as teachers. This paper presents a comprehensive survey of KD's role within the realm of LLM, highlighting its critical function in imparting advanced knowledge to smaller models and its utility in model compression and self-improvement. Our survey is meticulously structured around three foundational pillars: \\textit{algorithm}, \\textit{skill}, and \\textit{verticalization} -- providing a comprehensive examination of KD mechanisms, the enhancement of specific cognitive abilities, and their practical implications across diverse fields. Crucially, the survey navigates the intricate interplay between data augmentation (DA) and KD, illustrating how DA emerges as a powerful paradigm within the KD framework to bolster LLMs' performance. By leveraging DA to generate context-rich, skill-specific training data, KD transcends traditional boundaries, enabling open-source models to approximate the contextual adeptness, ethical alignment, and deep semantic insights characteristic of their proprietary counterparts. This work aims to provide an insightful guide for researchers and practitioners, offering a detailed overview of current methodologies in KD and proposing future research directions. Importantly, we firmly advocate for compliance with the legal terms that regulate the use of LLMs, ensuring ethical and lawful application of KD of LLMs. An associated Github repository is available at https://github.com/Tebmer/Awesome-Knowledge-Distillation-of-LLMs.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Distiller: A Systematic Study of Model Distillation Methods in Natural Language Processing",
+   "year": 2021,
+   "doi": "https://doi.org/10.18653/v1/2021.sustainlp-1.13",
+   "arxiv": "2109.11105",
+   "authors": [
+    "Haoyu He",
+    "Xingjian Shi",
+    "Jonas Weylin Mueller",
+    "Sheng Zha",
+    "Mu Li",
+    "George Karypis"
+   ],
+   "abstract": "Knowledge Distillation (KD) offers a natural way to reduce the latency and memory/energy usage of massive pretrained models that have come to dominate Natural Language Processing (NLP) in recent years. While numerous sophisticated variants of KD algorithms have been proposed for NLP applications, the key factors underpinning the optimal distillation performance are often confounded and remain unclear. We aim to identify how different components in the KD pipeline affect the resulting performance and how much the optimal KD pipeline varies across different datasets/tasks, such as the data augmentation policy, the loss function, and the intermediate representation for transferring the knowledge between teacher and student. To tease apart their effects, we propose Distiller, a meta KD framework that systematically combines a broad range of techniques across different stages of the KD pipeline, which enables us to quantify each component’s contribution. Within Distiller, we unify commonly used objectives for distillation of intermediate representations under a universal mutual information (MI) objective and propose a class of MI-objective functions with better bias/variance trade-off for estimating the MI between the teacher and the student. On a diverse set of NLP datasets, the best Distiller configurations are identified via large-scale hyper-parameter optimization. Our experiments reveal the following: 1) the approach used to distill the intermediate representations is the most important factor in KD performance, 2) among different objectives for intermediate distillation, MI-performs the best, and 3) data augmentation provides a large boost for small training datasets or small student networks. Moreover, we find that different datasets/tasks prefer different KD algorithms, and thus propose a simple AutoDistiller algorithm that can recommend a good KD pipeline for a new dataset.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Knowledge distillation and dataset distillation of large language models: emerging trends, challenges, and future directions",
+   "year": 2025,
+   "doi": "https://doi.org/10.1007/s10462-025-11423-3",
+   "arxiv": "2504.14772",
+   "authors": [
+    "Luyang Fang",
+    "Xiaowei Yu",
+    "Jiazhang Cai",
+    "Yongkai Chen",
+    "Shushan Wu",
+    "Zhengliang Liu"
+   ],
+   "abstract": "The exponential growth of Large Language Models (LLMs) continues to highlight the need for efficient strategies to meet ever-expanding computational and data demands. This survey provides a comprehensive analysis of two complementary paradigms: Knowledge Distillation (KD) and Dataset Distillation (DD), both aimed at compressing LLMs while preserving their advanced reasoning capabilities and linguistic diversity. We first examine key methodologies in KD, such as task-specific alignment, rationale-based training, and multi-teacher frameworks, alongside DD techniques that synthesize compact, high-impact datasets through optimization-based gradient matching, latent space regularization, and generative synthesis. Building on these foundations, we explore how integrating KD and DD can produce more effective and scalable compression strategies. Together, these approaches address persistent challenges in model scalability, architectural heterogeneity, and the preservation of emergent LLM abilities. We further highlight applications across domains such as healthcare and education, where distillation enables efficient deployment without sacrificing performance. Despite substantial progress, open challenges remain in preserving emergent reasoning and linguistic diversity, enabling efficient adaptation to continually evolving teacher models and datasets, and establishing comprehensive evaluation protocols. By synthesizing methodological innovations, theoretical foundations, and practical insights, our survey charts a path toward sustainable, resource-efficient LLMs through the tighter integration of KD and DD principles.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

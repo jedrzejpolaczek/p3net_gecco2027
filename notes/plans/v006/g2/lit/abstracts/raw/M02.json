@@ -1,0 +1,49 @@
+{
+ "query": {
+  "id": "M02",
+  "cls": "P3",
+  "q": "Q3",
+  "query": "Don't Decay the Learning Rate, Increase the Batch Size"
+ },
+ "utc": "2026-11-25T12:06:36+00:00",
+ "hits": [
+  {
+   "title": "Don't Decay the Learning Rate, Increase the Batch Size",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1711.00489",
+   "arxiv": "1711.00489",
+   "authors": [
+    "Samuel L. Smith",
+    "Pieter-Jan Kindermans",
+    "Chris Ying",
+    "Quoc Viet Le"
+   ],
+   "abstract": "It is common practice to decay the learning rate. Here we show one can usually obtain the same learning curve on both training and test sets by instead increasing the batch size during training. This procedure is successful for stochastic gradient descent (SGD), SGD with momentum, Nesterov momentum, and Adam. It reaches equivalent test accuracies after the same number of training epochs, but with fewer parameter updates, leading to greater parallelism and shorter training times. We can further reduce the number of parameter updates by increasing the learning rate $ε$ and scaling the batch size $B \\propto ε$. Finally, one can increase the momentum coefficient $m$ and scale $B \\propto 1/(1-m)$, although this tends to slightly reduce the test accuracy. Crucially, our techniques allow us to repurpose existing training schedules for large batch training with no hyper-parameter tuning. We train ResNet-50 on ImageNet to $76.1\\%$ validation accuracy in under 30 minutes.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "A disciplined approach to neural network hyper-parameters: Part 1 -- learning rate, batch size, momentum, and weight decay",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1803.09820",
+   "arxiv": "1803.09820",
+   "authors": [
+    "Leslie N. Smith"
+   ],
+   "abstract": "Although deep learning has produced dazzling successes for applications of image, speech, and video processing in the past few years, most trainings are with suboptimal hyper-parameters, requiring unnecessarily long training times. Setting the hyper-parameters remains a black art that requires years of experience to acquire. This report proposes several efficient ways to set the hyper-parameters that significantly reduce training time and improves performance. Specifically, this report shows how to examine the training validation/test loss function for subtle clues of underfitting and overfitting and suggests guidelines for moving toward the optimal balance point. Then it discusses how to increase/decrease the learning rate/momentum to speed up training. Our experiments show that it is crucial to balance every manner of regularization for each dataset and architecture. Weight decay is used as a sample regularizer to show how its optimal value is tightly coupled with the learning rates and momentums. Files to help replicate the results reported here are available.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Control Batch Size and Learning Rate to Generalize Well: Theoretical and Empirical Evidence",
+   "year": 2019,
+   "doi": null,
+   "arxiv": "",
+   "authors": [
+    "Fengxiang He",
+    "Tongliang Liu",
+    "Dacheng Tao"
+   ],
+   "abstract": "Deep neural networks have received dramatic success based on the optimization method of stochastic gradient descent (SGD). However, it is still not clear how to tune hyper-parameters, especially batch size and learning rate, to ensure good generalization. This paper reports both theoretical and empirical evidence of a training strategy that we should control the ratio of batch size to learning rate not too large to achieve a good generalization ability. Specifically, we prove a PAC-Bayes generalization bound for neural networks trained by SGD, which has a positive correlation with the ratio of batch size to learning rate. This correlation builds the theoretical foundation of the training strategy. Furthermore, we conduct a large-scale experiment to verify the correlation and training strategy. We trained 1,600 models based on architectures ResNet-110, and VGG-19 with datasets CIFAR-10 and CIFAR-100 while strictly control unrelated variables. Accuracies on the test sets are collected for the evaluation. Spearman's rank-order correlation coefficients and the corresponding $p$ values on 164 groups of the collected data demonstrate that the correlation is statistically significant, which fully supports the training strategy.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

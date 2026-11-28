@@ -1,0 +1,53 @@
+{
+ "query": {
+  "id": "S085",
+  "cls": "P7",
+  "q": "",
+  "query": "Noci hyperparameter transfer"
+ },
+ "utc": "2026-11-25T12:18:30+00:00",
+ "hits": [
+  {
+   "title": "Depthwise Hyperparameter Transfer in Residual Networks: Dynamics and Scaling Limit",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2309.16620",
+   "arxiv": "2309.16620",
+   "authors": [
+    "Blake Bordelon",
+    "Lorenzo Noci",
+    "Mufan Bill Li",
+    "Boris Hanin",
+    "Cengiz Pehlevan"
+   ],
+   "abstract": "The cost of hyperparameter tuning in deep learning has been rising with model sizes, prompting practitioners to find new tuning methods using a proxy of smaller networks. One such proposal uses $μ$P parameterized networks, where the optimal hyperparameters for small width networks transfer to networks with arbitrarily large width. However, in this scheme, hyperparameters do not transfer across depths. As a remedy, we study residual networks with a residual branch scale of $1/\\sqrt{\\text{depth}}$ in combination with the $μ$P parameterization. We provide experiments demonstrating that residual architectures including convolutional ResNets and Vision Transformers trained with this parameterization exhibit transfer of optimal hyperparameters across width and depth on CIFAR-10 and ImageNet. Furthermore, our empirical findings are supported and motivated by theory. Using recent developments in the dynamical mean field theory (DMFT) description of neural network learning dynamics, we show that this parameterization of ResNets admits a well-defined feature learning joint infinite-width and infinite-depth limit and show convergence of finite-size network dynamics towards this limit.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Hyperparameter Transfer with Mixture-of-Expert Layers",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2601.20205",
+   "arxiv": "2601.20205",
+   "authors": [
+    "Tianze Jiang",
+    "Blake Bordelon",
+    "Cengiz Pehlevan",
+    "Boris Hanin"
+   ],
+   "abstract": "Mixture-of-Experts (MoE) layers have emerged as an important tool in scaling up modern neural networks by decoupling total trainable parameters from activated parameters in the forward pass for each token. However, sparse MoEs add complexity to training due to (i) new trainable parameters (router weights) that, like all other parameter groups, require hyperparameter (HP) tuning; (ii) new architecture scale dimensions (number of and size of experts) that must be chosen and potentially taken large. To make HP selection cheap and reliable, we propose a new parameterization for transformer models with MoE layers when scaling model width, depth, number of experts, and expert (hidden) size. Our parameterization is justified by a novel dynamical mean-field theory (DMFT) analysis. When varying different model dimensions trained at a fixed token budget, we find empirically that our parameterization enables reliable HP transfer across models from 51M to over 2B total parameters. We further take HPs identified from sweeping small models on a short token horizon to train larger models on longer horizons and report performant model behaviors.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Understanding the Mechanisms of Fast Hyperparameter Transfer",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2512.22768",
+   "arxiv": "2512.22768",
+   "authors": [
+    "Nikhil Ghosh",
+    "Denny C.-Y. Wu",
+    "Alberto Bietti"
+   ],
+   "abstract": "The growing scale of deep learning models has rendered standard hyperparameter (HP) optimization prohibitively expensive. A promising solution is the use of scale-aware hyperparameters, which can enable direct transfer of optimal HPs from small-scale grid searches to large models with minimal performance loss. To understand the principles governing such transfer strategy, we develop a general conceptual framework for reasoning about HP transfer across scale, characterizing transfer as fast when the suboptimality it induces vanishes asymptotically faster than the finite-scale performance gap. We show formally that fast transfer is equivalent to useful transfer for compute-optimal grid search, meaning that transfer is asymptotically more compute-efficient than direct tuning. While empirical work has found that the Maximal Update Parameterization ($μ$P) exhibits fast transfer when scaling model width, the mechanisms remain poorly understood. We show that this property depends critically on problem structure by presenting synthetic settings where transfer either offers provable computational advantage or fails to outperform direct tuning even under $μ$P. To explain the fast transfer observed in practice, we conjecture that decomposing the optimization trajectory reveals two contributions to loss reduction: (1) a width-stable component that determines the optimal HPs, and (2) a width-sensitive component that improves with width but weakly perturbs the HP optimum. We present empirical evidence for this hypothesis across various settings, including large language model pretraining.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

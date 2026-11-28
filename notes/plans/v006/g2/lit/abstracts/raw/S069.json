@@ -1,0 +1,49 @@
+{
+ "query": {
+  "id": "S069",
+  "cls": "P6",
+  "q": "",
+  "query": "ResNet strikes back: An improved training procedure in timm"
+ },
+ "utc": "2026-11-25T12:17:48+00:00",
+ "hits": [
+  {
+   "title": "ResNet strikes back: An improved training procedure in timm",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2110.00476",
+   "arxiv": "2110.00476",
+   "authors": [
+    "Ross Wightman",
+    "Hugo Touvron",
+    "Hervé Jeǵou"
+   ],
+   "abstract": "The influential Residual Networks designed by He et al. remain the gold-standard architecture in numerous scientific publications. They typically serve as the default architecture in studies, or as baselines when new architectures are proposed. Yet there has been significant progress on best practices for training neural networks since the inception of the ResNet architecture in 2015. Novel optimization & data-augmentation have increased the effectiveness of the training recipes. In this paper, we re-evaluate the performance of the vanilla ResNet-50 when trained with a procedure that integrates such advances. We share competitive training settings and pre-trained models in the timm open-source library, with the hope that they will serve as better baselines for future work. For instance, with our more demanding training setting, a vanilla ResNet-50 reaches 80.4% top-1 accuracy at resolution 224x224 on ImageNet-val without extra data or distillation. We also report the performance achieved with popular models with our training procedure.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Adapters Strike Back",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/cvpr52733.2024.02213",
+   "arxiv": "2406.06820",
+   "authors": [
+    "Jan-Martin O. Steitz",
+    "Stefan Roth"
+   ],
+   "abstract": "Adapters provide an efficient and lightweight mechanism for adapting trained transformer models to a variety of dif-ferent tasks. However, they have often been found to be outperformed by other adaptation mechanisms including low-rank adaptation. In this paper, we provide an in-depth study of adapters, their internal structure, as well as vari-ous implementation choices. We uncover pitfalls for using adapters and suggest a concrete, improved adapter architecture, called Adapter+, that not only outperforms previous adapter implementations but surpasses a number of other, more complex adaptation mechanisms in several challenging settings. Despite this, our suggested adapter is highly robust and, unlike previous work, requires little to no manual inter-vention when addressing a novel scenario. Adapter+ reaches state-of-the-art average accuracy on the VTAB benchmark, even without a per-task hyperparameter optimization.††Code is available at https://github.com/visinf/adapter_plus.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "DenseNets Reloaded: Paradigm Shift Beyond ResNets and ViTs",
+   "year": 2024,
+   "doi": "https://doi.org/10.1007/978-3-031-72646-0_23",
+   "arxiv": "2403.19588",
+   "authors": [
+    "Donghyun Kim",
+    "Byeongho Heo",
+    "Dongyoon Han"
+   ],
+   "abstract": "This paper revives Densely Connected Convolutional Networks (DenseNets) and reveals the underrated effectiveness over predominant ResNet-style architectures. We believe DenseNets' potential was overlooked due to untouched training methods and traditional design elements not fully revealing their capabilities. Our pilot study shows dense connections through concatenation are strong, demonstrating that DenseNets can be revitalized to compete with modern architectures. We methodically refine suboptimal components - architectural adjustments, block redesign, and improved training recipes towards widening DenseNets and boosting memory efficiency while keeping concatenation shortcuts. Our models, employing simple architectural elements, ultimately surpass Swin Transformer, ConvNeXt, and DeiT-III - key architectures in the residual learning lineage. Furthermore, our models exhibit near state-of-the-art performance on ImageNet-1K, competing with the very recent models and downstream tasks, ADE20k semantic segmentation, and COCO object detection/instance segmentation. Finally, we provide empirical analyses that uncover the merits of the concatenation over additive shortcuts, steering a renewed preference towards DenseNet-style designs. Our code is available at https://github.com/naver-ai/rdnet.",
+   "abstract_src": "arxiv"
+  }
+ ]
+}

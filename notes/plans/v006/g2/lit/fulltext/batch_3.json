@@ -1,0 +1,615 @@
+[
+  {
+    "id": "M40",
+    "title": "Data augmentation and image understanding",
+    "pages_total": 120,
+    "pages_read": "1-120",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "data augmentation",
+          "weight decay"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Factorial runs (3 augmentation levels x with/without weight decay+dropout, toggled jointly) show that adding weight decay and dropout on top of augmentation does not add and often reduces accuracy, i.e. the benefit of explicit regularisation depends on whether augmentation is used.",
+        "model": "All-CNN, WRN-28-10, DenseNet-BC",
+        "dataset": "CIFAR-10, CIFAR-100, ImageNet",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 53,
+        "quote": "The first conclusion from Figures 4.3 and 4.4 as well as Table 4.5 is that training with data augmentation alone (blue dots on the top, blue-shaded areas) is better than training with both augmentation and explicit regularisation (in orange)."
+      },
+      {
+        "pair": [
+          "data augmentation",
+          "dropout"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Same factorial design (dropout toggled together with weight decay): with reduced training data the augmentation+explicit-regularisation models gain little over no augmentation, which the author attributes to explicit regularisation limiting the benefit of augmented data.",
+        "model": "All-CNN, WRN-28-10, DenseNet-BC",
+        "dataset": "CIFAR-10, CIFAR-100 (50% and 10% subsets)",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 56,
+        "quote": "Second, since explicit regularisation reduces the representational capacity, this might prevent the models from taking advantage of the augmented data."
+      }
+    ]
+  },
+  {
+    "id": "M76",
+    "title": "Building Optimal Neural Architectures using Interpretable Knowledge",
+    "pages_total": 18,
+    "pages_read": "1-18",
+    "decision": "exclude",
+    "exclude_reason": "method_only",
+    "e2_note": "none (OFA ProxylessNAS / MobileNetV3 spaces on ImageNet, SDv1.4 U-Net; NAS-Bench-Suite only cited)",
+    "exclude_quote": "Although h0v consists of scalars from all feature categories, they do not interact with each other.",
+    "exclude_page": 5,
+    "claims": []
+  },
+  {
+    "id": "S076",
+    "title": "Less Is More: When Data Augmentation Hurts Small CNN Generalization",
+    "pages_total": 11,
+    "pages_read": "1-11",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "data augmentation",
+          "network width"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "independent",
+        "statement": "Capacity ablation (TinyCNN 16/32 filters, 2 conv layers vs SmallCNN 32/64/64 filters, 3 conv layers; width confounded with depth) over 7 augmentation levels x 10 seeds gives parallel accuracy curves with the same optimal augmentation level.",
+        "model": "SmallCNN vs TinyCNN",
+        "dataset": "CIFAR-10 (n=1000 subset)",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 8,
+        "quote": "The curves are nearly parallel, showing that model capacity affects absolute performance but not augmentation scaling behavior."
+      }
+    ]
+  },
+  {
+    "id": "M07",
+    "title": "An Empirical Model of Large-Batch Training",
+    "pages_total": 35,
+    "pages_read": "1-35",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "both",
+        "state": "dependent_nonlinear",
+        "statement": "Optimal LR (grid-searched per batch size) grows linearly with batch size and then saturates, following eps_opt = eps_max/(1+B_noise/B) derived from a quadratic loss model.",
+        "model": "simple CNN (SGD)",
+        "dataset": "SVHN",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 10,
+        "quote": "The optimal learning rate initially scales linearly as we increase the batch size, leveling off in the way predicted by Equation 2.7."
+      },
+      {
+        "pair": [
+          "optimizer choice",
+          "learning rate"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent_nonlinear",
+        "statement": "The LR-vs-batch scaling depends on the optimizer: for Adam/RMSProp the optimal LR follows a power law B^alpha with alpha between 0.5 and 1 before becoming constant, versus linear-then-saturating for SGD/momentum.",
+        "model": "various (CNN, LSTM, A2C)",
+        "dataset": "SVHN, Billion Word, Atari",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 10,
+        "quote": "For Adam and RMSProp the optimal learning rate initially obeys a power law"
+      },
+      {
+        "pair": [
+          "network width",
+          "learning rate"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "independent",
+        "statement": "Grid search over LR for LSTMs of size 512, 1024 and 2048 showed no significant dependence of the optimal Adam LR on model size.",
+        "model": "LSTM (512/1024/2048 units)",
+        "dataset": "Billion Word",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 19,
+        "quote": "The learning rates were chosen from a grid search, which showed that the optimal learning rate did not have a significant dependence on model size."
+      },
+      {
+        "pair": [
+          "momentum",
+          "learning rate"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "In the temperature model the SGD learning rate eps is replaced by eps/(1-m) when momentum m is used, i.e. momentum rescales the effective LR.",
+        "model": "toy quadratic model",
+        "dataset": "none",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 26,
+        "quote": "With momentum, the same statements hold with replaced by / (1 - m)."
+      },
+      {
+        "pair": [
+          "LR schedule",
+          "batch size"
+        ],
+        "objective": "both",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Decaying the LR by a constant factor raises the gradient noise scale (and hence the critical/largest useful batch size) by roughly the same factor; on ImageNet the critical batch size was measured separately for each LR stage.",
+        "model": "ResNet-50; SGD CNN; LSTM",
+        "dataset": "ImageNet, SVHN, Billion Word",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 25,
+        "quote": "In particular, when we decay the learning rate by a constant factor, we often find that the noise scale grows by roughly the same factor."
+      }
+    ]
+  },
+  {
+    "id": "M19",
+    "title": "Coupling Adaptive Batch Sizes with Learning Rates",
+    "pages_total": 11,
+    "pages_read": "1-11",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "From a Lipschitz-smoothness bound on expected gain, the admissible SGD learning rate grows with batch size; the CABS rule sets batch size proportional to learning rate times gradient variance over loss.",
+        "model": "SGD (theory)",
+        "dataset": "none",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 3,
+        "quote": "which exhibits a clear relationship between learning rate and batch size. Small batch sizes require a small learning rate, while larger batch sizes enable larger steps."
+      },
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "With LR tuned separately per constant batch size (6-value grid), the best LR increases with batch size (e.g. 0.006 at 32 vs 0.1 at 512 on SVHN, figure legends), and coupling batch size to LR via CABS reduces LR sensitivity.",
+        "model": "small CNNs",
+        "dataset": "MNIST, SVHN, CIFAR-10, CIFAR-100",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 9,
+        "quote": "CABS significantly reduces the dependency of the performance on the learning rate compared to both the constant batch size and the competing adaptive method."
+      }
+    ]
+  },
+  {
+    "id": "M31",
+    "title": "Why Gradients Rapidly Increase Near the End of Training",
+    "pages_total": 11,
+    "pages_read": "1-11",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "weight decay",
+          "learning rate"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "For layers followed by normalization, the steady-state gradient-to-weight norm ratio equals sqrt(2*lambda/eta), so weight decay and learning rate jointly set the effective update scale (verified on ResNet-50 layer logs).",
+        "model": "normalized layers (theory), ResNet-50",
+        "dataset": "ImageNet",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 1,
+        "quote": "We utilize an existing theoretical framework by Van Laarhoven (2017) to show that weight decay controls the ratio of the gradient norm to the weight norm during training."
+      },
+      {
+        "pair": [
+          "weight decay",
+          "LR schedule"
+        ],
+        "objective": "f1",
+        "type": "both",
+        "state": "dependent",
+        "statement": "Because the steady state depends on the current LR, a decaying LR schedule combined with weight decay makes the gradient norm blow up at the end of training; scaling weight decay with eta_t/eta_max (AdamC/SGDC) removes it and lowers loss.",
+        "model": "ResNet-50; 120M Llama-style LLM",
+        "dataset": "ImageNet; FineWeb-Edu",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 1,
+        "quote": "we show that this increase is due to an unintended interaction between weight decay, normalization layers, and the learning rate schedule."
+      },
+      {
+        "pair": [
+          "momentum",
+          "learning rate"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "With SGD momentum beta the effective learning rate is eta/(1-beta), which shifts the predicted steady state.",
+        "model": "SGD with momentum (theory), ResNet-50",
+        "dataset": "ImageNet",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 4,
+        "quote": "When using SGD with momentum, the steady-state prediction must be modified to account for the fact that the effective learning rate is modified when momentum is used."
+      }
+    ]
+  },
+  {
+    "id": "M46",
+    "title": "Deconstructing What Makes a Good Optimizer for Autoregressive Language Models",
+    "pages_total": 21,
+    "pages_read": "1-21",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "optimizer choice",
+          "learning rate"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "LR sweeps per optimizer show that the optimal LR depends on the optimizer: Adam/Adafactor share an optimum while Lion/Signum optima are about 10x smaller.",
+        "model": "decoder-only transformers 150M-1.2B",
+        "dataset": "C4",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 16,
+        "quote": "In general, we find that the optimal learning rate for Adam and Adafactor are similar, with the optimal learning rate of Lion and Signum an order of magnitude smaller."
+      },
+      {
+        "pair": [
+          "optimizer choice",
+          "momentum"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Momentum sweeps at each optimizer's best LR show SGD needs higher momentum and is far more sensitive to it than Adam, Adafactor, Lion or Signum.",
+        "model": "decoder-only transformers 150M/300M",
+        "dataset": "C4",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 5,
+        "quote": "SGD is more sensitive to the momentum hyperparameters and requires more momentum to be competitive with the other optimizers."
+      },
+      {
+        "pair": [
+          "optimizer choice",
+          "weight decay"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "One-dimensional weight decay sweeps show SGD is less stable w.r.t. weight decay than the adaptive optimizers (1D sweeps only; authors note 2D interactions were not studied).",
+        "model": "decoder-only transformer 150M",
+        "dataset": "C4",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 5,
+        "quote": "We observe that SGD is less stable with respect to weight decay and"
+      }
+    ]
+  },
+  {
+    "id": "M56",
+    "title": "How Does Critical Batch Size Scale in Pre-training?",
+    "pages_total": 31,
+    "pages_read": "1-31",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "For mini-batch SGD on linear regression, the excess risk at fixed data size depends on learning rate and batch size only through their ratio eta/B.",
+        "model": "linear regression (theory)",
+        "dataset": "none",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 10,
+        "quote": "Theorem 3 suggests that for a fixed data size D, the excess risk depends on the batch size B and the learning rate"
+      },
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "independent",
+        "statement": "In a 5-value LR x EWA-decay grid, LR 0.00316 was best both at batch size 256 and 2048 (coarse grid, constant LR + EWA, Adam).",
+        "model": "151M transformer LM",
+        "dataset": "C4",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 20,
+        "quote": "a learning rate of 0.00316 we use throughout the paper is consistently the best"
+      },
+      {
+        "pair": [
+          "network width",
+          "batch size"
+        ],
+        "objective": "both",
+        "type": "both",
+        "state": "independent",
+        "statement": "At fixed data size the critical batch size (steps-to-target efficiency) barely grows with model size (B* ~ N^0.087; models scaled mainly by width), supported by an infinite-width (muP) argument.",
+        "model": "transformer LMs 85M-1.2B",
+        "dataset": "C4",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 10,
+        "quote": "suggests that critical batch size does not scale with model width beyond a point."
+      },
+      {
+        "pair": [
+          "momentum",
+          "batch size"
+        ],
+        "objective": "both",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Sweeping Adam beta1 in {0,0.8,0.9,0.95,0.975} across batch sizes: the gap between training with and without momentum is small at small batch sizes and grows as batch size increases.",
+        "model": "151M transformer LM",
+        "dataset": "C4",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 21,
+        "quote": "the performance gap between optimizing with and without momentum"
+      },
+      {
+        "pair": [
+          "weight decay",
+          "batch size"
+        ],
+        "objective": "both",
+        "type": "measurement",
+        "state": "independent",
+        "statement": "Sweeping decoupled weight decay at two LRs shows a slight loss improvement but little effect on the critical batch size.",
+        "model": "151M transformer LM",
+        "dataset": "C4",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 21,
+        "quote": "while weight decay offers a slight performance improvement, it has little effect on the critical batch size"
+      },
+      {
+        "pair": [
+          "LR schedule",
+          "batch size"
+        ],
+        "objective": "both",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Relative efficiency of schedules (constant+EWA, cosine, WSD, schedule-free) depends on batch size: constant+EWA beats WSD especially at large batch sizes, schedule-free is worse above batch 1024.",
+        "model": "151M transformer LM",
+        "dataset": "C4",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 19,
+        "quote": "Overall, our Constant+EWA performs competitively with cosine scheduling and outperforms WSD scheduling, especially for large batch size regimes."
+      }
+    ]
+  },
+  {
+    "id": "S005",
+    "title": "AdaScale SGD: A User-Friendly Algorithm for Distributed Training",
+    "pages_total": 17,
+    "pages_read": "1-17",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "both",
+        "state": "dependent_nonlinear",
+        "statement": "The appropriate LR multiplier for an S-times larger batch lies between 1 (identity) and S (linear rule) depending on gradient variance; theory shows the linear rule's bound worsens with S, and experiments show linear scaling with warm-up degrades accuracy or diverges at large batch sizes.",
+        "model": "ResNet-18, ResNet-50, DeepSpeech2, Transformer, YOLOv3",
+        "dataset": "CIFAR-10, ImageNet, LibriSpeech, WMT14, VOC",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 4,
+        "quote": "Thus, unlike in Theorem 2, the bound converges to a value that increases with S."
+      },
+      {
+        "pair": [
+          "LR schedule",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "On a 13x13 grid of exponential-decay schedules, at scale 16 no linearly-scaled schedule reaches 94% accuracy and direct schedule search at scale 16 is inferior to AdaScale, i.e. good schedules do not transfer unchanged across batch sizes.",
+        "model": "ResNet-18",
+        "dataset": "CIFAR-10",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 8,
+        "quote": "With LSW, no schedule achieves 94% accuracy."
+      }
+    ]
+  },
+  {
+    "id": "S023",
+    "title": "Optimal Growth Schedules for Batch Size and Learning Rate in SGD that Reduce SFO Complexity",
+    "pages_total": 8,
+    "pages_read": "1-8",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "LR schedule",
+          "batch size"
+        ],
+        "objective": "both",
+        "type": "both",
+        "state": "dependent_nonlinear",
+        "statement": "Minimising SFO complexity under exponential growth schedules requires the batch-size growth factor to be about the square of the LR growth factor; ResNet-18 experiments confirm best convergence when this relation holds.",
+        "model": "ResNet-18",
+        "dataset": "CIFAR-100",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 2,
+        "quote": "indicating that the batch size must scale with the square of the learning rate in order to achieve optimal efficiency."
+      },
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "both",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Exponentially growing LR and batch size together converge faster when they are coupled per the theoretical relation than when mismatched.",
+        "model": "ResNet-18",
+        "dataset": "CIFAR-100",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 6,
+        "quote": "exponential schedules achieve even faster convergence when the learning rate and batch size are coupled in accordance with the theoretical relation."
+      }
+    ]
+  },
+  {
+    "id": "S055",
+    "title": "Training Dynamics of the Cooldown Stage in Warmup-Stable-Decay Learning Rate Scheduler",
+    "pages_total": 29,
+    "pages_read": "1-29",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "LR schedule",
+          "momentum"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "independent",
+        "statement": "Sweeping AdamW beta1/beta2 (scaled jointly) for several cooldown shapes: the best cooldown shape (sqrt) stays the same within a reasonable range of betas, although absolute performance changes strongly.",
+        "model": "210M Llama-style transformer",
+        "dataset": "LM pretraining data (also FineWeb-Edu replication)",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 10,
+        "quote": "the optimal cooldown shape, from a bias-variance perspective, remains unchanged with the choice of"
+      },
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "When batch size is increased during cooldown, the best LR (chosen from a few candidates) grows roughly with the square root of the batch size.",
+        "model": "210M Llama-style transformer",
+        "dataset": "LM pretraining data",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 9,
+        "quote": "the scaling roughly follows a square root scaling factor (Malladi et al., 2024)."
+      },
+      {
+        "pair": [
+          "weight decay",
+          "LR schedule"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Disabling weight decay during cooldown slightly hurts the sqrt shape but improves high-variance shapes (square, mirror cosine), so the effect of weight decay depends on the cooldown shape.",
+        "model": "210M Llama-style transformer",
+        "dataset": "LM pretraining data",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 25,
+        "quote": "Interestingly, switching off weight decay improves performance for high-variance shapes such as square or mirror cosine."
+      }
+    ]
+  },
+  {
+    "id": "S107",
+    "title": "Your LR Schedule May Not Be Principled: Effective Learning Rate Scheduling in Weight-Normalized Training",
+    "pages_total": 32,
+    "pages_read": "1-32",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "LR schedule",
+          "learning rate"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Sweeping peak LR for each decay-schedule family (matched cumulative LR) shows family-specific optimal peak LR and different LR sensitivity; AIR has the widest low-loss peak-LR range (peak LR moved via each family's shape parameter).",
+        "model": "MoE transformer (110M activated / 4.7B total), Muon, weight normalization",
+        "dataset": "LM pretraining, 128B tokens",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 7,
+        "quote": "AIR has the lowest LR sensitivity over the widest range of peak LR."
+      }
+    ]
+  }
+]

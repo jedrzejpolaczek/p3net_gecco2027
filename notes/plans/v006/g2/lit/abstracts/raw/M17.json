@@ -1,0 +1,54 @@
+{
+ "query": {
+  "id": "M17",
+  "cls": "P3",
+  "q": "Q3",
+  "query": "Control Batch Size and Learning Rate to Generalize Well: Theoretical and Empirical Evidence"
+ },
+ "utc": "2026-11-25T12:07:16+00:00",
+ "hits": [
+  {
+   "title": "Control Batch Size and Learning Rate to Generalize Well: Theoretical and Empirical Evidence",
+   "year": 2019,
+   "doi": null,
+   "arxiv": "",
+   "authors": [
+    "Fengxiang He",
+    "Tongliang Liu",
+    "Dacheng Tao"
+   ],
+   "abstract": "Deep neural networks have received dramatic success based on the optimization method of stochastic gradient descent (SGD). However, it is still not clear how to tune hyper-parameters, especially batch size and learning rate, to ensure good generalization. This paper reports both theoretical and empirical evidence of a training strategy that we should control the ratio of batch size to learning rate not too large to achieve a good generalization ability. Specifically, we prove a PAC-Bayes generalization bound for neural networks trained by SGD, which has a positive correlation with the ratio of batch size to learning rate. This correlation builds the theoretical foundation of the training strategy. Furthermore, we conduct a large-scale experiment to verify the correlation and training strategy. We trained 1,600 models based on architectures ResNet-110, and VGG-19 with datasets CIFAR-10 and CIFAR-100 while strictly control unrelated variables. Accuracies on the test sets are collected for the evaluation. Spearman's rank-order correlation coefficients and the corresponding $p$ values on 164 groups of the collected data demonstrate that the correlation is statistically significant, which fully supports the training strategy.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "An Empirical Model of Large-Batch Training",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1812.06162",
+   "arxiv": "1812.06162",
+   "authors": [
+    "Sam McCandlish",
+    "Jared Kaplan",
+    "Dario Amodei",
+    "OpenAI Dota Team"
+   ],
+   "abstract": "In an increasing number of domains it has been demonstrated that deep learning models can be trained using relatively large batch sizes without sacrificing data efficiency. However the limits of this massive data parallelism seem to differ from domain to domain, ranging from batches of tens of thousands in ImageNet to batches of millions in RL agents that play the game Dota 2. To our knowledge there is limited conceptual understanding of why these limits to batch size differ or how we might choose the correct batch size in a new domain. In this paper, we demonstrate that a simple and easy-to-measure statistic called the gradient noise scale predicts the largest useful batch size across many domains and applications, including a number of supervised learning datasets (MNIST, SVHN, CIFAR-10, ImageNet, Billion Word), reinforcement learning domains (Atari and Dota), and even generative model training (autoencoders on SVHN). We find that the noise scale increases as the loss decreases over a training run and depends on the model size primarily through improved model performance. Our empirically-motivated theory also describes the tradeoff between compute-efficiency and time-efficiency, and provides a rough model of the benefits of adaptive batch-size training.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Surge Phenomenon in Optimal Learning Rate and Batch Size Scaling",
+   "year": 2024,
+   "doi": "https://doi.org/10.52202/079017-4219",
+   "arxiv": "2405.14578",
+   "authors": [
+    "Shuaipeng Li",
+    "Penghao Zhao",
+    "Hailin Zhang",
+    "Xingwu Sun",
+    "Hao Wu",
+    "Dian Jiao"
+   ],
+   "abstract": "In current deep learning tasks, Adam style optimizers such as Adam, Adagrad, RMSProp, Adafactor, and Lion have been widely used as alternatives to SGD style optimizers. These optimizers typically update model parameters using the sign of gradients, resulting in more stable convergence curves. The learning rate and the batch size are the most critical hyperparameters for optimizers, which require careful tuning to enable effective convergence. Previous research has shown that the optimal learning rate increases linearly or follows similar rules with batch size for SGD style optimizers. However, this conclusion is not applicable to Adam style optimizers. In this paper, we elucidate the connection between optimal learning rates and batch sizes for Adam style optimizers through both theoretical analysis and extensive experiments. First, we raise the scaling law between batch sizes and optimal learning rates in the sign of gradient case, in which we prove that the optimal learning rate first rises and then falls as the batch size increases. Moreover, the peak value of the surge will gradually move toward the larger batch size as training progresses. Second, we conducted experiments on various CV and NLP tasks and verified the correctness of the scaling law.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

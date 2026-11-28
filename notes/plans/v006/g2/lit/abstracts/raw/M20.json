@@ -1,0 +1,56 @@
+{
+ "query": {
+  "id": "M20",
+  "cls": "P3/P8",
+  "q": "Q3",
+  "query": "Seesaw: Accelerating Training by Balancing Batch Size and Learning Rate Scheduling"
+ },
+ "utc": "2026-11-25T12:07:24+00:00",
+ "hits": [
+  {
+   "title": "Seesaw Loss for Long-Tailed Instance Segmentation",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/cvpr46437.2021.00957",
+   "arxiv": "2008.10032",
+   "authors": [
+    "Jiaqi Wang",
+    "Wenwei Zhang",
+    "Yuhang Zang",
+    "Yuhang Cao",
+    "Jiangmiao Pang",
+    "Tao Gong"
+   ],
+   "abstract": "Instance segmentation has witnessed a remarkable progress on class-balanced benchmarks. However, they fail to perform as accurately in real-world scenarios, where the category distribution of objects naturally comes with a long tail. Instances of head classes dominate a long-tailed dataset and they serve as negative samples of tail categories. The overwhelming gradients of negative samples on tail classes lead to a biased learning process for classifiers. Consequently, objects of tail categories are more likely to be misclassified as backgrounds or head categories. To tackle this problem, we propose Seesaw Loss to dynamically re-balance gradients of positive and negative samples for each category, with two complementary factors, i.e., mitigation factor and compensation factor. The mitigation factor reduces punishments to tail categories w.r.t. the ratio of cumulative training instances between different categories. Meanwhile, the compensation factor increases the penalty of misclassified instances to avoid false positives of tail categories. We conduct extensive experiments on Seesaw Loss with mainstream frameworks and different data sampling strategies. With a simple end-to-end training pipeline, Seesaw Loss obtains significant gains over Cross-Entropy Loss, and achieves state-of-the-art performance on LVIS dataset without bells and whistles. Code is available at https://github.com/open-mmlab/mmdetection.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Towards joint scaling laws with optimal batch size schedules",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2607.27731",
+   "arxiv": "2607.27731",
+   "authors": [
+    "Jiaxiang Li",
+    "Zhiqi Bu",
+    "Shiyun Xu"
+   ],
+   "abstract": "Modern deep learning typically keeps the batch size static throughout training, thus overlooking the joint effect of learning rate and batch size on the training dynamics. In this paper, we study the deep learning dynamics through the lens of convex optimization and derive a joint characterization of loss in terms of both schedules, applicable to general optimizers and model architectures. This characterization yields a closed-form optimal batch size schedule for any prescribed learning rate schedule, and further leads to joint scaling laws that consistently outperform static batch size baselines, highlighting the significance of dynamic batch size schedule in large language model training.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Power Lines: Scaling laws for weight decay and batch size in LLM pre-training",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-4171",
+   "arxiv": "2505.13738",
+   "authors": [
+    "Shane Bergsma",
+    "Nolan Dey",
+    "Gurpreet Gosal",
+    "Gavia Gray",
+    "Daria Soboleva",
+    "Joel Hestness"
+   ],
+   "abstract": "Efficient LLM pre-training requires well-tuned hyperparameters (HPs), including learning rate $η$ and weight decay $λ$. We study scaling laws for HPs: formulas for how to scale HPs as we scale model size N, dataset size D, and batch size B. Recent work suggests the AdamW timescale, $τ= B/(ηλD)$, should remain constant across training settings, and we verify the implication that optimal $λ$ scales linearly with B, for a fixed N and D. However, as N and D scale, we show optimal $τ$ obeys a precise power law in the tokens-per-parameter ratio, D/N. This law thus provides a method to accurately predict $λ$opt in advance of large-scale training. We also study scaling laws for optimal batch size Bopt (the B enabling lowest loss at a given N,D) and critical batch size Bcrit (the B beyond which further data parallelism becomes ineffective). In contrast to prior work, we find both Bopt and Bcrit scale as power laws in D, independent of model size, N. Finally, we analyze how these findings inform the real-world selection of Pareto-optimal N and D under dual training time and compute objectives. All experiments were run on Cerebras CS-3 systems.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

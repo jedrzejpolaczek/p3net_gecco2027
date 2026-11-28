@@ -1,0 +1,54 @@
+{
+ "query": {
+  "id": "M51",
+  "cls": "P7",
+  "q": "Q9",
+  "query": "Depthwise Hyperparameter Transfer in Residual Networks: Dynamics and Scaling Limit"
+ },
+ "utc": "2026-11-25T12:08:53+00:00",
+ "hits": [
+  {
+   "title": "Depthwise Hyperparameter Transfer in Residual Networks: Dynamics and Scaling Limit",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2309.16620",
+   "arxiv": "2309.16620",
+   "authors": [
+    "Blake Bordelon",
+    "Lorenzo Noci",
+    "Mufan Bill Li",
+    "Boris Hanin",
+    "Cengiz Pehlevan"
+   ],
+   "abstract": "The cost of hyperparameter tuning in deep learning has been rising with model sizes, prompting practitioners to find new tuning methods using a proxy of smaller networks. One such proposal uses $μ$P parameterized networks, where the optimal hyperparameters for small width networks transfer to networks with arbitrarily large width. However, in this scheme, hyperparameters do not transfer across depths. As a remedy, we study residual networks with a residual branch scale of $1/\\sqrt{\\text{depth}}$ in combination with the $μ$P parameterization. We provide experiments demonstrating that residual architectures including convolutional ResNets and Vision Transformers trained with this parameterization exhibit transfer of optimal hyperparameters across width and depth on CIFAR-10 and ImageNet. Furthermore, our empirical findings are supported and motivated by theory. Using recent developments in the dynamical mean field theory (DMFT) description of neural network learning dynamics, we show that this parameterization of ResNets admits a well-defined feature learning joint infinite-width and infinite-depth limit and show convergence of finite-size network dynamics towards this limit.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Loop-$μ$P: Residual Scaling and Hyperparameter Transfer in Looped Transformers",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2606.18524",
+   "arxiv": "2606.18524",
+   "authors": [
+    "Shaowen Wang",
+    "Bingrui Li",
+    "Tansheng Zhu",
+    "Ge Zhang",
+    "Wenhao Huang",
+    "Shen Yan"
+   ],
+   "abstract": "Looped Transformers have drawn growing attention because looping improves multi-step reasoning and increases the executed depth of a model without adding parameters. They achieve this by reusing a stack of $L$ layers for $N$ loops. However, increasing the loop count $N$ not only destabilizes training but also shifts the best hyperparameters, so they must be searched again for every loop count. Inspired by Depth-$μ$P (Yang et al., 2024), which multiplies each residual branch by $L^{-1/2}$ for depth $L$ so that a learning rate tuned on a shallow untied network transfers to a deep one, we study how the residual branches and the learning rate should scale with the loop count $N$. We find that loops cannot simply be treated as extra depth, because the loops share weights. At initialization, distinct layers add nearly uncorrelated increments to the residual stream, so their sum grows as $\\sqrt{L}$, whereas a shared layer adds positively correlated increments at every loop, so their sum grows linearly in $N$. For a single layer looped $N$ times, we show in the infinite-width limit that multiplying the residual branch by $1/N$ and keeping the learning rate independent of $N$ is the only parameterization with both a stable forward pass and maximal residual-stream updates. We then generalize the analysis to a stack of $L$ distinct layers looped $N$ times to obtain a parameterization we call Loop-$μ$P, in which the loop factor $1/N$ combines with the depth factor $L^{-1/2}$. Empirically, we find in language modeling that the base learning rate tuned on the smallest model stays best under Loop-$μ$P for loop counts up to $8$ and executed depths up to $384$ layers. These results make Loop-$μ$P a practical recipe for scaling looped Transformers.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Deep Linear Network Training Dynamics from Random Initialization: Data, Width, Depth, and Hyperparameter Transfer",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2502.02531",
+   "arxiv": "2502.02531",
+   "authors": [
+    "Blake Bordelon",
+    "Cengiz Pehlevan"
+   ],
+   "abstract": "We theoretically characterize gradient descent dynamics in deep linear networks trained at large width from random initialization and on large quantities of random data. Our theory captures the ``wider is better\" effect of mean-field/maximum-update parameterized networks as well as hyperparameter transfer effects, which can be contrasted with the neural-tangent parameterization where optimal learning rates shift with model width. We provide asymptotic descriptions of both non-residual and residual neural networks, the latter of which enables an infinite depth limit when branches are scaled as $1/\\sqrt{\\text{depth}}$. We also compare training with one-pass stochastic gradient descent to the dynamics when training data are repeated at each iteration. Lastly, we show that this model recovers the accelerated power law training dynamics for power law structured data in the rich regime observed in recent works.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

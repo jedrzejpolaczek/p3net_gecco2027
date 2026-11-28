@@ -1,0 +1,48 @@
+{
+ "query": {
+  "id": "S073",
+  "cls": "P6",
+  "q": "",
+  "query": "How Data Augmentation affects Optimization for Linear Regression"
+ },
+ "utc": "2026-11-25T12:17:59+00:00",
+ "hits": [
+  {
+   "title": "How Data Augmentation affects Optimization for Linear Regression",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2010.11171",
+   "arxiv": "2010.11171",
+   "authors": [
+    "Boris Hanin",
+    "Yi Jie Sun"
+   ],
+   "abstract": "Though data augmentation has rapidly emerged as a key tool for optimization in modern machine learning, a clear picture of how augmentation schedules affect optimization and interact with optimization hyperparameters such as learning rate is nascent. In the spirit of classical convex optimization and recent work on implicit bias, the present work analyzes the effect of augmentation on optimization in the simple convex setting of linear regression with MSE loss. We find joint schedules for learning rate and data augmentation scheme under which augmented gradient descent provably converges and characterize the resulting minimum. Our results apply to arbitrary augmentation schemes, revealing complex interactions between learning rates and augmentations even in the convex setting. Our approach interprets augmented (S)GD as a stochastic optimization method for a time-varying sequence of proxy losses. This gives a unified way to analyze learning rate, batch size, and augmentations ranging from additive noise to random projections. From this perspective, our results, which also give rates of convergence, can be viewed as Monro-Robbins type conditions for augmented (S)GD.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "A Group-Theoretic Framework for Data Augmentation",
+   "year": 2020,
+   "doi": "https://doi.org/10.48550/arxiv.1907.10905",
+   "arxiv": "1907.10905",
+   "authors": [
+    "Shuxiao Chen",
+    "Edgar Dobriban",
+    "Jane H. Lee"
+   ],
+   "abstract": "Data augmentation is a widely used trick when training deep neural networks: in addition to the original data, properly transformed data are also added to the training set. However, to the best of our knowledge, a clear mathematical framework to explain the performance benefits of data augmentation is not available. In this paper, we develop such a theoretical framework. We show data augmentation is equivalent to an averaging operation over the orbits of a certain group that keeps the data distribution approximately invariant. We prove that it leads to variance reduction. We study empirical risk minimization, and the examples of exponential families, linear regression, and certain two-layer neural networks. We also discuss how data augmentation could be used in problems with symmetry where other approaches are prevalent, such as in cryo-electron microscopy (cryo-EM).",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "RegMix: Data Mixing Augmentation for Regression",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2106.03374",
+   "arxiv": "2106.03374",
+   "authors": [
+    "Seong-Hyeon Hwang",
+    "Steven Euijong Whang"
+   ],
+   "abstract": "Data augmentation is becoming essential for improving regression performance in critical applications including manufacturing, climate prediction, and finance. Existing techniques for data augmentation largely focus on classification tasks and do not readily apply to regression tasks. In particular, the recent Mixup techniques for classification have succeeded in improving the model performance, which is reasonable due to the characteristics of the classification task, but has limitations in regression. We show that mixing examples that have large data distances using linear interpolations may have increasingly-negative effects on model performance. Our key idea is thus to limit the distances between examples that are mixed. We propose RegMix, a data augmentation framework for regression that learns for each example how many nearest neighbors it should be mixed with for the best model performance using a validation set. Our experiments conducted both on synthetic and real datasets show that RegMix outperforms state-of-the-art data augmentation baselines applicable to regression.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

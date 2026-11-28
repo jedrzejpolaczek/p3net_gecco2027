@@ -1,0 +1,48 @@
+{
+ "query": {
+  "id": "S025",
+  "cls": "P3",
+  "q": "",
+  "query": "SmolTulu: Higher Learning Rate to Batch Size Ratios Can Lead to Better Reasoning in SLMs"
+ },
+ "utc": "2026-11-25T12:15:45+00:00",
+ "hits": [
+  {
+   "title": "SmolTulu: Higher Learning Rate to Batch Size Ratios Can Lead to Better Reasoning in SLMs",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2412.08347",
+   "arxiv": "2412.08347",
+   "authors": [
+    "Sultan Alrashed"
+   ],
+   "abstract": "We present SmolTulu-1.7b-Instruct, referenced in this report as SmolTulu-DPO-1130, an instruction-tuned language model that adapts AllenAI's Tulu 3 post-training pipeline to enhance Huggingface's SmolLM2-1.7B base model. Through comprehensive empirical analysis using a 135M parameter model, we demonstrate that the relationship between learning rate and batch size significantly impacts model performance in a task-dependent manner. Our findings reveal a clear split: reasoning tasks like ARC and GSM8K benefit from higher learning rate to batch size ratios, while pattern recognition tasks such as HellaSwag and IFEval show optimal performance with lower ratios. These insights informed the development of SmolTulu, which achieves state-of-the-art performance among sub-2B parameter models on instruction following, scoring 67.7% on IFEval ($Δ$11%), and mathematical reasoning with 51.6% on GSM8K ($Δ$3.4%), with an alternate version achieving scoring 57.1% on ARC ($\\Delta5.4%$). We release our model, training recipes, and ablation studies to facilitate further research in efficient model alignment, demonstrating that careful adaptation of optimization dynamics can help bridge the capability gap between small and large language models.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "EasyMath: A 0-shot Math Benchmark for SLMs",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2505.14852",
+   "arxiv": "2505.14852",
+   "authors": [
+    "Drishya Karki",
+    "Michiel Kamphuis",
+    "Frey, Angelecia"
+   ],
+   "abstract": "EasyMath is a compact benchmark for practical math reasoning in small language models. It covers thirteen categories, from basic arithmetic and order of operations to word problems, algebraic expressions, edge cases, and omits specialist topics. We tested 23 models (14M to 4B parameters) using exact, numerical, and symbolic checks on free-form answers in a zero-shot setting. Accuracy rises with size and training, chain-of-thought adds modest gains, and consistency improves at scale.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Cerebro Tune: A novel Bio-Inspired Hybrid Metaheuristic for Hyperparameter Optimizations in Deep Learning Using Cellular Automata and Reinforcement Learning",
+   "year": 2026,
+   "doi": "https://doi.org/10.21203/rs.3.rs-10103501/v1",
+   "arxiv": "",
+   "authors": [
+    "Reza Molaee Fard",
+    "Farsad Zamani-Boroujeni",
+    "Javad Mohammadzadeh"
+   ],
+   "abstract": "Hyperparameter optimization in deep learning models remains an open challenge, especially with the emergence of complex architectures such as Transformers and multimodal models. In this paper, we introduce a new metaheuristic algorithm called CerebroTune, which leverages three intelligent layers: a Cellular Automata (CA) layer for simulating local interactions between parameters, a nature-inspired layer (a modified combination of the Artificial Bee Colony (ABC) algorithm with CA rules), and a Reinforcement Learning (RL) layer for dynamically adjusting search parameters based on model feedback. The key advantage of CerebroTune is its adaptive learning, where CA rules are dynamically updated using an RL reward mechanism, and simulated long-term memory via Hopfield networks is used to escape local optima. Experiments across four domains image processing (ViT on ImageNet), NLP (Glue on BERT fine-tuning), medical data (disease prediction with EEG), and large language models (LoRa-tuning Llama 2) demonstrated that CerebroTune achieved 25% higher accuracy compared to population-based methods (such as GA), a 50% reduction in computational cost compared to Bayesian optimization, and better stability (60% lower standard deviation in repeated runs).",
+   "abstract_src": "openalex"
+  }
+ ]
+}

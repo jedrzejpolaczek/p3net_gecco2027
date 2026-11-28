@@ -1,0 +1,652 @@
+[
+  {
+    "id": "M65",
+    "title": "HyperSHAP: Shapley Values and Interactions for Explaining Hyperparameter Optimization",
+    "pages_total": 28,
+    "pages_read": "1-28 (1-21 full; 22-28 figure pages, text lines read)",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "JAHS-Bench-201 (cifar10, colorectal_histology, fashion_mnist) used for Tunability/interaction analyses (Fig. 2, 9, 14; p. 20); also lcbench, rbv2_ranger, PD1 (non-target)",
+    "claims": [
+      {
+        "pair": [
+          "learning rate",
+          "momentum"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Tunability game (Shapley interactions) on PD1 lm1b transformer shows initial LR and optimizer momentum of equal importance with a negative (redundancy) interaction.",
+        "model": "Transformer (PD1 lm1b scenario, surrogate)",
+        "dataset": "lm1b",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 5,
+        "quote": "However, using HYPERSHAP to create Tunability explanations reveals that both hyperparameters, L-I and optimizer momentum (O-M), are of equal importance with a negative interaction."
+      },
+      {
+        "pair": [
+          "learning rate",
+          "NAS cell operations"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "unclear",
+        "statement": "On JAHS-Bench-201, interaction between training hyperparameters (group incl. LR, weight decay) and architecture (cell ops) is comparably low on CIFAR10 but higher on the other two datasets.",
+        "model": "JAHS-Bench-201 surrogate",
+        "dataset": "cifar10, colorectal_histology, fashion_mnist",
+        "only_transformers_llm": false,
+        "target_instance": true,
+        "page": 20,
+        "quote": "Surprisingly, there can be comparably low interaction between hyperparameters steering the learning behavior and hyperparameters controlling the neural architecture, as seen for CIFAR10."
+      }
+    ]
+  },
+  {
+    "id": "M80",
+    "title": "Can Adjusting Hyperparameters Lead to Green Deep Learning: An Empirical Study on Correlations between Hyperparameters and Energy Consumption of Deep Learning Models",
+    "pages_total": 55,
+    "pages_read": "1-55 (1-36 full; 37-55 references, keyword-searched)",
+    "decision": "exclude",
+    "exclude_reason": "no_pair",
+    "e2_note": "none",
+    "claims": [],
+    "exclude_quote": "Due to the limitation of computing resources, we give up applying mutation operators on multiple hyperparameters.",
+    "exclude_page": 11
+  },
+  {
+    "id": "S178",
+    "title": "Effects of width-dependent model hyperparameters and ℓ2-regularization on the loss landscape of two-layer ReLU networks",
+    "pages_total": 50,
+    "pages_read": "1-50 (1-8 full; 9-50 appendix proofs/experiments keyword-searched)",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "weight decay",
+          "width"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "With width-dependent scalings (output scale alpha=m^a, beta=m^-delta), if the L2 coefficient scales faster than the network output scaling, the only global minimum for sufficiently large width is the zero solution.",
+        "model": "two-layer ReLU network",
+        "dataset": "theory (Yacht Hydrodynamics, MNIST experiments)",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 1,
+        "quote": "We show that, when the ℓ2-regularization coefficient scales faster than the scaling of the network, zero is the unique global minimum for a sufficiently overparametrized model"
+      },
+      {
+        "pair": [
+          "weight decay",
+          "width"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "For 1-D input, L2 regularization's effect on connectivity of global minima is width-invariant, while its dimension-reducing effect grows with width.",
+        "model": "two-layer ReLU network",
+        "dataset": "theory (1-D input)",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 1,
+        "quote": "ℓ2-regularization has a width-invariant effect on connectivity, but its dimensionality-reducing effect becomes stronger as the network width increases"
+      },
+      {
+        "pair": [
+          "optimizer choice",
+          "weight decay"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "In the regime where theory predicts collapse to zero, SGD-trained parameters collapse while AdamW/Adam prevent collapse, i.e. the effect of weight decay depends on the optimizer.",
+        "model": "two-layer ReLU network",
+        "dataset": "Yacht Hydrodynamics, MNIST",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 1,
+        "quote": "Interestingly, our experiments reveal that using AdamW as an optimizer prevents the collapse of the learned parameters, whereas using SGD does not"
+      }
+    ]
+  },
+  {
+    "id": "M10",
+    "title": "Three Factors Influencing Minima in SGD",
+    "pages_total": 14,
+    "pages_read": "1-14",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "In the SDE approximation of SGD, LR and batch size enter only through the ratio LR/BS, so they are not independent; dynamics and minimum width are set by the ratio.",
+        "model": "SGD theory (SDE)",
+        "dataset": "theory",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 3,
+        "quote": "This implies that these are not independent variables in SGD."
+      },
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Rescaling LR linearly with batch size reproduces the small-batch learning curve better than square-root rescaling; the invariance breaks down when both are multiplied by too large a factor.",
+        "model": "ResNet56, VGG11",
+        "dataset": "CIFAR-10",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 6,
+        "quote": "In both experiments rescaling learning rate by same amount as batch size gives a closer match than rescaling by the square root of batch size."
+      },
+      {
+        "pair": [
+          "LR schedule",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "A cyclic batch-size schedule can replace a cyclic LR schedule and approximately preserve its benefit (noise level LR/BS is what matters).",
+        "model": "VGG-11",
+        "dataset": "CIFAR-10",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 8,
+        "quote": "We have demonstrated that one can exchange a cyclic learning rate schedule (CLR) with a cyclic batch size (CBS)"
+      }
+    ]
+  },
+  {
+    "id": "M23",
+    "title": "Decoupled Weight Decay Regularization",
+    "pages_total": 19,
+    "pages_read": "1-19",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "learning rate",
+          "weight decay"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "L2 regularization equals weight decay for SGD only if the L2 coefficient is rescaled by the learning rate, so the two hyperparameters are coupled.",
+        "model": "SGD theory",
+        "dataset": "theory",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 1,
+        "quote": "L2 regularization and weight decay regularization are equivalent for standard stochastic gradient descent (when rescaled by the learning rate)"
+      },
+      {
+        "pair": [
+          "learning rate",
+          "weight decay"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "With L2 regularization (SGD and Adam) the LR x weight-decay landscape of test error is coupled (diagonal optimum basin).",
+        "model": "26 2x64d ResNet (Shake-Shake)",
+        "dataset": "CIFAR-10",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 7,
+        "quote": "Similarly to the original SGD, the shape of the hyperparameter landscape suggests that the two hyperparameters are coupled."
+      },
+      {
+        "pair": [
+          "learning rate",
+          "weight decay"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "independent",
+        "statement": "With decoupled weight decay (SGDW/AdamW) the optimal weight decay becomes largely independent of LR (more separable search space); authors note some implicit coupling may remain.",
+        "model": "26 2x64d ResNet (Shake-Shake)",
+        "dataset": "CIFAR-10",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 7,
+        "quote": "show that AdamW largely decouples weight decay and learning rate"
+      },
+      {
+        "pair": [
+          "optimizer choice",
+          "weight decay"
+        ],
+        "objective": "f1",
+        "type": "both",
+        "state": "dependent",
+        "statement": "L2 regularization is effective for SGD but not for Adam (adaptive preconditioning regularizes large-gradient weights less); the benefit of the regularizer depends on optimizer.",
+        "model": "26 2x64d / 2x96d ResNet",
+        "dataset": "CIFAR-10, ImageNet32x32",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 1,
+        "quote": "L2 regularization is not effective in Adam."
+      },
+      {
+        "pair": [
+          "LR schedule",
+          "weight decay"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "The advantage of decoupled weight decay over L2 grows with better LR schedules (fixed < step-drop < cosine annealing).",
+        "model": "26 2x64d ResNet",
+        "dataset": "CIFAR-10",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 6,
+        "quote": "Figure 1 shows that decoupled weight decay outperforms L2 regularization for all learning rate schedules, with larger differences for better learning rate schedules."
+      },
+      {
+        "pair": [
+          "weight decay",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "Optimal raw weight decay depends on the number of batch passes; proposed normalized weight decay lambda = lambda_norm * sqrt(b/(B*T)) with batch size b.",
+        "model": "ResNet (SGDW/AdamW)",
+        "dataset": "CIFAR-10, ImageNet32x32",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 12,
+        "quote": "where b is the batch size, B is the total number of training points and T is the total number of"
+      }
+    ]
+  },
+  {
+    "id": "M34",
+    "title": "Straight to Zero: Why Linearly Decaying the Learning Rate to Zero Works Best for LLMs",
+    "pages_total": 34,
+    "pages_read": "1-34 (1-12 full; 13-34 appendix read via text lines/keyword search)",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "LR schedule",
+          "learning rate"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Optimal peak LR depends on the LR schedule as training length grows: it shifts strongly lower for constant, somewhat for 10x decay, hardly for linear decay-to-zero.",
+        "model": "GPT-like LLM (111M-1.7B, muP)",
+        "dataset": "SlimPajama",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 8,
+        "quote": "optimal LR shifts substantially lower for Constant, somewhat lower for 10×, and hardly at all for D2Z."
+      },
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "At iso-TPP, optimal LR drops as batch size decreases, strongly for 10x decay and less for D2Z (schedule modulates the LR-batch relation).",
+        "model": "GPT-like LLM 610M",
+        "dataset": "SlimPajama",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 8,
+        "quote": "As B decreases, the optimal LR (η˜) drifts significantly lower for 10× decay, less so for D2Z."
+      },
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "At a fixed number of steps, optimal LR increases with batch size.",
+        "model": "GPT-like LLM 610M",
+        "dataset": "SlimPajama",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 21,
+        "quote": "Finding 11: Optimal LR increases with batch size when training over the same number of batches/steps."
+      },
+      {
+        "pair": [
+          "learning rate",
+          "weight decay"
+        ],
+        "objective": "f1",
+        "type": "both",
+        "state": "dependent",
+        "statement": "Under AdamW the EMA timescale 1/(eta*lambda) governs loss; the same product eta*lambda is optimal across LRs (if LR is high enough), so LR and weight decay trade off.",
+        "model": "GPT-like LLM 610M/111M",
+        "dataset": "SlimPajama",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 22,
+        "quote": "that is, the same EMA timescale, 1/ηλ, is optimal across different LRs."
+      },
+      {
+        "pair": [
+          "weight decay",
+          "LR schedule"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Increasing weight decay helps mainly with linear decay-to-zero, not with constant or 10x schedules.",
+        "model": "GPT-like LLM 610M",
+        "dataset": "SlimPajama",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 22,
+        "quote": "Finding 12: Benefits of weight decay are observed primarily when using LR D2Z."
+      }
+    ]
+  },
+  {
+    "id": "M49",
+    "title": "Momentum in large-batch training: Polyak enlarges the critical batch size, Nesterov improves data efficiency",
+    "pages_total": 63,
+    "pages_read": "1-63 (1-12 full; 13-63 proofs/appendix keyword-searched)",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "learning rate",
+          "momentum"
+        ],
+        "objective": "f1",
+        "type": "both",
+        "state": "dependent",
+        "statement": "Critical (max stable) LR for Polyak scales as min{1, B(1-beta)} and for Nesterov as min{1, B^q(1-beta)}: higher momentum lowers the stable LR, larger batch raises it.",
+        "model": "power-law kernel regression (+ ResNet-18 stability check)",
+        "dataset": "synthetic PLK; CIFAR-10",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 7,
+        "quote": "Increasing β toward one reduces the critical learning rate, whereas increasing the batch size enlarges it."
+      },
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "For SGD, achieving the optimal per-sample effective LR eta/B yields the linear scaling rule between batch size and LR, capped by the stability ceiling.",
+        "model": "power-law kernel regression",
+        "dataset": "synthetic PLK",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 9,
+        "quote": "giving the familiar linear scaling rule"
+      },
+      {
+        "pair": [
+          "momentum",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "both",
+        "state": "dependent_nonlinear",
+        "statement": "Benefit of momentum depends on batch size in a three-regime phase diagram: no gain at small batch, Polyak extends critical batch size, Nesterov improves data efficiency at large batch; confirmed qualitatively on ResNet-18/ImageNet-1K.",
+        "model": "power-law kernel regression; ResNet-18",
+        "dataset": "synthetic PLK; ImageNet-1K",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 1,
+        "quote": "Batch-size dependence of momentum benefits: Polyak enlarges the critical batch size, while Nesterov improves data efficiency."
+      }
+    ]
+  },
+  {
+    "id": "M61",
+    "title": "On the Surprising Effectiveness of Large Learning Rates under Standard Width Scaling",
+    "pages_total": 74,
+    "pages_read": "1-74 (1-11 full; 12-74 appendix keyword-searched)",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "learning rate",
+          "width"
+        ],
+        "objective": "f1",
+        "type": "both",
+        "state": "dependent",
+        "statement": "Under standard parameterization with CE loss, max-stable (and often optimal) global LR scales as n^-1/2 with width n for hidden-like layers (vs n^-1 under MSE); validated on MLPs and GPT, exponent differs for Adam.",
+        "model": "MLPs, Pythia-GPT",
+        "dataset": "CIFAR-10, MNIST, DCLM-Baseline",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 6,
+        "quote": "All other trainable weights in typical CNNs and Transformers behave hidden-like and remain stable iff ηn = O(n−1/2)."
+      },
+      {
+        "pair": [
+          "learning rate",
+          "width"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Empirically optimal LRs in SP decay with width slower than the theoretically predicted n^-1.",
+        "model": "MLPs, GPT",
+        "dataset": "MNIST, language data",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 2,
+        "quote": "optimal learning rates in SP decay slower than the theoretically predicted maximal stable ηn = O(n−1) in gray."
+      },
+      {
+        "pair": [
+          "weight decay",
+          "width"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "Width-independent weight decay requires scaling weight decay by fan_in when LR is scaled by 1/fan_in (muP-style rule).",
+        "model": "MLP/Transformer (TP scaling)",
+        "dataset": "theory",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 20,
+        "quote": "For recovering width-independent weight decay, weight decay requires the inverse scaling wd · fan_in(W )."
+      }
+    ]
+  },
+  {
+    "id": "S013",
+    "title": "Batch size-invariance for policy optimization",
+    "pages_total": 32,
+    "pages_read": "1-32 (1-12 full; 13-32 appendix read via text lines/keyword search)",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "For SGD below the critical batch size, a batch-size change is compensated by a directly proportional LR change.",
+        "model": "SGD theory",
+        "dataset": "theory",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 3,
+        "quote": "At smaller batch sizes than this, changes to the batch size can be compensated for by a directly proportional adjustment to the learning rate."
+      },
+      {
+        "pair": [
+          "learning rate",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "both",
+        "state": "dependent",
+        "statement": "For Adam the step size must be scaled with the square root of the batch-size factor (not linearly as for SGD); the square-root rule outperforms the linear rule in PPG-EWMA ablations.",
+        "model": "PPG-EWMA (IMPALA-CNN policy)",
+        "dataset": "Procgen (16 envs)",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 16,
+        "quote": "When compared with Figure 2, this clearly shows that the square root rule is superior in our setting."
+      },
+      {
+        "pair": [
+          "momentum",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "When batch size is divided by c, Adam's decay rates beta1 (momentum) and beta2 should be raised to the power 1/c; empirically this adjustment mattered little.",
+        "model": "Adam / PPG-EWMA",
+        "dataset": "Procgen (Heist)",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 18,
+        "quote": "To compensate for the batch size being divided by some constant c, one should also raise the exponential decay rates β1 and β2 to the power of 1/c [Hardin, 2017]."
+      }
+    ]
+  },
+  {
+    "id": "S042",
+    "title": "Applying Cyclical Learning Rate to Neural Machine Translation",
+    "pages_total": 9,
+    "pages_read": "1-9",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "LR schedule",
+          "learning rate"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Under inverse-sqrt schedule both Adam and SGD are very sensitive to the initial LR (SGD prefers large); with cyclical LR, SGD no longer needs a large initial LR.",
+        "model": "Transformer (fairseq)",
+        "dataset": "IWSLT2014 de-en",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 4,
+        "quote": "When applied to SGD, CLR exempts the needs for a big initial learning rate as it enables the optimizer to explore the local minima better."
+      },
+      {
+        "pair": [
+          "LR schedule",
+          "optimizer choice"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "Effect of cyclical LR differs by optimizer: consistent gains for Adam regardless of shrink, while shrinking is harmful for SGD; gains larger for Adam.",
+        "model": "Transformer (fairseq)",
+        "dataset": "IWSLT2014 de-en, IWSLT2017 de-en, IWSLT2014 fr-en",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 4,
+        "quote": "It is noted that applying CLR to Adam produces consistent improvements regardless of shrink options (Figure 3)."
+      },
+      {
+        "pair": [
+          "LR schedule",
+          "batch size"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "unclear",
+        "statement": "With cyclical LR, larger batch sizes give better results and batch 256 diverges; no matched comparison with the default schedule across batch sizes is shown (reversal of trend taken from CV literature).",
+        "model": "Transformer (fairseq)",
+        "dataset": "IWSLT2014 de-en",
+        "only_transformers_llm": true,
+        "target_instance": false,
+        "page": 5,
+        "quote": "we see that the trend of CLR with a larger batch size for NMT training does indeed lead to better performance."
+      }
+    ]
+  },
+  {
+    "id": "S086",
+    "title": "On the Parameterization of Second-Order Optimization Effective Towards the Infinite Width",
+    "pages_total": 34,
+    "pages_read": "1-34 (1-11 full; 12-34 appendix keyword-searched)",
+    "decision": "include",
+    "exclude_reason": null,
+    "e2_note": "none",
+    "claims": [
+      {
+        "pair": [
+          "learning rate",
+          "width"
+        ],
+        "objective": "f1",
+        "type": "analytic_rule",
+        "state": "dependent",
+        "statement": "muP for second-order methods: required LR scaling with width depends on the optimizer (K-FAC: constant LR; Shampoo: width-dependent; SGD: width-dependent).",
+        "model": "MLP/CNN theory (one-step update)",
+        "dataset": "theory",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 2,
+        "quote": "K-FAC works for constant learning rates whereas Shampoo requires scaling depending on the width."
+      },
+      {
+        "pair": [
+          "learning rate",
+          "width"
+        ],
+        "objective": "f1",
+        "type": "measurement",
+        "state": "dependent",
+        "statement": "In standard parameterization with SGD the optimal LR decreases as width increases; under muP it stays fixed.",
+        "model": "MLP, CNN, ResNet",
+        "dataset": "FashionMNIST, CIFAR-10",
+        "only_transformers_llm": false,
+        "target_instance": false,
+        "page": 8,
+        "quote": "In the SP for SGD, the optimal learning rate decreases as the width increases."
+      }
+    ]
+  }
+]

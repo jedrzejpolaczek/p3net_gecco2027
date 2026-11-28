@@ -1,0 +1,57 @@
+{
+ "query": {
+  "id": "S080",
+  "cls": "P7",
+  "q": "",
+  "query": "Understanding the Disharmony between Dropout and Batch Normalization by Variance Shift"
+ },
+ "utc": "2026-11-25T12:18:18+00:00",
+ "hits": [
+  {
+   "title": "Understanding the Disharmony Between Dropout and Batch Normalization by Variance Shift",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/cvpr.2019.00279",
+   "arxiv": "1801.05134",
+   "authors": [
+    "Xiang Li",
+    "Shuo Chen",
+    "Xiaolin Hu",
+    "Jian Jun Yang"
+   ],
+   "abstract": "This paper first answers the question ``why do the two most powerful techniques Dropout and Batch Normalization (BN) often lead to a worse performance when they are combined together in many modern neural networks, but cooperate well sometimes as in Wide ResNet (WRN)?'' in both theoretical and empirical aspects. Theoretically, we find that Dropout shifts the variance of a specific neural unit when we transfer the state of that network from training to test. However, BN maintains its statistical variance, which is accumulated from the entire learning procedure, in the test phase. The inconsistency of variances in Dropout and BN (we name this scheme ``variance shift'') causes the unstable numerical behavior in inference that leads to erroneous predictions finally. Meanwhile, the large feature dimension in WRN further reduces the ``variance shift'' to bring benefits to the overall performance. Thorough experiments on representative modern convolutional networks like DenseNet, ResNet, ResNeXt and Wide ResNet confirm our findings. According to the uncovered mechanism, we get better understandings in the combination of these two techniques and summarize guidelines for better practices.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "On Disharmony in Batch Normalization and Dropout Methods for Early Categorization of Alzheimer’s Disease",
+   "year": 2022,
+   "doi": "https://doi.org/10.3390/su142214695",
+   "arxiv": "",
+   "authors": [
+    "Ahsan Bin Tufail",
+    "Inam Ullah",
+    "Ateeq Ur Rehman",
+    "Rehan Ali Khan",
+    "Muhammad Abbas Khan",
+    "Yongkui Ma"
+   ],
+   "abstract": "Alzheimer’s disease (AD) is a global health issue that predominantly affects older people. It affects one’s daily activities by modifying neural networks in the brain. AD is categorized by the death of neurons, the creation of amyloid plaques, and the development of neurofibrillary tangles. In clinical settings, an early diagnosis of AD is critical to limit the problems associated with it and can be accomplished using neuroimaging modalities, such as magnetic resonance imaging (MRI) and positron emission tomography (PET). Deep learning (DL) techniques are widely used in computer vision and related disciplines for various tasks such as classification, segmentation, detection, etc. CNN is a sort of DL architecture, which is normally useful to categorize and extract data in the spatial and frequency domains for image-based applications. Batch normalization and dropout are commonly deployed elements of modern CNN architectures. Due to the internal covariance shift between batch normalization and dropout, the models perform sub-optimally under diverse scenarios. This study looks at the influence of disharmony between batch normalization and dropout techniques on the early diagnosis of AD. We looked at three different scenarios: (1) no dropout but batch normalization, (2) a single dropout layer in the network right before the softmax layer, and (3) a convolutional layer between a dropout layer and a batch normalization layer. We investigated three binaries: mild cognitive impairment (MCI) vs. normal control (NC), AD vs. NC, AD vs. MCI, one multiclass AD vs. NC vs. MCI classification problem using PET modality, as well as one binary AD vs. NC classification problem using MRI modality. In comparison to using a large value of dropout, our findings suggest that using little or none at all leads to better-performing designs.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Rethinking the Usage of Batch Normalization and Dropout in the Training of Deep Neural Networks",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1905.05928",
+   "arxiv": "1905.05928",
+   "authors": [
+    "Guangyong Chen",
+    "Pengfei Chen",
+    "Yujun Shi",
+    "Chang‐Yu Hsieh",
+    "Ben Liao",
+    "Shengyu Zhang"
+   ],
+   "abstract": "In this work, we propose a novel technique to boost training efficiency of a neural network. Our work is based on an excellent idea that whitening the inputs of neural networks can achieve a fast convergence speed. Given the well-known fact that independent components must be whitened, we introduce a novel Independent-Component (IC) layer before each weight layer, whose inputs would be made more independent. However, determining independent components is a computationally intensive task. To overcome this challenge, we propose to implement an IC layer by combining two popular techniques, Batch Normalization and Dropout, in a new manner that we can rigorously prove that Dropout can quadratically reduce the mutual information and linearly reduce the correlation between any pair of neurons with respect to the dropout layer parameter $p$. As demonstrated experimentally, the IC layer consistently outperforms the baseline approaches with more stable training process, faster convergence speed and better convergence limit on CIFAR10/100 and ILSVRC2012 datasets. The implementation of our IC layer makes us rethink the common practices in the design of neural networks. For example, we should not place Batch Normalization before ReLU since the non-negative responses of ReLU will make the weight layer updated in a suboptimal way, and we can achieve better performance by combining Batch Normalization and Dropout together as an IC layer.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

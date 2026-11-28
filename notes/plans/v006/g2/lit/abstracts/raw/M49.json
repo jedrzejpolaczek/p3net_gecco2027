@@ -1,0 +1,55 @@
+{
+ "query": {
+  "id": "M49",
+  "cls": "P3/P5",
+  "q": "Q3",
+  "query": "Wang momentum large batch training"
+ },
+ "utc": "2026-11-25T12:08:47+00:00",
+ "hits": [
+  {
+   "title": "DecentLaM: Decentralized Momentum SGD for Large-batch Deep Training",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/iccv48922.2021.00302",
+   "arxiv": "2104.11981",
+   "authors": [
+    "Kun Yuan",
+    "Yiming Chen",
+    "Xinmeng Huang",
+    "Yingya Zhang",
+    "Pan Pan",
+    "Yinghui Xu"
+   ],
+   "abstract": "The scale of deep learning nowadays calls for efficient distributed training algorithms. Decentralized momentum SGD (DmSGD), in which each node averages only with its neighbors, is more communication efficient than vanilla Parallel momentum SGD that incurs global average across all computing nodes. On the other hand, the large-batch training has been demonstrated critical to achieve runtime speedup. This motivates us to investigate how DmSGD performs in the large-batch scenario.In this work, we find the momentum term can amplify the inconsistency bias in DmSGD. Such bias becomes more evident as batch-size grows large and hence results in severe performance degradation. We next propose DecentLaM, a novel decentralized large-batch momentum SGD to remove the momentum-incurred bias. The convergence rate for both strongly convex and non-convex scenarios is established. Our theoretical results justify the superiority of DecentLaM to DmSGD especially in the large-batch scenario. Experimental results on a a variety of computer vision tasks and models show that DecentLaM promises both efficient and high-quality training.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "An Empirical Model of Large-Batch Training",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1812.06162",
+   "arxiv": "1812.06162",
+   "authors": [
+    "Sam McCandlish",
+    "Jared Kaplan",
+    "Dario Amodei",
+    "OpenAI Dota Team"
+   ],
+   "abstract": "In an increasing number of domains it has been demonstrated that deep learning models can be trained using relatively large batch sizes without sacrificing data efficiency. However the limits of this massive data parallelism seem to differ from domain to domain, ranging from batches of tens of thousands in ImageNet to batches of millions in RL agents that play the game Dota 2. To our knowledge there is limited conceptual understanding of why these limits to batch size differ or how we might choose the correct batch size in a new domain. In this paper, we demonstrate that a simple and easy-to-measure statistic called the gradient noise scale predicts the largest useful batch size across many domains and applications, including a number of supervised learning datasets (MNIST, SVHN, CIFAR-10, ImageNet, Billion Word), reinforcement learning domains (Atari and Dota), and even generative model training (autoencoders on SVHN). We find that the noise scale increases as the loss decreases over a training run and depends on the model size primarily through improved model performance. Our empirically-motivated theory also describes the tradeoff between compute-efficiency and time-efficiency, and provides a rough model of the benefits of adaptive batch-size training.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Stochastic normalized gradient descent with momentum for large-batch training",
+   "year": 2024,
+   "doi": "https://doi.org/10.1007/s11432-022-3892-8",
+   "arxiv": "2007.13985",
+   "authors": [
+    "Shen-Yi Zhao",
+    "Chang-Wei Shi",
+    "Yin-Peng Xie",
+    "Wu-Jun Li"
+   ],
+   "abstract": "Stochastic gradient descent~(SGD) and its variants have been the dominating optimization methods in machine learning. Compared to SGD with small-batch training, SGD with large-batch training can better utilize the computational power of current multi-core systems such as graphics processing units~(GPUs) and can reduce the number of communication rounds in distributed training settings. Thus, SGD with large-batch training has attracted considerable attention. However, existing empirical results showed that large-batch training typically leads to a drop in generalization accuracy. Hence, how to guarantee the generalization ability in large-batch training becomes a challenging task. In this paper, we propose a simple yet effective method, called stochastic normalized gradient descent with momentum~(SNGM), for large-batch training. We prove that with the same number of gradient computations, SNGM can adopt a larger batch size than momentum SGD~(MSGD), which is one of the most widely used variants of SGD, to converge to an $ε$-stationary point. Empirical results on deep learning verify that when adopting the same large batch size, SNGM can achieve better test accuracy than MSGD and other state-of-the-art large-batch training methods.",
+   "abstract_src": "arxiv"
+  }
+ ]
+}

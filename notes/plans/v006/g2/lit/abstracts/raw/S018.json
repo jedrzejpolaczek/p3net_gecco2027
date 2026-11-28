@@ -1,0 +1,47 @@
+{
+ "query": {
+  "id": "S018",
+  "cls": "P3",
+  "q": "",
+  "query": "Automatic setting of learning rate and mini-batch size in momentum and AdaM stochastic gradient methods"
+ },
+ "utc": "2026-11-25T12:15:25+00:00",
+ "hits": [
+  {
+   "title": "Automatic setting of learning rate and mini-batch size in momentum and AdaM stochastic gradient methods",
+   "year": 2024,
+   "doi": "https://doi.org/10.1063/5.0210874",
+   "arxiv": "",
+   "authors": [
+    "Giorgia Franchini",
+    "Federica Porta"
+   ],
+   "abstract": "The effectiveness of stochastic gradient methods strongly depends on a suitable selection of the hyperparameters which define them. Particularly, in the context of large-scale optimization problems often arising in machine learning applications, to properly fix both the learning rate and the mini-batch size in the definition of the stochastic directions is crucial for obtaining fast and efficient learning procedures. In a recent paper [1], the authors propose to define these hyperparameters by combining an adaptive subsampling strategy and a line search scheme. The aim of this work is to adapt this idea to both the stochastic gradient algorithm with momentum and the AdaM method in order to exploit the good numerical behaviour of the momentum-like stochastic gradient methods and the automatic technique to select the hyperparameters discussed in [1]. An extensive numerical experimentation carried out on convex functions, with different data sets, highlights that such combined hyperparameters technique makes the tuning of the hyperparameters computationally less expensive than the selection of suitable constant learning rate and mini-batch size and this is significant from the perspective of GreenAI. Furthermore, the proposed versions of the stochastic gradient method with momentum and AdaM have promising convergence behaviour compared to the original counterparts.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Automatic and Simultaneous Adjustment of Learning Rate and Momentum for Stochastic Gradient Descent",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1908.07607",
+   "arxiv": "1908.07607",
+   "authors": [
+    "Tomer Lancewicki",
+    "Selçuk Köprü"
+   ],
+   "abstract": "Stochastic Gradient Descent (SGD) methods are prominent for training machine learning and deep learning models. The performance of these techniques depends on their hyperparameter tuning over time and varies for different models and problems. Manual adjustment of hyperparameters is very costly and time-consuming, and even if done correctly, it lacks theoretical justification which inevitably leads to \"rule of thumb\" settings. In this paper, we propose a generic approach that utilizes the statistics of an unbiased gradient estimator to automatically and simultaneously adjust two paramount hyperparameters: the learning rate and momentum. We deploy the proposed general technique for various SGD methods to train Convolutional Neural Networks (CNN's). The results match the performance of the best settings obtained through an exhaustive search and therefore, removes the need for a tedious manual tuning.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Dissecting Adam: The Sign, Magnitude and Variance of Stochastic Gradients",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1705.07774",
+   "arxiv": "1705.07774",
+   "authors": [
+    "Lukas Balles",
+    "Philipp Hennig"
+   ],
+   "abstract": "The ADAM optimizer is exceedingly popular in the deep learning community. Often it works very well, sometimes it doesn't. Why? We interpret ADAM as a combination of two aspects: for each weight, the update direction is determined by the sign of stochastic gradients, whereas the update magnitude is determined by an estimate of their relative variance. We disentangle these two aspects and analyze them in isolation, gaining insight into the mechanisms underlying ADAM. This analysis also extends recent results on adverse effects of ADAM on generalization, isolating the sign aspect as the problematic one. Transferring the variance adaptation to SGD gives rise to a novel method, completing the practitioner's toolbox for problems where ADAM fails.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

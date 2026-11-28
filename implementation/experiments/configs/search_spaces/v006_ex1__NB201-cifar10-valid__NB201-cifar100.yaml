@@ -1,0 +1,18 @@
+# v006 EX1 (registry g1 A11a EX1, D-G8; interfaces §13.2 I-D8, §13.6 I-D20; Q3-29): selection run on
+# S = NB201/cifar100 for the fold (T = NB201/cifar10-valid, S); base = sources(T) \ {S}, never T. Strengths file
+# base_strengths_path(S, fold=(T, S)) = "<T>__<S>__fold.json" (Q1-48). Same space and substrate as the
+# configuration of NB201/cifar100 in configs/search_spaces/*_v006.yaml, plus `item` and `fold`.
+# NB201 source: `source_seed: null` = mean over seeds, the rule of §11.1 for selection runs.
+# Run only through configs/pipeline/v006-selection.yaml (between G6a and G6b).
+
+instance: NB201/cifar100
+default_grid: false
+search_space: nas_bench_201_genotype
+fidelity: {epochs: 200}
+f1_source: valid
+f2_source: energy
+substrate: nb201_source
+dataset: cifar100
+source_seed: null
+item: EX1
+fold: [NB201/cifar10-valid, NB201/cifar100]

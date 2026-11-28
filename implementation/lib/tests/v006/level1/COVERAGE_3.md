@@ -1,0 +1,243 @@
+# Pokrycie własności — sesja 3 (G4b)
+
+Interfejs: `notes/plans/v006/g3/v006-interfaces.md` §11 (wersja 2, 2026-11-26) z §11.4 „Runda G4-1”; odpowiedzi `notes/plans/v006/g4/v006-g4-answers.md`. **Runda 2 (2026-11-27):** markery `needs_clarification` zdjęte; adnotacje (Qx) = odpowiedź, na której opiera się test. Pliki:
+`NB` = `implementation/lib/tests/v006/level1/test_nb201_source.py`,
+`AST` = `implementation/lib/tests/v006/level1/test_v005_ast_frozen.py`,
+`PIPE` = `implementation/experiments/tests/v006/test_v006_pipeline.py`.
+
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-B1 | G1-O6, rejestr „Wykluczone wszędzie”; I-B1 | NB `test_W_B1_W_B3_constants`, `test_W_B1_excluded_dataset_raises_before_any_data_access`, `test_W_B1_energy_functions_refuse_excluded_datasets` (Q3-03 a), `test_W_B1_instance_name`, `test_W_B1_default_api_is_nats_create_tss` (Q3-01 b) |
+| W-B2 | G1-O6; `api_topology.py:311-317` (wg §11) | NB `test_W_B2_f1_is_100_minus_xvalid_accuracy_at_200_epochs`, `test_W_B2_missing_xvalid_raises_never_default` |
+| W-B3 | G1-O6, G1-V6 (v), G2-D12 D1 | NB `test_W_B1_W_B3_constants`, `test_W_B3_seed_selects_that_trial`, `test_W_B3_seed_none_is_mean_over_seeds`, `test_W_B3_seed_outside_list_raises` |
+| W-B4 | G1-O6; Li i in. 2021 §3.1 (s. 4) | NB `test_W_B4_f2_is_energy_of_same_dataset`, `test_W_B4_table_metadata_dataset_mismatch_raises`, `test_W_B4_default_table_is_energy_table_path_never_v005`, `test_W_B4_energy_table_path_is_per_dataset` (Q3-02 a) |
+| W-B5 | v005 BM-2; §11.4 I-B2, I-B3 | NB `test_W_B5_nats_index_is_mandatory` (Q3-05); `nb201_data`: `test_W_B5_pickle_sha256_equals_v005`, `test_W_B5_table_has_15625_entries_and_source_metadata` (Q3-04 b, Q3-06: `input_resolution` = None), `test_W_B5_zero_index_mismatches_with_nats` (Q3-05, Q3-14), `test_W_B5_mismatch_counter_counts` |
+| W-B6 | `substrates/nas_bench_201.py:117-125` (wg §11) | NB `test_W_B6_repeated_query_identical`, `test_W_B6_never_is_random_true_and_no_global_rng` |
+| W-B7 | G1-T6 | NB `test_W_B7_never_queries_target_instance`, pośrednio `test_W_B1_excluded_dataset_raises_before_any_data_access`, `test_W_B4_default_table_is_energy_table_path_never_v005` |
+| W-C1 | §3, §8, I-S10; §11.4 I-C1; §11.6 I-C1 (zmiana), I-C3 | PIPE `test_W_C1_config_equals_arm_config_and_graph_hash` (V0, KG, KG-random, weak, bad), `test_W_C1_graph_arms_differ_from_v0_hash`, `test_W_C1_seed_passed_through`, `test_W_C1_shadow_objective_required_when_shadow_on` (I2-12, I2-13; Q3-12, Q3-16) |
+| W-C2 | G1-T6, D-G10, Q1-32; §11.6 I-B6 | PIPE `test_W_C2_strengths_file_from_other_fold_or_target_refused`, `test_W_C2_tampered_strengths_refused`, `test_W_C2_correct_strengths_file_accepted` (Q3-15), `test_W_C2_graph_arm_without_strengths_file_refused` (Q3-11 a) |
+| W-C3 | G2-D1 (i)–(ii) | PIPE `test_W_C3_mo_ls_config_is_v005_unchanged`; seedy i przestrzenie MO-LS także w `test_W_C6_arm_by_space_matrix` |
+| W-C4 | karta grafu §2, G1-10, G1-T4, G1-T6; §11.4 I-C2 | PIPE `test_W_C4_ten_target_instances`, `test_W_C4_no_source_instance_in_plan`, `test_W_C4_stage_spaces_within_plan` (Q3-09: pole `instance`) |
+| W-C5 | G1-V3, G1-V11; §11.4 I-C2 | PIPE `test_W_C5_budget_350_only`, `test_W_C5_test_seeds_122_181`, `test_W_C5_determinism_check_on_dev_seed` (Q3-10 a) |
+| W-C6 | karta grafu §2, Q1-22, G2-D1 | PIPE `test_W_C6_arm_by_space_matrix`, `test_W_C6_main_runs_4620` (Q3-09: `params.arm`), `test_W_C6_all_referenced_configs_exist` |
+| W-C7 | v005-verification-protocol §5 | PIPE `test_W_C7_plan_keys_as_v005`, `test_W_C7_first_stage_is_checks_with_determinism`, `test_W_C7_checks_suite_contains_v006_level1_and_ast_test` |
+| W-C8 | R2-D17 (a) | AST `test_W_C8_v005_ast_equals_frozen_commit`, kontrole komparatora: `test_W_C8_comparator_ignores_docstrings_only`, `test_W_C8_comparator_detects_behaviour_change`, `test_W_C8_detects_missing_and_extra_modules` |
+
+Liczba testów (po parametryzacji, `--collect-only`): runda 1 — NB 70, AST 4, PIPE 21; runda 2 — NB 73, AST 4, PIPE 22; **runda 3 — NB 73, AST 4, PIPE 30**.
+
+Kontrola testów (2026-11-26, poza repo, w scratchpadzie sesji): testy NB na atrapach uruchomione na roboczej
+implementacji wzorcowej (63 passed, 7 skipped = W-B5 bez danych) i na 9 mutantach (brak sprawdzenia zbioru, seeda,
+metadanych; sufiks `-valid`; domyślne `is_random`; `hp="12"`; `test-accuracy` zamiast `valid-accuracy`; wartość
+domyślna przy braku `x-valid`; tablica v005) — każdy mutant łapany przez ≥ 2 testy. Logika W-C6 sprawdzona na
+syntetycznym planie (poprawny przechodzi; 9-ramienne ramię na II-Plus i brak seeda — łapane). Implementacja
+wzorcowa nie trafiła do repozytorium.
+
+Kontrola rundy 2 (2026-11-27, scratchpad, usunięta): wzorzec z `api=` i nową sygnaturą `build_source_energy_table` — 66 passed, 7 skipped (W-B5 bez danych); mutanty: adapter ignorujący `api` (22 testy padają), `fast_mode=False` (2), domyślne `is_random` (19).
+
+## Runda 4 (2026-11-27) — G4c, `HARN` = `implementation/experiments/tests/v006/test_v006_harness.py` (29 testów)
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-H1 | W-C3, I-C1 | HARN `test_W_H1_v006_kinds_go_through_build_v006_method` (I-H2), `test_W_H1_other_kinds_identical_to_run_experiment` (MO-LS, RS) |
+| W-H2 | §8, I-L2, I1-11 | HARN `test_W_H2_run_file_has_v006_key_with_section8_fields`, `test_W_H2_v006_key_equals_run_record`, `test_W_H2_iiplus_functional_duplicates_from_functional_key` (`iiplus_env`) |
+| W-H3 | I-B6, Q3-11, G1-T6 | HARN `test_W_H3_base_strengths_path_naming`, `test_W_H3_graph_arm_bad_strengths_file_refused_before_first_evaluation`, `test_W_H3_graph_arm_reads_file_from_base_strengths_path`, `test_W_H3_v0_and_mo_ls_do_not_read_strengths_file` (I-H3) |
+| W-H4 | W-G14, I-C3 | HARN `test_W_H4_shadow_outside_budget_and_counted`, `test_W_H4_shadow_answers_come_from_same_substrate`, `test_W_H4_shadow_actually_runs_on_separable_problem` (strażnik, Q3-25) |
+| W-H5 | W-N9, W-B2 | HARN `test_W_H5_nb201_wrapper_is_single_fidelity_substrate`, `test_W_H5_iiplus_wrapper_single_fidelity_and_closed_by_pipeline` (I-H1), `test_W_H5_iiplus_one_bridge_per_process_closed_at_end` (`iiplus_env`) |
+| W-H6 | R2-D17 (duch) | HARN `test_W_H6_search_space_v005_configs_unchanged`, `test_W_H6_substrate_v005_configs_delegate_to_run_experiment`, `test_W_H6_v006_substrate_registry` |
+| W-H7 | W-C6, `run_pipeline.py:312-344`; §12.3 | HARN `test_W_H7_expanded_main_points_4620`, `test_W_H7_dry_run_computes_nothing`, `test_W_H7_manifest_hashes_cover_new_configs`, `test_W_H7_pipeline_v006_main_signature` |
+| W-H8 | v005 checks; §12.3 I-H4 | HARN `test_W_H8_same_point_twice_identical_history_and_v006_key` (runda 5: test na wzorcach pól czasu usunięty) |
+| W-H9 | I2-14 | HARN `test_W_H9_no_tracked_file_in_experiments_modified`, `test_W_H9_new_files_exist_and_untouched_registries` |
+
+Stan 2026-11-27 (przed implementacją G4c): 2 przechodzą (W-H7: 4 620 punktów; W-H9: `git diff` pusty), reszta pada
+na braku `scripts.run_experiment_v006`, `substrates.v006_substrates`, `scripts.run_pipeline_v006`.
+
+Runda 5 (2026-11-27): HARN 29 testów (W-H8: −1, W-H7: +1); markerów brak. Stan: 3 przechodzą (W-H7 4 620, W-H7 hashe, W-H9 `git diff`), reszta pada na braku plików G4c.
+
+## Runda 6 (2026-11-27) — HARN 33 testy (po parametryzacji)
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-H1a | §12.4 I-H6, I2-17 | HARN `test_W_H1a_v006_loop_equals_run_single_for_mo_ls` (seedy 122, 7; Q3-26) |
+| W-H2 (II-Plus) | §12.4 I-H5, I2-15 | HARN `test_W_H2_iiplus_functional_duplicates_from_functional_key` — `functional_key` na indeksach adaptera |
+| W-H4 | §12.4 I-H7, I2-18 | HARN `test_W_H4_shadow_outside_budget_and_counted` (nierówność), `test_W_H4_shadow_answers_are_comparison_signs`, `test_W_H4_shadow_queries_hit_the_run_substrate`, `test_W_H4_shadow_actually_runs_on_coupled_problem`, `test_W_H4_substrate_queries_fully_accounted` (Q3-27) |
+| W-H5 (II-Plus) | §12.4 I-H5 | HARN `test_W_H5_iiplus_wrapper_single_fidelity_and_closed_by_pipeline` — wartości domen na wejściu, indeksy u adaptera |
+
+Wynik 2026-11-27 (`experiments/tests/v006`, środowisko II-Plus obecne): 62 przeszło, 1 padł (Q3-27).
+
+Runda 7 (2026-11-27): W-H4 — `shadow_checks` (zdarzenia) i `shadow_evaluations` (zapytania cienia, §12.5); W-H1a i bilans
+W-H4 bez markerów. `experiments/tests/v006`: 63 passed. Markerów `needs_clarification` w testach sesji 3: 0.
+
+## Runda G4d (2026-11-28) — `G4D` = `implementation/experiments/tests/v006/test_v006_g4d.py` (59 testów)
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-D2 | §13.1 I-D2; „Runda 10” I2-12 | G4D `test_W_D2_oracle_without_oracle_file_refused_before_first_evaluation`, `test_W_D2_oracle_bridge_without_file_refused`, `test_W_D2_oracle_bridge_refuses_plain_kg_strengths_file` (Q3-28) |
+| W-D7 | §13.1 I-D7, R4 S22 | G4D `test_W_D7_kg_f1_f2_only_on_nb201_target_120_runs`; PIPE `test_W_C6_arm_by_space_matrix`, `test_W_C6_main_runs_4740` (zmienione); HARN `test_W_H7_expanded_main_points_4740` (zmienione) |
+| W-D8 (potok) | §13.2 I-D8 | G4D `test_W_D8_selection_run_without_fold_refused_before_first_evaluation` (Q3-29), `test_W_D8_fold_path_naming` |
+| W-D9 | §13.3 I-D9; A11, A11a | G4D `test_W_D9_stages_constant`, `test_W_D9_items_equal_a11a_table`, `test_W_D9_exact_a11a_item_accepted`, `test_W_D9_any_field_outside_a11a_refused`, `test_W_D9_item_outside_its_stage_refused`, `test_W_D9_fold_layout_refused`, `test_W_D9_ex6_all_rotations_accepted` (Q3-30) |
+| W-D10 | §13.3 I-D10; A4 | G4D `test_W_D10_jahs_fcnet_measurement_before_g6a_refused`, `test_W_D10_nb201_sources_before_g6a_allowed` (Q3-31) |
+| W-D11 | §13.3 I-D11; A11 EX1 / EX6, EX4, N-4 | G4D `test_W_D11_report_has_only_registry_fields` (Q3-32), `test_W_D11_ex4_only_with_b1`, `test_W_D11_ex4_b_class_must_be_recorded_before_run` (Q3-30); A10 bez testu (Q3-32) |
+| W-D17 | §13.6 I-D20; A11a, N-4, N-5 | G4D `test_W_D17_selection_plan_ex1_7200`, `test_W_D17_selection_spaces_carry_fold` (Q3-29), `test_W_D17_pilots_plan_counts` (Q3-33), `test_W_D17_nhb2plus_baselines_plan`, `test_W_D17_n5_plan_committed_before_n4_and_hashed` (Q3-34) |
+| W-D18 | §13.6 I-D21, R4 S20 | G4D `test_W_D18_run_root_named_by_item`, `test_W_D18_base_dir_read_only_after_g6b` (Q3-35) |
+| W-D19 | §13.6 I-D22, R4 S23 | G4D `test_W_D19_s23_reads_only_cellcode_columns` (Q3-36) |
+
+Zmienione w istniejących plikach: PIPE `ARMS` + KG-f1 / KG-f2, `test_W_C6_arm_by_space_matrix`, `test_W_C6_main_runs_4620`
+→ `test_W_C6_main_runs_4740`; HARN `test_W_H7_expanded_main_points_4620` → `…_4740`.
+Stan 2026-11-28 (przed implementacją G4d): `experiments/tests/v006` 61 przeszło, 61 padło; z G4D przechodzi 1
+(`test_W_D2_oracle_bridge_without_file_refused`); reszta pada na braku `p3net.v006.stages`, planów G4d, KG-f1 / KG-f2
+w `v006.yaml`, `fold` w `base_strengths_path`, skryptu S23 i poprawki I-D2.
+
+## Runda G4d-2 (2026-11-28) — `G4D` 79 testów (po parametryzacji)
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-D2 | I-D2; Q3-28 (odmowa symetryczna) | G4D `test_W_D2_oracle_without_oracle_file_refused_before_first_evaluation`, `test_W_D2_oracle_bridge_without_file_refused`, `test_W_D2_oracle_bridge_refuses_plain_kg_strengths_file`, `test_W_D2_graph_arms_refuse_oracle_file_in_bridge` (KG, KG-random, weak, bad), `test_W_D2_kg_refuses_oracle_file_before_first_evaluation`, `test_W_D2_kg_accepts_file_with_oracle_false` |
+| W-D8 (potok) | I-D8; Q3-29, Q1-48 | G4D `test_W_D8_selection_run_without_fold_refused_before_first_evaluation`, `test_W_D8_fold_outside_ex1_refused`, `test_W_D8_selection_run_with_fold_reads_fold_file`, `test_W_D8_fold_path_naming` |
+| W-D9 | I-D9; A11a po R5-A; Q3-30 | G4D `test_W_D9_stages_constant`, `test_W_D9_items_equal_a11a_table`, `test_W_D9_exact_a11a_item_accepted`, `test_W_D9_ex3_run_manifest_refused`, `test_W_D9_any_field_outside_a11a_refused`, `test_W_D9_item_outside_its_stage_refused`, `test_W_D9_fold_layout_refused`, `test_W_D9_ex6_all_rotations_accepted` |
+| W-D10 | A4; Q3-31 | G4D `test_W_D10_jahs_fcnet_measurement_before_g6a_refused`, `test_W_D10_nb201_sources_before_g6a_allowed_target_never`, `test_W_D10_unknown_instance_refused` |
+| W-D11 | I-D11; A10, EX4, N-4; Q3-30, Q3-32 | G4D `test_W_D11_report_has_only_registry_fields` (EX1, EX2 = A10, EX4, EX6, N-4), `test_W_D11_a10_report_zones_and_b_bar`, `test_W_D11_ex4_only_with_b1`, `test_W_D11_ex4_b_class_dates` |
+| W-D17 | I-D20; A11a po R5-A; Q3-33, Q3-34 | G4D `test_W_D17_selection_plan_ex1_7200`, `test_W_D17_selection_spaces_carry_item_and_fold`, `test_W_D17_pilots_plan_counts` (EX2 150, EX4 150, EX5 160, EX6 42), `test_W_D17_nhb2plus_baselines_plan`, `test_W_D17_n4_start_accepts_committed_plan_with_matching_hash`, `test_W_D17_n4_start_refuses_hash_mismatch`, `test_W_D17_n4_start_refuses_commit_not_older_than_manifest`, `test_W_D17_n4_start_refuses_uncommitted_plan`, `test_W_D17_n4_start_refuses_plan_modified_after_commit` (Q3-37) |
+| W-D18 | I-D21; Q3-35 | G4D `test_W_D18_run_root_named_by_item`, `test_W_D18_base_dir_read_only_after_g6b` (znacznik `G6B_FROZEN.json`) |
+| W-D19 | I-D22; Q3-36 | G4D `test_W_D19_s23_reads_only_cellcode_columns`, `test_W_D19_s23_refuses_file_without_cellcodes` (Q3-38) |
+| W-D7 | bez zmian | jak runda G4d |
+
+Usunięte: `test_W_D17_n5_plan_committed_before_n4_and_hashed` (prawdziwe `results/**`, Q3-34),
+`test_W_D11_ex4_b_class_must_be_recorded_before_run` (zastąpiony przez `test_W_D11_ex4_b_class_dates`).
+Markery w testach sesji 3: 3 (Q3-37 ×1, Q3-38 ×2). Stan 2026-11-28: `experiments/tests/v006` 62 przeszło, 80 padło
+(brak `p3net.v006.stages`, planów G4d, KG-f1 / KG-f2 w `v006.yaml`, `fold` w `base_strengths_path`, `run_root_for`,
+S23; W-D2: brak odmowy); z G4D przechodzą 2.
+
+## Runda G4d-3 (2026-11-28) — `SRCF` = `experiments/tests/v006/test_v006_source_fronts.py`, 32 testy (po parametryzacji)
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-D17 | Q3-37 (a), runda 13 | G4D `test_W_D17_n4_start_refuses_plan_modified_after_commit` — marker zdjęty |
+| W-D19 | Q3-38 (a), runda 13 | G4D `test_W_D19_s23_reads_only_cellcode_columns`, `test_W_D19_s23_refuses_file_without_cellcodes` (+ schemat czytany przed odmową) — markery zdjęte; atrapa tylko `pq.read_schema` |
+| W-D20 odmowa zbioru | I-D23 `_check_dataset` | SRCF `test_W_D20_source_datasets_are_the_two_nb201_sources`, `test_W_D20_non_source_dataset_refused_before_data_access` (6 zbiorów × z / bez substratu) |
+| W-D20 `source_seed` | I-D23, R6-C | SRCF `test_W_D20_missing_source_seed_refused` (×2), `test_W_D20_source_seed_from_config_passed_to_substrate` (2 zbiory × 2 seedy) |
+| W-D20 front | I-D23 (`nondominated` v005) | SRCF `test_W_D20_independent_front_of_fixture` (kontrola atrapy), `test_W_D20_front_equals_independent_nondominated_set` (×2), `test_W_D20_front_equals_v005_nondominated`, `test_W_D20_enumeration_order_and_invalid_cells_not_queried` |
+| W-D20 liczności | I-D23 | SRCF `test_W_D20_counts_enumerated_and_valid` (12 / 10) |
+| W-D20 plik, sha256 | I-D23 „Wyjście”, I-B6 | SRCF `test_W_D20_file_name_fields_and_sha256` (×2), `test_W_D20_sha256_changes_with_front`, `test_W_D20_default_out_dir_is_reference_fronts`, `test_W_D20_other_dataset_file_not_a_conflict` |
+| W-D20 nadpisanie | I-D23; Q3-40 | SRCF `test_W_D20_existing_file_refused_without_overwrite` (+ zapis atomowy: brak plików tymczasowych) |
+| W-D20 przestrzeń | I-D23; Q3-39 | SRCF `test_W_D20_space_built_from_space_config` |
+| W-D20 `indicator_traces` | W-D20 ost. zdanie | **bez testu** (Q3-42) |
+
+Markery: G4D 0; SRCF 11 funkcji z Q3-39 (jedna też z Q3-40). Stan 2026-11-28: `experiments/tests/v006` 63 przeszło,
+82 padło, 29 błędów — błędy i porażki SRCF: brak `scripts.v006_build_source_fronts`; G4D bez zmian (2 przechodzą).
+
+## Runda G4d-4 (2026-11-28) — `SRCF` 40 testów (po parametryzacji)
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-D20 odmowa zbioru | I-D23; §13.10 | SRCF `test_W_D20_non_source_dataset_refused_before_data_access` — zmieniony: `space=None`, konfiguracja z tym samym `dataset` |
+| W-D20 zgodność `dataset` | §13.10, Q3-41 (a) | SRCF `test_W_D20_dataset_mismatch_with_space_config_refused` (3 pary × z / bez substratu) — **nowy** |
+| W-D20 `source_seed` | I-D23, R6-C | SRCF `test_W_D20_missing_source_seed_refused` (×2), `test_W_D20_source_seed_from_config_passed_to_substrate` (×4) |
+| W-D20 przestrzeń | §13.10, Q3-39 (b) | SRCF `test_W_D20_space_none_built_from_space_config` (zastępuje `…_space_built_from_space_config`), `test_W_D20_given_space_not_rebuilt` — **nowy** |
+| W-D20 front | I-D23 | SRCF `test_W_D20_independent_front_of_fixture`, `test_W_D20_front_equals_independent_nondominated_set` (×2), `test_W_D20_front_equals_v005_nondominated`, `test_W_D20_enumeration_order_and_invalid_cells_not_queried` |
+| W-D20 liczności | I-D23 | SRCF `test_W_D20_counts_enumerated_and_valid` |
+| W-D20 plik, sha256 | I-D23; §13.10 pola | SRCF `test_W_D20_file_name_fields_and_sha256` (×2; + `search_space`, `substrate`, `objectives` dosłownie), `test_W_D20_sha256_changes_with_front`, `test_W_D20_other_dataset_file_not_a_conflict` |
+| W-D20 sygnatura | §13.10 | SRCF `test_W_D20_default_out_dir_and_overwrite_in_signature` (zastępuje `…_default_out_dir_is_reference_fronts`; `overwrite`, `space`, `substrate` nazwane) |
+| W-D20 nadpisanie | §13.10, Q3-40 (a) | SRCF `test_W_D20_existing_file_refused_without_overwrite` (`FileExistsError`), `test_W_D20_explicit_overwrite_false_refused` — **nowy** |
+| W-D20 `indicator_traces` | §13.10, Q3-42 | autor testów 1 (bez testu sesji 3) |
+
+Atrapa przestrzeni: parametr `space=(SearchSpace, validity)`; podmiana `build_search_space_v006` tylko w teście gałęzi
+`space=None` i w strażniku „bez dostępu do danych”. Markery w testach sesji 3: 0. Stan 2026-11-28:
+`experiments/tests/v006` 63 przeszło, 94 padło, 25 błędów — SRCF: brak `scripts.v006_build_source_fronts`
+(przechodzi tylko kontrola atrapy); G4D bez zmian.
+
+
+## Runda G4d-5 (2026-11-28) — `SRCF` 76 testów (po parametryzacji)
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-D20 `source_commit` | §13.11, Q3-43; Q3-44 | SRCF `test_W_D20_source_commit_clean_tree_is_full_head_sha`, `test_W_D20_source_commit_dirty_on_modified_tracked_file` (×4 katalogi), `test_W_D20_source_commit_dirty_on_untracked_file` (×4), `test_W_D20_source_commit_dirty_on_staged_uncommitted_change`, `test_W_D20_source_commit_clean_when_change_outside_code_dirs` (5 ścieżek × zmiana / nowy plik; Q3-45 (i)), `test_W_D20_dirty_suffix_does_not_change_front_or_sha256` — **nowe**, tymczasowe repo git |
+| W-D20 strażnik G6a | §13.11 `stages.check_front_for_hash` | SRCF `test_W_D20_check_front_for_hash_accepts_valid_file`, `test_W_D20_check_front_for_hash_refuses_dirty`, `test_W_D20_check_front_for_hash_refuses_bad_commit_format` (×9), `test_W_D20_check_front_for_hash_refuses_sha256_mismatch` (×3), `test_W_D20_built_front_on_clean_repo_passes_check_and_dirty_fails` (Q3-44) — **nowe** |
+| W-D20 plik | §13.11 | SRCF `test_W_D20_file_name_fields_and_sha256` (×2) — **zmieniony**: `source_commit` ma format `[0-9a-f]{40}(-dirty)?` |
+
+Markery w testach sesji 3: SRCF 7 funkcji (22 testy) z Q3-44; reszta 0. Stan 2026-11-28: `experiments/tests/v006`
+63 przeszło, 130 padło, 25 błędów — brak `scripts.v006_build_source_fronts` i `p3net.v006.stages`.
+
+
+## Runda G4d-6 (2026-11-28) — `SRCF` 84 testy (po parametryzacji)
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-D20 `source_commit` | §13.12 Q3-44 | 7 funkcji (22 testy) z rundy G4d-5 — marker zdjęty; SRCF `test_W_D20_source_commit_helper_matches_file_field` (czyste / brudne) — **nowy** |
+| W-D20 sygnatura | §13.12 | SRCF `test_W_D20_default_out_dir_and_overwrite_in_signature` — **zmieniony**: `repo` nazwany, domyślnie korzeń repo |
+| W-D20 strażnik G6a | §13.12 Q3-45 (ii), (iii) | SRCF `test_W_D20_check_front_for_hash_refuses_missing_field` (×2), `test_W_D20_check_front_for_hash_refuses_uppercase` (×4, z kontrolą małymi literami) — **nowe** |
+| W-D20 katalogi `-dirty` | §13.12 Q3-45 (i) | bez zmian (`implementation/library_notes` poza `implementation/lib`) |
+
+Markery w testach sesji 3: 0. Stan 2026-11-28: `experiments/tests/v006` 63 przeszło, 138 padło, 25 błędów — brak
+`scripts.v006_build_source_fronts` i `p3net.v006.stages`.
+
+
+## Runda G4d-7 (2026-11-28) — `R17` = `experiments/tests/v006/test_v006_g4d_r17.py`, 67 testów (po parametryzacji)
+
+| ID | źródło | test(y) |
+|---|---|---|
+| I2-22 | §13.13, R7-A | R17 `test_I2_22_nb201_source_configs_enumerated` (10 plików), `test_I2_22_source_seed_null` (×10); SRCF `test_W_D20_source_seed_from_config_passed_to_substrate` — **zmieniony**: + `source_seed: null` → `seed=None`, `null` w pliku (×2 zbiory) |
+| I2-23 | §13.13 (a); D-G7; A11a | R17 `test_I2_23_q_recorded_in_run_record` (KG q10, KG-losowy q30), `test_I2_23_ex1_grid_q_accepted_and_recorded` (×6), `test_I2_23_pilot_q_accepted` (×4), `test_I2_23_q_outside_ex1_ex2_ex4_refused_ex5`, `test_I2_23_q_in_main_run_refused`, `test_I2_23_q_for_non_kg_arm_refused` (3 pozycje × 4 ramiona), `test_I2_23_ex1_q_off_grid_refused` (2 ramiona × 6 q), `test_I2_23_pilot_q_outside_10_30_refused` (2 pozycje × 6 q) |
+| I2-24 | §13.13 (a); I1-13 | R17 `test_I2_24_ex2_run_file_like_prefix_record` (V0, KG), `test_I2_24_ex2_history_is_prefix_of_b350_run` (V0, KG; Q3-46) |
+| I2-26 | §13.13, R7-B | R17 `test_I2_26_n5_plan_2400_runs_main_gp_elympus`, `test_I2_26_n5_plan_without_mf_vizier_q3` |
+
+Markery w testach sesji 3: R17 1 funkcja (2 testy) z Q3-46; reszta 0. Stan 2026-11-28 (implementacja G4d runda 1):
+`experiments/tests/v006` 261 przeszło, 34 padło, 513 s; wszystkie porażki w R17 i dotyczą rundy 2 implementacji:
+brak `"v006"["q"]` (8), brak odmowy q spoza siatki (24), brak `"v006"["prefix_of"]` (2). SRCF 86 / 86 przechodzi.
+
+## Runda G4d-8 (2026-11-28) — `R17` 67 testów, bez nowych
+
+| ID | źródło | test(y) |
+|---|---|---|
+| I2-24 | §13.14 Q3-46 | R17 `test_I2_24_ex2_history_is_prefix_of_b350_run` (V0, KG) — marker zdjęty, docstring wg §13.14 |
+| I2-24 | §13.14 Q3-47 | R17 `test_I2_24_ex2_run_file_like_prefix_record` (V0, KG) — **zmieniony**: + `"v006"["budget"]` = `"v006"["evaluations_used"]` = 100 |
+
+Markery w testach sesji 3: 0.
+
+
+## Runda G4d-9 (2026-11-28) — `R17` 86 testów (po parametryzacji)
+
+| ID | źródło | test(y) |
+|---|---|---|
+| I2-28 (c) | §13.15 | R17 `test_I2_28_q_from_strengths_file_without_params_q` (KG, KG-f1, KG-f2 → q*; KG-losowy → q_r*; × 2 pliki sił (20, 30) i (5, 75)), `test_I2_28_q_none_for_arms_without_q` (V0, weak, bad, V0-v005-order), `test_I2_28_q_none_for_mo_ls_on_v006_space` (Q3-48), `test_I2_28_params_q_overrides_strengths_file` (EX1 KG-losowy 50, EX2 KG 30, EX4 KG 10, EX4 KG-losowy 10), `test_I2_28_q_key_in_ex2_prefix_file` (V0 → `None`, KG → 10; plik EX2 i run odniesienia b = 350) — **nowe** |
+| oracle-KG | I2-25, R5-B | bez testu `"v006"["q"]` (runda modułu oracle) |
+
+Markery w testach sesji 3: R17 1 test (Q3-48). Stan 2026-11-28 (implementacja G4d runda 2): R17 71 przeszło,
+15 padło — wszystkie porażki to brak klucza `"v006"["q"]` przy runach bez `params.q` (14) i brak `"v006"` w pliku
+MO-LS (1, Q3-48); testy rund G4d-7 i G4d-8 przechodzą.
+
+## Runda G4d-10 (2026-11-28) — `R17` 86 testów, bez nowych
+
+| ID | źródło | test(y) |
+|---|---|---|
+| I2-28 (c), MO-LS | §13.15 (poprawka, runda 20), W-H1 | R17 `test_I2_28_q_none_for_mo_ls_on_v006_space` → `test_I2_28_mo_ls_file_has_no_v006_record` — **zmieniony**: brak klucza `"v006"`, marker Q3-48 zdjęty |
+
+Markery w testach sesji 3: 0.
+
+## Runda G4d-11 (2026-11-28) — `R17` 88 testów (po parametryzacji)
+
+| ID | źródło | test(y) |
+|---|---|---|
+| I2-28 (c), weak / bad | §13.15 (poprawka, runda 21) | R17 `test_I2_28_q_from_strengths_file_without_params_q` — **zmieniony**: + weak, bad → q* (× 2 pliki sił (20, 30), (5, 75)); `test_I2_28_q_none_for_arms_without_q` — **zmieniony**: tylko V0, V0-v005-order |
+
+Markery w testach sesji 3: 0.
+
+## Runda G4d-12 (2026-11-29) — nowy plik `R26` = `experiments/tests/v006/test_v006_g4d_r26.py`, 22 testy
+
+| ID | źródło | test(y) |
+|---|---|---|
+| ~~W-H9~~ → W-H10 (§13.18; numer — Q3-49, runda G4d-13) | I1-17 (c), G0-6, I-H5, I-S8, W-H4 | R26 `test_W_H9r26_nb201_space_is_a_cell_and_checker_works` (kontrola sprawdzacza ścieżki i `CELL_EDGES`), `test_W_H9r26_run_reaches_substrate_with_shadow_all` (6: b = 350 ewaluacji, `shadow = "all"`), `test_W_H9r26_substrate_gets_only_domain_values` (6), `test_W_H9r26_nb201_substrate_never_gets_cell_without_path` (3: (a)), `test_W_H9r26_queries_equal_evaluations_plus_shadow` (6: (b); II-Plus 0 cieni — Q3-50) — **nowe**; NB201 cifar10-valid i II-Plus × V0, KG, KG-losowy, seed 122 |
+
+Stan 2026-11-29: R26 22 przechodzą (11,7 s). Markery w testach sesji 3: 0.
+
+## Runda G4d-13 (2026-11-29) — `R26` 22 testy, nazwy zmienione
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-H10 (§13.18 po poprawce, runda 27; Q3-49) | I1-17 (c), G0-6, I-H5, I-S8, W-H4 | R26 `test_W_H10_nb201_space_is_a_cell_and_checker_works`, `test_W_H10_run_reaches_substrate_with_shadow_all` (6), `test_W_H10_substrate_gets_only_domain_values` (6), `test_W_H10_nb201_substrate_never_gets_cell_without_path` (3: (a)), `test_W_H10_queries_equal_evaluations_plus_shadow` (6: (b)) — **zmienione nazwy** (`test_W_H9r26_*` → `test_W_H10_*`) i docstringi; treść bez zmian |
+
+Uwaga Q3-50 (a), runda 27: równość (b) zostaje dla obu przestrzeni. Na II-Plus ścieżka cienia niesprawdzona — atrapa
+dała 0 ewaluacji cieniowych w 3 runach (V0, KG, KG-losowy; b = 350, seed 122), więc (b) sprawdza tam tylko brak zapytań
+spoza rozliczenia. Rozliczenie cieni sprawdzone na NB201 (224 / 230 / 49 ewaluacji cieniowych).
+
+Stan 2026-11-29: R26 22 przechodzą. Markery w testach sesji 3: 0.

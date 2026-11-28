@@ -1,0 +1,51 @@
+{
+ "query": {
+  "id": "S027",
+  "cls": "P4",
+  "q": "",
+  "query": "DP-AdamW weight decay differentially private"
+ },
+ "utc": "2026-11-25T12:15:53+00:00",
+ "hits": [
+  {
+   "title": "DP-AdamW: Investigating Decoupled Weight Decay and Bias Correction in Private Deep Learning",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2511.07843",
+   "arxiv": "2511.07843",
+   "authors": [
+    "Jay Chooi",
+    "Kevin Cong",
+    "Russell Li",
+    "Sun, Lillian"
+   ],
+   "abstract": "As deep learning methods increasingly utilize sensitive data on a widespread scale, differential privacy (DP) offers formal guarantees to protect against information leakage during model training. A significant challenge remains in implementing DP optimizers that retain strong performance while preserving privacy. Recent advances introduced ever more efficient optimizers, with AdamW being a popular choice for training deep learning models because of strong empirical performance. We study \\emph{DP-AdamW} and introduce \\emph{DP-AdamW-BC}, a differentially private variant of the AdamW optimizer with DP bias correction for the second moment estimator. We start by showing theoretical results for privacy and convergence guarantees of DP-AdamW and DP-AdamW-BC. Then, we empirically analyze the behavior of both optimizers across multiple privacy budgets ($ε= 1, 3, 7$). We find that DP-AdamW outperforms existing state-of-the-art differentially private optimizers like DP-SGD, DP-Adam, and DP-AdamBC, scoring over 15\\% higher on text classification, up to 5\\% higher on image classification, and consistently 1\\% higher on graph node classification. Moreover, we empirically show that incorporating bias correction in DP-AdamW (DP-AdamW-BC) consistently decreases accuracy, in contrast to the improvement of DP-AdamBC improvement over DP-Adam.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "DP-FedAdamW: An Efficient Optimizer for Differentially Private Federated Large Models",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2602.19945",
+   "arxiv": "2602.19945",
+   "authors": [
+    "Jin Liu",
+    "Y. Miao",
+    "Ning Xi",
+    "Junkang Liu"
+   ],
+   "abstract": "Balancing convergence efficiency and robustness under Differential Privacy (DP) is a central challenge in Federated Learning (FL). While AdamW accelerates training and fine-tuning in large-scale models, we find that directly applying it to Differentially Private FL (DPFL) suffers from three major issues: (i) data heterogeneity and privacy noise jointly amplify the variance of second-moment estimator, (ii) DP perturbations bias the second-moment estimator, and (iii) DP amplify AdamW sensitivity to local overfitting, worsening client drift. We propose DP-FedAdamW, the first AdamW-based optimizer for DPFL. It restores AdamW under DP by stabilizing second-moment variance, removing DP-induced bias, and aligning local updates to the global descent to curb client drift. Theoretically, we establish an unbiased second-moment estimator and prove a linearly accelerated convergence rate without any heterogeneity assumption, while providing tighter $(\\varepsilon,δ)$-DP guarantees. Our empirical results demonstrate the effectiveness of DP-FedAdamW across language and vision Transformers and ResNet-18. On Tiny-ImageNet (Swin-Base, $\\varepsilon=1$), DP-FedAdamW outperforms the state-of-the-art (SOTA) by 5.83\\%. The code is available in Appendix.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "DP-FP: Differentially Private Forward Propagation for Large Models",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2112.14430",
+   "arxiv": "2112.14430",
+   "authors": [
+    "Jian Du",
+    "Haitao Mi"
+   ],
+   "abstract": "When applied to large-scale learning problems, the conventional wisdom on privacy-preserving deep learning, known as Differential Private Stochastic Gradient Descent (DP-SGD), has met with limited success due to significant performance degradation and high memory overhead when compared to the non-privacy counterpart. We show how to mitigate the performance drop by replacing the DP-SGD with a novel DP Forward-Propagation (DP-FP) followed by an off-the-shelf non-DP optimizer. Our DP-FP employs novel (1) representation clipping followed by noise addition in the forward propagation stage, as well as (2) micro-batch construction via subsampling to achieve DP amplification and reduce noise power to $1/M$, where $M$ is the number of micro-batch in a step. When training a classification model, our DP-FP with all of the privacy-preserving operations on the representation is innately free of gradient bias, total noise proportionally to model size, and memory issues in DP-SGD. As a result, our DP-FP outperforms cutting-edge DP-SGD while retaining the same level of privacy, and it approaches non-private baselines and significantly outperforms state-of-the-art DP-SGD variants. When applied to RoBERTa-large on four downstream tasks, for example, DP-FP achieves an average accuracy of 91.34\\% with privacy budgets less than 3, representing a 3.81\\% performance improvement over the state-of-the-art DP-SGD and only a 0.9\\% loss compared to the non-private baseline but with a significantly lower privacy leakage risk.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

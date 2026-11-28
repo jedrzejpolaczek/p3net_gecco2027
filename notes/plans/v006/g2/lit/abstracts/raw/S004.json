@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "S004",
+  "cls": "P3",
+  "q": "",
+  "query": "The large learning rate phase of deep learning: the catapult mechanism"
+ },
+ "utc": "2026-11-25T12:10:36+00:00",
+ "hits": [
+  {
+   "title": "The large learning rate phase of deep learning: the catapult mechanism",
+   "year": 2020,
+   "doi": "https://doi.org/10.48550/arxiv.2003.02218",
+   "arxiv": "2003.02218",
+   "authors": [
+    "Aitor Lewkowycz",
+    "Yasaman Bahri",
+    "Ethan Dyer",
+    "Jascha Sohl‐Dickstein",
+    "Guy Gur-Ari"
+   ],
+   "abstract": "The choice of initial learning rate can have a profound effect on the performance of deep networks. We present a class of neural networks with solvable training dynamics, and confirm their predictions empirically in practical deep learning settings. The networks exhibit sharply distinct behaviors at small and large learning rates. The two regimes are separated by a phase transition. In the small learning rate phase, training can be understood using the existing theory of infinitely wide neural networks. At large learning rates the model captures qualitatively distinct phenomena, including the convergence of gradient descent dynamics to flatter minima. One key prediction of our model is a narrow range of large, stable learning rates. We find good agreement between our model's predictions and training dynamics in realistic deep learning settings. Furthermore, we find that the optimal performance in such settings is often found in the large learning rate phase. We believe our results shed light on characteristics of models trained at different learning rates. In particular, they fill a gap between existing wide neural network theory, and the nonlinear, large learning rate, training dynamics relevant to practice.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Why Warmup the Learning Rate? Underlying Mechanisms and Improvements",
+   "year": 2024,
+   "doi": "https://doi.org/10.52202/079017-3549",
+   "arxiv": "2406.09405",
+   "authors": [
+    "Dayal Singh Kalra",
+    "Maissam Barkeshli"
+   ],
+   "abstract": "It is common in deep learning to warm up the learning rate $η$, often by a linear schedule between $η_{\\text{init}} = 0$ and a predetermined target $η_{\\text{trgt}}$. In this paper, we show through systematic experiments using SGD and Adam that the overwhelming benefit of warmup arises from allowing the network to tolerate larger $η_{\\text{trgt}}$ {by forcing the network to more well-conditioned areas of the loss landscape}. The ability to handle larger $η_{\\text{trgt}}$ makes hyperparameter tuning more robust while improving the final performance. We uncover different regimes of operation during the warmup period, depending on whether training starts off in a progressive sharpening or sharpness reduction phase, which in turn depends on the initialization and parameterization. Using these insights, we show how $η_{\\text{init}}$ can be properly chosen by utilizing the loss catapult mechanism, which saves on the number of warmup steps, in some cases completely eliminating the need for warmup. We also suggest an initialization for the variance in Adam which provides benefits similar to warmup.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Good regularity creates large learning rate implicit biases: edge of stability, balancing, and catapult",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2310.17087",
+   "arxiv": "2310.17087",
+   "authors": [
+    "Yuqing Wang",
+    "Zhenghao Xu",
+    "Tuo Zhao",
+    "Molei Tao"
+   ],
+   "abstract": "Large learning rates, when applied to gradient descent for nonconvex optimization, yield various implicit biases including the edge of stability (Cohen et al., 2021), balancing (Wang et al., 2022), and catapult (Lewkowycz et al., 2020). These phenomena cannot be well explained by classical optimization theory. Though significant theoretical progress has been made in understanding these implicit biases, it remains unclear for which objective functions would they be more likely. This paper provides an initial step in answering this question and also shows that these implicit biases are in fact various tips of the same iceberg. To establish these results, we develop a global convergence theory under large learning rates, for a family of nonconvex functions without globally Lipschitz continuous gradient, which was typically assumed in existing convergence analysis. Specifically, these phenomena are more likely to occur when the optimization objective function has good regularity. This regularity, together with gradient descent using a large learning rate that favors flatter regions, results in these nontrivial dynamical behaviors. Another corollary is the first non-asymptotic convergence rate bound for large-learning-rate gradient descent optimization of nonconvex functions. Although our theory only applies to specific functions so far, the possibility of extrapolating it to neural networks is also experimentally validated, for which different choices of loss, activation functions, and other techniques such as batch normalization can all affect regularity significantly and lead to very different training dynamics.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

@@ -19,7 +19,7 @@ JAHS $f_2$ & Parameter count from the cell, because the surrogate's model size v
 JAHS space & Learning rate (8 values) and weight decay (6) discretised; N, W, resolution fixed at maximum; no continuous arm & \#31 \\
 JAHS MF & Lower fidelities are surrogate predictions at fewer epochs, not checkpoints of one run & \#25 \\
 Budget & Main track counts full evaluations; MF track counts cost in full-evaluation equivalents & \#32 \\
-Validity & Cells with no input--output path rejected, for every method & \#33 \\
+Validity & Cells with no input--output path rejected, for every method except P3-eLyMPuS ($\S$8.6) & \#33 \\
 Duplicates & Deduplication by the method; a duplicate costs no budget; stop after a run of duplicates & \#35, \#36 \\
 Hyperparameters & Populations of 20; baselines untuned, with defaults or published values & \#37 \\
 \midrule
@@ -52,6 +52,8 @@ Retraining & Largest budget per arm; median run at index $(n-1)/\!/2$; lower-$f_
   setting changed after three trainings (augmentation stream only) & $\S$8.4 \\
 P3Net-gate & Gate = the mixing acceptance rule applied to the predicted objectives, not a quantile threshold as the
   pre-registration states; surrogate refitted per level, not after every real evaluation & $\S$8.5 \\
+P3-eLyMPuS validity & Per-variable evaluations and RecursiveLL points skip the validity check: 0.2--1.9\,\% of
+  its evaluations are cells with no input--output path; found after the run, nothing rerun & $\S$8.6 \
 E1 & Exploratory addendum at $b = 1000$, written after the main results, seeds 92--121 & $\S$7a \\
 \bottomrule
 \end{tabularx}

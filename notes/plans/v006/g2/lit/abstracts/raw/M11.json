@@ -1,0 +1,55 @@
+{
+ "query": {
+  "id": "M11",
+  "cls": "P3",
+  "q": "Q3",
+  "query": "Nado large batch optimizer reality check generic optimizers suffice across batch sizes"
+ },
+ "utc": "2026-11-25T12:07:00+00:00",
+ "hits": [
+  {
+   "title": "A Large Batch Optimizer Reality Check: Traditional, Generic Optimizers Suffice Across Batch Sizes",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2102.06356",
+   "arxiv": "2102.06356",
+   "authors": [
+    "Zachary Nado",
+    "Justin Gilmer",
+    "Christopher J. Shallue",
+    "Rohan Anil",
+    "George E. Dahl"
+   ],
+   "abstract": "Recently the LARS and LAMB optimizers have been proposed for training neural networks faster using large batch sizes. LARS and LAMB add layer-wise normalization to the update rules of Heavy-ball momentum and Adam, respectively, and have become popular in prominent benchmarks and deep learning libraries. However, without fair comparisons to standard optimizers, it remains an open question whether LARS and LAMB have any benefit over traditional, generic algorithms. In this work we demonstrate that standard optimization algorithms such as Nesterov momentum and Adam can match or exceed the results of LARS and LAMB at large batch sizes. Our results establish new, stronger baselines for future comparisons at these batch sizes and shed light on the difficulties of comparing optimizers for neural network training more generally.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Large-Scale Deep Learning Optimizations: A Comprehensive Survey",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2111.00856",
+   "arxiv": "2111.00856",
+   "authors": [
+    "Xiaoxin He",
+    "Fuzhao Xue",
+    "Xiaozhe Ren",
+    "Yang You"
+   ],
+   "abstract": "Deep learning have achieved promising results on a wide spectrum of AI applications. Larger datasets and models consistently yield better performance. However, we generally spend longer training time on more computation and communication. In this survey, we aim to provide a clear sketch about the optimizations for large-scale deep learning with regard to the model accuracy and model efficiency. We investigate algorithms that are most commonly used for optimizing, elaborate the debatable topic of generalization gap arises in large-batch training, and review the SOTA strategies in addressing the communication overhead and reducing the memory footprints.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Accelerating Large Batch Training via Gradient Signal to Noise Ratio (GSNR)",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2309.13681",
+   "arxiv": "2309.13681",
+   "authors": [
+    "Guoqing Jiang",
+    "Jinlong Liu",
+    "Zixiang Ding",
+    "Lin Guo",
+    "Wei Lin"
+   ],
+   "abstract": "As models for nature language processing (NLP), computer vision (CV) and recommendation systems (RS) require surging computation, a large number of GPUs/TPUs are paralleled as a large batch (LB) to improve training throughput. However, training such LB tasks often meets large generalization gap and downgrades final precision, which limits enlarging the batch size. In this work, we develop the variance reduced gradient descent technique (VRGD) based on the gradient signal to noise ratio (GSNR) and apply it onto popular optimizers such as SGD/Adam/LARS/LAMB. We carry out a theoretical analysis of convergence rate to explain its fast training dynamics, and a generalization analysis to demonstrate its smaller generalization gap on LB training. Comprehensive experiments demonstrate that VRGD can accelerate training ($1\\sim 2 \\times$), narrow generalization gap and improve final accuracy. We push the batch size limit of BERT pretraining up to 128k/64k and DLRM to 512k without noticeable accuracy loss. We improve ImageNet Top-1 accuracy at 96k by $0.52pp$ than LARS. The generalization gap of BERT and ImageNet training is significantly reduce by over $65\\%$.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

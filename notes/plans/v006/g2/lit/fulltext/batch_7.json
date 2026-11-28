@@ -1,0 +1,574 @@
+[
+ {
+  "id": "M66",
+  "title": "LSTM: A Search Space Odyssey",
+  "pages_total": 12,
+  "pages_read": "1-12",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "independent",
+    "statement": "fANOVA on 5400 random-search trials: LR x hidden-size interaction is small and varying hidden size does not move the optimal LR region; authors conclude LR can be tuned on a small network.",
+    "model": "LSTM (vanilla + 8 variants), SGD with Nesterov momentum",
+    "dataset": "TIMIT, IAM Online, JSB Chorales",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 8,
+    "quote": "In any case, it is clear from the plot on the left that varying the hidden size does not change the region of optimal learning rate."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "independent",
+    "statement": "Conclusion: even the largest measured interaction (LR x network size) is quite small, so hyperparameters can be treated as approximately independent.",
+    "model": "LSTM",
+    "dataset": "TIMIT, IAM Online, JSB Chorales",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 10,
+    "quote": "Furthermore, even the highest measured interaction (between learning rate and network size) is quite small. This implies that for practical purposes the hyperparameters can be treated as approximately independent."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "momentum"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "unclear",
+    "statement": "LR x momentum interaction explains 2.5% of variance on TIMIT but shows no interpretable structure; LR was rescaled by (1 - momentum) by design, which may hide the interaction.",
+    "model": "LSTM",
+    "dataset": "TIMIT, IAM Online, JSB Chorales",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 7,
+    "quote": "It should be noted that for TIMIT the interaction between learning rate and momentum accounts for 2.5% of the total variance"
+   },
+   {
+    "pair": [
+     "learning rate",
+     "data augmentation"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Clear LR x input-noise interaction (additive Gaussian input noise used as regularizer, treated here as closest to augmentation): at high LR lower noise is better, at low LR the trend reverses; authors call it practically irrelevant.",
+    "model": "LSTM",
+    "dataset": "IAM Online, JSB Chorales",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 8,
+    "quote": "One clear interaction pattern can be observed in the IAM Online and JSB datasets between learning rate and input noise."
+   },
+   {
+    "pair": [
+     "momentum",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "independent",
+    "statement": "Overall conclusion from fANOVA pairwise interaction maps (LR, momentum, hidden size, input noise): little practical value in the interplay; hyperparameters approximately independent and can be optimized separately.",
+    "model": "LSTM",
+    "dataset": "TIMIT, IAM Online, JSB Chorales",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 8,
+    "quote": "So for practical purposes hyperparameters can be treated as approximately independent and thus optimized separately."
+   }
+  ]
+ },
+ {
+  "id": "M81",
+  "title": "EC-NAS: Energy Consumption Aware Tabular Benchmarks for Neural Architecture Search (PDF content; file name says \"Energy-aware neural architecture selection and hyperparameter optimization\")",
+  "pages_total": 10,
+  "pages_read": "1-10",
+  "decision": "exclude",
+  "exclude_reason": "no_pair",
+  "e2_note": "NAS-Bench-101 based (CIFAR-10); not an E2 target benchmark. PDF content does not match the file name in the batch list.",
+  "claims": [],
+  "exclude_quote": "The impact of swapping one operation for another on various metrics, including energy consumption, training time, validation accuracy, and parameter count, is captured in Figure 3.",
+  "exclude_page": 2
+ },
+ {
+  "id": "M01",
+  "title": "Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour",
+  "pages_total": 12,
+  "pages_read": "1-9 in full; 10-12 (detection results, timing, references) keyword-searched",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "Linear scaling rule: multiply LR by k when batch is multiplied by k (derived informally, validated on ImageNet up to 8k with warmup).",
+    "model": "ResNet-50",
+    "dataset": "ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 2,
+    "quote": "Linear Scaling Rule: When the minibatch size is multiplied by k, multiply the learning rate by k."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "LR sweep at batch 8k: optimum at 0.1*32, i.e., the optimal LR moved proportionally with batch size; results more sensitive to LR at large batch.",
+    "model": "ResNet-50",
+    "dataset": "ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 9,
+    "quote": "When applying the linear scaling rule with a minibatch of 8k images, the optimum error is also achieved with η = 0.1 · 32, showing the successful application of the linear scaling rule."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "The linear rule breaks down beyond ~8k: accuracy degrades rapidly for larger minibatches (16k-64k), so the proportional coupling holds only within a range.",
+    "model": "ResNet-50",
+    "dataset": "ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 3,
+    "quote": "Interestingly, this point is as large as ∼8k in ImageNet experiments."
+   }
+  ]
+ },
+ {
+  "id": "M11",
+  "title": "A Large Batch Optimizer Reality Check: Traditional, Generic Optimizers Suffice Across Batch Sizes",
+  "pages_total": 23,
+  "pages_read": "1-9 in full; 10-23 (references, proofs, appendix tables) keyword-searched",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "optimizer choice",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "The optimal shape (warmup polynomial power) of the LR schedule differs between Nesterov momentum and LARS, in addition to its scale.",
+    "model": "ResNet-50 v1.5 (batch 32k); BERT for Adam/LAMB",
+    "dataset": "ImageNet; BERT pretraining",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 3,
+    "quote": "In particular, we show that the optimal shape of the learning rate schedule is optimizer-dependent (in addition to the scale), and that differences in the schedule can dominate optimizer comparisons at smaller step budgets and become less important at larger step budgets."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Both LARS and Nesterov are sensitive to deviations from their own tuned schedule, and neither schedule works as well for the other optimizer.",
+    "model": "ResNet-50",
+    "dataset": "ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "Both LARS and Nesterov momentum are sensitive to small deviations from the optimized learning rate schedules in Figure 1, and neither schedule works as well for the other optimizer."
+   }
+  ]
+ },
+ {
+  "id": "M24",
+  "title": "Rotational Equilibrium: How Weight Decay Balances Learning Across Neural Networks",
+  "pages_total": 37,
+  "pages_read": "1-9 in full; 10-37 (references, appendix derivations/experiments) keyword-searched",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Steady-state angular update (effective step size) of weights depends on both LR and weight decay (through their product, e.g. sqrt(2*eta*lambda) for AdamW), while bias updates depend only on LR.",
+    "model": "analysis (random walk); ResNet, GPT2",
+    "dataset": "CIFAR-10, ImageNet, Wikitext",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "The steady state value of ηr depends on both the learning rate η and weight decay λ hyperparameters, while ηg is not directly affected by weight decay (which is not applied to biases etc)."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Pairs (eta, lambda) with constant product give the same equilibrium rotation but different accuracy; eta and lambda jointly determine two effective step sizes that both affect performance.",
+    "model": "ResNet-20",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 7,
+    "quote": "Although we don’t show it here, the ηr value also matters significantly so η and λ jointly determine two distinct effective step sizes, ηr and ηg, both of which affect performance."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "For Adam with L2 (vs AdamW) the equilibrium rotation depends on gradient magnitude and on eta^2*lambda instead of eta*lambda, which changes the structure of the LR-WD heatmaps.",
+    "model": "ResNet-18",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 21,
+    "quote": "Also note the different dependency on η and λ, here the angular update depends on the product η2λ, not ηλ like for other optimizers."
+   }
+  ]
+ },
+ {
+  "id": "M35",
+  "title": "How to set AdamW’s weight decay as you scale model and dataset size",
+  "pages_total": 29,
+  "pages_read": "1-9 in full; 10-29 (references, appendix) keyword-searched",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "AdamW weights are an EMA with timescale 1/(eta*lambda); under eta-dependent init and scale-invariant net the trajectory depends only on this timescale (theorem + empirical check).",
+    "model": "ResNet-18, ViT",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 1,
+    "quote": "In fact, we prove and empirically verify that under a η-dependent initialization and a fully-scale invariant network, AdamW’s optimization trajectory is controlled solely by the timescale τiter for all combinations of learning rate η and weight decay coefficient λ (Sec. 3.2)."
+   },
+   {
+    "pair": [
+     "weight decay",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "When LR is scaled with muP (1/width), the optimal weight decay increases with model width.",
+    "model": "ResNet-18, ViT, NanoGPT",
+    "dataset": "downsampled ImageNet, CIFAR-10, OpenWebText",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 2,
+    "quote": "• The optimal weight decay increases with model width under µP scaling of learning rate."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "muP LR scaling across width breaks down with AdamW if weight decay is kept fixed; scaling WD restores LR transfer.",
+    "model": "ResNet-18, ViT, NanoGPT",
+    "dataset": "downsampled ImageNet, OpenWebText",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 2,
+    "quote": "• When using AdamW with fixed weight decay, µP learning rate scaling breaks down, but proper weight decay scaling restores its effectiveness"
+   },
+   {
+    "pair": [
+     "weight decay",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Timescale in epochs tau_epoch = tau_iter/M with M = N/B, so the WD giving a fixed epoch timescale depends on batch size (batch size held fixed in experiments).",
+    "model": "analysis",
+    "dataset": "-",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 4,
+    "quote": "where N is the number of training samples, B is the batch size, and M = N/B denotes the number of iterations in an epoch."
+   }
+  ]
+ },
+ {
+  "id": "M50",
+  "title": "Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer",
+  "pages_total": 48,
+  "pages_read": "1-13 in full; 14-48 (references, appendices, derivations) keyword-searched",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "In standard parametrization the optimal LR shifts with width (about an order of magnitude from width 256 to 8192 for MLPs); under muP it is stable.",
+    "model": "MLP (SGD); Transformer",
+    "dataset": "CIFAR-10; Wikitext-2",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "In contrast to SP, the optimal learning rate under µP is stable."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "muP prescribes per-layer LR scaling with width (e.g. LR ~ 1/n for hidden weights under Adam) so that the optimum transfers across width.",
+    "model": "general networks (SGD, Adam); Transformer",
+    "dataset": "-",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 2,
+    "quote": "For example, as shown in Fig. 1, in a Transformer, the optimal learning rate is stable with width in µP (right) but far from so in standard parametrization (left)."
+   },
+   {
+    "pair": [
+     "momentum",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "independent",
+    "statement": "Under muP momentum needs no width-dependent scaling.",
+    "model": "general networks",
+    "dataset": "-",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 26,
+    "quote": "Momentum Momentum should be scaled independently of width for all of our tables."
+   },
+   {
+    "pair": [
+     "weight decay",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "independent",
+    "statement": "Under muP weight decay needs no width-dependent scaling in SGD and AdamW (incompatible with muP Adam).",
+    "model": "general networks",
+    "dataset": "-",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 26,
+    "quote": "Weight Decay Weight decay should be scaled independently of width in SGD and AdamW, for all of our tables."
+   },
+   {
+    "pair": [
+     "dropout",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "unclear",
+    "statement": "Regularization HPs (dropout, weight decay) reported not to transfer well across scale; based on empirical exploration whose data are not shown.",
+    "model": "Transformers",
+    "dataset": "-",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 29,
+    "quote": "Our empirical exploration tells us that the former do not transfer well, while the latter do."
+   },
+   {
+    "pair": [
+     "LR schedule",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "independent",
+    "statement": "Under muP the optimal LR schedule is stable across width (empirical, pre-LN Transformers only).",
+    "model": "pre-LN Transformer",
+    "dataset": "Wikitext-2",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 6,
+    "quote": "Empirical validation of the stability of four representative hyperparameters on preLN Transformers in µP: learning rate, last layer weight multiplier αoutput, weight initialization standard deviation, and learning rate schedule."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "independent",
+    "statement": "Under muP with fixed number of steps, optimal HPs incl. LR are roughly stable across batch size (some shift), Transformers only.",
+    "model": "pre-LN Transformer",
+    "dataset": "Wikitext-2",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 39,
+    "quote": "Despite some shift, the optimal HPs are roughly stable when transferring from batch size 32, sequence length 128, and 5000 training steps."
+   }
+  ]
+ },
+ {
+  "id": "M62",
+  "title": "Demystifying Learning Rate Policies for High Accuracy Training of Deep Neural Networks",
+  "pages_total": 10,
+  "pages_read": "1-10",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Good LR values depend on the schedule: for cyclic TRI2 the best range uses a lower bound well below and an upper bound above the best fixed LR.",
+    "model": "CNN3",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "For CNN3 on CIFAR-10, we achieve higher accuracy with k0 ∈ (0.00001, 0.0001) and k1 ≈ 0.006 compared to the default of Caffe (k0 = 0.001)."
+   }
+  ]
+ },
+ {
+  "id": "S014",
+  "title": "Automated Learning Rate Scheduler for Large-batch Training",
+  "pages_total": 15,
+  "pages_read": "1-15",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "The peak LR found automatically grows with batch size at a rate similar to square-root scaling.",
+    "model": "ResNet-50, EfficientNet-B0, ViT-S/16 (AdamP, LAMB)",
+    "dataset": "CIFAR-10, CIFAR-100, ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "Also, interestingly, the starting LR of the decay phase by AutoWU grows as the batch size increases, and the rate is similar to the baseline scaling of the peak LR even though the warmup epochs are quite diﬀerent."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "The growth of the found LR with batch size breaks down at very large batch sizes (critical batch size).",
+    "model": "ResNet-50 (AdamP)",
+    "dataset": "ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 14,
+    "quote": "Larger batch size or faster growth implies the bigger starting LR in the decay phase in general, but this breaks down when the batch size becomes very large."
+   }
+  ]
+ },
+ {
+  "id": "S043",
+  "title": "Does Weight Decay Enhance Training Stability?",
+  "pages_total": 24,
+  "pages_read": "1-10 in full; 11-24 (references, appendix derivations) keyword-searched",
+  "decision": "exclude",
+  "exclude_reason": "claim_without_evidence",
+  "e2_note": "none",
+  "claims": [],
+  "exclude_quote": "Optimizer designers should therefore treat weight decay not as a static penalty, but as a geometryaware control signal whose effect is jointly determined by architecture, learning rate, and the evolving global alignment cy = ⟨∇S, θ⟩.",
+  "exclude_page": 9,
+  "exclude_note": "Only weight decay is varied at a fixed step size per architecture (MLP vs CNN, not our pair); joint WD-LR determination is asserted, not measured."
+ },
+ {
+  "id": "S088",
+  "title": "Sparse maximal update parameterization: A holistic approach to sparse training dynamics",
+  "pages_total": 22,
+  "pages_read": "1-10 in full; 11-22 (references, appendix) keyword-searched",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "In standard parametrization the optimal LR decreases as width increases (confirming Yang et al.); SmuPar makes it stable across width and sparsity.",
+    "model": "GPT-like transformer LM",
+    "dataset": "SlimPajama",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 8,
+    "quote": "Our results generalize the Yang et al. finding that optimal LR decreases as width increases [64, Figure 1]."
+   }
+  ]
+ }
+]

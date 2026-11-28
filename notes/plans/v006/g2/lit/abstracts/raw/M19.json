@@ -1,0 +1,51 @@
+{
+ "query": {
+  "id": "M19",
+  "cls": "P3",
+  "q": "Q3",
+  "query": "Coupling Adaptive Batch Sizes with Learning Rates"
+ },
+ "utc": "2026-11-25T12:07:22+00:00",
+ "hits": [
+  {
+   "title": "Coupling Adaptive Batch Sizes with Learning Rates",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1612.05086",
+   "arxiv": "1612.05086",
+   "authors": [
+    "Lukas Balles",
+    "Javier Romero",
+    "Philipp Hennig"
+   ],
+   "abstract": "Mini-batch stochastic gradient descent and variants thereof have become standard for large-scale empirical risk minimization like the training of neural networks. These methods are usually used with a constant batch size chosen by simple empirical inspection. The batch size significantly influences the behavior of the stochastic optimization algorithm, though, since it determines the variance of the gradient estimates. This variance also changes over the optimization process; when using a constant batch size, stability and convergence is thus often enforced by means of a (manually tuned) decreasing learning rate schedule. We propose a practical method for dynamic batch size adaptation. It estimates the variance of the stochastic gradients and adapts the batch size to decrease the variance proportionally to the value of the objective function, removing the need for the aforementioned learning rate decrease. In contrast to recent related work, our algorithm couples the batch size to the learning rate, directly reflecting the known relationship between the two. On popular image classification benchmarks, our batch size adaptation yields faster optimization convergence, while simultaneously simplifying learning rate tuning. A TensorFlow implementation is available.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Don't Decay the Learning Rate, Increase the Batch Size",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1711.00489",
+   "arxiv": "1711.00489",
+   "authors": [
+    "Samuel L. Smith",
+    "Pieter-Jan Kindermans",
+    "Chris Ying",
+    "Quoc Viet Le"
+   ],
+   "abstract": "It is common practice to decay the learning rate. Here we show one can usually obtain the same learning curve on both training and test sets by instead increasing the batch size during training. This procedure is successful for stochastic gradient descent (SGD), SGD with momentum, Nesterov momentum, and Adam. It reaches equivalent test accuracies after the same number of training epochs, but with fewer parameter updates, leading to greater parallelism and shorter training times. We can further reduce the number of parameter updates by increasing the learning rate $ε$ and scaling the batch size $B \\propto ε$. Finally, one can increase the momentum coefficient $m$ and scale $B \\propto 1/(1-m)$, although this tends to slightly reduce the test accuracy. Crucially, our techniques allow us to repurpose existing training schedules for large batch training with no hyper-parameter tuning. We train ResNet-50 on ImageNet to $76.1\\%$ validation accuracy in under 30 minutes.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "AdaBatch: Adaptive Batch Sizes for Training Deep Neural Networks",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1712.02029",
+   "arxiv": "1712.02029",
+   "authors": [
+    "Aditya Devarakonda",
+    "Maxim Naumov",
+    "Michael Garland"
+   ],
+   "abstract": "Training deep neural networks with Stochastic Gradient Descent, or its variants, requires careful choice of both learning rate and batch size. While smaller batch sizes generally converge in fewer training epochs, larger batch sizes offer more parallelism and hence better computational efficiency. We have developed a new training approach that, rather than statically choosing a single batch size for all epochs, adaptively increases the batch size during the training process. Our method delivers the convergence rate of small batch sizes while achieving performance similar to large batch sizes. We analyse our approach using the standard AlexNet, ResNet, and VGG networks operating on the popular CIFAR-10, CIFAR-100, and ImageNet datasets. Our results demonstrate that learning with adaptive batch sizes can improve performance by factors of up to 6.25 on 4 NVIDIA Tesla P100 GPUs while changing accuracy by less than 1% relative to training with fixed batch sizes.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

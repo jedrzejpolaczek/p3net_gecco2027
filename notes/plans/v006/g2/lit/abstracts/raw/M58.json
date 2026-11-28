@@ -1,0 +1,55 @@
+{
+ "query": {
+  "id": "M58",
+  "cls": "P7",
+  "q": "Q9",
+  "query": "Don't be lazy: CompleteP enables compute-efficient deep transformers"
+ },
+ "utc": "2026-11-25T12:09:11+00:00",
+ "hits": [
+  {
+   "title": "Don't be lazy: CompleteP enables compute-efficient deep transformers",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-4597",
+   "arxiv": "2505.01618",
+   "authors": [
+    "Nolan Dey",
+    "Bin Zhang",
+    "Lorenzo Noci",
+    "Mufan Bill Li",
+    "Blake Bordelon",
+    "Shane Bergsma"
+   ],
+   "abstract": "We study compute efficiency of LLM training when using different parameterizations, i.e., rules for adjusting model and optimizer hyperparameters (HPs) as model size changes. Some parameterizations fail to transfer optimal base HPs (such as learning rate) across changes in model depth, requiring practitioners to either re-tune these HPs as they scale up (expensive), or accept sub-optimal training when re-tuning is prohibitive. Even when they achieve HP transfer, we develop theory to show parameterizations may still exist in the lazy learning regime where layers learn only features close to their linearization, preventing effective use of depth and nonlinearity. Finally, we identify and adopt the parameterization we call CompleteP that achieves both depth-wise HP transfer and non-lazy learning in all layers. CompleteP enables a wider range of model width/depth ratios to remain compute-efficient, unlocking shapes better suited for different hardware settings and operational contexts. Moreover, CompleteP enables 12-34% compute efficiency improvements over the prior state-of-the-art. All experiments were run on Cerebras CS-3 systems. A minimal implementation is available at https://github.com/EleutherAI/nanoGPT-mup/tree/completep.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Don't Drop Dropout: Optimizing Layer Sparsity for Efficient LLM Training and Inference",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2609.05275",
+   "arxiv": "2609.05275",
+   "authors": [
+    "Mostafa Elhoushi",
+    "Alex Pretko",
+    "Nolan Dey",
+    "Bin Zhang",
+    "Gavia Gray",
+    "Gurpreet Gosal"
+   ],
+   "abstract": "Layer dropout (a.k.a. stochastic depth) has been shown to enable faster training, higher accuracy, and robustness to zero-shot layer pruning in both language and vision transformers. However, as models and datasets have scaled, dropout - particularly layer dropout - has largely disappeared from large language models (LLMs) pre-training recipes. While some prior work has reported that dropout can degrade accuracy, no comprehensive study has quantified, let alone mitigated, this effect. In this study, we show that layer dropout should be used in state-of-the-art LLM training, establishing best practices and scaling analysis for both training and post-training benefits. Concretely, with optimal layer distribution, time schedule, and optimizer hyperparameters, we observe that at the same training FLOPs layer dropout leads to lower loss. For a given number of training steps, LLMs can achieve lower or similar validation loss while saving upto 25% of training FLOPs. Moreover, layer dropout enables significant post-training optimizations, such as early exit, intermediate-layer skipping, and self-speculative decoding, yielding up to 1.5x inference speedup with negligible accuracy loss. Across more than 2400 training experiments, spanning models from 271M to 8.2B parameters and datasets up to 160B tokens, we demonstrate that these findings extend reliably to large-scale training regimes. All pre-training experiments were run on Cerebras CS-3 systems.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Exact Expressive Power of Transformers with Padding",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-3758",
+   "arxiv": "2505.18948",
+   "authors": [
+    "William Merrill",
+    "Ashish Sabharwal"
+   ],
+   "abstract": "Chain of thought is a natural inference-time method for increasing the computational power of transformer-based large language models (LLMs), but comes at the cost of sequential decoding. Are there more efficient alternatives to expand a transformer's expressive power without adding parameters? We consider transformers with padding tokens as a form of parallelizable test-time compute. We show that averaging-hard-attention, masked-pre-norm transformers with polynomial padding recognize precisely the class $\\mathsf{FO}$-uniform $\\mathsf{TC}^0$ of extremely parallelizable problems. While the $\\mathsf{TC}^0$ upper bound was known, proving a matching lower bound had been elusive. Further, our novel analysis reveals the precise expanded power of padded transformers when coupled with another form of inference-time compute, namely dynamically increasing depth via looping. Our core technical contribution is to show how padding helps bring the notions of complete problems and reductions, which have been a cornerstone of classical complexity theory, to the formal study of transformers. Armed with this new tool, we prove that padded transformers with $O(\\log^d n)$ looping on inputs of length $n$ recognize exactly the class $\\mathsf{FO}$-uniform $\\mathsf{TC}^d$ of moderately parallelizable problems. Thus, padding and looping together systematically expand transformers' expressive power: with polylogarithmic looping, polynomially padded transformers recognize precisely the class $\\mathsf{FO}$-uniform $\\mathsf{NC}$, the best that could be expected without losing parallelism (unless $\\mathsf{NC} = \\mathsf{P}$). Our results thus motivate further exploration of padding and looping as parallelizable alternatives to chain of thought for test-time compute.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

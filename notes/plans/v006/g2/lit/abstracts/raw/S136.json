@@ -1,0 +1,56 @@
+{
+ "query": {
+  "id": "S136",
+  "cls": "P1",
+  "q": "",
+  "query": "GQNAS graph Q network neural architecture search"
+ },
+ "utc": "2026-11-25T12:20:44+00:00",
+ "hits": [
+  {
+   "title": "GQNAS: Graph Q Network for Neural Architecture Search",
+   "year": 2021,
+   "doi": "https://doi.org/10.1109/icdm51629.2021.00159",
+   "arxiv": "",
+   "authors": [
+    "Yijian Qin",
+    "Xin Yue Wang",
+    "Peng Cui",
+    "Wenwu Zhu"
+   ],
+   "abstract": "Neural Architecture Search (NAS), aiming to automatically search for neural structure that performs the best, has attracted lots of attentions from both the academy and industry. However, most existing works assume each layer accepts a fixed number of inputs from previous layers, ignoring the flexibility of receiving inputs from an arbitrary number of previous layers. Allowing to receive inputs from an arbitrary number of layers benefits in introducing far more possible combinations of connections among layers, which may also result in much more complex structural relations in architectures. Existing works fail to capture structural correlations among different layers, thus limiting the ability to discover the optimal architecture. To overcome the weakness of existing methods, we study the NAS problem by assuming an arbitrary number of inputs for each layer and capturing the structural correlations among different layers in this paper. Nevertheless, besides the complex structural correlations, considering an arbitrary number of inputs for each layer may also lead to a fully connected structure with up to O(n2) connections for n layers, posing great challenges to efficiently handle polynomial numbers of connections among different layers. To tackle this challenge, we propose a Graph Q Network for NAS (GQNAS), where the states and actions are redefined for searching architectures with input from an arbitrary number of layers. Concretely, we regard a neural architecture as a directed acyclic graph and use graph neural network (GNN) as the Q-function approximation in deep Q network (DQN) to capture the complex structural relations between different layers for obtaining accurate Q-values. Our extensive experiments show that the proposed GQNAS model is able to achieve better performances than several state-of-the-art approaches.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Dynamic Heterogeneous Graph Attention Neural Architecture Search",
+   "year": 2023,
+   "doi": "https://doi.org/10.1609/aaai.v37i9.26338",
+   "arxiv": "",
+   "authors": [
+    "Zeyang Zhang",
+    "Ziwei Zhang",
+    "Xin Yue Wang",
+    "Yijian Qin",
+    "Zhou Qin",
+    "Wenwu Zhu"
+   ],
+   "abstract": "Dynamic heterogeneous graph neural networks (DHGNNs) have been shown to be effective in handling the ubiquitous dynamic heterogeneous graphs. However, the existing DHGNNs are hand-designed, requiring extensive human efforts and failing to adapt to diverse dynamic heterogeneous graph scenarios. In this paper, we propose to automate the design of DHGNN, which faces two major challenges: 1) how to design the search space to jointly consider the spatial-temporal dependencies and heterogeneous interactions in graphs; 2) how to design an efficient search algorithm in the potentially large and complex search space. To tackle these challenges, we propose a novel Dynamic Heterogeneous Graph Attention Search (DHGAS) method. Our proposed method can automatically discover the optimal DHGNN architecture and adapt to various dynamic heterogeneous graph scenarios without human guidance. In particular, we first propose a unified dynamic heterogeneous graph attention (DHGA) framework, which enables each node to jointly attend its heterogeneous and dynamic neighbors. Based on the framework, we design a localization space to determine where the attention should be applied and a parameterization space to determine how the attention should be parameterized. Lastly, we design a multi-stage differentiable search algorithm to efficiently explore the search space. Extensive experiments on real-world dynamic heterogeneous graph datasets demonstrate that our proposed method significantly outperforms state-of-the-art baselines for tasks including link prediction, node classification and node regression. To the best of our knowledge, DHGAS is the first dynamic heterogeneous graph neural architecture search method.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "NAS-Bench-Graph: Benchmarking Graph Neural Architecture Search",
+   "year": 2022,
+   "doi": "https://doi.org/10.52202/068431-0005",
+   "arxiv": "2206.09166",
+   "authors": [
+    "Yijian Qin",
+    "Ziwei Zhang",
+    "Xin Eric Wang",
+    "Ziwei Zhang",
+    "Wenwu Zhu"
+   ],
+   "abstract": "Graph neural architecture search (GraphNAS) has recently aroused considerable attention in both academia and industry. However, two key challenges seriously hinder the further research of GraphNAS. First, since there is no consensus for the experimental setting, the empirical results in different research papers are often not comparable and even not reproducible, leading to unfair comparisons. Secondly, GraphNAS often needs extensive computations, which makes it highly inefficient and inaccessible to researchers without access to large-scale computation. To solve these challenges, we propose NAS-Bench-Graph, a tailored benchmark that supports unified, reproducible, and efficient evaluations for GraphNAS. Specifically, we construct a unified, expressive yet compact search space, covering 26,206 unique graph neural network (GNN) architectures and propose a principled evaluation protocol. To avoid unnecessary repetitive training, we have trained and evaluated all of these architectures on nine representative graph datasets, recording detailed metrics including train, validation, and test performance in each epoch, the latency, the number of parameters, etc. Based on our proposed benchmark, the performance of GNN architectures can be directly obtained by a look-up table without any further computation, which enables fair, fully reproducible, and efficient comparisons. To demonstrate its usage, we make in-depth analyses of our proposed NAS-Bench-Graph, revealing several interesting findings for GraphNAS. We also showcase how the benchmark can be easily compatible with GraphNAS open libraries such as AutoGL and NNI. To the best of our knowledge, our work is the first benchmark for graph neural architecture search.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

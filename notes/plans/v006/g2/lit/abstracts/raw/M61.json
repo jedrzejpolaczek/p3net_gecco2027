@@ -1,0 +1,56 @@
+{
+ "query": {
+  "id": "M61",
+  "cls": "P7",
+  "q": "Q3",
+  "query": "Haas large learning rates width scaling"
+ },
+ "utc": "2026-11-25T12:09:20+00:00",
+ "hits": [
+  {
+   "title": "On the Surprising Effectiveness of Large Learning Rates under Standard Width Scaling",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-1478",
+   "arxiv": "2505.22491",
+   "authors": [
+    "Moritz Haas",
+    "Sebastian Bordt",
+    "Ulrike von Luxburg",
+    "Leena Chennuru Vankadara"
+   ],
+   "abstract": "Scaling limits, such as infinite-width limits, serve as promising theoretical tools to study large-scale models. However, it is widely believed that existing infinite-width theory does not faithfully explain the behavior of practical networks, especially those trained in standard parameterization (SP) meaning He initialization with a global learning rate. For instance, existing theory for SP predicts instability at large learning rates and vanishing feature learning at stable ones. In practice, however, optimal learning rates decay slower than theoretically predicted and networks exhibit both stable training and non-trivial feature learning, even at very large widths. Here, we show that this discrepancy is not fully explained by finite-width phenomena. Instead, we find a resolution through a finer-grained analysis of the regime previously considered unstable and therefore uninteresting. In particular, we show that, under cross-entropy (CE) loss, the unstable regime comprises two distinct sub-regimes: a catastrophically unstable regime and a more benign controlled divergence regime, where logits diverge but gradients and activations remain stable. Moreover, under large learning rates at the edge of the controlled divergence regime, there exists a well-defined infinite width limit where features continue to evolve in all the hidden layers. In experiments across optimizers, architectures, and data modalities, we validate that neural networks operate in this controlled divergence regime under CE loss but not under MSE loss. Our empirical evidence suggests that width-scaling considerations are surprisingly useful for predicting empirically maximal stable learning rate exponents which provide useful guidance on optimal learning rate exponents. Finally, our analysis clarifies the effectiveness and limitations of recently proposed layerwise learning rate scaling for standard initialization.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Large-scale quantum reservoir learning with an analog quantum computer",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2407.02553",
+   "arxiv": "2407.02553",
+   "authors": [
+    "Milan Kornjača",
+    "Hong-Ye Hu",
+    "Chen Zhao",
+    "Jonathan Wurtz",
+    "Phillip Weinberg",
+    "Majd Hamdan"
+   ],
+   "abstract": "Quantum machine learning has gained considerable attention as quantum technology advances, presenting a promising approach for efficiently learning complex data patterns. Despite this promise, most contemporary quantum methods require significant resources for variational parameter optimization and face issues with vanishing gradients, leading to experiments that are either limited in scale or lack potential for quantum advantage. To address this, we develop a general-purpose, gradient-free, and scalable quantum reservoir learning algorithm that harnesses the quantum dynamics of neutral-atom analog quantum computers to process data. We experimentally implement the algorithm, achieving competitive performance across various categories of machine learning tasks, including binary and multi-class classification, as well as timeseries prediction. Effective and improving learning is observed with increasing system sizes of up to 108 qubits, demonstrating the largest quantum machine learning experiment to date. We further observe comparative quantum kernel advantage in learning tasks by constructing synthetic datasets based on the geometric differences between generated quantum and classical data kernels. Our findings demonstrate the potential of utilizing classically intractable quantum correlations for effective machine learning. We expect these results to stimulate further extensions to different quantum hardware and machine learning paradigms, including early fault-tolerant hardware and generative machine learning tasks.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "SODA: A large-scale open site object detection dataset for deep learning in construction",
+   "year": 2022,
+   "doi": "https://doi.org/10.1016/j.autcon.2022.104499",
+   "arxiv": "2202.09554",
+   "authors": [
+    "Rui Duan",
+    "Hui Fang Deng",
+    "Mao Tian",
+    "Yichuan Deng",
+    "Jia‐Rui Lin"
+   ],
+   "abstract": "Computer vision-based deep learning object detection algorithms have been developed sufficiently powerful to support the ability to recognize various objects. Although there are currently general datasets for object detection, there is still a lack of large-scale, open-source dataset for the construction industry, which limits the developments of object detection algorithms as they tend to be data-hungry. Therefore, this paper develops a new large-scale image dataset specifically collected and annotated for the construction site, called Site Object Detection dAtaset (SODA), which contains 15 kinds of object classes categorized by workers, materials, machines, and layout. Firstly, more than 20,000 images were collected from multiple construction sites in different site conditions, weather conditions, and construction phases, which covered different angles and perspectives. After careful screening and processing, 19,846 images including 286,201 objects were then obtained and annotated with labels in accordance with predefined categories. Statistical analysis shows that the developed dataset is advantageous in terms of diversity and volume. Further evaluation with two widely-adopted object detection algorithms based on deep learning (YOLO v3/ YOLO v4) also illustrates the feasibility of the dataset for typical construction scenarios, achieving a maximum mAP of 81.47%. In this manner, this research contributes a large-scale image dataset for the development of deep learning-based object detection methods in the construction industry and sets up a performance benchmark for further evaluation of corresponding algorithms in this area.",
+   "abstract_src": "arxiv"
+  }
+ ]
+}

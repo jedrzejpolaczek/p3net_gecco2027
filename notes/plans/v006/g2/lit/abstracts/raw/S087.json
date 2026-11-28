@@ -1,0 +1,53 @@
+{
+ "query": {
+  "id": "S087",
+  "cls": "P7",
+  "q": "",
+  "query": "Zhou width learning rate scaling"
+ },
+ "utc": "2026-11-25T12:18:36+00:00",
+ "hits": [
+  {
+   "title": "Feature-Learning Networks Are Consistent Across Widths At Realistic Scales",
+   "year": 2023,
+   "doi": "https://doi.org/10.52202/075280-0050",
+   "arxiv": "2305.18411",
+   "authors": [
+    "Nikhil Vyas",
+    "Alexander Atanasov",
+    "Blake Bordelon",
+    "Depen Morwani",
+    "Sabarish Sainathan",
+    "Cengiz Pehlevan"
+   ],
+   "abstract": "We study the effect of width on the dynamics of feature-learning neural networks across a variety of architectures and datasets. Early in training, wide neural networks trained on online data have not only identical loss curves but also agree in their point-wise test predictions throughout training. For simple tasks such as CIFAR-5m this holds throughout training for networks of realistic widths. We also show that structural properties of the models, including internal representations, preactivation distributions, edge of stability phenomena, and large learning rate effects are consistent across large widths. This motivates the hypothesis that phenomena seen in realistic models can be captured by infinite-width, feature-learning limits. For harder tasks (such as ImageNet and language modeling), and later training times, finite-width deviations grow systematically. Two distinct effects cause these deviations across widths. First, the network output has initialization-dependent variance scaling inversely with width, which can be removed by ensembling networks. We observe, however, that ensembles of narrower networks perform worse than a single wide network. We call this the bias of narrower width. We conclude with a spectral perspective on the origin of this finite-width bias.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "On the Nonlinearity of Learning Rate Scaling for LLM Training",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2606.29158",
+   "arxiv": "2606.29158",
+   "authors": [
+    "Zaiwen Yang",
+    "Huaqing Zhang",
+    "Jing Xu",
+    "Jingzhao Zhang"
+   ],
+   "abstract": "Learning-rate transfer can reduce the cost of training large language models: instead of sweeping learning rates at target scale, practitioners extrapolate from smaller runs. Existing approaches often assume that the optimal learning rate follows a log-linear scaling law in data scale and model size. We carefully examine and evaluate this scaling law. In our empirical study of GPT-2--style models from 22M to 707M parameters trained on 5B to 100B tokens, the optimal learning rate develops upward curvature at larger scales, leading to inaccurate extrapolation. We find that this curvature largely disappears when learning rates are replaced by effective learning rate (the step size in normalized weight space), and when data $D$ extrapolation is used instead of model size $N$ extrapolation. Next, we explain nonlinearity in scaling: weight-norm converges to equilibrium slower when optimal learning is small, requiring a larger step size to reduce the transient phase. Experiments with AdamH, which directly controls the effective learning rate, further support this explanation.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Feature Learning in Infinite-Width Neural Networks",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2011.14522",
+   "arxiv": "2011.14522",
+   "authors": [
+    "Greg Yang",
+    "J. Edward Hu"
+   ],
+   "abstract": "As its width tends to infinity, a deep neural network's behavior under gradient descent can become simplified and predictable (e.g. given by the Neural Tangent Kernel (NTK)), if it is parametrized appropriately (e.g. the NTK parametrization). However, we show that the standard and NTK parametrizations of a neural network do not admit infinite-width limits that can learn features, which is crucial for pretraining and transfer learning such as with BERT. We propose simple modifications to the standard parametrization to allow for feature learning in the limit. Using the *Tensor Programs* technique, we derive explicit formulas for such limits. On Word2Vec and few-shot learning on Omniglot via MAML, two canonical tasks that rely crucially on feature learning, we compute these limits exactly. We find that they outperform both NTK baselines and finite-width networks, with the latter approaching the infinite-width feature learning performance as width increases. More generally, we classify a natural space of neural network parametrizations that generalizes standard, NTK, and Mean Field parametrizations. We show 1) any parametrization in this space either admits feature learning or has an infinite-width training dynamics given by kernel gradient descent, but not both; 2) any such infinite-width limit can be computed using the Tensor Programs technique. Code for our experiments can be found at github.com/edwardjhu/TP4.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

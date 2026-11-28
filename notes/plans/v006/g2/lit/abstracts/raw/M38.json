@@ -1,0 +1,49 @@
+{
+ "query": {
+  "id": "M38",
+  "cls": "P6",
+  "q": "Q4",
+  "query": "Time Matters in Regularizing Deep Networks: Weight Decay and Data Augmentation Affect Early Learning Dynamics"
+ },
+ "utc": "2026-11-25T12:08:15+00:00",
+ "hits": [
+  {
+   "title": "Time Matters in Regularizing Deep Networks: Weight Decay and Data Augmentation Affect Early Learning Dynamics, Matter Little Near Convergence",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1905.13277",
+   "arxiv": "1905.13277",
+   "authors": [
+    "Aditya Golatkar",
+    "Alessandro Achille",
+    "Stefano Soatto"
+   ],
+   "abstract": "Regularization is typically understood as improving generalization by altering the landscape of local extrema to which the model eventually converges. Deep neural networks (DNNs), however, challenge this view: We show that removing regularization after an initial transient period has little effect on generalization, even if the final loss landscape is the same as if there had been no regularization. In some cases, generalization even improves after interrupting regularization. Conversely, if regularization is applied only after the initial transient, it has no effect on the final solution, whose generalization gap is as bad as if regularization never happened. This suggests that what matters for training deep networks is not just whether or how, but when to regularize. The phenomena we observe are manifest in different datasets (CIFAR-10, CIFAR-100), different architectures (ResNet-18, All-CNN), different regularization methods (weight decay, data augmentation), different learning rate schedules (exponential, piece-wise constant). They collectively suggest that there is a ``critical period'' for regularizing deep networks that is decisive of the final performance. More analysis should, therefore, focus on the transient rather than asymptotic behavior of learning.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Data augmentation instead of explicit regularization",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1806.03852",
+   "arxiv": "1806.03852",
+   "authors": [
+    "Álex Hernández-García",
+    "Peter König"
+   ],
+   "abstract": "Contrary to most machine learning models, modern deep artificial neural networks typically include multiple components that contribute to regularization. Despite the fact that some (explicit) regularization techniques, such as weight decay and dropout, require costly fine-tuning of sensitive hyperparameters, the interplay between them and other elements that provide implicit regularization is not well understood yet. Shedding light upon these interactions is key to efficiently using computational resources and may contribute to solving the puzzle of generalization in deep learning. Here, we first provide formal definitions of explicit and implicit regularization that help understand essential differences between techniques. Second, we contrast data augmentation with weight decay and dropout. Our results show that visual object categorization models trained with data augmentation alone achieve the same performance or higher than models trained also with weight decay and dropout, as is common practice. We conclude that the contribution on generalization of weight decay and dropout is not only superfluous when sufficient implicit regularization is provided, but also such techniques can dramatically deteriorate the performance if the hyperparameters are not carefully tuned for the architecture and data set. In contrast, data augmentation systematically provides large generalization gains and does not require hyperparameter re-tuning. In view of our results, we suggest to optimize neural networks without weight decay and dropout to save computational resources, hence carbon emissions, and focus more on data augmentation and other inductive biases to improve performance and robustness.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Regularization for Deep Learning: A Taxonomy",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1710.10686",
+   "arxiv": "1710.10686",
+   "authors": [
+    "Jan Kukačka",
+    "Vladimir Golkov",
+    "Daniel Cremers"
+   ],
+   "abstract": "Regularization is one of the crucial ingredients of deep learning, yet the term regularization has various definitions, and regularization methods are often studied separately from each other. In our work we present a systematic, unifying taxonomy to categorize existing methods. We distinguish methods that affect data, network architectures, error terms, regularization terms, and optimization procedures. We do not provide all details about the listed methods; instead, we present an overview of how the methods can be sorted into meaningful categories and sub-categories. This helps revealing links and fundamental similarities between them. Finally, we include practical recommendations both for users and for developers of new regularization methods.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

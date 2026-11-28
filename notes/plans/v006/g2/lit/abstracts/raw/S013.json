@@ -1,0 +1,50 @@
+{
+ "query": {
+  "id": "S013",
+  "cls": "P3",
+  "q": "",
+  "query": "Batch size-invariance for policy optimization"
+ },
+ "utc": "2026-11-25T12:10:58+00:00",
+ "hits": [
+  {
+   "title": "Batch Size-Invariance for Policy Optimization",
+   "year": 2022,
+   "doi": "https://doi.org/10.52202/068431-1243",
+   "arxiv": "",
+   "authors": [
+    "Jacob Hilton",
+    "Karl Cobbe",
+    "John Schulman"
+   ],
+   "abstract": "",
+   "abstract_src": ""
+  },
+  {
+   "title": "Batch size-invariance for policy optimization",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2110.00641",
+   "arxiv": "2110.00641",
+   "authors": [
+    "Hilton, Jacob",
+    "Karl Cobbe",
+    "John Schulman"
+   ],
+   "abstract": "We say an algorithm is batch size-invariant if changes to the batch size can largely be compensated for by changes to other hyperparameters. Stochastic gradient descent is well-known to have this property at small batch sizes, via the learning rate. However, some policy optimization algorithms (such as PPO) do not have this property, because of how they control the size of policy updates. In this work we show how to make these algorithms batch size-invariant. Our key insight is to decouple the proximal policy (used for controlling policy updates) from the behavior policy (used for off-policy corrections). Our experiments help explain why these algorithms work, and additionally show how they can make more efficient use of stale data.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Guided Cost Learning: Deep Inverse Optimal Control via Policy Optimization",
+   "year": 2016,
+   "doi": "https://doi.org/10.48550/arxiv.1603.00448",
+   "arxiv": "1603.00448",
+   "authors": [
+    "Chelsea Finn",
+    "Sergey Levine",
+    "Pieter Abbeel"
+   ],
+   "abstract": "Reinforcement learning can acquire complex behaviors from high-level specifications. However, defining a cost function that can be optimized effectively and encodes the correct task is challenging in practice. We explore how inverse optimal control (IOC) can be used to learn behaviors from demonstrations, with applications to torque control of high-dimensional robotic systems. Our method addresses two key challenges in inverse optimal control: first, the need for informative features and effective regularization to impose structure on the cost, and second, the difficulty of learning the cost function under unknown dynamics for high-dimensional continuous systems. To address the former challenge, we present an algorithm capable of learning arbitrary nonlinear cost functions, such as neural networks, without meticulous feature engineering. To address the latter challenge, we formulate an efficient sample-based approximation for MaxEnt IOC. We evaluate our method on a series of simulated tasks and real-world robotic manipulation problems, demonstrating substantial improvement over prior methods both in terms of task complexity and sample efficiency.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

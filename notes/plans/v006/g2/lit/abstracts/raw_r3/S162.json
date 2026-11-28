@@ -1,0 +1,54 @@
+{
+ "id": "S162",
+ "spec": [
+  "a",
+  "Wang",
+  2026,
+  "hyperparameter interaction GIF"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Wang,publication_year:2026",
+  "search": "hyperparameter interaction GIF"
+ },
+ "hits": [
+  {
+   "title": "Importance-Aware Scheduling for High-Dimensional Hyperparameter Optimization",
+   "year": 2026,
+   "doi": "https://doi.org/10.1109/ijcnn69854.2026.11729923",
+   "authors": [
+    "Ruinan Wang",
+    "Ian T. Nabney",
+    "Mohammad Golbabaee"
+   ],
+   "abstract": "Hyperparameter Optimization (HPO) is essential for building high-performing ML/DL models, yet conventional optimizers often struggle in high-dimensional spaces where evaluations are costly and progress is diluted across many low-impact variables. We propose Greedy Importance First (GIF), an importance-aware scheduling strategy that uses a small-sample warm start to estimate hyperparameter importance, forms importance-based groups, allocates trials proportionally, and retains a full-space fallback. We evaluate GIF under fixed evaluation budgets on five anisotropic analytic functions, Bayesmark, and NAS-Bench-301. On the higher-dimensional benchmarks, GIF reaches better incumbents with faster convergence than TPE, BOHB, Random Search, and Sequential Grouping. On Bayesmark, where the effective dimensionality is smaller, GIF remains competitive but the margins are smaller. Ablation studies show that importance estimation, proportional allocation, and the fallback step all contribute to the gains. We also verify that the HIA component recovers the intended anisotropy on the analytic benchmarks. These results suggest that GIF is a simple and plug-compatible way to improve sample efficiency in high-dimensional HPO."
+  },
+  {
+   "title": "GIF: Agentic Generation of Interactive and Functional Object Compositions for Robot Learning",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2609.05927",
+   "authors": [
+    "Long Xu",
+    "Zhiqi Zhang",
+    "Mi Yan",
+    "Shengliang Deng",
+    "Chong Xia",
+    "Mingyu Dong"
+   ],
+   "abstract": "Robot manipulation foundation models require scalable evaluation and data generation across diverse scenarios, with simulation providing an environment for both. Automated scene generation offers a promising path, yet prior work has largely emphasized coarse-grained scene layouts rather than fine-grained functional object compositions. Motivated by this gap, we present GIF, an agentic Generation framework for Interactive and Functional object compositions. In this framework, we recast this problem as disentangled reconstruction followed by relative pose recovery. CoGen produces instance-disentangled meshes with coarse initial poses leveraging complementary strengths of 2D and 3D generative models. GPRM refines the relative pose under joint geometric and physical guidance, and a VLM verifier selects the candidate that best matches the structured specification. We further construct a benchmark spanning eight representative contact-geometry classes and compare with state-of-the-art generators; GIF improves both asset quality and relation matching, while reducing collision rate to below 1%. Finally, we synthesize data for policy learning, revealing diversity scaling in both simulation and real-world deployment."
+  },
+  {
+   "title": "Multi-omics integrative analysis of the glioma microenvironment reveals IDH-dependent cellular communication and prognostic signatures",
+   "year": 2026,
+   "doi": "https://doi.org/10.21203/rs.3.rs-10343657/v1",
+   "authors": [
+    "Mengnan Wang",
+    "Tianci Wu",
+    "Daming Wang"
+   ],
+   "abstract": "Background Glioma is the most common primary malignant brain tumor. Isocitrate dehydrogenase (IDH) mutation status is a critical prognostic marker that fundamentally reshapes the tumor microenvironment (TME), particularly tumor-associated macrophages (TAMs). However, the IDH-dependent cellular communication landscape and its translational implications remain incompletely characterized, and prior studies have relied on single analytical frameworks without cross-method convergence. Methods We integrated single-cell RNA-seq data from 54,978 cells across 19 glioma patients (GSE247824, GSE159416) encompassing 33,789 IDH-wildtype (IDHwt) and 21,189 IDH-mutant (IDHmut) cells. We employed cell-type annotation, differential expression, CellChat intercellular communication with IDH-stratified bootstrap validation (1,000 replicates), trajectory inference, and three complementary machine learning classifiers (elastic net, random forest, XGBoost) with nested cross-validation and SHAP interpretation. To extend beyond ligand-receptor inference, we applied SigXTalk, a hypergraph neural network framework modeling downstream regulatory pathway activation. We further performed NicheNet ligand activity analysis (v2 model, prior knowledge matrix of 1,226 ligands × 33,354 target genes), including both a CellChat-guided candidate screen and a genome-wide ligand screen of 1,042 expressed ligands, and integrated all three methods into a systematic cross-method comparison framework. Multi-level therapeutic target analysis was performed incorporating druggability, IDH stratification, BBB penetration, and drug-target mapping. Survival analysis was performed on an independent CGGA cohort (n = 693 total, n = 656 with complete covariate data, 394 events). Results We identified 12 distinct cell types, with TAM_Macrophage predominant (39%). IDHwt tumors showed marked TAM_Macrophage enrichment (84.6%), while TAM_Microglia was nearly IDHmut-exclusive (99.1%, p < 0.001). CellChat analysis ranked MIF, COLLAGEN, and SPP1 as the top pathways, with 1,000-replicate bootstrap confirming high ranking stability (Spearman r = 0.96, 95%CI: 0.91–0.99). IDH-stratified analysis revealed fundamentally distinct communication architectures: IDHwt was characterized by extracellular matrix remodeling (COLLAGEN, 8.6-fold enriched vs IDHmut), whereas IDHmut showed immune-modulatory signaling (MIF, APP, CD99). SigXTalk hypergraph analysis identified distinct downstream regulatory targets, with CEBPB (log2FC = 4.93, p < 1e-300) as the top IDHmut-specific fidelity target. Genome-wide NicheNet screen (1,042 ligands) confirmed ECM and matrix-associated proteins as the dominant IDHwt signals (MXRA8 r = 0.158, HLA-DOB r = 0.158, C1QB r = 0.152) and inflammatory cytokines as IDHmut signals (IL5 r = 0.086, IL21 r = 0.074, IFNB1 r = 0.074), with CellChat-identified ligands COL1A2 (rank 61/1042) and CCL4 (rank 10/1042) ranking among the top expressed signals. Three-method cross-method convergence confirmed IL1B, CCL4, and CXCL8 as consistently supported inflammatory signaling axes (3 of 33 features, 9.1%; 13/33 [39.4%] supported by ≥ 2 methods). Therapeutic target analysis prioritized 28 candidates, identifying CD74 (Priority Score 3.1/4.0), CD44 (3.1), and IL1B (3.0) as the highest-confidence targets, with CD99 as an IDHmut-exclusive target. Genome-wide elastic net with nested cross-validation achieved AUC = 0.858 (95%CI: 0.828–0.889), with Random Forest achieving the highest AUC = 0.882 (95%CI: 0.855–0.908). Survival analysis confirmed the independent prognostic value of WHO grade (time-averaged HR = 0.29 for LGG vs GBM, 95%CI: 0.23–0.36, p < 0.001). Conclusions This study provides a comprehensive IDH-dependent atlas of the glioma TME, identifies TAM-derived MIF and COLLAGEN signaling as dominant communication pathways with distinct IDH stratification, and establishes a rigorously validated machine learning framework for glioma classification. The orthogonal application of SigXTalk hypergraph analysis and genome-wide NicheNet ligand activity screening reveals IDH-specific signaling programs, while cross-method convergence identifies IL1B, CCL4, and CXCL8 as the most robustly supported inflammatory signaling axis, providing a multi-level roadmap for TAM-directed therapeutic development in glioma."
+  }
+ ],
+ "utc": "2026-11-25T12:48:03+00:00"
+}

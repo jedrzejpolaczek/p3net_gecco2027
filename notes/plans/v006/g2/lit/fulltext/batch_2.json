@@ -1,0 +1,569 @@
+[
+ {
+  "id": "M39",
+  "title": "Data augmentation instead of explicit regularization",
+  "pages_total": 26,
+  "pages_read": "1-26",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (CIFAR-10/100 and ImageNet with own architectures; no tabular/NAS benchmark)",
+  "claims": [
+   {
+    "pair": [
+     "weight decay",
+     "data augmentation"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "In a full factorial (WD+dropout on/off x none/light/heavier augmentation), the gain from weight decay (toggled jointly with dropout) is positive without augmentation but vanishes or turns negative once augmentation is used.",
+    "model": "All-CNN, WRN-28-10, DenseNet-BC",
+    "dataset": "CIFAR-10, CIFAR-100, ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 8,
+    "quote": "training with data augmentation alone (blue dots on the top, blue-shaded areas) achieves better accuracy than training with both augmentation and explicit regularization (in orange)"
+   },
+   {
+    "pair": [
+     "dropout",
+     "data augmentation"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Same factorial design: dropout (toggled together with weight decay) adds about 3% accuracy over the bare baseline without augmentation, but adds nothing over augmentation alone; the paper does not separate WD from dropout in this comparison.",
+    "model": "All-CNN, WRN-28-10, DenseNet-BC",
+    "dataset": "CIFAR-10, CIFAR-100, ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 9,
+    "quote": "the regularization effect of weight decay and dropout, an average improvement of 3.02 % with respect to the baseline, is much smaller than that of data augmentation"
+   },
+   {
+    "pair": [
+     "weight decay",
+     "dropout"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "unclear",
+    "statement": "Appendix table with WD on/off given dropout shows that whether adding weight decay to dropout helps is inconsistent across networks and datasets (no formal interaction test).",
+    "model": "All-CNN, WRN-28-10, DenseNet-BC",
+    "dataset": "CIFAR-10, CIFAR-100, ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 22,
+    "quote": "the interaction of weight decay and dropout is not always consistent, since in some cases better results can be obtained with both explicit regularizers active and in other cases, only dropout achieves better generalization"
+   }
+  ]
+ },
+ {
+  "id": "M74",
+  "title": "A Surrogate-Assisted Highly Cooperative Coevolutionary Algorithm for Hyperparameter Optimization in Deep Convolutional Neural Network",
+  "pages_total": 20,
+  "pages_read": "1-20",
+  "decision": "exclude",
+  "exclude_reason": "claim_without_evidence",
+  "e2_note": "none (ResNet-32 on CIFAR-10/CIFAR-100)",
+  "claims": [],
+  "exclude_quote": "As the hyperparameters in each layer/block naturally interact with each other, the whole hyperparameter optimization problem is thus inherently nonseparable",
+  "exclude_page": 8
+ },
+ {
+  "id": "S073",
+  "title": "How Data Augmentation affects Optimization for Linear Regression",
+  "pages_total": 31,
+  "pages_read": "1-31",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (synthetic linear regression)",
+  "claims": [
+   {
+    "pair": [
+     "LR schedule",
+     "data augmentation"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "Theorems give joint Monro-Robbins-type conditions on the learning-rate schedule and the augmentation-strength schedule (e.g. sum of eta_t*sigma_t^2 infinite, sum of eta_t^2*sigma_t^2 finite) for augmented (S)GD to converge to the minimum-norm solution; neither schedule alone suffices.",
+    "model": "linear regression (MSE), GD/SGD",
+    "dataset": "synthetic Gaussian data",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 2,
+    "quote": "In each case, we find that jointly scheduling learning rate and augmentation strength is critical for allowing convergence with rates to the minimum norm optimizer."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "data augmentation"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Simulation: only when both learning rate and additive-noise augmentation variance decay polynomially does optimization reach the minimum-norm optimum; constant or exponentially decaying noise fails.",
+    "model": "linear regression (MSE), GD/SGD",
+    "dataset": "synthetic (N=100, n=400)",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 8,
+    "quote": "For both GD and SGD, Figure 4.1 shows that the optimization trajectory reaches Wmin only when both learning rate and noise variance decay polynomially to zero."
+   }
+  ]
+ },
+ {
+  "id": "M06",
+  "title": "On the Computational Inefficiency of Large Batch Sizes for Stochastic Gradient Descent",
+  "pages_total": 14,
+  "pages_read": "1-14",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (CIFAR-10/100, MNIST, SVHN, WikiText-2, Cityscapes)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f2",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "Speedup in iterations-to-target (wall-clock proxy) from linear or square-root LR scaling with batch size beats a fixed LR only for batch 256-2048; beyond about 2048 the curves plateau and the fixed LR becomes better, so the benefit of the LR-batch rule is non-monotone in batch size.",
+    "model": "ResNet34",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 7,
+    "quote": "Note that LSR and SRSR outperform BLR from batch size 256 to 2048"
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "Scaling LR with batch size hurts beyond the critical batch size; with the linear scaling rule training diverges at very large batches (test accuracy near 10%).",
+    "model": "ResNet34",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 8,
+    "quote": "This means that for certain problems, scaling up the learning rate to compensate for an increased batch size hurts performance."
+   }
+  ]
+ },
+ {
+  "id": "M17",
+  "title": "Control Batch Size and Learning Rate to Generalize Well: Theoretical and Empirical Evidence",
+  "pages_total": 10,
+  "pages_read": "1-10",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (CIFAR-10/100 with ResNet-110, VGG-19)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "A PAC-Bayes bound for SGD (OU-process approximation, constant LR and batch) grows with the ratio batch size / learning rate, so generalization is governed by the ratio rather than by each variable separately.",
+    "model": "deep networks trained by SGD (theory)",
+    "dataset": "-",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "Corollary 1. When all conditions of Theorem 2 and Assumption 2 hold, the generalization bound of the network has a positive correlation with the ratio of batch size to learning rate."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "A 20x20 grid (1,600 models, plain SGD without momentum) shows test accuracy is rank-correlated with the batch/LR ratio (Spearman tests); this is a correlation with the ratio, not a formal interaction test.",
+    "model": "ResNet-110, VGG-19",
+    "dataset": "CIFAR-10, CIFAR-100",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 1,
+    "quote": "we should control the ratio of batch size to learning rate not too large to achieve a good generalization ability"
+   }
+  ]
+ },
+ {
+  "id": "M30",
+  "title": "L2 Regularization versus Batch and Weight Normalization",
+  "pages_total": 9,
+  "pages_read": "1-9",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (4-layer CNN with BN on CIFAR-10)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "With batch/weight normalization, L2 only rescales weights and thus the effective LR; derived optimal LR is proportional to 1/lambda for SGD/momentum (and to 1/sqrt(lambda) for RMSProp/Adam), confirmed by cross-validated optimal LR vs lambda.",
+    "model": "4-layer CNN with BatchNorm",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 7,
+    "quote": "The results closely match the theory: for SGD and Nesterov momentum updates we see an inverse linear relationship"
+   },
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Test error on the LR x lambda grid is roughly constant along diagonals of constant effective learning rate.",
+    "model": "4-layer CNN with BatchNorm",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 7,
+    "quote": "Along the diagonals where the effective learning rate is constant, the test error is also roughly constant."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "The form of the LR-lambda coupling depends on the optimizer: inverse-linear for SGD/Nesterov momentum, inverse square-root for RMSProp/Adam; adaptive methods only partly remove the dependence.",
+    "model": "4-layer CNN with BatchNorm",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 1,
+    "quote": "We show that popular optimization methods such as ADAM only partially eliminate the influence of normalization on the learning rate."
+   }
+  ]
+ },
+ {
+  "id": "M45",
+  "title": "Disentangling Adaptive Gradient Methods from Learning Rates",
+  "pages_total": 26,
+  "pages_read": "1-26",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (ImageNet ResNet-50, WMT14 Transformer, CIFAR-10 VGG, PTB, War & Peace)",
+  "claims": [
+   {
+    "pair": [
+     "optimizer choice",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Grafting magnitude of one optimizer onto the direction of another shows that training curves cluster by the optimizer supplying the step magnitude, i.e. much of the optimizer effect is its implicit step-size schedule; AdaGrad needs a linearly increasing schedule correction to match SGD.",
+    "model": "ResNet-50",
+    "dataset": "ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 2,
+    "quote": "we find that the foremost determining factor of an optimizer's training curve is its implicit step size schedule",
+    "quote_note": "Claude 2026-11-26: verbatim on p. 2 up to typography (ligature 'fi', curly apostrophe)"
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "On VGG/CIFAR-10 the linear LR schedule correction makes AdaGrad competitive with Adam and RMSprop.",
+    "model": "VGG",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 13,
+    "quote": "we apply a linear learning rate correction (as in Section 3.4) to AdaGrad in their setup, resulting in convergence that competes with Adam and RMSprop."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "For the Transformer no global schedule correction lets SGD match AdaGrad; only per-layer grafting works, so the optimizer effect is not reducible to a global LR schedule there.",
+    "model": "Transformer (6-layer)",
+    "dataset": "WMT14 en-fr",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 8,
+    "quote": "we could not get corrected SGD to perform as well as AdaGrad",
+    "quote_note": "Claude 2026-11-26: agent quote was a paraphrase; replaced with verbatim text from p. 8"
+   }
+  ]
+ },
+ {
+  "id": "M55",
+  "title": "Completed Hyperparameter Transfer across Modules, Width, Depth, Batch & Duration (file name says 'On fast hyperparameter transfer across width and training horizon'; first page title differs)",
+  "pages_total": 26,
+  "pages_read": "1-26",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (decoder-only transformer on RedPajama)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "SDE-based square-root rule (LR scaled by sqrt of batch multiplier for AdamW) is derived and shown necessary for the optimal LR to transfer across batch sizes; without it the optimum shifts.",
+    "model": "decoder-only transformer (AdamW)",
+    "dataset": "RedPajama",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 6,
+    "quote": "using the square-root rule is critical to good LR transfer"
+   },
+   {
+    "pair": [
+     "weight decay",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "The derived AdamW weight-decay scaling with batch size is required for the optimal weight decay to transfer across batch sizes.",
+    "model": "decoder-only transformer (AdamW)",
+    "dataset": "RedPajama",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 6,
+    "quote": "We further show in Figure 4 that the above rule is essential for transfer of weight-decay in batch-size."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "Under the Complete(d)P/muP parameterisation per-tensor learning rates are rescaled as a function of width (e.g. hidden-weight LR scaled with the inverse width ratio), which makes the optimal base LR transfer across width.",
+    "model": "decoder-only transformer (AdamW)",
+    "dataset": "RedPajama",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 2,
+    "quote": "Effectively, these parameterisations automatically adapt an HP for any tensor, depending on its type and the change in width."
+   },
+   {
+    "pair": [
+     "weight decay",
+     "learning rate"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Baseline 50M-model grid of weight decay vs learning rate: the best LR shifts toward smaller values as weight decay grows (table in Fig. 18d), without a formal interaction test.",
+    "model": "decoder-only transformer 50M (AdamW)",
+    "dataset": "RedPajama",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 24,
+    "quote": "(d) Weight decay vs. learning rate for baseline 50M model."
+   }
+  ]
+ },
+ {
+  "id": "S003",
+  "title": "Deriving Scaling Laws for OpenEuroLLM Models: Learning Rate, Batch Size and Loss",
+  "pages_total": 24,
+  "pages_read": "1-24",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (dense decoder-only LLMs on Nemotron-CC)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Fitted log-linear model of optimal LR conditional on batch size: log eta* increases with log b (coef. about 0.80) with a small log D x log b interaction; quadratic loss surface in (LR, batch) has a cross term.",
+    "model": "dense decoder-only transformers 47M-1.7B (AdamW, WSD)",
+    "dataset": "Nemotron-CC",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 7,
+    "quote": "Moreover, increasing the batch size shifts the optimal learning rate upward, consistent with the intuition that larger batch sizes permit larger learning rates."
+   },
+   {
+    "pair": [
+     "LR schedule",
+     "learning rate"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "The loss gain from the WSD decay phase depends on LR and batch size, so the optimal LR and batch differ between stable-phase and post-decay checkpoints (post-decay favours larger LR).",
+    "model": "dense decoder-only transformers (AdamW, WSD)",
+    "dataset": "Nemotron-CC",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 10,
+    "quote": "As the loss improvement from annealing depends strongly on the chosen hyperparameters, unsurprisingly, the optimal hyperparameters also shift between the two training phases (Figure 9)."
+   }
+  ]
+ },
+ {
+  "id": "S022",
+  "title": "Relationship between Batch Size and Number of Steps Needed for Nonconvex Optimization of Stochastic Gradient Descent using Armijo Line Search",
+  "pages_total": 21,
+  "pages_read": "1-21",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (ResNet-34 / WRN-50-2 on CIFAR-10/100, MLP on MNIST)",
+  "claims": [
+   {
+    "pair": [
+     "optimizer choice",
+     "batch size"
+    ],
+    "objective": "f2",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "SFO complexity (gradient computations to reach 99% training accuracy) vs batch size is compared for SGD+Armijo, SGD, Momentum, Adam, AdamW, RMSProp; SGD+Armijo is best only in a batch-size range around its critical batch size, so the optimizer ranking depends on batch size.",
+    "model": "ResNet-34",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 9,
+    "quote": "The figures indicate that, when the batch sizes are from 25 to 29, SGD+Armijo (Algorithm 1) performs better than the other optimizers."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f2",
+    "type": "analytic_rule",
+    "state": "unclear",
+    "statement": "Theory: steps K(b) needed for an epsilon-approximation is a decreasing convex function of batch size whose constants depend on the line-search LR bounds, and a critical batch size minimizing SFO complexity is given by a formula in these hyperparameters; no explicit LR-batch rule is extracted.",
+    "model": "SGD with Armijo line search (theory)",
+    "dataset": "-",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 9,
+    "quote": "Theorem 3.3(ii) indicates that the critical batch size can be obtained from the hyperparameters."
+   }
+  ]
+ },
+ {
+  "id": "S054",
+  "title": "Spherical Perspective on Learning with Normalization Layers",
+  "pages_total": 38,
+  "pages_read": "1-38",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (ResNet20/18, VGG16 with BN on CIFAR-10/100, SVHN)",
+  "claims": [
+   {
+    "pair": [
+     "weight decay",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "For radially invariant (BN) parameters, the effective learning rate is set by the radius dynamics, which depend on L2 regularization; L2 regularization is shown equivalent to an exponential LR schedule (re-derivation of a cited result).",
+    "model": "networks with normalization layers, SGD (theory)",
+    "dataset": "-",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 23,
+    "quote": "L2 regularization is equivalent to an exponential scheduling of the learning rate, as found in [32]."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "SGD with L2 regularization on BN networks is equivalent to an adaptive scheme (AdaGradG) whose second-moment memory is controlled by the L2 coefficient and the LR; checked by trajectory alignment on ResNet20/CIFAR-10.",
+    "model": "ResNet20 with BN / WN",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 8,
+    "quote": "controls the memory of the past gradients' norm."
+   }
+  ]
+ },
+ {
+  "id": "S101",
+  "title": "Selecting and Composing Learning Rate Policies for Deep Neural Networks",
+  "pages_total": 25,
+  "pages_read": "1-25",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (MNIST LeNet, CIFAR-10 CNN3/ResNet-32, SVHN, ImageNet ResNet-18)",
+  "claims": [
+   {
+    "pair": [
+     "optimizer choice",
+     "LR schedule"
+    ],
+    "objective": "both",
+    "type": "measurement",
+    "state": "unclear",
+    "statement": "Joint grid of optimizers (SGD, Momentum, Adam) x LR policies reports best accuracy and iterations; best combo is Momentum with a cyclic composite schedule, Adam is worse for every schedule; no interaction analysis, so additivity vs interaction is not established.",
+    "model": "LeNet, CNN3",
+    "dataset": "MNIST, CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 21,
+    "quote": "we perform a set of experiments to study how different optimizers will impact on the choice of LR policies and the overall training performance on accuracy and training time."
+   },
+   {
+    "pair": [
+     "optimizer choice",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "unclear",
+    "statement": "Adam is reported worse than Momentum and SGD irrespective of LR schedule on CNN3/CIFAR-10 (suggests a mostly additive optimizer effect, informally).",
+    "model": "CNN3",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 22,
+    "quote": "Adam optimizer has relatively lower performance no matter which LR schedule is used."
+   }
+  ]
+ }
+]

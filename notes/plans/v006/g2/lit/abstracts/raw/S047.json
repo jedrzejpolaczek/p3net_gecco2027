@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "S047",
+  "cls": "P4",
+  "q": "",
+  "query": "A Self-Attentive Meta-Optimizer with Group-Adaptive Learning Rates and Weight Decay"
+ },
+ "utc": "2026-11-25T12:16:44+00:00",
+ "hits": [
+  {
+   "title": "A Self-Attentive Meta-Optimizer with Group-Adaptive Learning Rates and Weight Decay",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.04055",
+   "arxiv": "2605.04055",
+   "authors": [
+    "JiangBo Zhao",
+    "ZhaoXin Liu"
+   ],
+   "abstract": "Adaptive optimizers like AdamW apply uniform hyperparameters across all parameter groups, ignoring heterogeneous optimization dynamics across layers and modules. We address this limitation by proposing MetaAdamW - a new optimizer that integrates a self-attention mechanism to dynamically modulate per-group learning rates and weight decay. The modulation factors are produced by a lightweight Transformer encoder that operates on statistical features (gradient norms, momentum norms, correlations) extracted from each parameter group. To train the attention module, we introduce a meta-learning objective that combines gradient alignment, loss decrease, and generalization gap. A key novel contribution is the extension of homoscedastic uncertainty weighting (HUW) with task-specific priorities that directly scale the regularization terms - enabling domain knowledge to guide automatic loss balancing. Extensive experiments on five diverse tasks-time series forecasting (ETT), language modeling (WikiText-2), machine translation (Multi30k), image classification (CIFAR-10), and sentiment analysis (IMDB) - demonstrate that MetaAdamW consistently outperforms the standard AdamW baseline in terms of validation loss, accuracy, or perplexity. Depending on the task, MetaAdamW either reduces overall training time (by up to 17.11%) or improves performance (by up to 11.08%) while introducing only moderate overhead; in some cases, it can also mitigate issues of insufficient convergence caused by premature early stopping. Ablation studies validate the effectiveness of each component, including feature versions, grouping strategies, and the proposed priority-injected uncertainty weighting.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Meta-Learning with Adaptive Hyperparameters",
+   "year": 2020,
+   "doi": "https://doi.org/10.48550/arxiv.2011.00209",
+   "arxiv": "2011.00209",
+   "authors": [
+    "Sungyong Baik",
+    "Myungsub Choi",
+    "Janghoon Choi",
+    "Heewon Kim",
+    "Kyoung Mu Lee"
+   ],
+   "abstract": "Despite its popularity, several recent works question the effectiveness of MAML when test tasks are different from training tasks, thus suggesting various task-conditioned methodology to improve the initialization. Instead of searching for better task-aware initialization, we focus on a complementary factor in MAML framework, inner-loop optimization (or fast adaptation). Consequently, we propose a new weight update rule that greatly enhances the fast adaptation process. Specifically, we introduce a small meta-network that can adaptively generate per-step hyperparameters: learning rate and weight decay coefficients. The experimental results validate that the Adaptive Learning of hyperparameters for Fast Adaptation (ALFA) is the equally important ingredient that was often neglected in the recent few-shot learning approaches. Surprisingly, fast adaptation from random initialization with ALFA can already outperform MAML.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Meta-Learning With Differentiable Convex Optimization",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/cvpr.2019.01091",
+   "arxiv": "1904.03758",
+   "authors": [
+    "Kwonjoon Lee",
+    "Subhransu Maji",
+    "Avinash Ravichandran",
+    "Stefano Soatto"
+   ],
+   "abstract": "Many meta-learning approaches for few-shot learning rely on simple base learners such as nearest-neighbor classifiers. However, even in the few-shot regime, discriminatively trained linear predictors can offer better generalization. We propose to use these predictors as base learners to learn representations for few-shot learning and show they offer better tradeoffs between feature size and performance across a range of few-shot recognition benchmarks. Our objective is to learn feature embeddings that generalize well under a linear classification rule for novel categories. To efficiently solve the objective, we exploit two properties of linear classifiers: implicit differentiation of the optimality conditions of the convex problem and the dual formulation of the optimization problem. This allows us to use high-dimensional embeddings with improved generalization at a modest increase in computational overhead. Our approach, named MetaOptNet, achieves state-of-the-art performance on miniImageNet, tieredImageNet, CIFAR-FS, and FC100 few-shot learning benchmarks.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

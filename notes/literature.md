@@ -72,3 +72,25 @@ NAS-Bench-201 mała, redundantna, przesunięta ku dobrym architekturom), Tu i in
 
 - Przed Related Work v006: powtórzyć przeszukanie (Scholar, DBLP) dla nowej tezy — eLyMPuS / surogat z wiedzą
   dziedzinową w NAS+HPO, „domain knowledge” + linkage learning, „prior dependency graph”.
+- **Przegląd WebSearch 2026-11-17 (G1):** pełny zapis z cytatami, stanem sprawdzenia i linkami —
+  `notes/plans/v006-g0-literature.md` (§1–§5). Dodane do `refs.bib` 2026-11-18 (blok „v006 G1 literature”; metadane sprawdzone 2026-11-18 w PDF / Crossref / arXiv / rekordzie FIT BUT; przed zgłoszeniem): `baluja2002apriori`, `muhlenbein2002evolutionary`, `hauschild2012previous`, `thierens2012predetermined`, `sadowski2013maxsat`, `chicano2014ball`, `przewozniczek2020dsmquality`, `przewozniczek2023fihcwll`, `jin2005fitnessapprox`, `goyal2017largeminibatch`, `vanlaarhoven2017l2`, `hernandezgarcia2018augmentation`, `zhang2021nnmeter`, `hvarfner2022pibo`, `mallik2023priorband`, `przewozniczek2025bonm`, `schwarz2000kboa`; wcześniej obecne: ~~`whitley2016graybox`~~ (zastąpione 2026-11-21 przez `whitley2015mk`, GECCO'15 — PDF ECJ 2016 niedostępny; metadane: PDF + Crossref), `li2021hwnasbench`, `przewozniczek2026lympus`. Nadal tylko kandydaci (niedodani — brak PDF lub niepewne metadane):
+  - gray-box / znany VIG: ~~Whitley, Chicano, Goldman, ECJ 24(3) 2016~~ (zamiast niego `whitley2015mk`, 2026-11-21); Chicano, Whitley, Sutton 2014; Bouter, Alderliesten,
+    Bosman, ECJ (partial evaluations); Bouter, Maree, Alderliesten, Bosman, GECCO'20 (conditional linkage);
+    Przewoźniczek, Tinós, Frej, Komarnicki, GECCO'22 („dark gray”); Przewoźniczek, Tinós, Komarnicki, GECCO'23 (FIHCwLL);
+  - wiedza a priori / transfer w modelach EDA: Baluja, IJAR 2002; Hauschild, Pelikan, Sastry, Goldberg, ECJ 20(1) 2012;
+    Pelikan, Hauschild, Lanzi, MEDAL 2012004 (arXiv 1203.5443); Sadowski, Bosman, Thierens, GECCO'13 (FOS z góry,
+    MAX-SAT); Thierens, Bosman, GECCO'12 (*Predetermined versus Learned Linkage Models* — wniosek o NK; PDF do
+    zdobycia); Przewoźniczek, Tinós, Komarnicki, GECCO'23 (FIHCwLL — definicje gray / dark gray, przeczytane);
+  - źródła par grafu: Chen, Wu, Wang, Hanin, ICLR 2024 (LR ↔ architektura, test na NB201); Goyal i in. 2017 (LR ↔ batch);
+    van Laarhoven 2017 (LR ↔ WD przy BN); Hernández-García, König 2018 (augmentacja ↔ WD); nn-Meter, MobiSys 2021
+    (koszt sprzętowy nieaddytywny);
+  - kontrola błędnej wiedzy: πBO (Hvarfner i in. 2022), PriorBand (Mallik i in. NeurIPS 2023);
+  - termin „gray-box” w AutoML (multi-fidelity): Swersky i in. 2014 (freeze-thaw) — do rozróżnienia w tekście.
+- **2026-11-18, prace ze strony M. Przewoźniczka** (`notes/articles/linkage learn/Przewoźniczek — strona autora/`, 28
+  plików; streszczenie: `notes/plans/v006-g0-literature.md` §8). Dodane do `refs.bib` (metadane z PDF-ów ACM):
+  `przewozniczek2021dled`, `przewozniczek2022darkgray` (definicja „Dark Gray Optimization”, §1 — wcześniej brak),
+  `przewozniczek2026noisedpx` (non-monotonicity check C1–C6, problemy zaszumione). Suplement LyMPuS istnieje (pobrany,
+  przeczytany). Kandydat bez PDF: Munetomo, Goldberg, *Linkage identification by non-monotonicity detection for overlapping
+  functions*, ECJ 7(4) 1999 — źródło non-monotonicity check (cytowane wtórnie).
+- Wynik przeglądu: **nie znaleziono pracy łączącej wiedzę dziedzinową z linkage learning / eLyMPuS w NAS+HPO** — do
+  potwierdzenia Scholar/DBLP.

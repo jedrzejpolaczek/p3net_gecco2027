@@ -1,0 +1,48 @@
+{
+ "query": {
+  "id": "M48",
+  "cls": "P3/P4/P5",
+  "q": "Q10",
+  "query": "A disciplined approach to neural network hyper-parameters: Part 1 learning rate, batch size, momentum, and weight decay"
+ },
+ "utc": "2026-11-25T12:08:43+00:00",
+ "hits": [
+  {
+   "title": "A disciplined approach to neural network hyper-parameters: Part 1 -- learning rate, batch size, momentum, and weight decay",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1803.09820",
+   "arxiv": "1803.09820",
+   "authors": [
+    "Leslie N. Smith"
+   ],
+   "abstract": "Although deep learning has produced dazzling successes for applications of image, speech, and video processing in the past few years, most trainings are with suboptimal hyper-parameters, requiring unnecessarily long training times. Setting the hyper-parameters remains a black art that requires years of experience to acquire. This report proposes several efficient ways to set the hyper-parameters that significantly reduce training time and improves performance. Specifically, this report shows how to examine the training validation/test loss function for subtle clues of underfitting and overfitting and suggests guidelines for moving toward the optimal balance point. Then it discusses how to increase/decrease the learning rate/momentum to speed up training. Our experiments show that it is crucial to balance every manner of regularization for each dataset and architecture. Weight decay is used as a sample regularizer to show how its optimal value is tightly coupled with the learning rates and momentums. Files to help replicate the results reported here are available.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Demon: Improved Neural Network Training with Momentum Decay",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1910.04952",
+   "arxiv": "1910.04952",
+   "authors": [
+    "John Chen",
+    "Wolfe, Cameron",
+    "Zhao Li",
+    "Anastasios Kyrillidis"
+   ],
+   "abstract": "Momentum is a widely used technique for gradient-based optimizers in deep learning. In this paper, we propose a decaying momentum (\\textsc{Demon}) rule. We conduct the first large-scale empirical analysis of momentum decay methods for modern neural network optimization, in addition to the most popular learning rate decay schedules. Across 28 relevant combinations of models, epochs, datasets, and optimizers, \\textsc{Demon} achieves the highest number of Top-1 and Top-3 finishes at 39\\% and 85\\% respectively, almost doubling the second-placed learning rate cosine schedule at 17\\% and 60\\%, respectively. \\textsc{Demon} also outperforms other widely used schedulers including, but not limited to, the learning rate step schedule, linear schedule, OneCycle schedule, and exponential schedule. Compared with the widely used learning rate step schedule, \\textsc{Demon} is observed to be less sensitive to parameter tuning, which is critical to training neural networks in practice. Results are demonstrated across a variety of settings and architectures, including image classification, generative models, and language models. \\textsc{Demon} is easy to implement, requires no additional tuning, and incurs almost no extra computational overhead compared to the vanilla counterparts. Code is readily available.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Super-convergence: very fast training of neural networks using large learning rates",
+   "year": 2019,
+   "doi": "https://doi.org/10.1117/12.2520589",
+   "arxiv": "1708.07120",
+   "authors": [
+    "Leslie N. Smith",
+    "Nicholay Topin"
+   ],
+   "abstract": "In this paper, we describe a phenomenon, which we named “super-convergence”, where neural networks can be trained an order of magnitude faster than with standard training methods. The existence of super-convergence is relevant to understanding why deep networks generalize well. One of the key elements of super-convergence is training with one learning rate cycle and a large maximum learning rate. A insight that allows super-convergence training is that large learning rates regularize the training, hence requiring a reduction of all other forms of regularization in order to preserve an optimal regularization balance. We also derive a simplification of the Hessian Free optimization method to compute an estimate of the optimal learning rate. Experiments demonstrate super-convergence for Cifar-10/100, MNIST and Imagenet datasets, and resnet, wide-resnet, densenet, and inception architectures. In addition, we show that super-convergence provides a greater boost in performance relative to standard training when the amount of labeled training data is limited. The architectures and code to replicate the figures in this paper are available at github.com/lnsmith54/super-convergence.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

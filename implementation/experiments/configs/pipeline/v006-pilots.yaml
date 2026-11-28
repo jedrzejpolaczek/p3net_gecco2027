@@ -1,0 +1,92 @@
+# Experiment plan v006, pilots EX2, EX4, EX5, EX6 of the closed list before G6b (registry g1 A11a after R5-A, A10,
+# EX4, A11 EX5 / EX6; interfaces §13.6 I-D20; W-D17). DRAFT until the v006 preregistration freezes it.
+#
+# One stage per item; each item runs at its own moment and in its own run root `<commit>-<item>` (I-D21;
+# scripts/run_pipeline_v006.run_root_for), selected with --stages:
+#   ex2  A10 after b-1: V0; KG and KG-random at q in {10, 30}; NB201 cifar100, ImageNet16-120; seeds 31-45; b = 100;
+#        5 x 2 x 15 = 150 runs; before G6a. EX3 (pilot Y) has no stage: it uses the V0 runs of ex2 (R5-A).
+#        b = 100 < 350: the arm is built at b = 350 and stopped at 100; run file = prefix_record (§13.13, I2-24 (a)).
+#   ex4  pilot s, only with b_class = b-1 recorded before G6a (EX4): same arms, seeds 46-60, b = 350; 150 runs.
+#   ex5  pilot of the analysis scripts, substitute base: 7 eLyMPuS arms + MO-LS; seeds 31-40; b = 350;
+#        8 x 2 x 10 = 160 runs; in G6a before the hash. oracle-KG needs the base file of p3net.v006.oracle
+#        (R5-B, separate round before EX5; OPEN I2-25).
+#   ex6  cost pilot, inner layout of a fold: 6 arms without oracle + MO-LS; JAHS cifar10, colorectal, fashion
+#        (run i, base (i + 1) mod 3, fold (i + 2) mod 3); seeds 31-32; b = 350; 7 x 3 x 2 = 42 runs; after selection,
+#        before the G6b hash.
+# Every space has `item` of its stage (Q3-29); the manifest of each item is checked by
+# p3net.v006.stages.check_manifest. No `checks` stage with a determinism run (every run must be on A11a).
+# q of KG / KG-random in ex2 / ex4: `params.q` of the v006q_* methods (§13.13, I2-23 (a)).
+
+name: v006-pilots
+
+search_spaces:
+  - v006_ex2__NB201-cifar100
+  - v006_ex2__NB201-ImageNet16-120
+  - v006_ex4__NB201-cifar100
+  - v006_ex4__NB201-ImageNet16-120
+  - v006_ex5__NB201-cifar100
+  - v006_ex5__NB201-ImageNet16-120
+  - v006_ex6__JAHS-Bench-201-cifar10
+  - v006_ex6__JAHS-Bench-201-colorectal
+  - v006_ex6__JAHS-Bench-201-fashion
+budgets: [100, 350]
+
+method_groups:
+  ex2_ex4: &ex2_ex4  # A11a EX2 / EX4: V0; KG and KG-random at q in {10, 30}
+    - v006_v0
+    - v006q_kg_q10
+    - v006q_kg_q30
+    - v006q_kg_random_q10
+    - v006q_kg_random_q30
+  ex5: &ex5  # A11a EX5: 7 eLyMPuS arms + MO-LS
+    - v006_v0
+    - v006_v0_v005_order
+    - v006_kg
+    - v006_kg_random
+    - v006_weak
+    - v006_bad
+    - v006_oracle_kg
+    - v005_mo_ls
+  ex6: &ex6  # A11a EX6: 6 arms without oracle + MO-LS
+    - v006_v0
+    - v006_v0_v005_order
+    - v006_kg
+    - v006_kg_random
+    - v006_weak
+    - v006_bad
+    - v005_mo_ls
+
+# As v005.yaml: one JAHS dataset ~12 GB.
+parallel:
+  workers: 6
+  jahs_max_datasets: 1
+
+stages:
+  - name: ex2
+    kind: grid
+    methods: [*ex2_ex4]
+    search_spaces: [v006_ex2__NB201-cifar100, v006_ex2__NB201-ImageNet16-120]
+    budgets: [100]
+    seeds: {from: 31, to: 45}
+
+  - name: ex4
+    kind: grid
+    methods: [*ex2_ex4]
+    search_spaces: [v006_ex4__NB201-cifar100, v006_ex4__NB201-ImageNet16-120]
+    budgets: [350]
+    seeds: {from: 46, to: 60}
+
+  - name: ex5
+    kind: grid
+    methods: [*ex5]
+    search_spaces: [v006_ex5__NB201-cifar100, v006_ex5__NB201-ImageNet16-120]
+    budgets: [350]
+    seeds: {from: 31, to: 40}
+
+  - name: ex6
+    kind: grid
+    methods: [*ex6]
+    search_spaces: [v006_ex6__JAHS-Bench-201-cifar10, v006_ex6__JAHS-Bench-201-colorectal,
+                    v006_ex6__JAHS-Bench-201-fashion]
+    budgets: [350]
+    seeds: {from: 31, to: 32}

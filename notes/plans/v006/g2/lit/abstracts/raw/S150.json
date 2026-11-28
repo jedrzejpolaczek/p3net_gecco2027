@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "S150",
+  "cls": "P9",
+  "q": "",
+  "query": "Fast Bayesian Optimization of Machine Learning Hyperparameters on Large Datasets"
+ },
+ "utc": "2026-11-25T12:21:21+00:00",
+ "hits": [
+  {
+   "title": "Fast Bayesian hyperparameter optimization on large datasets",
+   "year": 2017,
+   "doi": "https://doi.org/10.1214/17-ejs1335si",
+   "arxiv": "1605.07079",
+   "authors": [
+    "Aaron Klein",
+    "Stefan Falkner",
+    "Simon Bartels",
+    "Philipp Hennig",
+    "Frank Hutter"
+   ],
+   "abstract": "Bayesian optimization has become a successful tool for optimizing the hyperparameters of machine learning algorithms, such as support vector machines or deep neural networks. Despite its success, for large datasets, training and validating a single configuration often takes hours, days, or even weeks, which limits the achievable performance. To accelerate hyperparameter optimization, we propose a generative model for the validation error as a function of training set size, which is learned during the optimization process and allows exploration of preliminary configurations on small subsets, by extrapolating to the full dataset. We construct a Bayesian optimization procedure, dubbed FABOLAS, which models loss and training time as a function of dataset size and automatically trades off high information gain about the global optimum against computational cost. Experiments optimizing support vector machines and deep neural networks show that FABOLAS often finds high-quality solutions 10 to 100 times faster than other state-of-the-art Bayesian optimization methods or the recently proposed bandit strategy Hyperband.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Initializing Bayesian Hyperparameter Optimization via Meta-Learning",
+   "year": 2015,
+   "doi": "https://doi.org/10.1609/aaai.v29i1.9354",
+   "arxiv": "",
+   "authors": [
+    "Matthias Feurer",
+    "Jost Tobias Springenberg",
+    "Frank Hutter"
+   ],
+   "abstract": "Model selection and hyperparameter optimization is crucial in applying machine learning to a novel dataset. Recently, a subcommunity of machine learning has focused on solving this problem with Sequential Model-based Bayesian Optimization (SMBO), demonstrating substantial successes in many applications. However, for computationally expensive algorithms the overhead of hyperparameter optimization can still be prohibitive. In this paper we mimic a strategy human domain experts use: speed up optimization by starting from promising configurations that performed well on similar datasets. The resulting initialization technique integrates naturally into the generic SMBO framework and can be trivially applied to any SMBO method. To validate our approach, we perform extensive experiments with two established SMBO frameworks (Spearmint and SMAC) with complementary strengths; optimizing two machine learning frameworks on 57 datasets. Our initialization procedure yields mild improvements for low-dimensional hyperparameter optimization and substantially improves the state of the art for the more complex combined algorithm selection and hyperparameter optimization problem.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Practical Bayesian Optimization of Machine Learning Algorithms",
+   "year": 2012,
+   "doi": "https://doi.org/10.48550/arxiv.1206.2944",
+   "arxiv": "1206.2944",
+   "authors": [
+    "Jasper Snoek",
+    "Hugo Larochelle",
+    "Ryan Prescott Adams"
+   ],
+   "abstract": "Machine learning algorithms frequently require careful tuning of model hyperparameters, regularization terms, and optimization parameters. Unfortunately, this tuning is often a \"black art\" that requires expert experience, unwritten rules of thumb, or sometimes brute-force search. Much more appealing is the idea of developing automatic approaches which can optimize the performance of a given learning algorithm to the task at hand. In this work, we consider the automatic tuning problem within the framework of Bayesian optimization, in which a learning algorithm's generalization performance is modeled as a sample from a Gaussian process (GP). The tractable posterior distribution induced by the GP leads to efficient use of the information gathered by previous experiments, enabling optimal choices about what parameters to try next. Here we show how the effects of the Gaussian process prior and the associated inference procedure can have a large impact on the success or failure of Bayesian optimization. We show that thoughtful choices can lead to results that exceed expert-level performance in tuning machine learning algorithms. We also describe new algorithms that take into account the variable cost (duration) of learning experiments and that can leverage the presence of multiple cores for parallel experimentation. We show that these proposed algorithms improve on previous automatic procedures and can reach or surpass human expert-level optimization on a diverse set of contemporary algorithms including latent Dirichlet allocation, structured SVMs and convolutional neural networks.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

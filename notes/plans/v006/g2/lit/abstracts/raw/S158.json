@@ -1,0 +1,51 @@
+{
+ "query": {
+  "id": "S158",
+  "cls": "metoda",
+  "q": "",
+  "query": "Hyperparameter Landscape Geometry"
+ },
+ "utc": "2026-11-25T12:21:40+00:00",
+ "hits": [
+  {
+   "title": "ExaTune: Exhaustive Hyperparameter Landscape Exploration at Scale",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2611.03867",
+   "arxiv": "2611.03867",
+   "authors": [
+    "Kevin Dick",
+    "Katie Lonsway"
+   ],
+   "abstract": "Hyperparameter optimization (HPO) returns a single optimal configuration, systematically discarding the explored performance landscape that encodes how results depend on configuration choices. Fitness landscape analysis comprises a robust collection of methods from evolutionary computation offering ruggedness indices, autocorrelation functions, and fitness-distance correlation that have never been applied to machine learning hyperparameter spaces at scale, given that fine-grained ground-truth enumeration data has not existed. We present ExaTune, an open-source HPC system to produce a new artifact class: the hyperparameter landscape map. ExaTune exhaustively evaluates every point on a discretized hyperparameter grid via $K$-fold cross-validation, aggregates results into reproducible parquet benchmarks, and applies a suite of five formalized landscape metrics: spatial autocorrelation (Moran's $I$), ruggedness, local optima density, fitness-distance correlation (FDC), and variance-based parameter importance. We release a benchmark collection of 8 complete landscape maps (totalling 285,080 exhaustively evaluated configurations) spanning five model families (SVMs, random forests, XGBoost, ridge regression, and $k$-nearest neighbors) across six classification and two regression benchmarks, hosted on HuggingFace. Empirical analysis demonstrates that Bayesian optimization, Optuna, Hyperband, and Random Search at standard trial budgets systematically miss instability regions, secondary optima, and parameter interaction effects that are visible in complete landscapes; information that is structurally unavailable to any optimizer by design.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Effects of width-dependent model hyperparameters and $\\ell_2$-regularization on the loss landscape of two-layer ReLU networks",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2607.16720",
+   "arxiv": "2607.16720",
+   "authors": [
+    "Haruka Eshima",
+    "Makoto Yamada"
+   ],
+   "abstract": "Understanding deep neural networks remains a central challenge in machine learning. In particular, the theoretical properties of even two-layer ReLU networks, especially in the presence of weight decay, remain poorly understood. To this end, we derive a sufficient condition on the hyperparameter settings under which the global minima collapse to the zero solution. Interestingly, our experiments reveal that using AdamW as an optimizer prevents the collapse of the learned parameters, whereas using SGD does not, which may help explain the success of AdamW in deep learning training. In addition, when restricting the input dimension to one, we derive an analytical solution for the globally optimal parameter sets of two-layer ReLU networks and show that $\\ell_2$-regularization has a width-invariant effect on connectivity, but its dimensionality-reducing effect becomes stronger as the network width increases. These results provide insight into how width-dependent hyperparameters influence the geometry of regularized loss landscapes.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "How Does Local Landscape Geometry Evolve in Language Model Pre-Training?",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2609.39767",
+   "arxiv": "2609.39767",
+   "authors": [
+    "Zhanpeng Zhou",
+    "Yuhan Sun",
+    "Bingrui Li",
+    "Jinbo Wang",
+    "Huaijin Wu",
+    "Lei Wu"
+   ],
+   "abstract": "The scale and expense of pre-training language models make efficient hyperparameter tuning essential, yet a principled guidance is still missing. In this work, we analyze language model pre-training dynamics from a local landscape geometry perspective. Our study reveals two distinct phases. In Phase I, sharpness of the local landscape is initially high, leading to instability and loss plateaus under large learning rates (LRs). The landscape shifts from sharp to flatter regions early in training. This dynamic explains the necessity of LR warmup and further suggests that larger peak LRs require proportionally longer warmup periods. In Phase II, the local landscape is governed by the gradient noise scale. Our theory identifies a depth flatness trade-off: high noise from smaller batches widens the loss basin, whereas reduced noise from larger batches deepens it. This theory motivates a dynamic batch-size (BS) scheduler that begins with a small BS and increases it late in training. Together, we provide a unified view of loss landscape evolution, which translates into actionable tuning strategies for large-scale pre-training.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

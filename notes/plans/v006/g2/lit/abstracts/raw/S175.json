@@ -1,0 +1,47 @@
+{
+ "query": {
+  "id": "S175",
+  "cls": "metoda",
+  "q": "",
+  "query": "Automated parameter choice with exploratory landscape analysis and machine learning"
+ },
+ "utc": "2026-11-25T12:22:22+00:00",
+ "hits": [
+  {
+   "title": "Automated parameter choice with exploratory landscape analysis and machine learning",
+   "year": 2021,
+   "doi": "https://doi.org/10.1145/3449726.3463213",
+   "arxiv": "",
+   "authors": [
+    "Maxim Pikalov",
+    "Vladimir Mironovich"
+   ],
+   "abstract": "The performance of an evolutionary algorithm on a particular optimization problem highly depends on the choice of the algorithm's parameters. Fitness landscape analysis can help learn important characteristics of the optimization problem that may influence the optimal parameter values. Using this knowledge for parameter choice can be an important step in designing fitness-aware algorithms. In this paper, we present an approach to automatic parameter choice that uses exploratory landscape analysis and machine learning. Using a neural network trained on a dataset of optimal parameter choices for particular landscape features of the W-model problem we choose parameters for the (1 + (λ, λ)) genetic algorithm. The experimental results suggest that the neural network is capable of providing good parameter choices based on the landscape features computed by the flacco package.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Automated Algorithm Selection on Continuous Black-Box Problems by Combining Exploratory Landscape Analysis and Machine Learning",
+   "year": 2018,
+   "doi": "https://doi.org/10.1162/evco_a_00236",
+   "arxiv": "1711.08921",
+   "authors": [
+    "Pascal Kerschke",
+    "Heike Trautmann"
+   ],
+   "abstract": "In this article, we build upon previous work on designing informative and efficient Exploratory Landscape Analysis features for characterizing problems' landscapes and show their effectiveness in automatically constructing algorithm selection models in continuous black-box optimization problems. Focusing on algorithm performance results of the COCO platform of several years, we construct a representative set of high-performing complementary solvers and present an algorithm selection model that, compared to the portfolio's single best solver, on average requires less than half of the resources for solving a given problem. Therefore, there is a huge gain in efficiency compared to classical ensemble methods combined with an increased insight into problem characteristics and algorithm properties by using informative features. The model acts on the assumption that the function set of the Black-Box Optimization Benchmark is representative enough for practical applications. The model allows for selecting the best suited optimization algorithm within the considered set for unseen problems prior to the optimization itself based on a small sample of function evaluations. Note that such a sample can even be reused for the initial population of an evolutionary (optimization) algorithm so that even the feature costs become negligible.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "GENETIC ALGORITHM PARAMETER TUNING USING EXPLORATORY LANDSCAPE ANALYSIS AND MACHINE LEARNING",
+   "year": 2024,
+   "doi": "https://doi.org/10.18522/2311-3103-2024-2-221-228",
+   "arxiv": "",
+   "authors": [
+    "Maxim Pikalov",
+    "Aleksei Pismerov"
+   ],
+   "abstract": "The choice of parameter values in evolutionary algorithms greatly affects their performance. Manypopular parameter tuning methods are constrained by the maximum number of fitness function evaluationsto find a good set of parameter values. Recently, an approach to algorithm selection for optimizationproblems has been proposed, which uses the analysis of the fitness function landscape and machine learningto select the optimal algorithm based on the characteristics of its landscape. Such application of fitnesslandscape analysis motivates further research, particularly in the context of parameter tuning in evolutionaryalgorithms. The use of landscape features allows for the identification of similar problems andthe use of parameter tuning data obtained from testing on benchmark problems, significantly reducing thenumber of required fitness function evaluations during tuning. This work considers an approach to automaticparameter selection using landscape analysis of the objective function and machine learning, using a genetic algorithm as an example. The proposed solution evaluates the characteristics of thelandscape of the optimization problem's objective function and suggests optimal parameter values for thealgorithm using a neural network. This network was trained on a dataset of landscape features expressedas numerical features and their corresponding optimal algorithm parameter sets. In contrast to approachesfor automatic algorithm selection for a specific problem, this work addresses the problem of regressingalgorithm parameters instead of classifying the most suitable algorithm from a given set. The results ofexperiments on different configurations of the W-model problem, as well as on the MAX-3SAT problem,show that the proposed approach to automatic parameter selection considering the landscape of the objectivefunction can help determine appropriate values for the static parameters of the geneticalgorithm. The algorithm with the proposed parameter values outperforms other consideredoptions on average, requiring fewer evaluations of the objective function to find the optimumcompared to the other algorithms considered.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

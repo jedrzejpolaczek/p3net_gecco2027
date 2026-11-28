@@ -1,0 +1,944 @@
+{
+ "id": "M44",
+ "title": "Descending through a Crowded Valley - Benchmarking Deep Learning Optimizers",
+ "oa": "W3040620603",
+ "back": [
+  {
+   "id": "W2194775991",
+   "title": "Deep Residual Learning for Image Recognition",
+   "year": 2016
+  },
+  {
+   "id": "W2108598243",
+   "title": "ImageNet: A large-scale hierarchical image database",
+   "year": 2009
+  },
+  {
+   "id": "W2151554678",
+   "title": "No free lunch theorems for optimization",
+   "year": 1997
+  },
+  {
+   "id": "W1994616650",
+   "title": "A Stochastic Approximation Method",
+   "year": 1951
+  },
+  {
+   "id": "W2798812533",
+   "title": "Universal Language Model Fine-tuning for Text Classification",
+   "year": 2018
+  },
+  {
+   "id": "W2936995161",
+   "title": "A method for solving the convex programming problem with convergence rate O(1/k^2)",
+   "year": 1983
+  },
+  {
+   "id": "W1988720110",
+   "title": "Some methods of speeding up the convergence of iteration methods",
+   "year": 1964
+  },
+  {
+   "id": "W2544860310",
+   "title": "Cyclical Learning Rates for Training Neural Networks",
+   "year": 2017
+  },
+  {
+   "id": "W1955857676",
+   "title": "Stochastic Gradient Descent Tricks",
+   "year": 2012
+  },
+  {
+   "id": "W2792287754",
+   "title": "Averaging Weights Leads to Wider Optima and Better Generalization",
+   "year": 2018
+  },
+  {
+   "id": "W2155894447",
+   "title": "Optimizing Neural Networks with Kronecker-factored Approximate Curvature",
+   "year": 2015
+  },
+  {
+   "id": "W2786602455",
+   "title": "signSGD: Compressed Optimisation for Non-Convex Problems",
+   "year": 2018
+  },
+  {
+   "id": "W2945785363",
+   "title": "Large Batch Optimization for Deep Learning: Training BERT in 76 minutes",
+   "year": 2020
+  },
+  {
+   "id": "W2788838181",
+   "title": "Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs",
+   "year": 2018
+  },
+  {
+   "id": "W2891952073",
+   "title": "Adaptive Methods for Nonconvex Optimization",
+   "year": 2018
+  },
+  {
+   "id": "W2807776404",
+   "title": "Fast and Scalable Bayesian Deep Learning by Weight-Perturbation in Adam",
+   "year": 2018
+  },
+  {
+   "id": "W2945238055",
+   "title": "Painless Stochastic Gradient: Interpolation, Line-Search, and Convergence Rates",
+   "year": 2019
+  },
+  {
+   "id": "W2774412855",
+   "title": "Noisy Natural Gradient as Variational Inference",
+   "year": 2018
+  },
+  {
+   "id": "W2775776326",
+   "title": "AdaComp : Adaptive Residual Gradient Compression for Data-Parallel Distributed Training",
+   "year": 2018
+  },
+  {
+   "id": "W2818059595",
+   "title": "Online Adaptive Methods, Universality and Acceleration",
+   "year": 2018
+  },
+  {
+   "id": "W2803681939",
+   "title": "Nostalgic Adam: Weighting More of the Past Gradients When Designing the Adaptive Learning Rate",
+   "year": 2019
+  },
+  {
+   "id": "W1920773645",
+   "title": "Scale-Free Algorithms for Online Linear Optimization",
+   "year": 2015
+  },
+  {
+   "id": "W2944088004",
+   "title": "SAdam: A Variant of Adam for Strongly Convex Functions",
+   "year": 2020
+  },
+  {
+   "id": "W2946068955",
+   "title": "Bayesian filtering unifies adaptive and non-adaptive neural network optimization methods",
+   "year": 2020
+  },
+  {
+   "id": "W2740560623",
+   "title": "Adaptive Learning Rate via Covariance Matrix Based Preconditioning for Deep Neural Networks",
+   "year": 2017
+  },
+  {
+   "id": "W2803640897",
+   "title": "Small Steps and Giant Leaps: Minimal Newton Solvers for Deep Learning",
+   "year": 2019
+  },
+  {
+   "id": "W2518108298",
+   "title": "SGDR: Stochastic Gradient Descent with Warm Restarts",
+   "year": 2016
+  },
+  {
+   "id": "W6908809",
+   "title": "ADADELTA: An Adaptive Learning Rate Method",
+   "year": 2012
+  },
+  {
+   "id": "W2622263826",
+   "title": "Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour",
+   "year": 2017
+  },
+  {
+   "id": "W2785523195",
+   "title": "On the Convergence of Adam and Beyond",
+   "year": 2019
+  },
+  {
+   "id": "W2797328513",
+   "title": "Adafactor: Adaptive Learning Rates with Sublinear Memory Cost",
+   "year": 2018
+  },
+  {
+   "id": "W2757910899",
+   "title": "Large Batch Training of Convolutional Networks",
+   "year": 2017
+  },
+  {
+   "id": "W2907225497",
+   "title": "Adaptive Gradient Methods with Dynamic Bound of Learning Rate",
+   "year": 2019
+  },
+  {
+   "id": "W2776855315",
+   "title": "Improving Generalization Performance by Switching from Adam to SGD",
+   "year": 2017
+  },
+  {
+   "id": "W2788190072",
+   "title": "Shampoo: Preconditioned Stochastic Tensor Optimization",
+   "year": 2018
+  },
+  {
+   "id": "W2619307294",
+   "title": "Neural Optimizer Search with Reinforcement Learning",
+   "year": 2017
+  },
+  {
+   "id": "W2886837499",
+   "title": "On the Convergence of A Class of Adam-Type Algorithms for Non-Convex Optimization",
+   "year": 2018
+  },
+  {
+   "id": "W2662617432",
+   "title": "Variants of RMSProp and Adagrad with Logarithmic Regret Bounds",
+   "year": 2017
+  },
+  {
+   "id": "W2625567132",
+   "title": "Practical Gauss-Newton Optimisation for Deep Learning",
+   "year": 2017
+  },
+  {
+   "id": "W2773689216",
+   "title": "AdaBatch: Adaptive Batch Sizes for Training Deep Neural Networks",
+   "year": 2017
+  },
+  {
+   "id": "W2896101215",
+   "title": "Quasi-hyperbolic momentum and Adam for deep learning",
+   "year": 2018
+  },
+  {
+   "id": "W2945697643",
+   "title": "Stochastic Gradient Methods with Layer-wise Adaptive Moments for Training of Deep Networks",
+   "year": 2019
+  },
+  {
+   "id": "W2789621689",
+   "title": "WNGrad: Learn the Learning Rate in Gradient Descent",
+   "year": 2018
+  },
+  {
+   "id": "W2905598457",
+   "title": "DeepOBS: A Deep Learning Optimizer Benchmark Suite",
+   "year": 2019
+  },
+  {
+   "id": "W2804816149",
+   "title": "GADAM: Genetic-Evolutionary ADAM for Deep Neural Network Optimization",
+   "year": 2018
+  },
+  {
+   "id": "W2151098176",
+   "title": "Adaptive learning rates and parallelization for stochastic, sparse, non-smooth gradients",
+   "year": 2013
+  },
+  {
+   "id": "W2755543420",
+   "title": "Normalized Direction-preserving Adam",
+   "year": 2017
+  },
+  {
+   "id": "W2806852391",
+   "title": "Eve: A Gradient Based Optimization Method with Locally and Globally Adaptive Learning Rates",
+   "year": 2016
+  },
+  {
+   "id": "W2924285891",
+   "title": "Gradient-only line searches: An Alternative to Probabilistic Line Searches",
+   "year": 2019
+  },
+  {
+   "id": "W2946172195",
+   "title": "Stochastic Gradient Methods with Block Diagonal Matrix Adaptation",
+   "year": 2019
+  },
+  {
+   "id": "W2998993395",
+   "title": "Random search for hyper-parameter optimization",
+   "year": 2012
+  },
+  {
+   "id": "W2968917279",
+   "title": "On the Variance of the Adaptive Learning Rate and Beyond",
+   "year": 2020
+  },
+  {
+   "id": "W2998508934",
+   "title": "Adaptive Subgradient Methods for Online Learning and Stochastic Optimization",
+   "year": 2011
+  },
+  {
+   "id": "W2963208657",
+   "title": "The Marginal Value of Adaptive Gradient Methods in Machine Learning",
+   "year": 2017
+  },
+  {
+   "id": "W2970803838",
+   "title": "Lookahead Optimizer: k steps forward, 1 step back",
+   "year": 2019
+  },
+  {
+   "id": "W2946900926",
+   "title": "PowerSGD: Practical Low-Rank Gradient Compression for Distributed Optimization",
+   "year": 2019
+  },
+  {
+   "id": "W3031420959",
+   "title": "ADAHESSIAN: An Adaptive Second Order Optimizer for Machine Learning",
+   "year": 2021
+  },
+  {
+   "id": "W3084521418",
+   "title": "diffGrad: An Optimization Method for Convolutional Neural Networks",
+   "year": 2019
+  },
+  {
+   "id": "W2950581693",
+   "title": "Dissecting Adam: The Sign, Magnitude and Variance of Stochastic Gradients",
+   "year": 2018
+  },
+  {
+   "id": "W3034995656",
+   "title": "Closing the Generalization Gap of Adaptive Gradient Methods in Training Deep Neural Networks",
+   "year": 2020
+  },
+  {
+   "id": "W2962677560",
+   "title": "Barzilai-Borwein Step Size for Stochastic Gradient Descent",
+   "year": 2016
+  },
+  {
+   "id": "W2952524552",
+   "title": "On the Convergence Proof of AMSGrad and a New Version",
+   "year": 2019
+  },
+  {
+   "id": "W2971216715",
+   "title": "Memory-Efficient Adaptive Optimization",
+   "year": 2019
+  },
+  {
+   "id": "W3008372792",
+   "title": "Biased Stochastic First-Order Methods for Conditional Stochastic Optimization and Applications in Meta Learning",
+   "year": 2020
+  },
+  {
+   "id": "W3035303608",
+   "title": "Training Neural Networks for and by Interpolation",
+   "year": 2019
+  },
+  {
+   "id": "W3034228994",
+   "title": "AdaScale SGD: A User-Friendly Algorithm for Distributed Training",
+   "year": 2020
+  },
+  {
+   "id": "W2963225216",
+   "title": "L4: Practical loss-based stepsize adaptation for deep learning",
+   "year": 2018
+  },
+  {
+   "id": "W2965214543",
+   "title": "The Role of Memory in Stochastic Optimization",
+   "year": 2020
+  },
+  {
+   "id": "W2963276946",
+   "title": "BPGrad: Towards Global Optimality in Deep Learning via Branch and Pruning",
+   "year": 2018
+  },
+  {
+   "id": "W2963862287",
+   "title": "HyperAdam: A Learnable Task-Adaptive Adam for Network Training",
+   "year": 2019
+  },
+  {
+   "id": "W3033931970",
+   "title": "Parabolic Approximation Line Search for DNNs",
+   "year": 2020
+  },
+  {
+   "id": "W2963691249",
+   "title": "signADAM++: Learning Confidences for Deep Neural Networks",
+   "year": 2019
+  },
+  {
+   "id": "W2993835312",
+   "title": "Adathm: Adaptive Gradient Method Based on Estimates of Third-Order Moments",
+   "year": 2019
+  },
+  {
+   "id": "W3003839418",
+   "title": "A new perspective in understanding of Adam-Type algorithms and beyond",
+   "year": 2019
+  },
+  {
+   "id": "W3000561996",
+   "title": "SoftAdam: Unifying SGD and Adam for better stochastic gradient descent",
+   "year": 2019
+  },
+  {
+   "id": "W2964121744",
+   "title": "Adam: A Method for Stochastic Optimization",
+   "year": 2015
+  },
+  {
+   "id": "W2980149079",
+   "title": "On Empirical Comparisons of Optimizers for Deep Learning",
+   "year": 2019
+  },
+  {
+   "id": "W3035469229",
+   "title": "Optimizer Benchmarking Needs to Account for Hyperparameter Tuning",
+   "year": 2019
+  },
+  {
+   "id": "W2982064756",
+   "title": "An Adaptive and Momental Bound Method for Stochastic Learning",
+   "year": 2019
+  },
+  {
+   "id": "W3008829306",
+   "title": "Disentangling Adaptive Gradient Methods from Learning Rates",
+   "year": 2020
+  },
+  {
+   "id": "W2991209658",
+   "title": "Local AdaAlter: Communication-Efficient Stochastic Gradient Descent with Adaptive Learning Rates",
+   "year": 2019
+  },
+  {
+   "id": "W2988184648",
+   "title": "Does Adam optimizer keep close to the optimal point?",
+   "year": 2019
+  },
+  {
+   "id": "W3007385124",
+   "title": "Using a thousand optimization tasks to learn hyperparameter search strategies",
+   "year": 2020
+  },
+  {
+   "id": "W2998272627",
+   "title": "AdaX: Adaptive Gradient Descent with Exponential Long Term Memory",
+   "year": 2020
+  },
+  {
+   "id": "W3005222308",
+   "title": "Compositional ADAM: An Adaptive Compositional Solver",
+   "year": 2020
+  },
+  {
+   "id": "W2965822430",
+   "title": "Adaloss: Adaptive Loss Function for Landmark Localization",
+   "year": 2019
+  },
+  {
+   "id": "W3039374481",
+   "title": "AdaSGD: Bridging the gap between SGD and Adam",
+   "year": 2020
+  },
+  {
+   "id": "W3006899669",
+   "title": "TAdam: A Robust Stochastic Gradient Optimizer",
+   "year": 2020
+  },
+  {
+   "id": "W3035359320",
+   "title": "AdaS: Adaptive Scheduling of Stochastic Gradients",
+   "year": 2020
+  },
+  {
+   "id": "W3042987489",
+   "title": "Practical Bayesian Learning of Neural Networks via Adaptive Optimisation Methods",
+   "year": 2018
+  },
+  {
+   "id": "W3031623500",
+   "title": "A New Accelerated Stochastic Gradient Method with Momentum",
+   "year": 2020
+  },
+  {
+   "id": "W3081401713",
+   "title": "Gravilon: Applications of a New Gradient Descent Method to Machine Learning",
+   "year": 2020
+  },
+  {
+   "id": "W3083443656",
+   "title": "S-SGD: Symmetrical Stochastic Gradient Descent with Weight Noise Injection for Reaching Flat Minima",
+   "year": 2020
+  },
+  {
+   "id": "W2994384873",
+   "title": "An Adaptive Remote Stochastic Gradient Method for Training Neural Networks",
+   "year": 2019
+  },
+  {
+   "id": "W2998281275",
+   "title": "CProp: Adaptive Learning Rate Scaling from Past Gradient Conformity",
+   "year": 2019
+  },
+  {
+   "id": "W3025843913",
+   "title": "Momentum with Variance Reduction for Nonconvex Composition Optimization",
+   "year": 2020
+  },
+  {
+   "id": "W3034268010",
+   "title": "Adaptive Gradient Methods Can Be Provably Faster than SGD after Finite Epochs",
+   "year": 2020
+  },
+  {
+   "id": "W3035083523",
+   "title": "Gadam: Combining Adaptivity with Iterate Averaging Gives Greater Generalisation",
+   "year": 2020
+  },
+  {
+   "id": "W2980368140",
+   "title": "On Higher-order Moments in Adam",
+   "year": 2019
+  },
+  {
+   "id": "W2996323231",
+   "title": "Second-order Information in First-order Optimization Methods",
+   "year": 2019
+  },
+  {
+   "id": "W3091401866",
+   "title": "Sharpness-Aware Minimization for Efficiently Improving Generalization",
+   "year": 2021
+  },
+  {
+   "id": "W3092862347",
+   "title": "AdaBelief Optimizer: Adapting Stepsizes by the Belief in Observed Gradients",
+   "year": 2020
+  },
+  {
+   "id": "W3129626847",
+   "title": "ASAM: Adaptive Sharpness-Aware Minimization for Scale-Invariant Learning of Deep Neural Networks",
+   "year": 2021
+  },
+  {
+   "id": "W3098608318",
+   "title": "Why are Adaptive Methods Good for Attention Models?",
+   "year": 2020
+  },
+  {
+   "id": "W3098238825",
+   "title": "Practical Quasi-Newton Methods for Training Deep Neural Networks",
+   "year": 2020
+  },
+  {
+   "id": "W4287750641",
+   "title": "Adaptive Inertia: Disentangling the Effects of Adaptive Learning Rate and Momentum",
+   "year": 2022
+  },
+  {
+   "id": "W3127895904",
+   "title": "AutoLRS: Automatic Learning-Rate Schedule by Bayesian Optimization on the Fly",
+   "year": 2021
+  },
+  {
+   "id": "W3129487256",
+   "title": "Learning by Turning: Neural Architecture Aware Optimisation",
+   "year": 2021
+  },
+  {
+   "id": "W3168795298",
+   "title": "SMG: A Shuffling Gradient-Based Method with Momentum",
+   "year": 2021
+  },
+  {
+   "id": "W3093668913",
+   "title": "Adam with Bandit Sampling for Deep Learning",
+   "year": 2020
+  },
+  {
+   "id": "W4365397296",
+   "title": "AEGD: adaptive gradient descent with energy",
+   "year": 2023
+  },
+  {
+   "id": "W3134758959",
+   "title": "Second-Order Step-Size Tuning of SGD for Non-Convex Optimization",
+   "year": 2022
+  },
+  {
+   "id": "W3114861563",
+   "title": "CADA: Communication-Adaptive Distributed Adam",
+   "year": 2021
+  },
+  {
+   "id": "W3171997362",
+   "title": "Generalized AdaGrad (G-AdaGrad) and Adam: A State-Space Perspective",
+   "year": 2021
+  },
+  {
+   "id": "W3185298382",
+   "title": "Enhance Curvature Information by Structured Stochastic Quasi-Newton Methods",
+   "year": 2021
+  },
+  {
+   "id": "W3201328536",
+   "title": "BGADAM: Boosting based Genetic-Evolutionary ADAM for Neural Network Optimization",
+   "year": 2021
+  },
+  {
+   "id": "W3103971307",
+   "title": "Self-Tuning Stochastic Optimization with Curvature-Aware Gradient Filtering",
+   "year": 2020
+  },
+  {
+   "id": "W3134071176",
+   "title": "Noisy Truncated SGD: Optimization and Generalization",
+   "year": 2022
+  },
+  {
+   "id": "W3158712583",
+   "title": "FastAdaBelief: Improving Convergence Rate for Belief-based Adaptive Optimizer by Strong Convexity.",
+   "year": 2021
+  },
+  {
+   "id": "W3133629262",
+   "title": "Scalable Second Order Optimization for Deep Learning",
+   "year": 2020
+  },
+  {
+   "id": "W3171665446",
+   "title": "PAGE: A Simple and Optimal Probabilistic Gradient Estimator for Nonconvex Optimization",
+   "year": 2020
+  },
+  {
+   "id": "W4394654497",
+   "title": "A Walk with SGD",
+   "year": 2018
+  },
+  {
+   "id": "W3125378709",
+   "title": "Adaptivity without Compromise: A Momentumized, Adaptive, Dual Averaged Gradient Method for Stochastic Optimization",
+   "year": 2021
+  },
+  {
+   "id": "W3106184835",
+   "title": "Mixing ADAM and SGD: a Combined Optimization Method",
+   "year": 2020
+  },
+  {
+   "id": "W3110015897",
+   "title": "Adam$^+$: A Stochastic Method with Adaptive Variance Reduction",
+   "year": 2020
+  },
+  {
+   "id": "W3097356789",
+   "title": "EAdam Optimizer: How $ε$ Impact Adam",
+   "year": 2020
+  },
+  {
+   "id": "W3164284422",
+   "title": "AngularGrad: A New Optimization Technique for Angular Convergence of Convolutional Neural Networks",
+   "year": 2021
+  },
+  {
+   "id": "W4302115858",
+   "title": "Calibrating the Adaptive Learning Rate to Improve Convergence of ADAM",
+   "year": 2019
+  },
+  {
+   "id": "W4287329019",
+   "title": "Kronecker-factored Quasi-Newton Methods for Deep Learning",
+   "year": 2021
+  },
+  {
+   "id": "W3179101329",
+   "title": "Better SGD using Second-order Momentum",
+   "year": 2021
+  },
+  {
+   "id": "W4394640583",
+   "title": "On the Generalization of Stochastic Gradient Descent with Momentum",
+   "year": 2021
+  },
+  {
+   "id": "W3212351458",
+   "title": "MTAdam: Automatic Balancing of Multiple Training Loss Terms",
+   "year": 2020
+  },
+  {
+   "id": "W3169482895",
+   "title": "Dynamic Game Theoretic Neural Optimizer",
+   "year": 2021
+  },
+  {
+   "id": "W3131236796",
+   "title": "A Probabilistically Motivated Learning Rate Adaptation for Stochastic Optimization",
+   "year": 2021
+  },
+  {
+   "id": "W3090587553",
+   "title": "Expectigrad: Fast Stochastic Optimization with Robust Convergence Properties",
+   "year": 2020
+  },
+  {
+   "id": "W4287865835",
+   "title": "Stochastic Runge-Kutta methods and adaptive SGD-G2 stochastic gradient descent",
+   "year": 2020
+  },
+  {
+   "id": "W3111714689",
+   "title": "A Variant of Gradient Descent Algorithm Based on Gradient Averaging",
+   "year": 2020
+  }
+ ],
+ "fwd": [
+  {
+   "id": "W4396541948",
+   "title": "REFORMS: Consensus-based Recommendations for Machine-learning-based Science",
+   "year": 2024
+  },
+  {
+   "id": "W3176408429",
+   "title": "Ranger21: a synergistic deep learning optimizer",
+   "year": 2021
+  },
+  {
+   "id": "W4392179379",
+   "title": "Talkin' 'Bout AI Generation: Copyright and the Generative-AI Supply Chain (The Short Version)",
+   "year": 2024
+  },
+  {
+   "id": "W3180558463",
+   "title": "Inverse Dirichlet weighting enables reliable training of physics informed neural networks",
+   "year": 2022
+  },
+  {
+   "id": "W4313343845",
+   "title": "Hyperparameter Tuning for Machine and Deep Learning with R: A Practical Guide",
+   "year": 2022
+  },
+  {
+   "id": "W4378903438",
+   "title": "Improving the efficiency of RMSProp optimizer by utilizing Nestrove in deep learning",
+   "year": 2023
+  },
+  {
+   "id": "W3084979415",
+   "title": "Deep learning in electron microscopy",
+   "year": 2021
+  },
+  {
+   "id": "W4398220530",
+   "title": "A critical review of physics-informed machine learning applications in subsurface energy systems",
+   "year": 2024
+  },
+  {
+   "id": "W4415798379",
+   "title": "Heavy-Tailed Class Imbalance and Why Adam Outperforms Gradient Descent on Language Models",
+   "year": 2024
+  },
+  {
+   "id": "W4414757763",
+   "title": "Fantastic Pretraining Optimizers and Where to Find Them",
+   "year": 2026
+  },
+  {
+   "id": "W4309398077",
+   "title": "VeLO: Training Versatile Learned Optimizers by Scaling Up",
+   "year": 2022
+  },
+  {
+   "id": "W4380559103",
+   "title": "Benchmarking Neural Network Training Algorithms",
+   "year": 2023
+  },
+  {
+   "id": "W4306295041",
+   "title": "Compute-Efficient Deep Learning: Algorithmic Trends and Opportunities",
+   "year": 2022
+  },
+  {
+   "id": "W4280591150",
+   "title": "A Deep Learning Approach for Gait Event Detection from a Single Shank-Worn IMU: Validation in Healthy and Neurological Cohorts",
+   "year": 2022
+  },
+  {
+   "id": "W3204187020",
+   "title": "Stochastic Training is Not Necessary for Generalization",
+   "year": 2022
+  },
+  {
+   "id": "W4416692582",
+   "title": "Benchmarking Optimizers for Large Language Model Pretraining",
+   "year": 2025
+  },
+  {
+   "id": "W3168822248",
+   "title": "FCM-RDpA: TSK fuzzy regression model construction using fuzzy C-means clustering, regularization, Droprule, and Powerball Adabelief",
+   "year": 2021
+  },
+  {
+   "id": "W4297347528",
+   "title": "A Novel Computer Vision Model for Medicinal Plant Identification Using Log-Gabor Filters and Deep Learning Algorithms",
+   "year": 2022
+  },
+  {
+   "id": "W4400611281",
+   "title": "Deconstructing What Makes a Good Optimizer for Language Models",
+   "year": 2025
+  },
+  {
+   "id": "W4389783040",
+   "title": "Model scale versus domain knowledge in statistical forecasting of chaotic systems",
+   "year": 2023
+  },
+  {
+   "id": "W4225129415",
+   "title": "Approximate Length Scale Filter in Topology Optimization using Fourier Enhanced Neural Networks",
+   "year": 2022
+  },
+  {
+   "id": "W4221165557",
+   "title": "The Worst of Both Worlds: A Comparative Analysis of Errors in Learning from Data in Psychology and Machine Learning",
+   "year": 2022
+  },
+  {
+   "id": "W3210060599",
+   "title": "Noether's Learning Dynamics: Role of Symmetry Breaking in Neural Networks",
+   "year": 2021
+  },
+  {
+   "id": "W3197000798",
+   "title": "Deep Learning for the Modeling and Inverse Design of Radiative Heat Transfer",
+   "year": 2021
+  },
+  {
+   "id": "W3108833610",
+   "title": "Musculoskeletal Images Classification for Detection of Fractures Using Transfer Learning",
+   "year": 2020
+  },
+  {
+   "id": "W4416042303",
+   "title": "Straight to Zero: Why Linearly Decaying the Learning Rate to Zero Works Best for LLMs",
+   "year": 2025
+  },
+  {
+   "id": "W4221158960",
+   "title": "Practical tradeoffs between memory, compute, and performance in learned optimizers",
+   "year": 2022
+  },
+  {
+   "id": "W3110495127",
+   "title": "On the Convergence of Continuous Constrained Optimization for Structure Learning",
+   "year": 2022
+  },
+  {
+   "id": "W7133235736",
+   "title": "A Closer Look at Learned Optimization: Stability, Robustness, and Inductive Biases",
+   "year": 2022
+  },
+  {
+   "id": "W4384389803",
+   "title": "No Train No Gain: Revisiting Efficient Training Algorithms For Transformer-based Language Models",
+   "year": 2023
+  },
+  {
+   "id": "W4225552323",
+   "title": "Mini-batch optimization enables training of ODE models on large-scale datasets",
+   "year": 2022
+  },
+  {
+   "id": "W4386056879",
+   "title": "AdaTerm: Adaptive T-distribution estimated robust moments for Noise-Robust stochastic gradient optimization",
+   "year": 2023
+  },
+  {
+   "id": "W4312206769",
+   "title": "DeepCreativity: measuring creativity with deep learning techniques",
+   "year": 2022
+  },
+  {
+   "id": "W4310430133",
+   "title": "A survey of deep learning optimizers -- first and second order methods",
+   "year": 2022
+  },
+  {
+   "id": "W4323045628",
+   "title": "Benchmarking framework for machine learning classification from fNIRS data",
+   "year": 2023
+  },
+  {
+   "id": "W4295048133",
+   "title": "A Reproducible and Reusable Pipeline for Segmentation of Geoscientific Imagery",
+   "year": 2022
+  },
+  {
+   "id": "W7133222161",
+   "title": "Modeling the Machine Learning Multiverse",
+   "year": 2022
+  },
+  {
+   "id": "W3181903280",
+   "title": "Optimally-Weighted Image-Pose Approach (OWIPA) for Distracted Driver Detection and Classification",
+   "year": 2021
+  },
+  {
+   "id": "W3133133298",
+   "title": "A Large Batch Optimizer Reality Check: Traditional, Generic Optimizers Suffice Across Batch Sizes",
+   "year": 2021
+  },
+  {
+   "id": "W4376633004",
+   "title": "MoMo: Momentum Models for Adaptive Learning Rates",
+   "year": 2024
+  },
+  {
+   "id": "W4385571328",
+   "title": "Learning Language-Specific Layers for Multilingual Machine Translation",
+   "year": 2023
+  },
+  {
+   "id": "W3093152573",
+   "title": "Deep Neural Network Training with Frank-Wolfe",
+   "year": 2020
+  },
+  {
+   "id": "W4283721498",
+   "title": "Benchopt: Reproducible, efficient and collaborative optimization benchmarks",
+   "year": 2022
+  },
+  {
+   "id": "W4408237580",
+   "title": "Identification of Traditional Medicinal Plant Leaves Using an Effective Deep Learning Model and Self-Curated Dataset",
+   "year": 2025
+  },
+  {
+   "id": "W3168819764",
+   "title": "Tensor Normal Training for Deep Learning Models",
+   "year": 2021
+  },
+  {
+   "id": "W4394576586",
+   "title": "Extrapolation of Hydrodynamic Pressure in Lubricated Contacts: A Novel Multi-Case Physics-Informed Neural Network Framework",
+   "year": 2024
+  },
+  {
+   "id": "W4365211469",
+   "title": "Automatic Gradient Descent: Deep Learning without Hyperparameters",
+   "year": 2023
+  },
+  {
+   "id": "W3194232738",
+   "title": "Accelerating Federated Learning With a Global Biased Optimiser",
+   "year": 2022
+  },
+  {
+   "id": "W4224256157",
+   "title": "Spatiotemporal Reconstruction of MODIS Normalized Difference Snow Index Products Using U-Net with Partial Convolutions",
+   "year": 2022
+  },
+  {
+   "id": "W4387800075",
+   "title": "Butterfly Effects of SGD Noise: Error Amplification in Behavior Cloning and Autoregression",
+   "year": 2024
+  }
+ ]
+}

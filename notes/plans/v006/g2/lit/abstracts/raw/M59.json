@@ -1,0 +1,55 @@
+{
+ "query": {
+  "id": "M59",
+  "cls": "P7",
+  "q": "Q9",
+  "query": "Bergsma scaling with collapse"
+ },
+ "utc": "2026-11-25T12:09:13+00:00",
+ "hits": [
+  {
+   "title": "Scaling Collapse Reveals Universal Dynamics in Compute-Optimally Trained Neural Networks",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2507.02119",
+   "arxiv": "2507.02119",
+   "authors": [
+    "Shikai Qiu",
+    "Lechao Xiao",
+    "Andrew Wilson",
+    "Jeffrey Pennington",
+    "Atish Agarwala"
+   ],
+   "abstract": "What scaling limits govern neural network training dynamics when model size and training time grow in tandem? We show that despite the complex interactions between architecture, training algorithms, and data, compute-optimally trained models exhibit a remarkably precise universality. Specifically, loss curves from models of varying sizes collapse onto a single universal curve when training compute and loss are normalized to unity at the end of training. With learning rate decay, the collapse becomes so tight that differences in the normalized curves across models fall below the noise floor of individual loss curves across random seeds, a phenomenon we term supercollapse. We observe supercollapse across learning rate schedules, datasets, and architectures, including transformers trained on next-token prediction, and find it breaks down when hyperparameters are scaled suboptimally, providing a precise and practical indicator of good scaling. We explain these phenomena by connecting collapse to the power-law structure in typical neural scaling laws, and analyzing a simple yet surprisingly effective model of SGD noise dynamics that accurately predicts loss curves across various learning rate schedules and quantitatively explains the origin of supercollapse.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "European Native Oyster Reef Ecosystems Are Universally Collapsed",
+   "year": 2024,
+   "doi": "https://doi.org/10.1111/conl.13068",
+   "arxiv": "",
+   "authors": [
+    "Philine S. E. zu Ermgassen",
+    "Hannah McCormick",
+    "Alison J. Debney",
+    "José M. Fariñas‐Franco",
+    "Celine Gamble",
+    "Chris L. Gillies"
+   ],
+   "abstract": "Oyster reefs are often referred to as the temperate functional equivalent of coral reefs. Yet evidence for this analogy was lacking for the European native species Ostrea edulis. Historical data provide a unique opportunity to develop a robust definition for this ecosystem type, confirm that O. edulis are large‐scale biogenic reef builders, and assess its current conservation status. Today, O. edulis occur as scattered individuals or, rarely, as dense clumps over a few m 2. Yet historically, O. edulis reef ecosystems persisted at large scales (several km 2), with individual reefs within the ecosystems present at the scale of several hectares. Using the IUCN Red List of Ecosystems Framework, we conclude the European native oyster reef ecosystem type is collapsed under three of five criteria (A: reduction in geographic distribution, B: restricted geographic range, and D: disruption of biotic processes and interactions). Criterion C (environmental degradation) was data deficient, and Criterion E (quantitative risk analysis) was not completed as the ecosystem was already deemed collapsed. Our assessment has important implications for conservation policy and action, highlighting that the habitat definitions on which conservation policies are currently based reflect a highly shifted baseline, and that the scale of current restoration efforts falls far short of what is necessary for ecosystem recovery.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Layer Collapse in Diffusion Language Models",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.06366",
+   "arxiv": "2605.06366",
+   "authors": [
+    "Alexander Conzelmann",
+    "Albert Catalan-Tatjer",
+    "Shiwei Liu"
+   ],
+   "abstract": "Diffusion language models (DLMs) have recently emerged as competitive alternatives to autoregressive (AR) language models, yet differences in their activation dynamics remain poorly understood. We characterize these dynamics in LLaDA-8B and identify a striking layer-collapse property: a few early layers exhibit highly similar, collapsed activation patterns dominated by a single large super-outlier persisting over a long token range. Despite its apparent redundancy, this outlier is critical: pruning it causes outputs to degrade into repetitive random token loops. Paradoxically, layers in LLaDA contain more redundant representations overall, with redundancy most pronounced in earlier layers -- the reverse of AR models, where deeper layers grow redundant due to undertraining. Our analysis indicates that layer collapse in DLMs is not driven by undertraining but by overtraining: a dominant outlier becomes an indispensable information carrier while remaining representations collapse into redundant structure. These findings have strong practical implications, verified through controlled pre-training experiments. DLMs are surprisingly robust to compression: LLaDA under 3-bit GPTQ quantization drops only -1.8% on GSM8K, whereas Llama-3.1-8B drops -64.7%. Optimal sparsity allocation also reverses between families: at 50% average sparsity, allocating more to early layers in LLaDA yields +8.4% over the reverse strategy, while the same allocation costs Llama -8.4%. Our findings reveal that the DLM training objective fundamentally reshapes layer dynamics relative to AR models, with direct consequences for compression and deployment. Code: github.com/Conzel/super-outlier-dlm.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

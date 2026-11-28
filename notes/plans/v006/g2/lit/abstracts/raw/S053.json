@@ -1,0 +1,53 @@
+{
+ "query": {
+  "id": "S053",
+  "cls": "P5",
+  "q": "",
+  "query": "DeepOBS: A Deep Learning Optimizer Benchmark Suite"
+ },
+ "utc": "2026-11-25T12:16:59+00:00",
+ "hits": [
+  {
+   "title": "DeepOBS: A Deep Learning Optimizer Benchmark Suite",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1903.05499",
+   "arxiv": "1903.05499",
+   "authors": [
+    "Frank Schneider",
+    "Lukas Balles",
+    "Philipp Hennig"
+   ],
+   "abstract": "Because the choice and tuning of the optimizer affects the speed, and ultimately the performance of deep learning, there is significant past and recent research in this area. Yet, perhaps surprisingly, there is no generally agreed-upon protocol for the quantitative and reproducible evaluation of optimization strategies for deep learning. We suggest routines and benchmarks for stochastic optimization, with special focus on the unique aspects of deep learning, such as stochasticity, tunability and generalization. As the primary contribution, we present DeepOBS, a Python package of deep learning optimization benchmarks. The package addresses key challenges in the quantitative assessment of stochastic optimizers, and automates most steps of benchmarking. The library includes a wide and extensible set of ready-to-use realistic optimization problems, such as training Residual Networks for image classification on ImageNet or character-level language prediction models, as well as popular classics like MNIST and CIFAR-10. The package also provides realistic baseline results for the most popular optimizers on these test problems, ensuring a fair comparison to the competition when benchmarking new optimizers, and without having to run costly experiments. It comes with output back-ends that directly produce LaTeX code for inclusion in academic publications. It supports TensorFlow and is available open source.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Descending through a Crowded Valley - Benchmarking Deep Learning Optimizers",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2007.01547",
+   "arxiv": "2007.01547",
+   "authors": [
+    "Robin M. Schmidt",
+    "Frank W. Schneider",
+    "Philipp Hennig"
+   ],
+   "abstract": "Choosing the optimizer is considered to be among the most crucial design decisions in deep learning, and it is not an easy one. The growing literature now lists hundreds of optimization methods. In the absence of clear theoretical guidance and conclusive empirical evidence, the decision is often made based on anecdotes. In this work, we aim to replace these anecdotes, if not with a conclusive ranking, then at least with evidence-backed heuristics. To do so, we perform an extensive, standardized benchmark of fifteen particularly popular deep learning optimizers while giving a concise overview of the wide range of possible choices. Analyzing more than $50,000$ individual runs, we contribute the following three points: (i) Optimizer performance varies greatly across tasks. (ii) We observe that evaluating multiple optimizers with default parameters works approximately as well as tuning the hyperparameters of a single, fixed optimizer. (iii) While we cannot discern an optimization method clearly dominating across all tested tasks, we identify a significantly reduced subset of specific optimizers and parameter choices that generally lead to competitive results in our experiments: Adam remains a strong contender, with newer methods failing to significantly and consistently outperform it. Our open-sourced results are available as challenging and well-tuned baselines for more meaningful evaluations of novel optimization methods without requiring any further computational efforts.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "On Empirical Comparisons of Optimizers for Deep Learning",
+   "year": 2019,
+   "doi": "https://doi.org/10.48550/arxiv.1910.05446",
+   "arxiv": "1910.05446",
+   "authors": [
+    "Dami Choi",
+    "Christopher J. Shallue",
+    "Zachary Nado",
+    "Jaehoon Lee",
+    "Chris J. Maddison",
+    "George E. Dahl"
+   ],
+   "abstract": "Selecting an optimizer is a central step in the contemporary deep learning pipeline. In this paper, we demonstrate the sensitivity of optimizer comparisons to the hyperparameter tuning protocol. Our findings suggest that the hyperparameter search space may be the single most important factor explaining the rankings obtained by recent empirical comparisons in the literature. In fact, we show that these results can be contradicted when hyperparameter search spaces are changed. As tuning effort grows without bound, more general optimizers should never underperform the ones they can approximate (i.e., Adam should never perform worse than momentum), but recent attempts to compare optimizers either assume these inclusion relationships are not practically relevant or restrict the hyperparameters in ways that break the inclusions. In our experiments, we find that inclusion relationships between optimizers matter in practice and always predict optimizer comparisons. In particular, we find that the popular adaptive gradient methods never underperform momentum or gradient descent. We also report practical tips around tuning often ignored hyperparameters of adaptive gradient methods and raise concerns about fairly benchmarking optimizers for neural network training.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

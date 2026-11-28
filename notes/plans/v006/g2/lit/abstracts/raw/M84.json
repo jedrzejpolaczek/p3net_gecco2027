@@ -1,0 +1,51 @@
+{
+ "query": {
+  "id": "M84",
+  "cls": "P4",
+  "q": "Q4",
+  "query": "Tune without Validation: Searching for Learning Rate and Weight Decay on Training Sets"
+ },
+ "utc": "2026-11-25T12:10:25+00:00",
+ "hits": [
+  {
+   "title": "A disciplined approach to neural network hyper-parameters: Part 1 -- learning rate, batch size, momentum, and weight decay",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1803.09820",
+   "arxiv": "1803.09820",
+   "authors": [
+    "Leslie N. Smith"
+   ],
+   "abstract": "Although deep learning has produced dazzling successes for applications of image, speech, and video processing in the past few years, most trainings are with suboptimal hyper-parameters, requiring unnecessarily long training times. Setting the hyper-parameters remains a black art that requires years of experience to acquire. This report proposes several efficient ways to set the hyper-parameters that significantly reduce training time and improves performance. Specifically, this report shows how to examine the training validation/test loss function for subtle clues of underfitting and overfitting and suggests guidelines for moving toward the optimal balance point. Then it discusses how to increase/decrease the learning rate/momentum to speed up training. Our experiments show that it is crucial to balance every manner of regularization for each dataset and architecture. Weight decay is used as a sample regularizer to show how its optimal value is tightly coupled with the learning rates and momentums. Files to help replicate the results reported here are available.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Hyperparameter Tuning in Machine Learning: A Comprehensive Review",
+   "year": 2024,
+   "doi": "https://doi.org/10.9734/jerr/2024/v26i61188",
+   "arxiv": "",
+   "authors": [
+    "Justus A Ilemobayo",
+    "Olamide I Durodola",
+    "Oreoluwa Alade",
+    "Opeyemi Joseph Awotunde",
+    "Adewumi T Olanrewaju",
+    "Olumide Falana"
+   ],
+   "abstract": "Hyperparameter tuning is essential for optimizing the performance and generalization of machine learning (ML) models. This review explores the critical role of hyperparameter tuning in ML, detailing its importance, applications, and various optimization techniques. Key factors influencing ML performance, such as data quality, algorithm selection, and model complexity, are discussed, along with the impact of hyperparameters like learning rate and batch size on model training. Various tuning methods are examined, including grid search, random search, Bayesian optimization, and meta-learning. Special focus is given to the learning rate in deep learning, highlighting strategies for its optimization. Trade-offs in hyperparameter tuning, such as balancing computational cost and performance gain, are also addressed. Concluding with challenges and future directions, this review provides a comprehensive resource for improving the effectiveness and efficiency of ML models.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "FixNorm: Dissecting Weight Decay for Training Deep Neural Networks",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2103.15345",
+   "arxiv": "2103.15345",
+   "authors": [
+    "Yucong Zhou",
+    "Yunxiao Sun",
+    "Zhao Zhong"
+   ],
+   "abstract": "Weight decay is a widely used technique for training Deep Neural Networks(DNN). It greatly affects generalization performance but the underlying mechanisms are not fully understood. Recent works show that for layers followed by normalizations, weight decay mainly affects the effective learning rate. However, despite normalizations have been extensively adopted in modern DNNs, layers such as the final fully-connected layer do not satisfy this precondition. For these layers, the effects of weight decay are still unclear. In this paper, we comprehensively investigate the mechanisms of weight decay and find that except for influencing effective learning rate, weight decay has another distinct mechanism that is equally important: affecting generalization performance by controlling cross-boundary risk. These two mechanisms together give a more comprehensive explanation for the effects of weight decay. Based on this discovery, we propose a new training method called FixNorm, which discards weight decay and directly controls the two mechanisms. We also propose a simple yet effective method to tune hyperparameters of FixNorm, which can find near-optimal solutions in a few trials. On ImageNet classification task, training EfficientNet-B0 with FixNorm achieves 77.7%, which outperforms the original baseline by a clear margin. Surprisingly, when scaling MobileNetV2 to the same FLOPS and applying the same tricks with EfficientNet-B0, training with FixNorm achieves 77.4%, which is only 0.3% lower. A series of SOTA results show the importance of well-tuned training procedures, and further verify the effectiveness of our approach. We set up more well-tuned baselines using FixNorm, to facilitate fair comparisons in the community.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

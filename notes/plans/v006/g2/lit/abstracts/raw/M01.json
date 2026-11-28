@@ -1,0 +1,55 @@
+{
+ "query": {
+  "id": "M01",
+  "cls": "P3",
+  "q": "Q3",
+  "query": "Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour"
+ },
+ "utc": "2026-11-25T12:06:33+00:00",
+ "hits": [
+  {
+   "title": "Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1706.02677",
+   "arxiv": "1706.02677",
+   "authors": [
+    "Priya Goyal",
+    "Piotr Dollár",
+    "Ross Girshick",
+    "Pieter Noordhuis",
+    "Lukasz Wesolowski",
+    "Aapo Kyrola"
+   ],
+   "abstract": "Deep learning thrives with large neural networks and large datasets. However, larger networks and larger datasets result in longer training times that impede research and development progress. Distributed synchronous SGD offers a potential solution to this problem by dividing SGD minibatches over a pool of parallel workers. Yet to make this scheme efficient, the per-worker workload must be large, which implies nontrivial growth in the SGD minibatch size. In this paper, we empirically show that on the ImageNet dataset large minibatches cause optimization difficulties, but when these are addressed the trained networks exhibit good generalization. Specifically, we show no loss of accuracy when training with large minibatch sizes up to 8192 images. To achieve this result, we adopt a hyper-parameter-free linear scaling rule for adjusting learning rates as a function of minibatch size and develop a new warmup scheme that overcomes optimization challenges early in training. With these simple techniques, our Caffe2-based system trains ResNet-50 with a minibatch size of 8192 on 256 GPUs in one hour, while matching small minibatch accuracy. Using commodity hardware, our implementation achieves ~90% scaling efficiency when moving from 8 to 256 GPUs. Our findings enable training visual recognition models on internet-scale data with high efficiency.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Extremely Large Minibatch SGD: Training ResNet-50 on ImageNet in 15 Minutes",
+   "year": 2017,
+   "doi": "https://doi.org/10.48550/arxiv.1711.04325",
+   "arxiv": "1711.04325",
+   "authors": [
+    "Takuya Akiba",
+    "Shuji Suzuki",
+    "Keisuke Fukuda"
+   ],
+   "abstract": "We demonstrate that training ResNet-50 on ImageNet for 90 epochs can be achieved in 15 minutes with 1024 Tesla P100 GPUs. This was made possible by using a large minibatch size of 32k. To maintain accuracy with this large minibatch size, we employed several techniques such as RMSprop warm-up, batch normalization without moving averages, and a slow-start learning rate schedule. This paper also describes the details of the hardware and software of the system used to achieve the above performance.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Massively Distributed SGD: ImageNet/ResNet-50 Training in a Flash",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1811.05233",
+   "arxiv": "1811.05233",
+   "authors": [
+    "Hiroaki Mikami",
+    "Hisahiro Suganuma",
+    "Pongsakorn U‐Chupala",
+    "Yoshiki Tanaka",
+    "Yuichi Kageyama"
+   ],
+   "abstract": "Scaling the distributed deep learning to a massive GPU cluster level is challenging due to the instability of the large mini-batch training and the overhead of the gradient synchronization. We address the instability of the large mini-batch training with batch-size control and label smoothing. We address the overhead of the gradient synchronization with 2D-Torus all-reduce. Specifically, 2D-Torus all-reduce arranges GPUs in a logical 2D grid and performs a series of collective operation in different orientations. These two techniques are implemented with Neural Network Libraries (NNL). We have successfully trained ImageNet/ResNet-50 in 122 seconds without significant accuracy loss on ABCI cluster.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

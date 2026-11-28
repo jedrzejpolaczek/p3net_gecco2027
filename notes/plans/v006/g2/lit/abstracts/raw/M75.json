@@ -1,0 +1,55 @@
+{
+ "query": {
+  "id": "M75",
+  "cls": "P1",
+  "q": "Q8",
+  "query": "Hou evolutionary transfer neural architecture search across search spaces"
+ },
+ "utc": "2026-11-25T12:10:02+00:00",
+ "hits": [
+  {
+   "title": "A Gradient-Guided Evolutionary Neural Architecture Search",
+   "year": 2024,
+   "doi": "https://doi.org/10.1109/tnnls.2024.3371432",
+   "arxiv": "",
+   "authors": [
+    "Yu Xue",
+    "Xiaolong Han",
+    "Ferrante Neri",
+    "Jiafeng Qin",
+    "Danilo Pelusi"
+   ],
+   "abstract": "Neural architecture search (NAS) is a popular method that can automatically design deep neural network structures. However, designing a neural network using NAS is computationally expensive. This article proposes a gradient-guided evolutionary NAS (GENAS) to design convolutional neural networks (CNNs) for image classification. GENAS is a hybrid algorithm that combines evolutionary global and local search operators to evolve a population of subnets sampled from a supernet. Each candidate architecture is encoded as a table describing which operations are associated with the edges between nodes signifying feature maps. Besides, evolutionary optimization uses novel crossover and mutation operators to manipulate the subnets using the proposed tabular encoding. Every generations, the candidate architectures undergo a local search inspired by differentiable NAS. GENAS is designed to overcome the limitations of both evolutionary and gradient descent NAS. This algorithmic structure enables the performance assessment of the candidate architecture without retraining, thus limiting the NAS calculation time. Furthermore, subnet individuals are decoupled during evaluation to prevent strong coupling of operations in the supernet. The experimental results indicate that the searched structures achieve test errors of 2.45%, 16.86%, and 23.9% on CIFAR-10/100/ImageNet datasets and it costs only 0.26 GPU days on a graphic card. GENAS can effectively expedite the training and evaluation processes and obtain high-performance network structures.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Systematic review on neural architecture search",
+   "year": 2025,
+   "doi": "https://doi.org/10.1007/s10462-024-11058-w",
+   "arxiv": "",
+   "authors": [
+    "Sasan Salmani Pour Avval",
+    "Nathan Eskue",
+    "Roger M. Groves",
+    "Vahid Yaghoubi"
+   ],
+   "abstract": "Machine Learning (ML) has revolutionized various fields, enabling the development of intelligent systems capable of solving complex problems. However, the process of manually designing and optimizing ML models is often time-consuming, labor-intensive, and requires specialized expertise. To address these challenges, Automatic Machine Learning (AutoML) has emerged as a promising approach that automates the process of selecting and optimizing ML models. Within the realm of AutoML, Neural Architecture Search (NAS) has emerged as a powerful technique that automates the design of neural network architectures, the core components of ML models. It has recently gained significant attraction due to its capability to discover novel and efficient architectures that surpass human-designed counterparts. This manuscript aims to present a systematic review of the literature on this topic published between 2017 and 2023 to identify, analyze, and classify the different types of algorithms developed for NAS. The methodology follows the guidelines of Systematic Literature Review (SLR) methods. Consequently, this study identified 160 articles that provide a comprehensive overview of the field of NAS, encompassing discussion on current works, their purposes, conclusions, and predictions of the direction of this science branch in its main core pillars: Search Space (SSp), Search Strategy (SSt), and Validation Strategy (VSt). Subsequently, the key milestones and advancements that have shaped the field are highlighted. Moreover, we discuss the challenges and open issues that remain in the field. We envision that NAS will continue to play a pivotal role in the advancement of ML, enabling the development of more intelligent and efficient ML models for a wide range of applications.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Neural Architecture Search for Spiking Neural Networks",
+   "year": 2022,
+   "doi": "https://doi.org/10.1007/978-3-031-20053-3_3",
+   "arxiv": "2201.10355",
+   "authors": [
+    "Youngeun Kim",
+    "Yuhang Li",
+    "Hyoungseob Park",
+    "Yeshwanth Venkatesha",
+    "Priyadarshini Panda"
+   ],
+   "abstract": "Spiking Neural Networks (SNNs) have gained huge attention as a potential energy-efficient alternative to conventional Artificial Neural Networks (ANNs) due to their inherent high-sparsity activation. However, most prior SNN methods use ANN-like architectures (e.g., VGG-Net or ResNet), which could provide sub-optimal performance for temporal sequence processing of binary information in SNNs. To address this, in this paper, we introduce a novel Neural Architecture Search (NAS) approach for finding better SNN architectures. Inspired by recent NAS approaches that find the optimal architecture from activation patterns at initialization, we select the architecture that can represent diverse spike activation patterns across different data samples without training. Moreover, to further leverage the temporal information among the spikes, we search for feed forward connections as well as backward connections (i.e., temporal feedback connections) between layers. Interestingly, SNASNet found by our search algorithm achieves higher performance with backward connections, demonstrating the importance of designing SNN architecture for suitably using temporal information. We conduct extensive experiments on three image recognition benchmarks where we show that SNASNet achieves state-of-the-art performance with significantly lower timesteps (5 timesteps). Code is available at Github.",
+   "abstract_src": "arxiv"
+  }
+ ]
+}

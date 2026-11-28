@@ -1,0 +1,55 @@
+{
+ "query": {
+  "id": "M07",
+  "cls": "P3",
+  "q": "Q3",
+  "query": "An Empirical Model of Large-Batch Training"
+ },
+ "utc": "2026-11-25T12:06:49+00:00",
+ "hits": [
+  {
+   "title": "An Empirical Model of Large-Batch Training",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1812.06162",
+   "arxiv": "1812.06162",
+   "authors": [
+    "Sam McCandlish",
+    "Jared Kaplan",
+    "Dario Amodei",
+    "OpenAI Dota Team"
+   ],
+   "abstract": "In an increasing number of domains it has been demonstrated that deep learning models can be trained using relatively large batch sizes without sacrificing data efficiency. However the limits of this massive data parallelism seem to differ from domain to domain, ranging from batches of tens of thousands in ImageNet to batches of millions in RL agents that play the game Dota 2. To our knowledge there is limited conceptual understanding of why these limits to batch size differ or how we might choose the correct batch size in a new domain. In this paper, we demonstrate that a simple and easy-to-measure statistic called the gradient noise scale predicts the largest useful batch size across many domains and applications, including a number of supervised learning datasets (MNIST, SVHN, CIFAR-10, ImageNet, Billion Word), reinforcement learning domains (Atari and Dota), and even generative model training (autoencoders on SVHN). We find that the noise scale increases as the loss decreases over a training run and depends on the model size primarily through improved model performance. Our empirically-motivated theory also describes the tradeoff between compute-efficiency and time-efficiency, and provides a rough model of the benefits of adaptive batch-size training.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Critical Batch Size Revisited: A Simple Empirical Approach to Large-Batch Language Model Training",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-3898",
+   "arxiv": "2505.23971",
+   "authors": [
+    "William Merrill",
+    "Shane Arora",
+    "Dirk Groeneveld",
+    "Hannaneh Hajishirzi"
+   ],
+   "abstract": "The right batch size is important when training language models at scale: a large batch size is necessary for fast training, but a batch size that is too large will harm token efficiency. To navigate this tradeoff, McCandlish et al. (2018) suggest that a critical batch size (CBS), below which training will not substantially degrade loss, can be estimated based on the gradient noise scale during training. While their method has been adopted in practice, e.g., when training GPT-3, strong assumptions are required to justify gradient noise as a proxy for the CBS, which makes it unclear whether their approach should be trusted in practice, limiting its applicability. In this paper, we introduce a simple, empirical approach to directly measure the CBS and show how the CBS evolves over training. Applying our approach to the OLMo models, we find that CBS is near 0 at initialization, increases rapidly at first, and then plateaus as training progresses. Furthermore, we find that this trend holds across different model sizes (1B and 7B), suggesting CBS from small training runs can inform larger-scale training runs. Our findings about how the CBS changes over training motivate batch size warmup as a natural way to reliably train language models at large batch size: start the batch size small and increase it as the CBS grows. To validate this claim, we use batch size warmup to train OLMo 1B to slightly better loss than the original training run with 43% fewer gradient steps. This shows how our framework can be applied to reliably train language models at larger batch sizes, increasing data parallelism without compromising performance.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Large Batch Optimization for Deep Learning: Training BERT in 76 minutes",
+   "year": 2020,
+   "doi": "https://doi.org/10.48550/arxiv.1904.00962",
+   "arxiv": "1904.00962",
+   "authors": [
+    "Yang You",
+    "Jing Li",
+    "Sashank Jakkam Reddi",
+    "Jonathan Hseu",
+    "Sanjiv Kumar",
+    "Srinadh Bhojanapalli"
+   ],
+   "abstract": "Training large deep neural networks on massive datasets is computationally very challenging. There has been recent surge in interest in using large batch stochastic optimization methods to tackle this issue. The most prominent algorithm in this line of research is LARS, which by employing layerwise adaptive learning rates trains ResNet on ImageNet in a few minutes. However, LARS performs poorly for attention models like BERT, indicating that its performance gains are not consistent across tasks. In this paper, we first study a principled layerwise adaptation strategy to accelerate training of deep neural networks using large mini-batches. Using this strategy, we develop a new layerwise adaptive large batch optimization technique called LAMB; we then provide convergence analysis of LAMB as well as LARS, showing convergence to a stationary point in general nonconvex settings. Our empirical results demonstrate the superior performance of LAMB across various tasks such as BERT and ResNet-50 training with very little hyperparameter tuning. In particular, for BERT training, our optimizer enables use of very large batch sizes of 32868 without any degradation of performance. By increasing the batch size to the memory limit of a TPUv3 Pod, BERT training time can be reduced from 3 days to just 76 minutes (Table 1). The LAMB implementation is available at https://github.com/tensorflow/addons/blob/master/tensorflow_addons/optimizers/lamb.py",
+   "abstract_src": "openalex"
+  }
+ ]
+}

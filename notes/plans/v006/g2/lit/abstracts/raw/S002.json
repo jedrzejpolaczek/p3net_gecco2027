@@ -1,0 +1,57 @@
+{
+ "query": {
+  "id": "S002",
+  "cls": "P3",
+  "q": "",
+  "query": "Time Transfer: On Optimal Learning Rate and Batch Size In The Infinite Data Limit"
+ },
+ "utc": "2026-11-25T12:10:31+00:00",
+ "hits": [
+  {
+   "title": "Time Transfer: On Optimal Learning Rate and Batch Size In The Infinite Data Limit",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2410.05838",
+   "arxiv": "2410.05838",
+   "authors": [
+    "Filatov, Oleg",
+    "Jan Ebert",
+    "Jiangtao Wang",
+    "Stefan Kesselheim"
+   ],
+   "abstract": "One of the main challenges in optimal scaling of large language models (LLMs) is the prohibitive cost of hyperparameter tuning, particularly learning rate $η$ and batch size $B$. While techniques like $μ$P (Yang et al., 2022) provide scaling rules for optimal $η$ transfer in the infinite model size limit, the optimal scaling behavior in the infinite data size limit remains unknown. We fill in this gap by observing for the first time an intricate dependence of optimal $η$ scaling on the pretraining token budget $T$, $B$ and its relation to the critical batch size $B_\\mathrm{crit}$, which we measure to evolve as $B_\\mathrm{crit} \\propto T$. Furthermore, we show that the optimal batch size is positively correlated with $B_\\mathrm{crit}$: keeping it fixed becomes suboptimal over time even if learning rate is scaled optimally. Surprisingly, our results demonstrate that the observed optimal $η$ and $B$ dynamics are preserved with $μ$P model scaling, challenging the conventional view of $B_\\mathrm{crit}$ dependence solely on loss value. Complementing optimality, we examine the sensitivity of loss to changes in learning rate, where we find the sensitivity to decrease with increase of $T$ and to remain constant with $μ$P model scaling. We hope our results make the first step towards a unified picture of the joint optimal data and model scaling.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Surge Phenomenon in Optimal Learning Rate and Batch Size Scaling",
+   "year": 2024,
+   "doi": "https://doi.org/10.52202/079017-4219",
+   "arxiv": "2405.14578",
+   "authors": [
+    "Shuaipeng Li",
+    "Penghao Zhao",
+    "Hailin Zhang",
+    "Xingwu Sun",
+    "Hao Wu",
+    "Dian Jiao"
+   ],
+   "abstract": "In current deep learning tasks, Adam style optimizers such as Adam, Adagrad, RMSProp, Adafactor, and Lion have been widely used as alternatives to SGD style optimizers. These optimizers typically update model parameters using the sign of gradients, resulting in more stable convergence curves. The learning rate and the batch size are the most critical hyperparameters for optimizers, which require careful tuning to enable effective convergence. Previous research has shown that the optimal learning rate increases linearly or follows similar rules with batch size for SGD style optimizers. However, this conclusion is not applicable to Adam style optimizers. In this paper, we elucidate the connection between optimal learning rates and batch sizes for Adam style optimizers through both theoretical analysis and extensive experiments. First, we raise the scaling law between batch sizes and optimal learning rates in the sign of gradient case, in which we prove that the optimal learning rate first rises and then falls as the batch size increases. Moreover, the peak value of the surge will gradually move toward the larger batch size as training progresses. Second, we conducted experiments on various CV and NLP tasks and verified the correctness of the scaling law.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "How Does Critical Batch Size Scale in Pre-training?",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2410.21676",
+   "arxiv": "2410.21676",
+   "authors": [
+    "Hanlin Zhang",
+    "Depen Morwani",
+    "Nikhil Vyas",
+    "Wu, Jingfeng",
+    "Difan Zou",
+    "Udaya Ghai"
+   ],
+   "abstract": "Training large-scale models under given resources requires careful design of parallelism strategies. In particular, the efficiency notion of critical batch size (CBS), concerning the compromise between time and compute, marks the threshold beyond which greater data parallelism leads to diminishing returns. To operationalize it, we propose a measure of CBS and pre-train a series of auto-regressive language models, ranging from 85 million to 1.2 billion parameters, on the C4 dataset. Through extensive hyper-parameter sweeps and careful control of factors such as batch size, momentum, and learning rate along with its scheduling, we systematically investigate the impact of scale on CBS. Then we fit scaling laws with respect to model and data sizes to decouple their effects. Overall, our results demonstrate that CBS scales primarily with data size rather than model size, a finding we justify theoretically through the analysis of infinite-width limits of neural networks and infinite-dimensional least squares regression. Of independent interest, we highlight the importance of common hyper-parameter choices and strategies for studying large-scale pre-training beyond fixed training durations.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

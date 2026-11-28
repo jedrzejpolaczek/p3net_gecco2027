@@ -1,0 +1,542 @@
+[
+ {
+  "id": "M64",
+  "title": "Auto-Pytorch: Multi-Fidelity MetaLearning for Efficient and Robust AutoDL",
+  "pages_total": 15,
+  "pages_read": "1-15",
+  "decision": "exclude",
+  "exclude_reason": "claim_without_evidence",
+  "exclude_quote": "Since there are interaction effects between the best architecture and the best hyperparameter conﬁguration for it, AutoDL systems have to jointly optimize both [9].",
+  "exclude_page": 1,
+  "e2_note": "NAS-Bench-201 (CIFAR10, CIFAR100, ImageNet16-120) used as proof-of-concept for the optimizer (not for any pair); LCBench (35 OpenML tabular datasets) with fANOVA/LPI main-effect importances only, no interaction terms reported",
+  "claims": []
+ },
+ {
+  "id": "M79",
+  "title": "EA-HAS-Bench: Energy-aware Hyperparameter and Architecture Search Benchmark",
+  "pages_total": 24,
+  "pages_read": "1-24",
+  "decision": "exclude",
+  "exclude_reason": "claim_without_evidence",
+  "exclude_quote": "With a fixed training hyperparameter, the best model obtained by searching only in the network architecture space is not necessarily the true best model.",
+  "exclude_page": 18,
+  "e2_note": "none used for measurement (NAS-HPO-Bench-II, JAHS-Bench-201, NAS-Bench-201 only discussed); own benchmark on CIFAR-10 and TinyImageNet; only marginal ECDF per hyperparameter and single-variable correlations with accuracy/energy (Fig. 5), no pairwise interaction analysis",
+  "claims": []
+ },
+ {
+  "id": "S152",
+  "title": "Analysis of Hyperparameter Optimization Effects on Lightweight Deep Models for Real-Time Image Classification",
+  "pages_total": 16,
+  "pages_read": "1-16",
+  "decision": "exclude",
+  "exclude_reason": "claim_without_evidence",
+  "exclude_quote": "These observations align with established practices suggesting that batch size and learning rate must be jointly scaled to maintain training dynamics.",
+  "exclude_page": 8,
+  "e2_note": "none (ImageNet-1K 90k subset); one-at-a-time ablation from a fixed baseline, single training batch size 512, so no pair measured",
+  "claims": []
+ },
+ {
+  "id": "M09",
+  "title": "Train longer, generalize better: closing the generalization gap in large batch training of neural networks",
+  "pages_total": 15,
+  "pages_read": "1-15",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (MNIST, CIFAR-10, CIFAR-100, ImageNet)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "To keep the covariance of SGD weight updates constant across batch sizes, the learning rate should scale with the square root of the batch size.",
+    "model": "ResNet44 (derivation general for SGD)",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "i.e., we should increase the learning rate by the square root of the mini-batch size."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "With batch 4096 vs 128, adapting the learning rate to the large batch removes much of the generalization gap across several models and datasets.",
+    "model": "F1, C1, C3, VGG, ResNet44, WRN16-4, AlexNet",
+    "dataset": "MNIST, CIFAR-10, CIFAR-100, ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 8,
+    "quote": "However, modifying the learning-rate used for large-batch (+LR) causes much of this gap to diminish, following with an additional improvement by using the Ghost-BN method (+GBN)."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "The linear LR-batch scaling rule worked less well than square-root scaling on CIFAR-10, i.e. the coupling is not simply proportional.",
+    "model": "ResNet44 / VGG",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 9,
+    "quote": "However, we found that linear scaling works less well on CIFAR10, and later work found that linear scaling rules work less well for other architectures on ImageNet (You et al., 2017)."
+   },
+   {
+    "pair": [
+     "dropout",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "unclear",
+    "statement": "Adding dropout-type noise did not help reduce the large-batch generalization gap (no data shown).",
+    "model": "not specified",
+    "dataset": "not specified",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "Accordingly, we did not ﬁnd that these types of noise helped to reduce the generalization gap for large batch sizes."
+   }
+  ]
+ },
+ {
+  "id": "M22",
+  "title": "Power Lines: Scaling Laws for Weight Decay and Batch Size in LLM Pre-training",
+  "pages_total": 31,
+  "pages_read": "1-7 full; 8-31 keyword-searched (findings, takeaways, width/µP, interaction terms)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (SlimPajama, GPT2-like LLM)",
+  "claims": [
+   {
+    "pair": [
+     "weight decay",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "With AdamW and fixed N, D, the optimal weight decay scales linearly with batch size (constant timescale tau) up to the critical batch size, after which tau_opt drifts.",
+    "model": "GPT2-like LLM 610M (µP, AdamW)",
+    "dataset": "SlimPajama",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 4,
+    "quote": "Finding 1: The optimal τ remains stable as B scales; λopt scales linearly with B (Fig. 2)."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "unclear",
+    "statement": "When tuning the learning rate instead of weight decay, the optimal LR does not scale with batch size up to Bcrit; it is capped by a stability limit.",
+    "model": "GPT2-like LLM 610M (µP, AdamW)",
+    "dataset": "SlimPajama",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 4,
+    "quote": "If η is tuned instead, ηopt fails to scale with B up to Bcrit (Fig. 2, middle); we observe instead a certain maximum η, above which training becomes unstable; above this, loss spikes occur from which training does not recover."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "The AdamW timescale tau = B/(eta*lambda*D) couples learning rate, weight decay and batch size; the optimal tau follows a power law in tokens-per-parameter.",
+    "model": "GPT2-like LLM (AdamW)",
+    "dataset": "SlimPajama",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 2,
+    "quote": "To capture λ’s interaction with other scaling HPs (η, B), we model scaling of the AdamW timescale, τ = B/(ηλD)."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "At fixed model size the tau law implies the optimal learning rate is proportional to batch size times a power of D.",
+    "model": "GPT2-like LLM (AdamW)",
+    "dataset": "SlimPajama",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 5,
+    "quote": "E.g., for a fixed N , Eqs. (2) and (3) together imply: ηopt = B · cηD · DmηD , where cηD and mηD are parameters."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Under µP (used, not derived here) the optimal learning rate is scaled down inversely with model width relative to the proxy width.",
+    "model": "GPT2-like LLM (µP)",
+    "dataset": "SlimPajama",
+    "only_transformers_llm": true,
+    "target_instance": false,
+    "page": 25,
+    "quote": "That is, ηopt = P η˜opt/W ."
+   }
+  ]
+ },
+ {
+  "id": "M33",
+  "title": "On the Periodic Behavior of Neural Network Training with Batch Normalization and Weight Decay",
+  "pages_total": 27,
+  "pages_read": "1-2 full; 3-27 keyword-searched (LR/WD, product, augmentation, appendix F)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (CIFAR-10, CIFAR-100)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "both",
+    "state": "dependent",
+    "statement": "For scale-invariant (BN) networks, settings (x0, eta, lambda) and (c x0, c^2 eta, lambda/c^2) give equivalent dynamics, so dynamics depend mainly on the eta*lambda product.",
+    "model": "ConvNet, ResNet-18 (scale-invariant, BN)",
+    "dataset": "CIFAR-10, CIFAR-100",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 7,
+    "quote": "We investigate the inﬂuence of two key training hyperparameters: learning rate and weight decay, but since the training dynamics mainly depend on their product (see discussion in Section 3 and Appendix F.1), we only vary the learning rate."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Runs with the same LR-WD product but different ratios converge to similar periodic behavior, train loss and test error.",
+    "model": "scale-invariant ConvNet",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 22,
+    "quote": "We observe that training converges to similar consistent behavior with the ﬁxed learning rate – weight decay product."
+   },
+   {
+    "pair": [
+     "data augmentation",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "unclear",
+    "statement": "With data augmentation, loss gradients outweigh weight decay more easily, changing whether the WD-driven periodic regime appears (depends on network size).",
+    "model": "ConvNet / ResNet with BN",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 10,
+    "quote": "As a result, train loss gradients outweigh WD more easily."
+   }
+  ]
+ },
+ {
+  "id": "M48",
+  "title": "A disciplined approach to neural network hyper-parameters: Part 1 – learning rate, batch size, momentum, and weight decay",
+  "pages_total": 21,
+  "pages_read": "1-2 full; 3-21 keyword-searched (Remarks, figure captions, LR/WD/momentum/batch passages, ImageNet section)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (MNIST, CIFAR-10, CIFAR-100, ImageNet)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Grid search over weight decay gives a different optimum with a constant LR than with a cyclical (large) LR range, because large LRs regularize.",
+    "model": "ResNet-56",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 12,
+    "quote": "The optimal weight decay is different if you search with a constant learning rate versus using a learning rate range."
+   },
+   {
+    "pair": [
+     "LR schedule",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "With a cyclical LR schedule the best weight decay is smaller than with constant LR.",
+    "model": "3-layer CNN",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 12,
+    "quote": "The best value of weight decay is smaller when using CLR because the larger learning rates help with regularization."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Using very large 1cycle learning rates on ImageNet required reducing weight decay to 3e-6 to 1e-5.",
+    "model": "ResNet-50, Inception-ResNet-v2",
+    "dataset": "ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 18,
+    "quote": "In order to use such large learning rates, it was necessary to reduce the value for weight decay."
+   },
+   {
+    "pair": [
+     "momentum",
+     "LR schedule"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Decreasing (cyclical) momentum while the learning rate increases performs better than constant momentum on ResNet-56.",
+    "model": "ResNet-56",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 11,
+    "quote": "decreasing the momentum while increasing the learning rate produces a better performance than a constant momentum"
+   },
+   {
+    "pair": [
+     "momentum",
+     "learning rate"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "The author reports that optimal LR and optimal momentum depend on each other (illustrated with a 3-layer net).",
+    "model": "3-layer CNN",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 8,
+    "quote": "The optimal learning rate is dependent on the momentum and momentum is dependent on the learning rate."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "In the batch-size comparison, LR range tests gave larger usable learning rates for larger batch sizes.",
+    "model": "3-layer CNN",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 8,
+    "quote": "The legend does show the learning rate range for each TBS and that larger learning rates are used with the larger batch sizes."
+   }
+  ]
+ },
+ {
+  "id": "M60",
+  "title": "A Downsampled Variant of ImageNet as an Alternative to the CIFAR Datasets",
+  "pages_total": 9,
+  "pages_read": "1-9 (7-9 references)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none of the E2 instances; introduces ImageNet16x16/32x32/64x64 (the source of NAS-Bench-201's ImageNet16-120, which is not on the E2 list)",
+  "claims": [
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Grid over initial LR and WRN width multiplier k shows a mild interaction: wider networks favor somewhat larger learning rates, while the optimal LR region stays similar.",
+    "model": "WRN-N-k",
+    "dataset": "ImageNet32x32, ImageNet16x16",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 3,
+    "quote": "including the interaction effect that larger values of k favor somewhat larger learning rates than smaller"
+   },
+   {
+    "pair": [
+     "learning rate",
+     "network width"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "unclear",
+    "statement": "The range of optimal learning rates changes little across network widths (and image resolutions).",
+    "model": "WRN-N-k",
+    "dataset": "ImageNet16x16/32x32/64x64",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 2,
+    "quote": "We show that the range of optimal learning rates does not change much across ImageNet16x16, ImageNet32x32, and ImageNet64x64, as well as across different network widths."
+   }
+  ]
+ },
+ {
+  "id": "S011",
+  "title": "AdaBatch: Adaptive Batch Sizes for Training Deep Neural Networks",
+  "pages_total": 14,
+  "pages_read": "1-3 full; 4-14 keyword-searched (LR/batch, timing, ImageNet)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (CIFAR-10, CIFAR-100, ImageNet)",
+  "claims": [
+   {
+    "pair": [
+     "LR schedule",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "Grouping beta batches into one larger batch is equivalent to a 1/beta learning-rate decay, so increasing batch size mimics LR decay.",
+    "model": "SGD (general)",
+    "dataset": "general",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 3,
+    "quote": "Notice that the factor 1/β can be interpreted as a learning rate decay, when comparing Equation (3) and (5)."
+   },
+   {
+    "pair": [
+     "learning rate",
+     "batch size"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Experiments show doubling batch size behaves similarly to halving the learning rate.",
+    "model": "VGG19-BN, ResNet-20, AlexNet, ResNet-50",
+    "dataset": "CIFAR-100, ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 6,
+    "quote": "In particular, we have experimentally shown that doubling the batch size behaves similarly to halving the learning rate."
+   }
+  ]
+ },
+ {
+  "id": "S028",
+  "title": "When Does Scale-Invariant Optimization Become Unstable? An Exact Schedule Law with Weight Decay",
+  "pages_total": 35,
+  "pages_read": "1-2 full; 3-35 keyword-searched (B_t law, schedule/WD, experiments)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (MNIST, CIFAR, WikiText, OpenWebText)",
+  "claims": [
+   {
+    "pair": [
+     "LR schedule",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "analytic_rule",
+    "state": "dependent",
+    "statement": "For normalized (scale-invariant) blocks, LR schedule and weight decay enter the effective step-size dynamics only through the scalar B_t = (eta_{t+1}/eta_t)/(a_t a_{t+1}) with a_t = 1 - eta_t lambda_t.",
+    "model": "scale-invariant blocks, SGD/SGDM",
+    "dataset": "general",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 4,
+    "quote": "The factorization Bt = (ηt+1/ηt)/(atat+1) provides a unified view of standard schedules."
+   },
+   {
+    "pair": [
+     "LR schedule",
+     "weight decay"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent_nonlinear",
+    "statement": "Enforcing a constant B_t (joint LR/WD schedule) gives a sharply peaked accuracy curve with maximum at B = 1.",
+    "model": "CNN",
+    "dataset": "CIFAR-10",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 9,
+    "quote": "Performance is maximized at B = 1, and degrades rapidly under small perturbations."
+   }
+  ]
+ },
+ {
+  "id": "S083",
+  "title": "Revisiting ResNets: Improved Training and Scaling Strategies",
+  "pages_total": 18,
+  "pages_read": "1-2 full; 3-18 keyword-searched (regularization/weight decay section, scaling section, appendix)",
+  "decision": "include",
+  "exclude_reason": null,
+  "e2_note": "none (ImageNet, Kinetics-400, transfer tasks)",
+  "claims": [
+   {
+    "pair": [
+     "weight decay",
+     "dropout"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "dependent",
+    "statement": "Adding dropout (and/or stochastic depth) to the regularization mix lowers accuracy unless weight decay is decreased.",
+    "model": "ResNet-50, ResNet-200",
+    "dataset": "ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "But when we further add dropout and/or stochastic depth, the performance can decrease unless we further decrease the weight decay."
+   },
+   {
+    "pair": [
+     "weight decay",
+     "data augmentation"
+    ],
+    "objective": "f1",
+    "type": "measurement",
+    "state": "independent",
+    "statement": "With RandAugment (and label smoothing) the default weight decay 1e-4 did not need to change (Table 2).",
+    "model": "ResNet-50, ResNet-200",
+    "dataset": "ImageNet",
+    "only_transformers_llm": false,
+    "target_instance": false,
+    "page": 5,
+    "quote": "When applying RandAugment and label smoothing, there is no need to change the default weight decay of 1e-4."
+   }
+  ]
+ }
+]

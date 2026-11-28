@@ -1,0 +1,48 @@
+{
+ "query": {
+  "id": "S077",
+  "cls": "P6",
+  "q": "",
+  "query": "Data Augmentation in Training CNNs: Injecting Noise to Images"
+ },
+ "utc": "2026-11-25T12:18:09+00:00",
+ "hits": [
+  {
+   "title": "Data Augmentation in Training CNNs: Injecting Noise to Images",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2307.06855",
+   "arxiv": "2307.06855",
+   "authors": [
+    "M. Eren Akbiyik"
+   ],
+   "abstract": "Noise injection is a fundamental tool for data augmentation, and yet there is no widely accepted procedure to incorporate it with learning frameworks. This study analyzes the effects of adding or applying different noise models of varying magnitudes to Convolutional Neural Network (CNN) architectures. Noise models that are distributed with different density functions are given common magnitude levels via Structural Similarity (SSIM) metric in order to create an appropriate ground for comparison. The basic results are conforming with the most of the common notions in machine learning, and also introduce some novel heuristics and recommendations on noise injection. The new approaches will provide better understanding on optimal learning procedures for image classification.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Data Augmentation Using Random Image Cropping and Patching for Deep CNNs",
+   "year": 2019,
+   "doi": "https://doi.org/10.1109/tcsvt.2019.2935128",
+   "arxiv": "1811.09030",
+   "authors": [
+    "Ryo Takahashi",
+    "Takashi Matsubara",
+    "Kuniaki Uehara"
+   ],
+   "abstract": "Deep convolutional neural networks (CNNs) have achieved remarkable results in image processing tasks. However, their high expression ability risks overfitting. Consequently, data augmentation techniques have been proposed to prevent overfitting while enriching datasets. Recent CNN architectures with more parameters are rendering traditional data augmentation techniques insufficient. In this study, we propose a new data augmentation technique called random image cropping and patching (RICAP) which randomly crops four images and patches them to create a new training image. Moreover, RICAP mixes the class labels of the four images, resulting in an advantage of the soft labels. We evaluated RICAP with current state-of-the-art CNNs (e.g., the shake-shake regularization model) by comparison with competitive data augmentation techniques such as cutout and mixup. RICAP achieves a new state-of-the-art test error of 2.19% on CIFAR-10. We also confirmed that deep CNNs with RICAP achieve better results on classification tasks using CIFAR-100 and ImageNet, an image-caption retrieval task using Microsoft COCO, and other computer vision tasks.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Text-Only Training for Image Captioning using Noise-Injected CLIP",
+   "year": 2022,
+   "doi": "https://doi.org/10.18653/v1/2022.findings-emnlp.299",
+   "arxiv": "",
+   "authors": [
+    "David Nukrai",
+    "Ron Mokady",
+    "Amir Globerson"
+   ],
+   "abstract": "We consider the task of image-captioning using only the CLIP model and additional text data at training time and no additional captioned images. Our approach relies on the fact that CLIP is trained to make visual and textual embeddings similar. Therefore, we only need to learn how to translate CLIP textual embeddings back into text, and we can learn how to do this by learning a decoder for the frozen CLIP text encoder using only text. We argue that this intuition is “almost correct” because of a gap between the embedding spaces, and propose to rectify this via noise injection during training. We demonstrate the effectiveness of our approach by showing SOTA zero-shot image captioning across four benchmarks, including style transfer. Code, data, and models are available at https://github.com/DavidHuji/CapDec.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

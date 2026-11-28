@@ -1,0 +1,59 @@
+{
+ "id": "S098",
+ "spec": [
+  "a",
+  "Luo",
+  2026,
+  "learning rate schedule"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Luo,publication_year:2026",
+  "search": "learning rate schedule"
+ },
+ "hits": [
+  {
+   "title": "Data Schedules and Learning Rate Schedules Should Be Designed Together",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2610.29348",
+   "authors": [
+    "Haodong Wen",
+    "Kairong Luo",
+    "Tingkai Yan",
+    "Wenguang Chen",
+    "Kaifeng Lyu"
+   ],
+   "abstract": "Mid-training (MT) is a training phase in LLM training pipelines that continues pretraining (PT) on smaller datasets of higher value. Taking the PT and MT phases as a whole, training usually starts with only PT data and then transitions completely to MT data. In this work, we view this complete transition from PT to MT data as a special case of a broader class of data mixing schedules that specify how the proportions of PT and MT tokens in each batch change over training. Under fixed total training compute and MT token budgets, we ask: Is this complete transition to MT data optimal for minimizing final MT loss? We show that the answer depends on the learning rate (LR) schedule: one data schedule may outperform another under one LR schedule, but changing only the LR schedule can reverse the outcome. Specifically, when the LR decays throughout continued training, introducing MT data earlier and mixing it with PT data lowers the final MT loss compared with placing all MT data at the end of training, but this result is reversed if we use constant LR. We therefore study how to jointly choose when to introduce MT data and when to decay the LR through ablation studies, and find that it is better to decay the LR only after MT data enters training. Finally, we develop a theoretical model that explains why the optimal data schedule for a fixed MT token budget depends on the LR schedule."
+  },
+  {
+   "title": "How Learning Rate Decay Wastes Your Best Data in Curriculum-Based LLM Pretraining",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2511.18903",
+   "authors": [
+    "Luo, Kairong",
+    "Sun, Zhenbo",
+    "Wen, Haodong",
+    "Shi, Xinyu",
+    "Cui, Jiarui",
+    "Dang, Chenyi"
+   ],
+   "abstract": "Due to the scarcity of high-quality data, large language models (LLMs) are often trained on mixtures of data with varying quality levels, even after sophisticated data curation. A natural approach to better leverage high-quality data is curriculum-based pretraining, where the model is trained on data sorted in ascending order of quality as determined by a quality metric. However, prior studies have reported limited improvements from such curriculum-based pretraining strategies. This work identifies a critical factor constraining these methods: the incompatibility between the ascending data quality order and the decaying learning rate (LR) schedule. We find that while curriculum-based training substantially outperforms random shuffling when using a constant LR, its advantage diminishes under standard LR decay schedules. Our experiments show this incompatibility can be mitigated by two simple strategies: (1) employing a more moderate LR decay schedule, where the final LR is only moderately smaller than the peak LR, and (2) replacing LR decay with model averaging, i.e., computing a weighted average of the final few checkpoints. By combining these strategies, we improve the average score on a suite of standard benchmarks by 1.64% over random shuffling, without additional data refinement. Validated on 1.5B-parameter models trained over 30B tokens with various data-quality metrics, our findings call for a re-evaluation of curriculum-based LLM pretraining and underscore the potential of co-designing data curricula with optimization methods."
+  },
+  {
+   "title": "Sensitivity analysis of fine-tuning GraphCast with adjusted mean squared error using GDAS data: A case study of Hurricane Ian",
+   "year": 2026,
+   "doi": "https://doi.org/10.25923/3whq-ee74",
+   "authors": [
+    "Xiao Luo",
+    "Jun Wang",
+    "Linlin Cui",
+    "Jianjun Liu",
+    "Bin Liu",
+    "Bing"
+   ],
+   "abstract": "Loss functions strongly shape the behavior of machine-learning weather models (MLWP). The commonly used mean squared error (MSE) in MLWP penalizes spatial displacement twice, suppressing variance and producing overly smooth forecasts of high-impact events. To address this issue, we utilize the Adjusted Mean Squared Error (AMSE) (Subich et al., 2025), which mitigates this \"double penalty\" by separating amplitude and phase contributions in spherical harmonic space. We conduct a sensitivity analysis by fine-tuning the pretrained GraphCast model on NOAA Global Data Assimilation System (GDAS) data, aiming to explore the impacts of learning rate schedules. Using Hurricane Ian (2022) as a case study, we demonstrate that AMSE-based fine-tuning improves spectral amplitudes and hurricane structure compared with the MSE-based model baseline."
+  }
+ ],
+ "utc": "2026-11-25T12:47:09+00:00"
+}

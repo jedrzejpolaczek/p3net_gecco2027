@@ -1,0 +1,68 @@
+{
+ "SB1": {
+  "oa": "W4391904442",
+  "title": "Energy Efficiency of Training Neural Network Architectures: An Empirical Study",
+  "year": 2023,
+  "doi": "https://doi.org/10.24251/hicss.2023.098",
+  "authors": [
+   "Yinlena Xu",
+   "Silverio Martínez‐Fernández",
+   "Matías Martínez",
+   "Xavier Franch"
+  ],
+  "abstract": "The evaluation of Deep Learning (DL) models has traditionally focused on criteria such as accuracy, F1 score, and related measures. The increasing availability of high computational power environments allows the creation of deeper and more complex models. However, the computations needed to train such models entail a large carbon footprint. In this work, we study the relations between DL model architectures and their environmental impact in terms of energy consumed and CO2 emissions produced during training by means of an empirical study using Deep Convolutional Neural Networks. Concretely, we study: (i) the impact of the architecture and the location where the computations are hosted on the energy consumption and emissions produced; (ii) the trade-off between accuracy and energy efficiency; and (iii) the difference on the method of measurement of the energy consumed using software-based and hardware-based tools.",
+  "pdf": "ok https://arxiv.org/pdf/2302.00967"
+ },
+ "SB2": {
+  "oa": "W4392909858",
+  "title": "EC-NAS: Energy Consumption Aware Tabular Benchmarks for Neural Architecture Search",
+  "year": 2024,
+  "doi": "https://doi.org/10.1109/icassp48485.2024.10448303",
+  "authors": [
+   "Pedram Bakhtiarifard",
+   "Christian Igel",
+   "Raghavendra Selvan"
+  ],
+  "abstract": "Energy consumption from the selection, training, and deployment of deep learning models has seen a significant uptick recently. This work aims to facilitate the design of energy-efficient deep learning models that require less computational resources and prioritize environmental sustainability by focusing on the energy consumption. Neural architecture search (NAS) benefits from tabular benchmarks, which evaluate NAS strategies cost-effectively through pre-computed performance statistics. We advocate for including energy efficiency as an additional performance criterion in NAS. To this end, we introduce an enhanced tabular benchmark encompassing data on energy consumption for varied architectures. The benchmark, designated as EC-NAS1, has been made available in an open-source format to advance research in energy-conscious NAS. EC-a surrogate model to predict energy consumption, aiding in diminishing the energy expenditure of the dataset creation. Our findings emphasize the potential of EC-NAS by leveraging multi-objective optimization algorithms, revealing a balance between energy usage and accuracy. This suggests the feasibility of identifying energy-lean architectures with little or no compromise in performance.",
+  "pdf": "ok (copy of mismatched M81 file)"
+ },
+ "SB3": {
+  "oa": "W4384261717",
+  "title": "Estimating Deep Learning energy consumption based on model architecture and training environment",
+  "year": 2026,
+  "doi": "https://doi.org/10.1016/j.csi.2026.104170",
+  "authors": [
+   "Santiago del Rey",
+   "Luís Cruz",
+   "Xavier Franch",
+   "Silverio Martínez‐Fernández"
+  ],
+  "abstract": "To raise awareness of the environmental impact of deep learning (DL), numerous studies have estimated the energy consumption of DL systems. However, energy estimates during DL training often rely on unverified assumptions. This work addresses that gap by investigating how model architecture and training environment affect energy consumption. We train a variety of computer vision models and collect energy consumption and accuracy metrics to analyze their trade-offs across configurations. Our results show that selecting the right model–training environment combination can reduce training energy consumption by up to 80.68% with less than 2% loss in F 1 score. We find a significant interaction effect between model and training environment: energy efficiency improves when GPU computational power scales with model complexity. Moreover, we demonstrate that common estimation practices, such as using FLOPs or GPU TDP, fail to capture these dynamics and can lead to substantial errors. To address these shortcomings, we propose the Stable Training Epoch Projection (STEP) and the Pre-training Regression-based Estimation (PRE) methods. Our evaluation demonstrates that STEP and PRE achieve reductions in Root Mean Squared Error (RMSE) up to 97% and 84%, respectively, when compared to existing estimation tools.",
+  "pdf": "ok https://arxiv.org/pdf/2307.05520"
+ },
+ "SB4": {
+  "oa": "W4415195800",
+  "title": "Modeling Energy Consumption in Deep Learning Architectures Using Power Laws",
+  "year": 2025,
+  "doi": "https://doi.org/10.3233/faia250900",
+  "authors": [
+   "Mansour Zoubeirou a Mayaki",
+   "Victor Charpenay"
+  ],
+  "abstract": "Modern Deep Learning architectures such as LSTM, GRU, and Transformers achieve remarkable performance in various sequence processing tasks. Yet, their high computational cost and energy consumption have raised concerns about their environmental impact and the sustainability of Deep Learning. In this paper, we present an empirical study assessing the efficiency of training LSTM, GRU, and Transformer models on a GPU. By evaluating these models under various configurations, we characterize the relationship between energy consumption and pre-defined quantities such as hardware efficiency and the number of floating point operations (FLOPs) required for inference. We show that it is possible to derive power laws that make energy consumption predictable, given an architecture and a GPU model.",
+  "pdf": "ok https://hal.science/hal-04977474v2/document"
+ },
+ "SB5": {
+  "oa": "W7220727147",
+  "title": "Energy Variation in Training Modern Computer Vision Architectures",
+  "year": 2026,
+  "doi": "https://doi.org/10.48550/arxiv.2610.03772",
+  "authors": [
+   "David Cortés",
+   "Carlos Juiz",
+   "Belén G. Bermejo"
+  ],
+  "abstract": "The rapid growth of deep learning has substantially increased the energy consumption associated with model training, making energy efficiency an increasingly relevant design criterion. This study empirically measures the energy variation of training seven modern computer vision architectures, MobileNetV3-Small, MobileNetV3-Large, EfficientNet-B0, EfficientNet-B1, ViT-B/32, ConvNeXt-Tiny, and ViT-B/16 for the ImageNet-1k classification task, using a homogeneous 10,000-image subset (ImageNet-10k) and a uniform 40-epoch baseline configuration executed on two NVIDIA Tesla P100 GPUs at the Bioinformatics and Computational Biology Center of Colombia (BIOS). Energy was recorded directly via NVML and contrasted with the computational complexity of each model. The results show a Pearson correlation of 0.85 between floating-point operations (GFLOPs) and energy consumption in kWh, indicating that computational complexity is a strong but imperfect predictor of energy expenditure: architectures with comparable GFLOPs exhibited consumption differing by up to 3.1x due to differences in the hardware efficiency of their dominant operations. The EfficientNet variants offered the best balance between classification performance (Val Top-5 up to 97.15%) and energy efficiency (0.457-0.611 kWh), while Vision Transformers exhibited the highest relative energy consumption and lower classification performance under the evaluated configuration. These findings guide architecture selection in energy-constrained computing environments.",
+  "pdf": "ok https://arxiv.org/pdf/2610.03772"
+ }
+}

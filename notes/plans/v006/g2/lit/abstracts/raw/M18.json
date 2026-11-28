@@ -1,0 +1,51 @@
+{
+ "query": {
+  "id": "M18",
+  "cls": "P3",
+  "q": "Q3",
+  "query": "The general inefficiency of batch training for gradient descent learning"
+ },
+ "utc": "2026-11-25T12:07:19+00:00",
+ "hits": [
+  {
+   "title": "The general inefficiency of batch training for gradient descent learning",
+   "year": 2003,
+   "doi": "https://doi.org/10.1016/s0893-6080(03)00138-2",
+   "arxiv": "",
+   "authors": [
+    "D.Randall Wilson",
+    "Tony R. Martinez"
+   ],
+   "abstract": "",
+   "abstract_src": ""
+  },
+  {
+   "title": "On the Computational Inefficiency of Large Batch Sizes for Stochastic Gradient Descent",
+   "year": 2018,
+   "doi": "https://doi.org/10.48550/arxiv.1811.12941",
+   "arxiv": "1811.12941",
+   "authors": [
+    "Noah Golmant",
+    "Nikita Vemuri",
+    "Zhewei Yao",
+    "Vladimir Feinberg",
+    "Amir Gholami",
+    "Kai Rothauge"
+   ],
+   "abstract": "Increasing the mini-batch size for stochastic gradient descent offers significant opportunities to reduce wall-clock training time, but there are a variety of theoretical and systems challenges that impede the widespread success of this technique. We investigate these issues, with an emphasis on time to convergence and total computational cost, through an extensive empirical analysis of network training across several architectures and problem domains, including image classification, image segmentation, and language modeling. Although it is common practice to increase the batch size in order to fully exploit available computational resources, we find a substantially more nuanced picture. Our main finding is that across a wide range of network architectures and problem domains, increasing the batch size beyond a certain point yields no decrease in wall-clock time to convergence for \\emph{either} train or test loss. This batch size is usually substantially below the capacity of current systems. We show that popular training strategies for large batch size optimization begin to fail before we can populate all available compute resources, and we show that the point at which these methods break down depends more on attributes like model architecture and data complexity than it does directly on the size of the dataset.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Inefficiency of stochastic gradient descent with larger mini-batches (and more learners)",
+   "year": 2017,
+   "doi": null,
+   "arxiv": "",
+   "authors": [
+    "Onkar Bhardwaj",
+    "Guojing Cong"
+   ],
+   "abstract": "Stochastic Gradient Descent (SGD) and its variants are the most important optimization algorithms used in large scale machine learning. Mini-batch version of stochastic gradient is often used in practice for taking advantage of hardware parallelism. In this work, we analyze the effect of mini-batch size over SGD convergence for the case of general non-convex objective functions. Building on the past analyses, we justify mathematically that there can often be a large difference between the convergence guarantees provided by small and large mini-batches (given each instance processes equal number of training samples), while providing experimental evidence for the same. Going further to distributed settings, we show that an analogous effect holds with popular Asynchronous Gradient Descent (\\asgd): there can be a large difference between convergence guarantees with increasing number of learners given that the cumulative number of training samples processed remains the same. Thus there is an inherent (and similar) inefficiency introduced in the convergence behavior when we attempt to take advantage of parallelism, either by increasing mini-batch size or by increase the number of learners.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

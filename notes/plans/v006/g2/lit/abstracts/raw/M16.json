@@ -1,0 +1,51 @@
+{
+ "query": {
+  "id": "M16",
+  "cls": "P3/P5",
+  "q": "Q3",
+  "query": "The Best Optimizer Depends on Batch Size"
+ },
+ "utc": "2026-11-25T12:07:14+00:00",
+ "hits": [
+  {
+   "title": "The Best Optimizer Depends on Batch Size",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2610.08975",
+   "arxiv": "2610.08975",
+   "authors": [
+    "Xingyu Dang",
+    "Kaiyue Wen",
+    "Sadhika Malladi"
+   ],
+   "abstract": "A plethora of new adaptive optimizers are designed to efficiently estimate and use minibatch gradient statistics to shape parameter updates, but they are typically benchmarked at a single batch size. Hyperparameter scaling rules promise to preserve performance as batch size and gradient noise change, suggesting that the best optimizer at one batch size should remain the best at another. We challenge this approach to developing and evaluating optimizers by showing: (1) no principled scaling rule for Muon works consistently across training settings, and (2) the best optimizer for language model pretraining changes with batch size even after extensive hyperparameter tuning. To understand these failures, we analyze a noisy quadratic model and show that the batch-size scaling rule that preserves performance is direction-dependent, shifting from square-root to linear as a direction's curvature-to-noise ratio rises. We further prove that gradient noise drives a bias-variance tradeoff in preconditioning that can reverse optimizer rankings across batch sizes, even under optimal learning rate and momentum tuning. Consistent with this, when we increase the batch size $16\\times$ partway through language model pretraining, keeping small-batch updates in only the sharpest $0.001\\%$ of directions removes up to $59.5\\%$ of the resulting loss gap over the next $8\\%$ of training, while a random subspace of the same size barely helps. Taken together, our results show that principled optimizer design must account for batch size and empirical benchmarking should be performed across batch sizes.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "The effect of batch size on the generalizability of the convolutional neural networks on a histopathology dataset",
+   "year": 2020,
+   "doi": "https://doi.org/10.1016/j.icte.2020.04.010",
+   "arxiv": "",
+   "authors": [
+    "Ibrahem Kandel",
+    "Mauro Castelli"
+   ],
+   "abstract": "Many hyperparameters have to be tuned to have a robust convolutional neural network that will be able to accurately classify images. One of the most important hyperparameters is the batch size, which is the number of images used to train a single forward and backward pass. In this study, the effect of batch size on the performance of convolutional neural networks and the impact of learning rates will be studied for image classification, specifically for medical images. To train the network faster, a VGG16 network with ImageNet weights was used in this experiment. Our results concluded that a higher batch size does not usually achieve high accuracy, and the learning rate and the optimizer used will have a significant impact as well. Lowering the learning rate and decreasing the batch size will allow the network to train better, especially in the case of fine-tuning.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "A Large Batch Optimizer Reality Check: Traditional, Generic Optimizers Suffice Across Batch Sizes",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2102.06356",
+   "arxiv": "2102.06356",
+   "authors": [
+    "Zachary Nado",
+    "Justin Gilmer",
+    "Christopher J. Shallue",
+    "Rohan Anil",
+    "George E. Dahl"
+   ],
+   "abstract": "Recently the LARS and LAMB optimizers have been proposed for training neural networks faster using large batch sizes. LARS and LAMB add layer-wise normalization to the update rules of Heavy-ball momentum and Adam, respectively, and have become popular in prominent benchmarks and deep learning libraries. However, without fair comparisons to standard optimizers, it remains an open question whether LARS and LAMB have any benefit over traditional, generic algorithms. In this work we demonstrate that standard optimization algorithms such as Nesterov momentum and Adam can match or exceed the results of LARS and LAMB at large batch sizes. Our results establish new, stronger baselines for future comparisons at these batch sizes and shed light on the difficulties of comparing optimizers for neural network training more generally.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "query": {
+  "id": "S162",
+  "cls": "metoda",
+  "q": "",
+  "query": "Wang GIF hyperparameter interaction"
+ },
+ "utc": "2026-11-25T12:21:50+00:00",
+ "hits": [
+  {
+   "title": "GIF: A General Graph Unlearning Strategy via Influence Function",
+   "year": 2023,
+   "doi": "https://doi.org/10.1145/3543507.3583521",
+   "arxiv": "2304.02835",
+   "authors": [
+    "Jiancan Wu",
+    "Yi Yang",
+    "Yuchun Qian",
+    "Yongduo Sui",
+    "Xiang Wang",
+    "Xiangnan He"
+   ],
+   "abstract": "With the greater emphasis on privacy and security in our society, the problem of graph unlearning — revoking the influence of specific data on the trained GNN model, is drawing increasing attention. However, ranging from machine unlearning to recently emerged graph unlearning methods, existing efforts either resort to retraining paradigm, or perform approximate erasure that fails to consider the inter-dependency between connected neighbors or imposes constraints on GNN structure, therefore hard to achieve satisfying performance-complexity trade-offs. In this work, we explore the influence function tailored for graph unlearning, so as to improve the unlearning efficacy and efficiency for graph unlearning. We first present a unified problem formulation of diverse graph unlearning tasks w.r.t. node, edge, and feature. Then, we recognize the crux to the inability of traditional influence function for graph unlearning, and devise Graph Influence Function (GIF), a model-agnostic unlearning method that can efficiently and accurately estimate parameter changes in response to a ϵ -mass perturbation in deleted data. The idea is to supplement the objective of the traditional influence function with an additional loss term of the influenced neighbors due to the structural dependency. Further deductions on the closed-form solution of parameter changes provide a better understanding of the unlearning mechanism. We conduct extensive experiments on four representative GNN models and three benchmark datasets to justify the superiority of GIF for diverse graph unlearning tasks in terms of unlearning efficacy, model utility, and unlearning efficiency. Our implementations are available at https://github.com/wujcan/GIF-torch/.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Ani-GIFs: A benchmark dataset for domain generalization of action recognition from GIFs",
+   "year": 2022,
+   "doi": "https://doi.org/10.3389/fcomp.2022.876846",
+   "arxiv": "",
+   "authors": [
+    "Shoumik Sovan Majumdar",
+    "Shubhangi Jain",
+    "Isidora Chara Tourni",
+    "Arsenii Mustafin",
+    "Diala Lteif",
+    "Stan Sclaroff"
+   ],
+   "abstract": "Deep learning models perform remarkably well for the same task under the assumption that data is always coming from the same distribution. However, this is generally violated in practice, mainly due to the differences in data acquisition techniques and the lack of information about the underlying source of new data. Domain generalization targets the ability to generalize to test data of an unseen domain; while this problem is well-studied for images, such studies are significantly lacking in spatiotemporal visual content—videos and GIFs. This is due to (1) the challenging nature of misalignment of temporal features and the varying appearance/motion of actors and actions in different domains, and (2) spatiotemporal datasets being laborious to collect and annotate for multiple domains. We collect and present the first synthetic video dataset of Animated GIFs for domain generalization, Ani-GIFs, that is used to study the domain gap of videos vs. GIFs, and animated vs. real GIFs, for the task of action recognition. We provide a training and testing setting for Ani-GIFs, and extend two domain generalization baseline approaches, based on data augmentation and explainability, to the spatiotemporal domain to catalyze research in this direction.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Wakey-Wakey: Animate Text by Mimicking Characters in a GIF",
+   "year": 2023,
+   "doi": "https://doi.org/10.1145/3586183.3606813",
+   "arxiv": "2308.00224",
+   "authors": [
+    "Liwenhan Xie",
+    "Zhaoyu Zhou",
+    "Kerun Yu",
+    "Yun Wang",
+    "Huamin Qu",
+    "Siming Chen"
+   ],
+   "abstract": "With appealing visual effects, kinetic typography (animated text) has prevailed in movies, advertisements, and social media. However, it remains challenging and time-consuming to craft its animation scheme. We propose an automatic framework to transfer the animation scheme of a rigid body on a given meme GIF to text in vector format. First, the trajectories of key points on the GIF anchor are extracted and mapped to the text’s control points based on local affine transformation. Then the temporal positions of the control points are optimized to maintain the text topology. We also develop an authoring tool that allows intuitive human control in the generation process. A questionnaire study provides evidence that the output results are aesthetically pleasing and well preserve the animation patterns in the original GIF, where participants were impressed by a similar emotional semantics of the original GIF. In addition, we evaluate the utility and effectiveness of our approach through a workshop with general users and designers.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

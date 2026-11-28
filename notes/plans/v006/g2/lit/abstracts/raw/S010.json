@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "S010",
+  "cls": "P3",
+  "q": "",
+  "query": "batch size invariant Adam"
+ },
+ "utc": "2026-11-25T12:10:51+00:00",
+ "hits": [
+  {
+   "title": "Is your batch size the problem? Revisiting the Adam-SGD gap in language modeling",
+   "year": 2025,
+   "doi": "https://doi.org/10.48550/arxiv.2506.12543",
+   "arxiv": "2506.12543",
+   "authors": [
+    "Teodora Srećković",
+    "Jonas Geiping",
+    "Antonio Orvieto"
+   ],
+   "abstract": "Adam is known to perform significantly better than Stochastic Gradient Descent (SGD) in language models, a phenomenon for which a number of explanations have been proposed. In this work, we revisit this \"optimizer gap\" through a series of comprehensively tuned baseline training runs for language modeling with Transformers. We exhaustively study how momentum, gradient clipping, and batch size affect the gap between SGD and Adam. Our empirical findings show that SGD with momentum can actually perform similarly to Adam in small-batch settings, if tuned correctly. We revisit existing explanations for Adam's advantage, including heavy-tailed class imbalance, directional sharpness, and Hessian heterogeneity, which struggle to directly explain this phenomenon. Towards bridging this gap in our understanding, by analyzing our Transformer training runs and simple quadratic settings inspired by the literature, we provide new insights, driven by stochastic differential equation models, into the role of batch size on the training dynamics.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "When Do Larger Batches Help Scale LLM Reinforcement Learning?",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2608.29296",
+   "arxiv": "2608.29296",
+   "authors": [
+    "Ziniu Li",
+    "Jinbo Wang",
+    "Guanhua Huang",
+    "Feiyuan Zhang",
+    "Pengbo Li",
+    "Alex Chen"
+   ],
+   "abstract": "Larger batches reduce the variance of stochastic gradients per update and are therefore often expected to accelerate training. Yet whether this statistical benefit translates into lower wall-clock time-to-target remains unclear, because each update consumes more samples and may take longer to execute. We study this tradeoff in reinforcement learning for large language models. We separate its algorithmic and systems effects by comparing learning and execution along their natural axes. At the algorithmic level, we compare configurations at equal cumulative sample counts while retuning batch-dependent hyperparameters. Over a bounded range of batch sizes, this procedure yields an approximately batch-size-invariant family whose members follow similar sample-indexed learning trajectories. At the systems level, we exploit the computational asymmetry between rollout generation and training: autoregressive generation is often memory-bandwidth-bound at low concurrency, whereas training work scales approximately with the number of processed tokens. Combining these two views yields a direct decision rule: a larger-batch configuration reduces time-to-target only when its throughput gain exceeds its samples-to-target penalty. Experiments with GRPO and PPO support both sides of this decomposition. At the algorithmic level, square-root learning-rate scaling with Adam produces approximately batch-size-invariant learning curves over a bounded range of batch sizes. At the systems level, larger batches improve generation throughput by up to 2.29x on fixed hardware. In GRPO, combining higher throughput with learning-rate retuning reduces time-to-target by up to 29%, whereas increasing the batch without retuning is slower despite its higher throughput.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Online Batch Selection for Faster Training of Neural Networks",
+   "year": 2015,
+   "doi": "https://doi.org/10.48550/arxiv.1511.06343",
+   "arxiv": "1511.06343",
+   "authors": [
+    "Ilya Loshchilov",
+    "Frank Hutter"
+   ],
+   "abstract": "Deep neural networks are commonly trained using stochastic non-convex optimization procedures, which are driven by gradient information estimated on fractions (batches) of the dataset. While it is commonly accepted that batch size is an important parameter for offline tuning, the benefits of online selection of batches remain poorly understood. We investigate online batch selection strategies for two state-of-the-art methods of stochastic gradient-based optimization, AdaDelta and Adam. As the loss function to be minimized for the whole dataset is an aggregation of loss functions of individual datapoints, intuitively, datapoints with the greatest loss should be considered (selected in a batch) more frequently. However, the limitations of this intuition and the proper control of the selection pressure over time are open questions. We propose a simple strategy where all datapoints are ranked w.r.t. their latest known loss value and the probability to be selected decays exponentially as a function of rank. Our experimental results on the MNIST dataset suggest that selecting batches speeds up both AdaDelta and Adam by a factor of about 5.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

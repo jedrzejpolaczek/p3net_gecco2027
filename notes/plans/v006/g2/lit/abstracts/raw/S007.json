@@ -1,0 +1,57 @@
+{
+ "query": {
+  "id": "S007",
+  "cls": "P3",
+  "q": "",
+  "query": "Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations"
+ },
+ "utc": "2026-11-25T12:10:44+00:00",
+ "hits": [
+  {
+   "title": "Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations",
+   "year": 2024,
+   "doi": "https://doi.org/10.52202/079017-2427",
+   "arxiv": "2405.18392",
+   "authors": [
+    "Alexander Hägele",
+    "Elie Bakouch",
+    "Atli Kosson",
+    "Loubna Ben Allal",
+    "Leandro von Werra",
+    "Martin Jaggi"
+   ],
+   "abstract": "Scale has become a main ingredient in obtaining strong machine learning models. As a result, understanding a model's scaling properties is key to effectively designing both the right training setup as well as future generations of architectures. In this work, we argue that scale and training research has been needlessly complex due to reliance on the cosine schedule, which prevents training across different lengths for the same model size. We investigate the training behavior of a direct alternative -- constant learning rate and cooldowns -- and find that it scales predictably and reliably similar to cosine. Additionally, we show that stochastic weight averaging yields improved performance along the training trajectory, without additional training costs, across different scales. Importantly, with these findings we demonstrate that scaling experiments can be performed with significantly reduced compute and GPU hours by utilizing fewer but reusable training runs. Our code is available at \\url{https://github.com/epfml/schedules-and-scaling/}.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Training Compute-Optimal Large Language Models",
+   "year": 2022,
+   "doi": "https://doi.org/10.52202/068431-2176",
+   "arxiv": "2203.15556",
+   "authors": [
+    "Jordan Hoffmann",
+    "Sebastian Borgeaud",
+    "Arthur Mensch",
+    "Elena Buchatskaya",
+    "Trevor Cai",
+    "Eliza Rutherford"
+   ],
+   "abstract": "We investigate the optimal model size and number of tokens for training a transformer language model under a given compute budget. We find that current large language models are significantly undertrained, a consequence of the recent focus on scaling language models whilst keeping the amount of training data constant. By training over 400 language models ranging from 70 million to over 16 billion parameters on 5 to 500 billion tokens, we find that for compute-optimal training, the model size and the number of training tokens should be scaled equally: for every doubling of model size the number of training tokens should also be doubled. We test this hypothesis by training a predicted compute-optimal model, Chinchilla, that uses the same compute budget as Gopher but with 70B parameters and 4$\\times$ more more data. Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks. This also means that Chinchilla uses substantially less compute for fine-tuning and inference, greatly facilitating downstream usage. As a highlight, Chinchilla reaches a state-of-the-art average accuracy of 67.5% on the MMLU benchmark, greater than a 7% improvement over Gopher.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2401.00448",
+   "arxiv": "2401.00448",
+   "authors": [
+    "Nikhil Sardana",
+    "Portes, Jacob",
+    "Doubov, Sasha",
+    "Jonathan Frankle"
+   ],
+   "abstract": "Large language model (LLM) scaling laws are empirical formulas that estimate changes in model quality as a result of increasing parameter count and training data. However, these formulas, including the popular Deepmind Chinchilla scaling laws, neglect to include the cost of inference. We modify the Chinchilla scaling laws to calculate the optimal LLM parameter count and pre-training data size to train and deploy a model of a given quality and inference demand. We conduct our analysis both in terms of a compute budget and real-world costs and find that LLM researchers expecting reasonably large inference demand (~1B requests) should train models smaller and longer than Chinchilla-optimal. Furthermore, we train 47 models of varying sizes and parameter counts to validate our formula and find that model quality continues to improve as we scale tokens per parameter to extreme ranges (up to 10,000). Finally, we ablate the procedure used to fit the Chinchilla scaling law coefficients and find that developing scaling laws only from data collected at typical token/parameter ratios overestimates the impact of additional tokens at these extreme ranges.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

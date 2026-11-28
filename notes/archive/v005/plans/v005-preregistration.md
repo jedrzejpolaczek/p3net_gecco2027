@@ -212,3 +212,14 @@ are marked in the paper.
    mixing loop (card S-7 a); for P3Net (D-3 b) the two are equivalent, because its real evaluation comes at the end of
    the level. Nothing is rerun: the Q2/Q3 results for P3Net-gate and E1 describe the gate as implemented, and the
    paper describes that gate. A level-1 test of the implemented gate (property W17) was added on 2026-11-17.
+6. **P3-eLyMPuS evaluates invalid cells (found 2026-11-17, v006 G0 report `notes/plans/v006-g0-elympus-report.md` §6;
+   decision 2026-11-21, `notes/plans/v006-g1-decisions.md` G0-6).** The rule that cells without a path from input to
+   output are rejected for every method (decision #33, Setup) does not hold for P3-eLyMPuS: `ELyMPuS._compute`
+   (`p3net/v005/elympus.py`, identical in `c674c91e`) evaluates all k values of a variable without `is_valid`, and so do
+   the intermediate points of RecursiveLL; `valid(cand)` checks only the candidate move. Share of P3-eLyMPuS
+   evaluations that are invalid cells: NB201 1.5–1.9 %, JAHS-Bench-201 (3 datasets) 0.2–0.9 %, NAS-HPO-Bench-II
+   0.3–0.7 %, depending on the budget; at b = 350 the affected runs are 30/30, 12–17/30 and 19/30. Canonical P3 evaluates
+   none. Effect: Q7 is slightly biased against P3-eLyMPuS (budget spent outside the space; such cells may also enter its
+   front); no level-1 test covered the validity of `_compute`. Nothing is rerun: the Q7 results describe the code as
+   run, the Setup sentence and Limitations state the exception, and v006 corrects the code (and recomputes its
+   empty-graph baseline on the v006 code).

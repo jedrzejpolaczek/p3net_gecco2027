@@ -1,0 +1,49 @@
+{
+ "query": {
+  "id": "M44",
+  "cls": "P5/P8",
+  "q": "Q5",
+  "query": "Descending through a Crowded Valley - Benchmarking Deep Learning Optimizers"
+ },
+ "utc": "2026-11-25T12:08:32+00:00",
+ "hits": [
+  {
+   "title": "Descending through a Crowded Valley - Benchmarking Deep Learning Optimizers",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2007.01547",
+   "arxiv": "2007.01547",
+   "authors": [
+    "Robin M. Schmidt",
+    "Frank W. Schneider",
+    "Philipp Hennig"
+   ],
+   "abstract": "Choosing the optimizer is considered to be among the most crucial design decisions in deep learning, and it is not an easy one. The growing literature now lists hundreds of optimization methods. In the absence of clear theoretical guidance and conclusive empirical evidence, the decision is often made based on anecdotes. In this work, we aim to replace these anecdotes, if not with a conclusive ranking, then at least with evidence-backed heuristics. To do so, we perform an extensive, standardized benchmark of fifteen particularly popular deep learning optimizers while giving a concise overview of the wide range of possible choices. Analyzing more than $50,000$ individual runs, we contribute the following three points: (i) Optimizer performance varies greatly across tasks. (ii) We observe that evaluating multiple optimizers with default parameters works approximately as well as tuning the hyperparameters of a single, fixed optimizer. (iii) While we cannot discern an optimization method clearly dominating across all tested tasks, we identify a significantly reduced subset of specific optimizers and parameter choices that generally lead to competitive results in our experiments: Adam remains a strong contender, with newer methods failing to significantly and consistently outperform it. Our open-sourced results are available as challenging and well-tuned baselines for more meaningful evaluations of novel optimization methods without requiring any further computational efforts.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "NeuroEvoBench: Benchmarking Evolutionary Optimizers for Deep Learning Applications",
+   "year": 2023,
+   "doi": "https://doi.org/10.52202/075280-1396",
+   "arxiv": "2311.02394",
+   "authors": [
+    "Robert Tjarko Lange",
+    "Yujin Tang",
+    "Yingtao Tian"
+   ],
+   "abstract": "Recently, the Deep Learning community has become interested in evolutionary optimization (EO) as a means to address hard optimization problems, e.g. meta-learning through long inner loop unrolls or optimizing non-differentiable operators. One core reason for this trend has been the recent innovation in hardware acceleration and compatible software - making distributed population evaluations much easier than before. Unlike for gradient descent-based methods though, there is a lack of hyperparameter understanding and best practices for EO - arguably due to severely less 'graduate student descent' and benchmarking being performed for EO methods. Additionally, classical benchmarks from the evolutionary community provide few practical insights for Deep Learning applications. This poses challenges for newcomers to hardware-accelerated EO and hinders significant adoption. Hence, we establish a new benchmark of EO methods (NeuroEvoBench) tailored toward Deep Learning applications and exhaustively evaluate traditional and meta-learned EO. We investigate core scientific questions including resource allocation, fitness shaping, normalization, regularization & scalability of EO. The benchmark is open-sourced at https://github.com/neuroevobench/neuroevobench under Apache-2.0 license.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Ranger21: a synergistic deep learning optimizer",
+   "year": 2021,
+   "doi": "https://doi.org/10.48550/arxiv.2106.13731",
+   "arxiv": "2106.13731",
+   "authors": [
+    "Less Wright",
+    "Nestor Demeure"
+   ],
+   "abstract": "As optimizers are critical to the performances of neural networks, every year a large number of papers innovating on the subject are published. However, while most of these publications provide incremental improvements to existing algorithms, they tend to be presented as new optimizers rather than composable algorithms. Thus, many worthwhile improvements are rarely seen out of their initial publication. Taking advantage of this untapped potential, we introduce Ranger21, a new optimizer which combines AdamW with eight components, carefully selected after reviewing and testing ideas from the literature. We found that the resulting optimizer provides significantly improved validation accuracy and training speed, smoother training curves, and is even able to train a ResNet50 on ImageNet2012 without Batch Normalization layers. A problem on which AdamW stays systematically stuck in a bad initial state.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

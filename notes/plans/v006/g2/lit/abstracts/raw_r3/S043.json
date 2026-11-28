@@ -1,0 +1,53 @@
+{
+ "id": "S043",
+ "spec": [
+  "a",
+  "Saether",
+  2026,
+  "weight decay"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Saether,publication_year:2026",
+  "search": "weight decay"
+ },
+ "hits": [
+  {
+   "title": "Weight Decay at the Edge of Stability",
+   "year": 2026,
+   "doi": null,
+   "authors": [
+    "Marius Saether"
+   ],
+   "abstract": "Weight decay blir i økende grad betraktet som en stabilisator for trening, og ikke utelukkende som en regulariseringsmetode. Dens effekt på Edge of Stability, et fenomen der den største Hessian-egenverdien (skarpheten) til et nevralt nettverk trent med gradient descent stabiliserer seg nær 2/η, er fortsatt uutforsket. Tidligere arbeider har hevdet at weight decay flytter Edge of Stability til 2/η − γ, men empirisk er dette ikke alltid tilfellet. Denne avhandlingen undersøker effekten av weight decay på Edge of Stability-dynamikken både empirisk og teoretisk. Ved å måle skarphetsutviklingen til en MLP og en CNN avdekker avhandlingen to kvalitativt forskjellige regimer fremkalt av weight decay: i det ene er skarpheten låst til stabilitetsterskelen for gradient descent 2/η − γ; i det andre stabiliserer skarpheten seg langt lavere. For å forklare disse regimene modelleres weight decay ved Edge of Stability som et dynamisk system, der de to regimene fremstår som konkurrerende likevektspunkter som utveksler stabilitet ved en kritisk grense, styrt av produktet mellom skarphetsgradienten og parametervektoren. Denne modellen forklarer hvorfor de to regimene er gjensidig utelukkende. Mer generelt antyder funnene at når skarpheten stabiliserer seg i et lavt skarphetsregime, må svingningene oppstå fra en annen mekanisme enn den som driver den konvensjonelle Edge of Stability."
+  },
+  {
+   "title": "Does Weight Decay Enhance Training Stability?",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2605.16622",
+   "authors": [
+    "Marius Saether",
+    "Amir Kolic",
+    "Tomaso Poggio",
+    "Pierfrancesco Beneventano"
+   ],
+   "abstract": "In modern deep learning, weight decay is often credited with \"stabilizing\" training dynamics, diverging from its classical role as a static regularization penalty. We investigate a fundamental question: *does weight decay stabilize training dynamics, and if so, through which mechanism?* Indeed, training stability is understood through different but related notions in the literature. We consider how weight decay affects the parameter-space dynamics and loss sharpness by analyzing its effects at the \\emph{Edge of Stability} (EoS). We show that weight decay robustly slows *progressive sharpening}. Furthermore, we uncover a striking architecture-dependent phase transition. In CNNs, weight decay dampens the oscillations at the EoS, while in MLPs, increasing weight decay causes a phase transition in which the sharpness stabilizes at a threshold significantly below the theoretical $\\frac{2}η$ boundary. We develop a mathematical framework that accurately models these phenomena and identify the global alignment of the parameter vector and the sharpness gradient as the mechanistic driver of the phase transition. Importantly, we show that these phenomena translate into stability in terms of search in function-space (NTK). Last, this shows that curvature thresholds obtained from convex/quadratic heuristics may not be reliable stability diagnostics under regularization."
+  },
+  {
+   "title": "Interpretable tissue-resolved drug toxicity prediction with pathway-level mechanism attribution",
+   "year": 2026,
+   "doi": "https://doi.org/10.21203/rs.3.rs-9996365/v1",
+   "authors": [
+    "Aleksandr Ianevski",
+    "Erlend Ravlo",
+    "Jørn-Ove Schjølberg",
+    "Rakel Sæther",
+    "María Cámara-Quílez",
+    "Ine Emilie Olsen Nordli"
+   ],
+   "abstract": "Drug-induced adverse effects often depend on tissue context, yet most computational toxicity models return endpoint-specific scores without mechanisms. We developed ToxiPred, a two-tower neural network that predicts a toxicity-oriented drug sensitivity for each drug-tissue pair. ToxiPred combines chemical structure, target annotations and measured or imputed perturbation profiles with tissue expression and essentiality data. A 70-pathway bottleneck links these inputs to prediction, allowing each toxicity estimate to be traced to pathway-level drug-tissue interactions, while a gated DMPNN/Tanimoto imputer extends scoring to SMILES-only compounds. In public validation, ToxiPred achieved mean AUROC = 0.85 across three HepG2 liver endpoints and AUROC = 0.73 on ClinTox CT_TOX. In anti-infective validation, predicted and measured tissue-wise liabilities correlated at R = 0.78–0.84 across six tissue systems. In the psychotropic panel, ToxiPred predicted high liability for quetiapine and sertraline, with lipid/sterol-related pathway attributions including cholesterol biosynthesis and bile-acid/sterol metabolism. Human organoid validation supported these predictions: cardiac organoids were the most vulnerable system, both drugs stopped visible contractions at 20 µM, and transcriptomic/metabolomic profiling recovered lipid/sterol pathway involvement. ToxiPred therefore provides tissue-conditioned cellular toxicity-liability prediction with pathway-level mechanism hypotheses, enabling confidence-aware prioritization of compounds and tissues for experimental safety testing."
+  }
+ ],
+ "utc": "2026-11-25T12:46:25+00:00"
+}

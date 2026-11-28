@@ -1,0 +1,56 @@
+{
+ "query": {
+  "id": "S156",
+  "cls": "metoda",
+  "q": "",
+  "query": "ARLBench: Flexible and Efficient Benchmarking for Hyperparameter Optimization in Reinforcement Learning"
+ },
+ "utc": "2026-11-25T12:21:36+00:00",
+ "hits": [
+  {
+   "title": "ARLBench: Flexible and Efficient Benchmarking for Hyperparameter Optimization in Reinforcement Learning",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2409.18827",
+   "arxiv": "2409.18827",
+   "authors": [
+    "Jannis Becktepe",
+    "Dierkes, Julian",
+    "Carolin Benjamins",
+    "Aditya Mohan",
+    "David Salinas",
+    "Raghu Rajan"
+   ],
+   "abstract": "Hyperparameters are a critical factor in reliably training well-performing reinforcement learning (RL) agents. Unfortunately, developing and evaluating automated approaches for tuning such hyperparameters is both costly and time-consuming. As a result, such approaches are often only evaluated on a single domain or algorithm, making comparisons difficult and limiting insights into their generalizability. We propose ARLBench, a benchmark for hyperparameter optimization (HPO) in RL that allows comparisons of diverse HPO approaches while being highly efficient in evaluation. To enable research into HPO in RL, even in settings with low compute resources, we select a representative subset of HPO tasks spanning a variety of algorithm and environment combinations. This selection allows for generating a performance profile of an automated RL (AutoRL) method using only a fraction of the compute previously necessary, enabling a broader range of researchers to work on HPO in RL. With the extensive and large-scale dataset on hyperparameter landscapes that our selection is based on, ARLBench is an efficient, flexible, and future-oriented foundation for research on AutoRL. Both the benchmark and the dataset are available at https://github.com/automl/arlbench.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "ULTHO: Ultra-Lightweight Yet Efficient Hyperparameter Optimization in Deep Reinforcement Learning",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/iccv51701.2025.00252",
+   "arxiv": "2503.06101",
+   "authors": [
+    "Mingqi Yuan",
+    "Bo Li",
+    "Xin Jin",
+    "Wenjun Zeng"
+   ],
+   "abstract": "Hyperparameter optimization (HPO) is a billion-dollar problem in machine learning, which significantly impacts the training efficiency and model performance. However, achieving efficient and robust HPO in deep reinforcement learning (RL) is consistently challenging due to its high non-stationarity and computational cost. To tackle this problem, existing approaches attempt to adapt common HPO techniques (e.g., population-based training or Bayesian optimization) to the RL scenario. However, they remain sample-inefficient and computationally expensive, which cannot facilitate a wide range of applications. In this paper, we propose ULTHO, an ultra-lightweight yet powerful framework for fast HPO in deep RL within single runs. Specifically, we formulate the HPO process as a multi-armed bandit with clustered arms (MABC) and link it directly to long-term return optimization. ULTHO also provides a quantified and statistical perspective to filter the HPs efficiently. We test ULTHO on benchmarks including ALE, Procgen, MiniGrid, and PyBullet. Extensive experiments demonstrate that the ULTHO can achieve superior performance with a simple architecture, contributing to the development of advanced and automated RL systems.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Deep Reinforcement Learning for Dynamic Algorithm Configuration: A Case Study on Optimizing OneMax with the \\((1+(\\lambda,\\lambda))\\) -GA",
+   "year": 2026,
+   "doi": "https://doi.org/10.1145/3821217",
+   "arxiv": "2512.03805",
+   "authors": [
+    "Tai T. Nguyen",
+    "Phong Le",
+    "André Biedenkapp",
+    "Carola Doerr",
+    "Nguyen Dang"
+   ],
+   "abstract": "Dynamic Algorithm Configuration (DAC) studies the efficient identification of control policies for parameterized optimization algorithms. Numerous studies leverage Reinforcement Learning (RL) to address DAC challenges; however, applying RL often requires extensive domain expertise. In this work, we conduct a comprehensive study of two deep-RL algorithms–Double Deep Q-Networks (DDQN) and Proximal Policy Optimization (PPO)–for controlling the population size parameter of the \\((1+(\\lambda,\\lambda))\\) -GA on OneMax instances. Although OneMax is structurally simple, learning effective parameter control policies for the \\((1+(\\lambda,\\lambda))\\) -GA induces a highly challenging DAC landscape, making it a controlled yet demanding benchmark. Our investigation reveals two fundamental challenges limiting DDQN and PPO effectiveness: scalability degradation and learning instability, traced to under-exploration and planning horizon coverage. To address under-exploration, we introduce an adaptive reward shifting mechanism that leverages reward distribution statistics to enhance DDQN exploration. This eliminates instance-specific hyperparameter tuning and ensures consistent effectiveness across problem scales. To resolve planning horizon coverage, we demonstrate that undiscounted learning succeeds in DDQN, while PPO faces fundamental variance issues necessitating alternative designs. We further show that while hyperparameter optimization enhances PPO's learning stability, it consistently fails to identify effective policies across configurations. Finally, DDQN equipped with adaptive reward shifting achieves performance comparable to theoretically derived policies with vastly improved sample efficiency, outperforming prior DAC approaches by orders of magnitude. Taken together, our findings provide insights into the fundamental obstacles faced by standard deep-RL approaches in this challenging DAC setting and highlight the key methodological ingredients required for effective learning.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

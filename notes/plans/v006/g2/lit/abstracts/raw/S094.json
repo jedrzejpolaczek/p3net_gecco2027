@@ -1,0 +1,59 @@
+{
+ "query": {
+  "id": "S094",
+  "cls": "P8",
+  "q": "",
+  "query": "Power Scheduler: A Batch Size and Token Number Agnostic Learning Rate Scheduler"
+ },
+ "utc": "2026-11-25T12:18:55+00:00",
+ "hits": [
+  {
+   "title": "Power Scheduler: A Batch Size and Token Number Agnostic Learning Rate Scheduler",
+   "year": 2024,
+   "doi": "https://doi.org/10.48550/arxiv.2408.13359",
+   "arxiv": "2408.13359",
+   "authors": [
+    "Yikang Shen",
+    "Matthew Stallone",
+    "Mishra, Mayank",
+    "Gaoyuan Zhang",
+    "Shawn Tan",
+    "Aditya Shanker Prasad"
+   ],
+   "abstract": "Finding the optimal learning rate for language model pretraining is a challenging task. This is not only because there is a complicated correlation between learning rate, batch size, number of training tokens, model size, and other hyperparameters but also because it is prohibitively expensive to perform a hyperparameter search for large language models with Billions or Trillions of parameters. Recent studies propose using small proxy models and small corpus to perform hyperparameter searches and transposing the optimal parameters to large models and large corpus. While the zero-shot transferability is theoretically and empirically proven for model size related hyperparameters, like depth and width, the zero-shot transfer from small corpus to large corpus is underexplored. In this paper, we study the correlation between optimal learning rate, batch size, and number of training tokens for the recently proposed WSD scheduler. After thousands of small experiments, we found a power-law relationship between variables and demonstrated its transferability across model sizes. Based on the observation, we propose a new learning rate scheduler, Power scheduler, that is agnostic about the number of training tokens and batch size. The experiment shows that combining the Power scheduler with Maximum Update Parameterization (muP) can consistently achieve impressive performance with one set of hyperparameters regardless of the number of training tokens, batch size, model size, and even model architecture. Our 3B dense and MoE models trained with the Power scheduler achieve comparable performance as state-of-the-art small language models. We open-source these pretrained models at https://ibm.biz/BdKhLa.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Efficient LLM Scheduling by Learning to Rank",
+   "year": 2024,
+   "doi": "https://doi.org/10.52202/079017-1882",
+   "arxiv": "2408.15792",
+   "authors": [
+    "Yichao Fu",
+    "Siqi Zhu",
+    "Runlong Su",
+    "Aurick Qiao",
+    "Ion Gabriel Stoica",
+    "Hao Zhang"
+   ],
+   "abstract": "In Large Language Model (LLM) inference, the output length of an LLM request is typically regarded as not known a priori. Consequently, most LLM serving systems employ a simple First-come-first-serve (FCFS) scheduling strategy, leading to Head-Of-Line (HOL) blocking and reduced throughput and service quality. In this paper, we reexamine this assumption -- we show that, although predicting the exact generation length of each request is infeasible, it is possible to predict the relative ranks of output lengths in a batch of requests, using learning to rank. The ranking information offers valuable guidance for scheduling requests. Building on this insight, we develop a novel scheduler for LLM inference and serving that can approximate the shortest-job-first (SJF) schedule better than existing approaches. We integrate this scheduler with the state-of-the-art LLM serving system and show significant performance improvement in several important applications: 2.8x lower latency in chatbot serving and 6.5x higher throughput in synthetic data generation. Our code is available at https://github.com/hao-ai-lab/vllm-ltr.git",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Deep Learning Workload Scheduling in GPU Datacenters: A Survey",
+   "year": 2024,
+   "doi": "https://doi.org/10.1145/3638757",
+   "arxiv": "2205.11913",
+   "authors": [
+    "Zhisheng Ye",
+    "Wei Gao",
+    "Qinghao Hu",
+    "Peng Sun",
+    "Xiaolin Wang",
+    "Yingwei Luo"
+   ],
+   "abstract": "Deep learning (DL) has demonstrated its remarkable success in a wide variety of fields. The development of a DL model is a time-consuming and resource-intensive procedure. Hence, dedicated GPU accelerators have been collectively constructed into a GPU datacenter. An efficient scheduler design for a GPU datacenter is crucially important to reduce operational cost and improve resource utilization. However, traditional approaches designed for big data or high-performance computing workloads can not support DL workloads to fully utilize the GPU resources. Recently, many schedulers are proposed to tailor for DL workloads in GPU datacenters. This article surveys existing research efforts for both training and inference workloads. We primarily present how existing schedulers facilitate the respective workloads from the scheduling objectives and resource utilization manner. Finally, we discuss several promising future research directions including emerging DL workloads, advanced scheduling decision making, and underlying hardware resources. A more detailed summary of the surveyed paper and code links can be found at our project website: https://github.com/S-Lab-System-Group/Awesome-DL-Scheduling-Papers",
+   "abstract_src": "openalex"
+  }
+ ]
+}

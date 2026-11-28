@@ -1,0 +1,52 @@
+{
+ "query": {
+  "id": "S006",
+  "cls": "P3",
+  "q": "",
+  "query": "Analyzing and reducing the need for learning rate warmup in GPT training"
+ },
+ "utc": "2026-11-25T12:10:41+00:00",
+ "hits": [
+  {
+   "title": "Analyzing & Reducing the Need for Learning Rate Warmup in GPT Training",
+   "year": 2024,
+   "doi": "https://doi.org/10.52202/079017-0096",
+   "arxiv": "2410.23922",
+   "authors": [
+    "Atli Kosson",
+    "Bettina Messmer",
+    "Martin Jaggi"
+   ],
+   "abstract": "Learning Rate Warmup is a popular heuristic for training neural networks, especially at larger batch sizes, despite limited understanding of its benefits. Warmup decreases the update size $Δ\\mathbf{w}_t = η_t \\mathbf{u}_t$ early in training by using lower values for the learning rate $η_t$. In this work we argue that warmup benefits training by keeping the overall size of $Δ\\mathbf{w}_t$ limited, counteracting large initial values of $\\mathbf{u}_t$. Focusing on small-scale GPT training with AdamW/Lion, we explore the following question: Why and by which criteria are early updates $\\mathbf{u}_t$ too large? We analyze different metrics for the update size including the $\\ell_2$-norm, resulting directional change, and impact on the representations of the network, providing a new perspective on warmup. In particular, we find that warmup helps counteract large angular updates as well as a limited critical batch size early in training. Finally, we show that the need for warmup can be significantly reduced or eliminated by modifying the optimizer to explicitly normalize $\\mathbf{u}_t$ based on the aforementioned metrics.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Analyzing & Eliminating Learning Rate Warmup in GPT Pre-Training",
+   "year": 2024,
+   "doi": null,
+   "arxiv": "",
+   "authors": [
+    "Atli Kosson",
+    "Bettina Messmer",
+    "Martin Jaggi"
+   ],
+   "abstract": "Learning Rate Warmup is a popular heuristic for training neural networks, which downscales early updates relative to later ones. This aids training, suggesting that the initial updates are too large in some sense, but why and by which criteria remains unclear. In this work we explore this for small GPT training by assessing and controlling the update size via various metrics. We find the standard ℓ 2-norm of the updates to be insufficient, but using relative changes of either the matrix weights or neural representations is promising for reducing or eliminating the need for explicit warmup. Quantifying the updates in representation space in particular can help withstand changes in the gradient signal-to-noise ratio or \"critical batch size\" throughout training, which warmup can help counteract but simpler weight based methods fail to account for.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "AutoML-GPT: Automatic Machine Learning with GPT",
+   "year": 2023,
+   "doi": "https://doi.org/10.48550/arxiv.2305.02499",
+   "arxiv": "2305.02499",
+   "authors": [
+    "Shujian Zhang",
+    "Chengyue Gong",
+    "Lemeng Wu",
+    "Xingchao Liu",
+    "Mingyuan Zhou"
+   ],
+   "abstract": "AI tasks encompass a wide range of domains and fields. While numerous AI models have been designed for specific tasks and applications, they often require considerable human efforts in finding the right model architecture, optimization algorithm, and hyperparameters. Recent advances in large language models (LLMs) like ChatGPT show remarkable capabilities in various aspects of reasoning, comprehension, and interaction. Consequently, we propose developing task-oriented prompts and automatically utilizing LLMs to automate the training pipeline. To implement this concept, we present the AutoML-GPT, which employs GPT as the bridge to diverse AI models and dynamically trains models with optimized hyperparameters. AutoML-GPT dynamically takes user requests from the model and data cards and composes the corresponding prompt paragraph. Ultimately, with this prompt paragraph, AutoML-GPT will automatically conduct the experiments from data processing to model architecture, hyperparameter tuning, and predicted training log. By leveraging {\\ours}'s robust language capabilities and the available AI models, AutoML-GPT can tackle numerous intricate AI tasks across various tasks and datasets. This approach achieves remarkable results in computer vision, natural language processing, and other challenging areas. Extensive experiments and ablation studies demonstrate that our method can be general, effective, and beneficial for many AI tasks.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

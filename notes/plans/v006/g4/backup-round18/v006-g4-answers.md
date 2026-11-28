@@ -1,0 +1,382 @@
+# v006 G4 — odpowiedzi, runda 1 (2026-11-26)
+
+Pytania: `notes/plans/v006/v006-implementer-questions.md` (I1-…, I2-…) i
+`implementation/lib/tests/v006/level1/QUESTIONS_3.md` (Q3-…). **[A]** = decyzja autora projektu 2026-11-26, zapisana
+w karcie. Zmiany sygnatur: `g3/v006-interfaces.md` §11.4 „Runda G4-1” (obowiązuje przy sprzeczności).
+**→ T1 / T2 / T3** = poprawka testu dla autora testów sesji 1 / 2 / 3 (implementujący testów nie zmienia).
+
+Stan sprawdzony przez autora kart [SPR, 2026-11-26]: 14 plików testów G3 = sumy z `tests-v006-sha256-before-g4.txt`;
+`git status` pusty dla `p3net/v005/` i `experiments/configs/`; pytest `tests/v006/level1`: 403 przeszło, 28 padło,
+83 błędy, 7 pominiętych (sesja 1: 13 = I1-01; sesja 2: 15 + 20 błędów środowiska; sesja 3: 63 błędy — brak modułu).
+
+## Implementujący 1
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| I1-01 | (a) zostaje: `ValueError` bez `shadow_objective` przy `shadow ≠ "off"` (cichy brak pomiaru cieniowego = utrata miary W-G14). Sprzeczność wynika z moich odpowiedzi Q1-13 + Q1-27, nie z kodu. **→ T1:** testy budujące ramiona eLyMPuS podają `shadow_objective` (np. tę samą funkcję celu) | Q1-13, W-G14 |
+| I1-02 | (a): wszystkie pary 12 zmiennych poza krawędzią z definicji (R2-D12 „ze wszystkich par”) | R2-D12 |
+| I1-03 | (a): część wspólna (G1-V12 „porównywane na części wspólnej”) | G1-V12 |
+| I1-04 | Losowy start → nowe źródło `"init"` (`call_no = 0`, `verified = False`); ewaluacja wyniku FIHC → `"fihc"`; `verified` jak wdrożone. Powód: G1-T7 liczy źródło każdej ewaluacji (FIHC / RLL / mixing) — start nie jest FIHC | §11.4 I-L1 |
+| I1-05 | (a): w logu metody `None`; licznik w `run_record(..., functional_key=None)`, klucz z `nhb2plus.functional_key(g)` | §11.4 I-L2 |
+| I1-06 | (a) | R2-D11 |
+| I1-07 | **[A]** osobno dla rodziny, per fold, tylko na źródłach: NB201 bez zmian; FCNet seedy 2 vs 3, kalibracja na 1. źródle foldu, walidacja na 2.; NHB-II / II-Plus: c z foldu NB201; JAHS: N = 0. `calibration_plan()` zwraca wpisy per fold | karta §14 D-G4b; §11.4 I-L3 |
+| I1-08 | Przyjęte: Jaccard(∅, ∅) = 1,0; odsetek przy \|E_A\| = 0 → `None` | konwencja [MÓJ WNIOSEK] |
+| I1-09 | (a), jak v005 (RLL tylko w porównaniu z weryfikacją) | G1-O3, v005 |
+| I1-10 | (a) | R2-D7 |
+
+## Implementujący 2
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| I2-01 | (a): `"seed": None` w `config()` metody; seed w rekordzie runu (most potoku dostaje `seed`, §11.4 I-C1) | §0 |
+| I2-02 | (a): kod zgodny z kartą (liczba kroków = P3NetGate v005 przy tych seedach — sprawdzone przez implementującego). **→ T2:** zwiększyć budżet / przestrzeń w testach W-Q4, W-Q5, W-Q6, W-Q7 tak, by strażnik „test byłby pusty” nie zadziałał | karta bramki §3 |
+| I2-03 | (a). **→ T2:** układ W-Q11, w którym mieszanie tworzy komórkę niepoprawną (np. dawca z wyciętą ścieżką) | W-Q11 |
+| I2-04 | (a): `"edge_0"…"edge_5"` | Q2-08 |
+| I2-05 | **[A]** osobny krok przed G6b, na „uruchom”: tylko min / max f2 z Zenodo, sha256, ujawnione. Do tego czasu `load_hv_bounds` odmawia (jak wdrożone); 3 testy W-N11 czerwone jako jawny wyjątek G4 | karta N-1 D-N8a |
+| I2-06 | (a) na teraz; po instalacji środowiska porównać z listą z `api.py` (kod API, nie dane) | W-N12 |
+| I2-07 | (a): wiersze = instancje docelowe, D / N per źródło w kolumnach | karta tabeli par §3 |
+| I2-08 | (a) błąd testu. **→ T2:** `space.n` (property) | `genotype.py:80-82` |
+| I2-09 | Przyjęte: `implementation/experiments/vendor/nashpobench2plus-env/.venv` | I2-09 |
+
+## Autor testów sesji 3
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| Q3-01 | (b): parametr `api=None` | §11.4 I-B1 |
+| Q3-02 | (a): ścieżka, czytnik v005 `NB201Energy` | §11.1 |
+| Q3-03 | (a): cały moduł | W-B1 |
+| Q3-04 | (b): `out_path=None` | §11.4 I-B2 |
+| Q3-05 | `nats_index` **obowiązkowy** (keyword) — funkcja nie tworzy API sama; pole metadanych `"index_mismatches_vs_nats"` (nazwa jak v005, `benchmarks.py:139` [SPR]) | §11.4 I-B2 |
+| Q3-06 | **Mój błąd w §11.1:** config pickla ma tylko `name`, `C`, `N`, `num_classes` [SPR, odczyt 2026-11-26]; rozdzielczości nie ma też w tekście artykułu (NIESPRAWDZONE). Metadane v006: `"input_resolution": None`. **→ T3:** test oczekuje `None` | §11.4 I-B3 |
+| Q3-07 | (a): `save_base_graph` / `load_base_graph` w `p3net.v006.graph` (implementuje sesja 1) | §11.4 I-B4 |
+| Q3-08 | (b): `config()` = `arm_config(...)`; most dostaje `seed: int` jak v005 `build_v005_method(..., seed)` (`methods/v005_adapter.py:172` [SPR]) | §11.4 I-C1 |
+| Q3-09 | Ramię = `params.arm`; każdy plik `configs/search_spaces/*_v006.yaml` ma pole `instance: "<przestrzeń>/<zbiór>"` (I-S7) — II-Plus rozpoznawany po nim | §11.4 I-C2 |
+| Q3-10 | (a): seed determinizmu z puli deweloperskiej 1–60 | `CLAUDE.md` §3 |
+| Q3-11 | (a) | W-C2 |
+| marker | **→ T3:** wolno dodać `implementation/experiments/tests/v006/conftest.py` z rejestracją `needs_clarification` | — |
+
+## Po instalacji środowiska II-Plus (2026-11-27, na „uruchom” autora)
+
+- Środowisko: `implementation/experiments/vendor/nashpobench2plus-env/.venv` (Python 3.12.10, torch 2.15.0+cpu,
+  xgboost 3.4.1, pandas 3.1.1; 891 MB; `.venv` ignorowany przez `implementation/experiments/.gitignore:10`) [SPR].
+- API: `nashpobench2real-api @ git+https://github.com/yoichii/nashpobench2plus-api@3aaec678…` (PEP 610 → commit
+  w `direct_url.json`). Modele: 11 plików z Zenodo 20721534 do `site-packages/nashpobench2api/apidata/`
+  (`api.py:85-87` — domyślny `model_dir`), 11 / 11 zgodnych z md5 z metadanych Zenodo; metadane rekordu zapisane
+  w `vendor/nashpobench2plus-env/zenodo_20721534.json` [SPR]. Surogatu nie odpytywano.
+- Kontrola mostu (bez zapytań): start 5,2 s, `api_commit` = `3aaec678…`, `close()` działa [SPR].
+- **I2-10 (dla implementującego 2):** `manifest()["model_sha256"]` jest **pusty** (0 plików). Możliwe przyczyny
+  [MÓJ WNIOSEK, nie sprawdzone]: (1) filtr `"site-packages" not in str(p)` w `_nhb2plus_server.py:64-65` odrzuca
+  `apidata`, który leży w `site-packages`; (2) API ładuje modele leniwie przy pierwszym zapytaniu (`api.py:283`),
+  więc przy konstrukcji nic nie jest otwierane. Odpowiedź I2-06 (b): wolno przeczytać kod API
+  (`site-packages/nashpobench2api/api.py`, kod, nie dane) i oprzeć manifest na liście plików z `api.py`.
+
+# Runda 2 (2026-11-27)
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| I2-10 | Przyczyna (1) potwierdzona przez implementującego (`api.py:118` ładuje modele w `__init__`; filtr `site-packages`). Poprawka przyjęta: stała lista plików z `_load_models` (`api.py:276-343`), katalog z `api.model_dir`; `onnx_combined_data.parquet` poza manifestem (`need_inference_time=False`, `api.py:120-121`) | W-N12 |
+| I2-11 | **[A]** f1 = 100 − `valid_acc` (D-N2 i W-N3 poprawione; mój błąd w karcie). **→ T2:** W-N3 według nowego wzoru | karta N-1 D-N2 |
+| Q1-40 | (a): liczba ewaluacji, których klucz funkcjonalny wystąpił już wcześniej w historii runu (ewaluacje „zmarnowane” wg R2-D14); miejsce: `run_record(...)["final_vig"]["functional_duplicates"]` | R2-D14; §11.5 |
+| Q1-41 | (a): JAHS bez wpisu | D-G4b |
+| Q1-42 | Format = wdrożony (`graph.py:226-234`): jeden JSON z kluczami `target`, `sources`, `graph_hash`, `edges_f1`, `edges_f2`, `definition_edges` (posortowane listy `[i, j]`). **→ T1:** zdjąć markery Q1-40–Q1-42 | §11.5 I-B5 |
+| I1-08 | Konwencje przeniesione do interfejsu (§11.5 I-L4), żeby dało się je testować. **→ T1:** testy | §11.5 |
+| Q2-31 | (A): tylko warianty momentum przy Adamie (R2-D14); równoważność strukturalna komórek nie wchodzi | R2-D14 |
+| Q3-12 | Tak, jak v005 | `methods/v005_adapter.py:172` |
+| Q3-13 | Przyjęte | — |
+| Q3-14 | Tak: test używa tylko `query_index_by_arch` (indeks z opisu architektury), bez odczytu żadnych wartości — jak v005 `build_energy_table_hwnasbench(nats_index=...)` | G1-T6 |
+
+# Runda 3 (2026-11-27)
+
+Stan sprawdzony [SPR]: zmienione od `tests-v006-sha256-after-g4r2-testers.txt` są tylko pliki T1 i T2 z rundy 6
+(sesja 1, `test_nhb2plus.py`, QUESTIONS/COVERAGE 1–2); pliki sesji 3, `test_gate_quantile.py`, `test_pairs.py` bez
+zmian. `git status`: bez zmian w istniejących plikach `v005/`, `configs/`, `scripts/`, `substrates/`. Pytest: 8
+czerwonych (W-N11 ×3 — wyjątek D-N8a; W-C1 ×2 i W-C2 — I2-13; I-L2 ×2 — `KeyError: 'final_vig'`).
+**Środowisko testów v006:** `implementation/experiments/.venv` (ma `nats_bench`); w `lib/.venv` testy
+`test_nb201_source.py` dają 60 błędów importu `nats_bench`.
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| I-L2 / Q1-40 | **→ I1:** `run_record(...)` ma klucz najwyższego poziomu `"final_vig"` z `"functional_duplicates"` (odpowiedź Q1-40, wydana po rundzie 2 I1) | §11.5 |
+| I2-12 | Plik bazy = **siły par + q\* + q_r\*** (nie graf ramienia): KG-losowy, słaba i zła losują graf per run (R2-D20: seed + 10⁶; W-G11: `arm_rng(seed)`), więc stały graf w pliku tego nie oddaje. Most woła `arm_config(arm, space, dataset=..., q_star, q_r_star, seed, base_strengths)` — ta sama ścieżka co W-G22 [MÓJ WNIOSEK] | §11.6 I-B6 |
+| I2-13 | Przyjęte: `build_v006_method(..., shadow_objective=None)`; bez niego przy `shadow ≠ "off"` → `ValueError`. **→ T3:** testy W-C1, W-C2 podają `shadow_objective` | §11.6 I-C3 |
+| I2-14 | **[A]** osobny krok **G4c**: v006 w potoku wyłącznie przez nowe pliki (bez edycji istniejących skryptów); §12 interfejsów → runda autora testów 3 → implementacja; przed G6a | plan G4 |
+| determinizm | Kontrola `checks` przy b = 350 na NHB-II przyjęta; [SZACUNEK] pomijalny koszt (NHB ≈ 11 s na 270 runów ramienia, `v006-plan.md:36`) | — |
+| Q1-38 | **→ T1:** rozstrzygnięte 2026-11-26 decyzją autora (karta §14 Q1-38; `g3/v006-test-answers.md` runda 4) | — |
+
+# Runda 4 (2026-11-27)
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| Q3-12, Q3-14 | Już rozstrzygnięte w sekcji „Runda 2” tego pliku: Q3-12 tak (jak v005); Q3-14 tak (tylko indeks, bez wartości) | — |
+| Q3-15 | Tak: `load_base_strengths` zwraca siły z kluczami celu `0` / `1` (I-S2); `"f1"` / `"f2"` tylko w JSON | §11.6 |
+| Q3-16 | Tak: wymóg `shadow_objective` dotyczy każdego ramienia z `shadow ≠ "off"`, także V0 | I-C3 |
+| `strengths_hash` | SHA-256 kanonicznego JSON-u (`sort_keys`, bez spacji) obiektu `{"strengths", "q_star", "q_r_star"}` — obejmuje q\* i q_r\* (uwaga T1) | §11.6 |
+
+# Runda 5 (2026-11-27) — stan po rundzie 3 implementacji
+
+Sprawdzone [SPR]: 20 / 20 plików testów = `tests-v006-sha256-before-g4r3-impl.txt` (implementujący testów nie zmienili);
+`git status`: brak zmian w plikach śledzonych `implementation/`; pytest (`experiments/.venv`): `lib/tests/v006/level1`
+540 przeszło, 3 padły (W-N11 — wyjątek D-N8a), 7 pominiętych (`nb201_data`); `experiments/tests/v006` 30 / 30.
+Pozostałe `# OPEN`: I1-11 (`arms.py:220`), I2-14 (G4c).
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| I1-11 | Przyjęte jak wdrożone: rekord MO-LS ma `"final_vig": {"functional_duplicates": n}` (jeden schemat rekordu dla wszystkich metod; R2-D14 raportuje odsetek per metoda). **→ I1:** zamienić `# OPEN I1-11` na odwołanie do tej odpowiedzi | R2-D14, Q1-33 |
+
+# Kroki z danymi (2026-11-27, polecenie autora „wykonajmy wszystkie 3 zadania”)
+
+- **Tablice energii NB201 (W-B5):** `results/benchmark_tables/nb201_energy_cifar100.json`,
+  `nb201_energy_ImageNet16-120.json`; po 15 625 wpisów, 0 niezgodności indeksów z NATS [SPR]. `test_nb201_source.py`:
+  73 / 73 przy `P3NET_NB201_DATA=implementation/experiments/data/cache` (bez zmiennej 7 testów W-B5 pomijanych).
+- **Granice HV II-Plus (D-N8a):** `implementation/experiments/results/benchmark_tables/nhb2plus_hv_bounds.json`,
+  sha256 `fc71bd285d4a98a8bb6aeaad18c72bf06c01aee121017f83a5c881554ce7079a`; reguła i jej zmiana przed odczytem
+  wartości: karta N-1, D-N8a. **→ I2:** `HV_BOUNDS_SHA256` = ten hash, usunąć `# OPEN I2-05` (ścieżka pliku bez zmian).
+
+# Runda 6 (2026-11-27) — G4c, pytania T3
+
+Stan [z raportów; sprawdzę po rundzie G4c]: I1 307 / 307, I2 166 / 166 (W-N11 zielone po `HV_BOUNDS_SHA256`).
+**Uwaga dla T3:** Q3-12, Q3-14 (sekcja „Runda 2”) i Q3-15, Q3-16 (sekcja „Runda 4”) **mają odpowiedzi w tym pliku** —
+odpowiedzi są tutaj, nie w `QUESTIONS_3.md`.
+
+| ID | Odpowiedź | Źródło / zmiana |
+|---|---|---|
+| Q3-17 | Tak: konstruktor nakładki = jeden argument, gotowy obiekt adaptera v006 | §12.3 I-H1 |
+| Q3-18 | `run_experiment_v006.V006_METHODS` = `methods.v006_adapter.V006_METHODS` (ten sam obiekt) | §12.3 I-H2 |
+| Q3-19 | Przyjęte: `run_single_v006(..., base_dir: Path \| None = None)`; `None` → `BASE_DIR` | §12.3 I-H3 |
+| Q3-20 | Tak: delegacja przez `run_experiment.build_substrate` odczytywane w chwili wywołania | — |
+| Q3-21 | Tak: w obrębie procesu drugi `build_substrate_v006` dla tej samej konfiguracji II-Plus zwraca substrat z tym samym `bridge_pid()`; `_close` potoku zamyka most | W-H5 |
+| Q3-22 | W-H8 doprecyzowane: identyczne **historia** (kolejne genotypy i cele) i **klucz `"v006"`**; reszta pliku runu (zasoby, czasy) poza W-H8. Test oparty na liście wzorców nazw pól czasu — usunąć | §12.3 I-H4 |
+| Q3-23 | Tak, dosłownie: `git diff` i `git diff --cached` dla plików śledzonych w `implementation/experiments/` puste | W-H9 |
+| Q3-24 | **Nie:** `--dry-run` nie zapisuje `manifest.json` (`run_pipeline.py:1316-1318` [SPR]). W-H7 (hashe) sprawdzać przez `run_pipeline_v006` wołane bez obliczeń i funkcje `config_hashes` / `build_manifest`, nie przez plik po `--dry-run` | W-H7 |
+| Q3-25 | Tak: test W-H4 dobiera budżet / problem tak, żeby wystąpiła ≥ 1 ewaluacja cieniowa (strażnik „test byłby pusty”); jeśli na atrapie się nie da — pytanie | W-H4 |
+
+# Runda 7 (2026-11-27) — po implementacji G4c
+
+Sprawdzone [SPR]: 21 / 21 plików testów = `tests-v006-sha256-before-g4c-impl.txt`; `git diff` i `git diff --cached`
+dla `implementation/` puste; `lib/tests/v006/level1` (z `P3NET_NB201_DATA`): 550 / 550; `experiments/tests/v006`:
+56 przeszło, 3 padły (W-H2 II-Plus, W-H4 strażnik, W-H5 II-Plus).
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| I2-15 | **Wdrożone jest poprawne:** harness trzyma **wartości domen** — tak jak v005 (`search_spaces/nas_hpo_bench_ii_genotype.py:68-73`: `CategoricalDomain(values=CELL_OPERATIONS)`, `:96-97` dekoder czyta wartości [SPR]); nakładka tłumaczy wartości → indeksy adaptera (Q2-06 dotyczy poziomu adaptera). **→ T3:** W-H2 i W-H5 na II-Plus podają genotypy z wartościami domen | §12.4 I-H5 |
+| I2-16 | Przyjęte roboczo (`dataset`, `source_seed`); ostatecznie przy `v006-selection.yaml` przed G6a | §12 „Poza §12” |
+| I2-17 | Przyjęte: na przestrzeniach v006 (II-Plus, źródła NB201) MO-LS przez `run_experiment.build_method` i tę samą pętlę co `run_single`; na przestrzeniach v005 W-H1 bez zmian (delegacja). **→ T3:** test W-H1a: na przestrzeni v005 ścieżka „pętla v006” daje dla MO-LS wynik identyczny z `run_experiment.run_single` (ten sam seed) | §12.4 I-H6 |
+| I2-18 | (1) `true_answer` ma ten sam typ co `answer_from_memory`: wynik porównania −1 / 0 / 1 (`v006-interfaces.md:88`; [MÓJ WNIOSEK]: to odpowiedź na to samo pytanie). (2) Odpowiedzi z pamięci padają tylko w wywołaniach FIHC bez weryfikacji (od 3. wywołania, 1/x), więc atrapa potrzebuje budżetu i problemu z ≥ 3 wywołaniami FIHC. **→ T3:** W-H4 porównuje znaki, nie cele; dobiera budżet (np. 350, jak runy główne) tak, by strażnik „≥ 1 ewaluacja cieniowa” był spełniony; gdy się nie da — pytanie | §12.4 I-H7 |
+| I2-19 | (1) `checks` z `cards: true` w potoku v006 ma sprawdzać karty v006 (`notes/plans/v006/v006-sources/`, plan G7: „z lokalizacją kart v006 — I-3”) — **→ I2:** w nowych plikach, bez edycji istniejących. (2) Determinizm wymaga plików sił z G6a: znany stan, nie błąd G4; potoku v006 nie uruchamiamy przed G6a | plan G7, `v006-plan.md:36` |
+
+# Runda 8 (2026-11-27)
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| Q3-26 | Przyjęte: W-H1a przez `run_single_v006` z konfiguracją źródeł NB201 (pola robocze I2-16); bez osobnej funkcji publicznej | I-H6 |
+| Q3-27 | (a): `"v006"["shadow_evaluations"]` = liczba **zapytań do celu** wykonanych przez pomiar cieniowy (W-H4: „ewaluacje cieniowe … ich liczba”); liczba sprawdzeń = liczba zdarzeń `shadow_check`. Ścisła równość: zapytania substratu = `evaluations_used` + `shadow_evaluations`. **→ I2:** licznik wg (a) i wyjaśnienie 48 niezaksięgowanych zapytań z raportu T3 (574 vs 350 + 176); jeśli nie pochodzą z cienia — błąd do znalezienia, nie do ukrycia w liczniku. **→ T3:** zdjąć marker po poprawce | W-H4 |
+| I2-20 | Przyjęte: karty = 4 pliki, z których pochodzą własności W (`v006-interfaces.md:10-11`), + wymóg `v006-claims.md` jak w v005. Tabela claimów powstaje w G5, więc do G5 `checks` = czerwone (znany stan, nie błąd G4) | plan G5 |
+
+# Runda 9 (2026-11-27)
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| Q3-27 (wynik) | 48 zapytań = cień: sprawdzenie porównuje x i kandydata; gdy x przyjęto z odpowiedzi z pamięci (bez prawdziwej ewaluacji), cień pyta substrat o oba. 350 + 224 = 574 [MÓJ RACHUNEK na liczbach z raportu I2]. Bilans ścisły przechodzi | W-H4 |
+| I2-21 | Przyjęte: `"v006"["shadow_checks"]` = liczba zdarzeń `shadow_check`; `"shadow_evaluations"` = zapytania cienia (Q3-27 (a)). **→ T3:** `test_W_H4_shadow_outside_budget_and_counted` porównuje liczbę zdarzeń z `shadow_checks` | §12.5 |
+| I2-20 | Rozstrzygnięte w „Runda 8”. **→ I2:** usunąć `# OPEN I2-20` | — |
+
+# Runda 10 (2026-11-28) — przegląd spójności rozstrzygnięć G4 (na pytanie autora)
+
+| ID | Wynik przeglądu | Źródło |
+|---|---|---|
+| D-G4b (I1-07, I-L3) | **Błąd (mój wniosek):** seedy FCNet 2–3 nie są wolne — G1-V6 (v): D na połówce A (0, 1), N = A vs B (2, 3) (`g1/v006-g1-validation-fixes-0.md:267` [SPR]). **[A] 2026-11-28:** c kalibrowane na szumie A vs B (1. źródło foldu), walidacja na 2. źródle. **→ T1:** `test_D_G4b_calibration_plan_fcnet_per_fold` (seedy połówek); **→ I1:** `calibration_plan` | karta §14 D-G4b (poprawka) |
+| I2-12 | Spójne z §3, W-G22, R2-D20, W-G11. Na później: plik sił **per fold (T, S)** dla runów selekcji (D-G8) → `v006-selection.yaml`; osobna ścieżka dla bazy oracle → `p3net.v006.oracle`. **[A]** zatwierdzone 2026-11-28 | — |
+| I2-18 | Spójne z G1-V17 („log trafna / błędna”) i C-21. **[A]** zatwierdzone 2026-11-28 | — |
+| I1-08 | Spójne z D-G15, D-G16 (odsetek niezdefiniowany przy zerze krawędzi). **[A]** zatwierdzone 2026-11-28 | — |
+| obserwacja | c kalibrowane per cel, q\* wybierane w foldach (T, S): w części foldów c liczone na szumie S — tak samo w zatwierdzonym NB201 (G2-D12 D1); bez wycieku z celu; opisać w prerejestracji [MÓJ WNIOSEK] | D-G8 |
+
+# Runda 11 (2026-11-28)
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| Q1-43 / I1-12 | (a): `seeds = ((0, 1), (2, 3))` — element = jedna porównywana replika (połówka), jak `(777, 888)` w NB201. **→ T1:** zdjąć marker Q1-43; **→ I1:** zamienić `# OPEN I1-12` na odwołanie | D-G4b, I-L3 |
+
+# Runda 12 (2026-11-28) — G4d, pytania autorów testów 1 i 3
+
+Decyzje autora 2026-11-28 (AskUserQuestion): **Y bez zaokrąglenia** (Q1-55), **N-5 przed N-4: hash + commit** (Q3-34),
+**cele v005 z prefiksu runów b = 350 + sprawdzenie komórek** (Q1-51). Reszta: odpowiedzi z rejestru, karty i kodu
+(źródło w kolumnie); propozycje interfejsu oznaczone [MÓJ WNIOSEK] — wiążą po zatwierdzeniu rundy.
+
+## Autor testów 1
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| Q1-44 | (i) (a) `p3net.v006.graph`. (ii) **(a) — obowiązuje I-D4** (zatwierdzony algorytm): `noise_strength(f_rep1, f_rep2, space, i, j, contexts, *, c=None, sigma) -> float` = `pair_strength(e, …)` z e(x) = (f_rep1(x) − f_rep2(x)) / √2, te same konteksty i pary (u, w) × (b, b′) co D; tylko konfiguracje ocenione w obu replikach. Zdanie karty D-G4c „z repliką zamiast zmiany kontekstu” to nieprecyzyjny opis — poprawka opisowa karty (niżej, „Do kart”). (iii) (a) `calibrate_from_replicas(f_rep1, f_rep2, space, contexts, *, sigma, grid, alpha=0.05) -> float \| None` po `all_pairs(n_vars)`; **`sigma` jawnym argumentem** (jedna stała z `sigma_estimate`, ta sama filtruje D). σ = 0 (repliki identyczne): e ≡ 0 → brak zmiany znaku → udział 0 → `min(grid)` (W-D4), bez dzielenia przez σ [MÓJ WNIOSEK] | I-D3, I-D4; `graph.py:141-188` |
+| Q1-45 | (i) (a): `{"target": T, "fold": (T, S), "calibrate_on", "validate_on", "seeds": FCNET_NOISE_SEEDS}`, źródła \ {S, T} w kolejności protein, slice, naval, parkinsons. (ii) **(a)**: zostają 4 wpisy per T (runy główne, D-G4b) + 12 per (T, S) — D-G4e zastępuje D-G4b tylko „dla runów selekcji”. (iii) (a). (iv) (a). Plan = 22 wpisy: NB201 2 + NB201 foldy 2 + FCNet per T 4 + FCNet per (T, S) 12 + NHB 2 [MÓJ RACHUNEK]. **→ T1:** testy z markerem Q1-45 — liczyć wpisy NB201 **bez** klucza `"fold"` (`len == 2`); zdjąć markery | D-G4b, D-G4d, D-G4e |
+| Q1-46 | (a); wzorzec = `top_k_edges(strength, q)` per cel z repliki ≠ `graph_replica` (ta sama procedura co graf KG); brak repliki rozłącznej albo `graph_replica` spoza mapy → `ValueError` | D-G15a |
+| Q1-47 | (i) **(b)** [MÓJ WNIOSEK]: `ARMS` bez zmian (8 ramion — rodziny H1′ / H2′ i listy testów na niej stoją); nowa stała `EXPLORATORY_ARMS = ("KG-f1", "KG-f2")`; `arm_config` przyjmuje `ARMS + EXPLORATORY_ARMS`. KG-f1 = krawędzie KG f1, f2 = ∅; KG-f2 odwrotnie; q = q\*. Marker na `test_W_G20_arms_list_has_no_nkg` zdjąć. (ii) (a) `ValueError` poza `NB201/cifar10-valid`. (iii) (a) — autor testów 3 już to zrobił (W-D7 w `test_v006_g4d.py`) | R4 S22, I-D7 |
+| Q1-48 | (i) Nazwa pliku to `base_strengths_path` w `experiments/scripts/run_experiment_v006.py:117` — zakres autora testów 3; kodowanie jak §12.1 (każda instancja jako `<space>__<dataset>`): `FCNet__protein__FCNet__slice__fold.json`. (ii) (a) S: `target=S, fold=(T, S)` (run selekcji biegnie na S, baza = źródła(T) \ {S}; `arms.py:229-242`). (iii) (a). (iv) (a) po stronie biblioteki; po stronie potoku run EX1 musi podać `fold` (Q3-29). `strengths_hash` obejmuje tylko strengths, q\*, q_r\* (§11.6) — sprawdzenia `fold_target` są jawne, nie przez hash | I-D8; `run_experiment_v006.py:117-122` |
+| Q1-49 | (i) (a) `p3net.v006.arms`. (ii) **(b)**: równe = historia pierwszych 100 ewaluacji (genotypy, cele), ślady wskaźników do 100, zdarzenia logu mechanizmu z indeksem ewaluacji ≤ 100, `budget = 100`, `evaluations_used = 100`; pola zależne od końca runu (`final_vig`, `stop_reason`, `diagnostics`) → `None` + `"prefix_of": 350`. Gdzie rekord trzyma historię i czy zdarzenia mają indeks ewaluacji — NIESPRAWDZONE (nie w `run_record`, `arms.py:200`); implementujący 1 zgłasza, jeśli inaczej. **→ T1:** `test_W_D12_prefix_record_equals_run_at_b100` porównuje pola z (b) | G1-V3, I-D12 |
+| Q1-50 | (b): `measure_source(substrate_rep1, substrate_rep2, space, contexts, *, c, instance: str, target: str, replicas: tuple, context_seed: int) -> dict`; najpierw `SOURCE_ONLY_GUARD(instance, target)`; σ liczone w środku (`sigma_estimate` po ocenionych konfiguracjach), potem D z filtrem; manifest: `instance`, `target`, `replicas`, `context_seed`, `context_generator`, `n_contexts`. Strażnik A4 jest w `stages` (Q3-31), wywołuje go skrypt pomiaru, nie `measure_source` | I-D13, Q1-32, Q1-38 |
+| Q1-51 | Decyzja autora: **prefiks runów b = 350 + sprawdzenie**. Dwie warstwy: `targets_from_traces(traces, *, budgets=(50, 75, 100, 200, 350)) -> {space: {b: {"hv": med, "igd+": med}}}`, `traces = {space: {seed: {"hv": [...], "igd+": [...]}}}`, wartość @b = `trace[b − 1]`, mediana = `statistics.median` (30 seedów → średnia 15. i 16.); seedy ≠ 62–91 albo ślad < 350 → `ValueError`. `targets_from_v005(records_root, spaces, *, indicator=None)`: czyta rekordy `method == "v005_p3_canonical"`, `budget == 350`, seedy 62–91; `indicator(rec) -> {"hv": [...], "igd+": [...]}` (domyślnie liczony jak miara v006; w teście atrapa); `"cell_check": {space: {b: bool}}` = zgodność z komórkami b ∈ {50, 100, 200} (tylko pass / fail). Plik: `{"targets", "seeds", "source_commit": "c674c91e", "cell_check", "sha256"}`, sha256 kanonicznego JSON `targets`. **Schemat rekordu v005** do atrap: JSON z kluczami `method`, `search_space`, `budget`, `seed`, `history: [{"objectives": [f1, f2]}, …]` [SPR `analysis_v005/per_run.py:20-30`, `secondary.py:72`]. Ryzyko: normalizacja HV / IGD+ v006 = v005 — NIESPRAWDZONE, implementujący 1 sprawdza i zgłasza | D-G13a; R4 S16 |
+| Q1-52 | (i) (a) `{warstwa: [(a_i, b_i), …]}`, wartości całkowite = sumy 3 budżetów (3m), a = pierwsze ramię kontrastu (KG), b = drugie. (ii) (a) + `"direction"`, `"delta_by_stratum"`, `"n_by_stratum"`, `"status"`, `"reject"` (= p ≤ alpha). (iii) (a); `CONTRAST_IDS = {"H1'": 1, "H2'": 2, "TOST": 3}` [MÓJ WNIOSEK — rejestr nie nadaje id]. (iv) **(b)**: którakolwiek n_k < 2 → `{"status": "no_result", T / SE / z / p = None}` (rejestr: „kontrast bez wyniku”, nie przerwanie analizy). `two_sided=False` → `ValueError` (R2-D9: tylko dwustronnie) | A1, R2-D9 |
+| Q1-53 | (i) (a) + `histories_by_stratum=None` (SHA-256 historii do b = 100 per seed i ramię; `None` → h_k = `None`); strumień `default_rng([TOST_SEED_V006, CONTRAST_IDS["TOST"]])`; bootstrap wspólny: w każdej warstwie te same indeksy seedów dla obu ramion, T\* = średnia δ_k\*, CI = `np.quantile(·, [0.05, 0.95])` (metoda domyślna, jak v005 `tests.py:62`). Wyjście dodatkowo `"ci"`, `"T"`, `"sensitivity_verdict"` (T ± 1,645·SE), `"per_stratum"`, `"N_B"`. (ii) **h_k** = odsetek seedów z identyczną historią KG i V0; **s_k = c_k / n_k**; **B_k = 1 − s_k²** — definicje w aneksie 1 (`v006-g1-validation-fixes-4-addendum.md:149-151`) i aneksie 2 §2.4 Y2.1 [SPR]; N_B = #{k : B_k < 0,147} (M1) | TOST, M1, R2-D13 |
+| Q1-54 | (a): `power_class({q: {"T": T_q, "V": (V_S1, V_S2), "s": s \| None}}) -> "power_ok" \| "power_low"`; SE_p = √(V_S1 + V_S2) / 2, SE_d = √(średnia V · (30/60) / 10), Moc = Φ((T_q − 1,282·SE_p) / SE_d − 1,96); `"power_ok"` ⇔ Moc ≥ 0,8 dla obu q; SE_d = 0 albo s = None → `"power_low"` | EX4; `analysis.py:81` |
+| Q1-55 | Decyzja autora: **bez zaokrąglenia**. `y_pilot(measures_by_stratum, *, margin=Fraction(147, 1000)) -> dict`, wejście `{warstwa: [(m_1, m_2, m_3), …]}` (budżety do celów @50 / @75 / @100, h = 100, 101 = brak). Dla k = 0…100: model A m′_j = (100 − k)/100 · m_j dla każdego j; model B tak samo tylko dla m_j ≤ 100, m_j = 101 bez zmian; `Fraction`, bez zaokrąglenia. δ(k) = średnia po 2 warstwach δ_k = C / n_k² (A1 krok 1–2) z a = suma przekształcona, b = suma oryginalna. Y_model = najmniejsze k z δ ≥ margin (porównanie dokładne); brak → `None` („nieokreślone”). Wyjście: `{"Y_A", "Y_B", "delta_by_r": {"A": {k: δ}, "B": {k: δ}}}`. Deterministyczne — seed 20261122 z rejestru zapisany, strumień nieużywany [MÓJ WNIOSEK]. W: δ(0) = 0, δ niemalejące z k. **Skutek decyzji:** Y wychodzi nieco mniejsze niż przy zaokrągleniu w górę (przekształcone wartości nie remisują z oryginałem) — do prerejestracji jako reguła | R2-D10 |
+| — | **Luka §13 [MÓJ WNIOSEK]:** miara przy h = 100 potrzebuje celów @50 / @75 / @100, a `main_measure` przyjmuje tylko {100, 200, 350} (`measures.py:46-51`). Dopisać **I-D17a**: `main_measure(traces, targets, *, horizon=HORIZON)` — h = 100 → cele {50, 75, 100}, brak = 101; h = 350 bez zmian. **→ T1:** test W-D16 rozszerzyć o `main_measure(horizon=100)` | G1-V2, I-D17 |
+
+## Autor testów 3
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| Q3-28 | (a) + symetrycznie: dla `oracle-KG` most i `run_single_v006` wymagają `"oracle": true` w pliku; pozostałe ramiona odmawiają pliku z `"oracle": true` | Q-G4b-2 (`v006-interfaces.md:378`) |
+| Q3-29 | (a): pola `item` i `fold: [T, S]` w konfiguracji przestrzeni; `item == "EX1"` wymaga `fold`, inne pozycje go nie przyjmują (`ValueError` przed 1. ewaluacją) | I-D8; `arms.py:229` |
+| Q3-30 | (a) w całości: EX1, EX6 `between_G6a_G6b`; EX2–EX4 `pre_G6a`; EX5 `G6a`; EX5 = 8 ramion, EX6 = 7. EX4: `check_manifest(manifest, stage, *, g6a_hash_at=None)`; wymaga `b_class == "b-1"`, `b_class_recorded_at` < `created_at` manifestu i, gdy `g6a_hash_at` nie jest `None`, < `g6a_hash_at`. `g6a_hash_at` wpisuje skrypt z pliku rekordu hasha G6a | A11, A11a, EX4 |
+| Q3-31 | (a); domyślna odmowa nieznanej instancji (jak Q1-38); instancja docelowa — zawsze odmowa | A4, Q1-38 |
+| Q3-32 | (a). **Pola A10 po b-1** (karta grafu §13 pyt. 2, zatwierdzone 2026-11-24: kontrasty KG–V0 i KG–KG-losowy): `item`, `zones` = `{"KG-V0": strefa, "KG-KG-random": strefa}` (strefa ∈ `W`, `P`, `N`, `A`, `undetermined`, najgorsza po q), `B_bar_star` (ułamek jako tekst, min po q dla KG–V0, bez etykiety q), `runs`, `failures` | A10; karta §13 |
+| Q3-33 | (a) | A11a |
+| Q3-34 | Decyzja autora: **hash + commit**. `stages.check_n4_start(manifest, plan_path, *, repo)`: odmowa, gdy plan nie jest w commicie starszym niż `created_at` manifestu N-4 albo gdy `sha256(plan) != manifest["n5_plan_sha256"]`. **→ T3:** test na tymczasowym repo git (atrapa); test na prawdziwym `results/**` usunąć | I-D20, S14 |
+| Q3-35 | (a) + plik znacznika: `freeze_base_dir` zapisuje `G6B_FROZEN.json` z `g6b_hash`; `save_base_strengths` odmawia zapisu do katalogu ze znacznikiem | I-D21 |
+| Q3-36 | (a) z czytnikiem **parquet**: dane = 32 pliki parquet (Zenodo 20721374, karta N-1 D-N8a [SPR]). `count_distinct_cellcodes(paths) -> int`: najpierw sam schemat (nazwy kolumn), odmowa bez kolumn `cellcode_*`, potem `pd.read_parquet(p, columns=[...])` tylko tych kolumn; nigdy `read_pickle` ani pełny odczyt. Nazwy `cellcode_0..5` z API (`api.py:14-19`), w parquet NIESPRAWDZONE → filtr po prefiksie. **→ T3:** atrapa `pandas.read_parquet` i odczytu schematu | I-D22, R4 S23 |
+| W-D8 (nazwa) | **→ T3:** sprawdzić, że test oczekuje kodowania §12.1 (`FCNet__protein__FCNet__slice__fold.json`) | Q1-48 (i) |
+
+## Rozstrzygnięcia sprzeczności (decyzje autora 2026-11-28)
+
+| ID | Sprzeczność | Decyzja | Skutki |
+|---|---|---|---|
+| R5-A | A11a (EX2 300, EX3 60 runów) i EX4 („Runów EX2 ani EX3 nie używamy ponownie”) vs R4 S17 (prefiksy EX4) | **Osobne seedy, 15 / 15** — zastępuje R4 S17. EX2: V0; KG i KG-losowy przy q ∈ {10, 30}, seedy **31–45**, b = 100, 5 × 2 × 15 = **150** runów. EX3 (Y): **z runów V0 EX2**, 0 nowych (te same seedy i konfiguracja → identyczne historie). EX4: te same ramiona, seedy **46–60**, b = 350, **150** runów | EX4: SE_d = √(średnia V · (**n_EX4 / 60**) / 10), n_EX4 = 15; SE_p ≈ √2 × większe → wyższa szansa „moc < 0,8” (KG eksploracyjny) [MÓJ RACHUNEK: SE ∝ 1/√n]. A10: n_S = 15, szersze przedziały ρ. R2-D10: Y na 15 seedach V0 na źródło. Zdanie EX4 i zdanie A10 o SHA-256 zostają (teraz spójne). I-D12 zostaje — cel: TOST / H1′ przy h = 100 z prefiksu runów głównych b = 350 |
+| R5-B | A11a: `oracle-KG` w EX5 (G6a) vs Q-G4b-2: moduł oracle po G6b; I-D2 odrzuca oracle-KG bez pliku oracle | **Moduł `p3net.v006.oracle` przed EX5.** Przed hashem G6b przyjmuje wyłącznie instancje nie-docelowe; instancje docelowe dopiero po G6b. Plik oracle w EX5 = D instancji runu (NB201 cifar100 / ImageNet16-120), już zmierzone jako baza innego foldu | Zastępuje termin z Q-G4b-2 („pomiar po G6b”) tylko dla instancji nie-docelowych; uzasadnienie Q-G4b-2 (spojrzenie na cel) bez zmian. Dodatkowa runda interfejs → testy → implementacja przed G6a. Plan: wiersz G4 („oracle przed G6b / G7”) i G4d |
+| R5-C | Karta D-G4c („z repliką zamiast zmiany kontekstu” = dawne kb przypadków) vs I-D4 (funkcja szumu e w procedurze D) | **Karta wg I-D4** (poprawka opisowa) | Syntetyk D-G4c (na „uruchom”) sprawdza: udział par z D > 0 ≤ 5 % na addytywnej funkcji z szumem i wzrost c względem potrzeby. Założenie: szum niezależny między konfiguracjami |
+
+**Zmiany odpowiedzi rundy wynikające z R5-A:**
+- **Q1-54:** `power_class(by_q, *, n_pilot)`; SE_d = √(średnia V · (n_pilot / 60) / 10). **→ T1:** przykłady ręczne z jawnym `n_pilot` (wartość z rejestru: 15).
+- **Q1-55:** wejście `y_pilot` = runy V0 z EX2 (seedy 31–45, 15 na warstwę).
+- **Q3-30:** `ITEMS["EX2"]`: seedy 31–45, b = 100, runy 150; `ITEMS["EX3"]`: runy 0, `"from": "EX2"` (strażnik odrzuca manifest runu z `item == "EX3"`); `ITEMS["EX4"]`: seedy 46–60, runy 150. **→ T3:** W-D9, W-D17 (`v006-pilots.yaml`: EX2 150, EX4 150, EX5 160, EX6 42).
+
+## Do kart i rejestru (po „zapisz”, przekreślenie zamiast usunięcia)
+
+1. Karta grafu D-G4c: „z repliką zamiast zmiany kontekstu” → „funkcja szumu e = (f_rep1 − f_rep2)/√2 w procedurze D (I-D4)”; poprawka opisowa 2026-11-28 (R5-C). Karta §5 l. 102 („pilotaże 31–60”) → podział z R5-A.
+2. Rejestr: nowy wpis **R5** (R5-A, R5-B, R5-C); R4 S17 przekreślone z odesłaniem do R5-A; A11a: wiersze EX2, EX3, EX4 (seedy, runy) przekreślone i zastąpione; A10, R2-D10, EX4: seedy i wzór SE_d (n_EX4 / 60) z odesłaniem do R5-A.
+3. Interfejs: §13.8 „Runda 12” — I-D17a, `EXPLORATORY_ARMS`, `CONTRAST_IDS`, sygnatury z tej rundy, R5-A w I-D12 (nowy cel) i W-D17 (EX2 150, EX4 150); R5-B: moduł oracle do §13 jako zapowiedź osobnej rundy.
+4. Rejestr R2-D10: reguła przekształcenia (bez zaokrąglenia, `Fraction`), Y = `None` przy braku r.
+5. Karta grafu Q-G4b-2 / plan (wiersze G4, G4d): termin modułu oracle wg R5-B.
+
+# Runda 13 (2026-11-28) — G4d-2
+
+Decyzje autora 2026-11-28 (AskUserQuestion): **ślady HV / IGD+ z importu v005** (Q1-56, R6-A), **jeden wskaźnik na
+przestrzeń** (D-G12a, R6-B). Reszta: z kodu i rejestru.
+
+## Autor testów 1
+
+| Pytanie | Odpowiedź | Źródło |
+|---|---|---|
+| Q1-56 | **(b)**: historia = `"history"` najwyższego poziomu pliku runu (`{"genotype", "objectives"}`), rekord v006 = `"v006"`; śladów w pliku nie ma — liczy je `indicator_traces(history, space)` (`experiments/analysis_v006/traces.py`, import v005, R6-A), jeden wskaźnik na przestrzeń (R6-B). `prefix_record`: `"history"[:100]`, `mechanism_log` do zdarzenia przed 101. `"evaluation"`; zdarzenia nie mają indeksu ewaluacji; czy każda ewaluacja daje zdarzenie `"evaluation"` — NIESPRAWDZONE (`elympus.py:216`), I1 sprawdza | [SPR] `run_experiment.py:457-458, 567`; `run_experiment_v006.py:254-261`; `arms.py:200-226`; `elympus.py:216-220` |
+| Q1-57 | **(b)**: substrat z `query(genotype) -> (f1, f2)`; wynik `{"D", "N", "sigma", "manifest"}`, klucze celów 0 / 1 | [SPR] `nb201_source.py:127`; `graph.py:141`; `int:430` |
+| Q1-58 | (i) (a); (ii) (a) + `c_k`, `n_k`; (iii) `seed` zostaje, domyślnie `TOST_SEED_V006`, strumień `default_rng([seed, CONTRAST_IDS["TOST"]])` | Q1-53, §13.8 |
+| Q1-59 | (i) (a) `measure_base`, `indicator` obowiązkowy; (ii) (b) `records_root/raw/v005_*.json`; (iii) (a); (iv) (a); (v) historia komórki b == `history[:b]` rekordu b = 350, dla każdego seeda, porównanie dokładne [MÓJ WNIOSEK z G1-V3] | [SPR] `per_run.py:20-23`; `int:430` |
+
+## Autor testów 3
+
+| Pytanie | Odpowiedź | Źródło |
+|---|---|---|
+| Q3-37 | **(a)** odmowa: treść z commitu starszego niż `created_at` == `n5_plan_sha256` == bieżący plik | N-4 W |
+| Q3-38 | **(a)**, jedyne API: `pyarrow.parquet.read_schema(path)` | [SPR] pyarrow 25.0.1 w `experiments/.venv` |
+
+## Do kart i rejestru (zapisane 2026-11-28)
+
+1. Rejestr: nowy wpis **R6** (R6-A, R6-B).
+2. Karta grafu D-G12a: doprecyzowanie „policzalne” (R6-B).
+3. Interfejs: §13.9 „Runda 13”.
+4. Do prerejestracji: jeden wskaźnik na przestrzeń (R6-B); fronty K1 dla źródeł NB201 cifar100 i ImageNet16-120 do zbudowania (koszt przed „uruchom”).
+
+# Runda 14 (2026-11-28) — G4d-3
+
+Odpowiedzi z kodu i rejestru, bez nowych decyzji autora; zapis na polecenie autora „zapisz” (2026-11-28). Fakty [SPR]:
+`analysis_v005/metrics.py:16-34, 48` (IGD+ `IGDPlus(front)(punkty)`, normalizacja do zakresu frontu; HV
+`hv_jahs(punkty, granice, ref)`, `spec.HV_REF = 1.1`; granice `{"f1": [lo, hi], "f2": [lo, hi]}`); `fronts.py:93-94`;
+`int:263` (`load_hv_bounds`); `run_experiment.py:564-566`; `run_experiment_v006.py:102`.
+
+## Autor testów 1
+
+| Pytanie | Odpowiedź |
+|---|---|
+| Q1-60 | (a) `pre["v006"]["prefix_of"] = 350`; także `budget`, `evaluations_used` najwyższego poziomu = 100 |
+| Q1-61 | (i) (a); (ii) nazwy instancji v006 + stała `V005_KEY`, do tego źródła NB201 (plik I-D23) i II-Plus (`load_hv_bounds`); (iii) (b) parametry `front=None`, `bounds=None`, `front_dir=FRONT_DIR`; (iv) (a); (v) (b) `{"f1": [lo, hi], "f2": [lo, hi]}` |
+| Q1-62 | (i) (a) jeden klucz; (ii) `indicator(history, space)` z `rec["history"]`; (iii) `ValueError` (w v005 każda komórka ma 270 rekordów) |
+| Q1-63 | (b) hash z kluczami budżetów jako `str` |
+
+## Autor testów 3
+
+| Pytanie | Odpowiedź |
+|---|---|
+| Q3-39 | (b) `space=None` → `build_search_space_v006(space_config)` |
+| Q3-40 | (a) `FileExistsError` przed pierwszym zapytaniem; `overwrite: bool = False` w sygnaturze |
+| Q3-41 | (a) `ValueError` przed dostępem do danych; test dopisuje T3 |
+| Q3-42 | (a) `front_dir` w `indicator_traces`; test odczytu pliku I-D23 = autor testów 1 |
+| Uwaga (pola) | `search_space = "NB201/<dataset>"`; `objectives` = opis `NB201SourceSubstrate.query`; `substrate = "NB201SourceSubstrate"` |
+
+## Do kart i rejestru (zapisane 2026-11-28)
+
+1. Interfejs: §13.10 „Runda 14”; W-D20 — odczyt pliku przez `indicator_traces` testuje autor testów 1.
+
+# Runda 15 (2026-11-28) — G4d-4
+
+Odpowiedzi z kodu i reguł, bez nowych decyzji autora; zapis na polecenie autora „zapisz” (2026-11-28).
+
+| Pytanie | Odpowiedź |
+|---|---|
+| Q1-64 (i) | `V005_KEY` w `p3net.v006.measure_base`; `traces.py` importuje z `lib`; pełna tabela 9 przestrzeni w §13.11 [SPR configi v006 + `spec.py:25-35`] |
+| Q1-64 (ii) | nazwa instancji v006 |
+| Q1-64 (iii) | `FileNotFoundError` |
+| Q1-64 (iv) | tak: `search_space` i sha256 `front` sprawdzane, niezgodność → `ValueError` |
+| Q3-43 | pełny sha HEAD + `-dirty` przy zmianach (także nieśledzonych) w kodzie frontu; `stages.check_front_for_hash` odrzuca `-dirty` w kroku hashu G6a [MÓJ WNIOSEK: uzasadnienie w §13.11] |
+
+## Do kart i rejestru (zapisane 2026-11-28)
+
+1. Interfejs: §13.11 „Runda 15”.
+
+# Runda 16 (2026-11-28) — G4d-5
+
+Odpowiedzi z kodu i reguł, bez nowych decyzji autora; zapis na polecenie autora „zapisz” (2026-11-28). Autor testów 1:
+runda G4d-5 bez pytań i bez markerów.
+
+| Pytanie | Odpowiedź |
+|---|---|
+| Q3-44 | argument nazwany `repo=REPO_ROOT` w `build_source_front` (jak `check_n4_start`); pomocnik `source_commit(repo)` |
+| Q3-45 (i) | tak: prefiks ścieżki po składnikach; `implementation/library_notes` poza `implementation/lib` |
+| Q3-45 (ii) | tak: brak `source_commit` albo `sha256` → `ValueError` |
+| Q3-45 (iii) | tak: wielkie litery hex → `ValueError`; format dokładnie `[0-9a-f]{40}(-dirty)?` |
+
+## Do kart i rejestru (zapisane 2026-11-28)
+
+1. Interfejs: §13.12 „Runda 16”.
+
+# Runda 17 (2026-11-28) — raporty implementujących G4d
+
+Zapis na polecenie autora „zapisz” (2026-11-28). Decyzje autora (AskUserQuestion 2026-11-28): I2-22, I2-26 → rejestr R7.
+Weryfikacja autora kart [SPR]: odciski 28 / 28 testów zgodne z `g4/tests-v006-sha256-before-g4d-impl.txt`; `git diff`
+śledzonych plików w `implementation/lib` i `implementation/experiments` pusty; przebieg autora kart:
+`lib/tests/v006/level1` 676 passed, 1 failed (I1-16), 162 s; `experiments/tests/v006` 226 passed, 556 s.
+
+## Implementujący 1
+
+| Pytanie | Odpowiedź |
+|---|---|
+| I1-13 | **(b)**: wszystkie pola końca runu `None` (zasada Q1-49), także `shadow_*` i pola najwyższego poziomu |
+| I1-14 | **(a)**: `contrast: str \| None = None`; skrypty analiz potwierdzających zawsze podają `contrast` (A1 krok 6) |
+| I1-15 | **(c)**: N per para, float, `noise_level` (D-G3 [SPR `elympus-domain-graph.md:50`, `v006-interfaces.md:52`]); `int` w §13.9 = mój błąd; test poprawia T1 |
+| I1-16 | wada testu [SPR, MÓJ RACHUNEK: na danych testu 195 / 200 seedów (1–200) daje ten sam `"ci"` co 20261122]; poprawia T1 |
+| wybory bez pytania | przyjęte: `reference_graph` odmawia przy > 1 replice rozłącznej; D na replice 1 = 777 (D-G3), zapis w manifeście |
+| `stats` zamiast `analysis` | słusznie: interfejs §13.5 ma pierwszeństwo; błąd w prompcie I1 (mój) |
+| zdarzenia "evaluation" | liczba = `evaluations_used` (raport I1, test W-D12); NIESPRAWDZONE w §13.9 → zamknięte |
+
+## Implementujący 2
+
+| Pytanie | Odpowiedź |
+|---|---|
+| I2-22 | **decyzja autora (R7-A):** `source_seed: null` wszędzie |
+| I2-23 | **(a)** + `"v006"["q"]` w rekordzie; strażnik: siatka D-G7 w EX1, {10, 30} w EX2 / EX4 |
+| I2-24 | **(a)** (G1-V3) + plik runu jak `prefix_record`: `"v006"["prefix_of"] = 350` |
+| I2-25 | bez zmian; rozstrzyga runda modułu oracle (R5-B), zostaje `# OPEN I2-25` |
+| I2-26 | **decyzja autora (R7-B):** 2 400 runów; Q-3 na II-Plus w osobnym planie przed N-4 |
+| I2-27 | **(a)**: A4 [SPR `g1/v006-g1-decisions.md:273`] |
+
+## Do kart i rejestru (zapisane 2026-11-28)
+
+1. Interfejs §13.13 „Runda 17”. 2. Rejestr R7 (R7-A, R7-B). 3. Plan N-5 (liczba runów). 4. Claims: C-V17 ✅, C-V39
+(4 740). 5. Prompty: T1 i T3 runda 7, potem nowe odciski testów, potem I1 i I2 runda 2.

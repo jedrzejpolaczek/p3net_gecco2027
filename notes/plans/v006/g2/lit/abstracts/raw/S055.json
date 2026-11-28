@@ -1,0 +1,53 @@
+{
+ "query": {
+  "id": "S055",
+  "cls": "P5",
+  "q": "",
+  "query": "Training Dynamics of the Cooldown Stage in Warmup-Stable-Decay Learning Rate Scheduler"
+ },
+ "utc": "2026-11-25T12:17:04+00:00",
+ "hits": [
+  {
+   "title": "WSqD: A Horizon-Free Learning Rate Schedule for Large Model Training",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2607.10959",
+   "arxiv": "2607.10959",
+   "authors": [
+    "Jianhao Ma",
+    "Yuxin Chen"
+   ],
+   "abstract": "Standard learning rate schedules such as cosine annealing are tied to a fixed training horizon, limiting their ability to accommodate post hoc horizon extension. Warmup-stable-decay (WSD) partially addresses this issue by maintaining a long constant-rate phase before a short linear cooldown, allowing training to resume from a pre-decay checkpoint. However, its peak learning rate is still tuned based on the original training horizon and can become suboptimal when training is extended. Motivated by stochastic convex optimization, we propose WSqD (Warmup with Square-root base and linear Decay), a learning rate schedule that replaces WSD's constant stable phase with a shifted inverse-square-root base while retaining the final linear cooldown. In the stochastic convex setting, WSqD provably attains the minimax-optimal $O(1/\\sqrt{T})$ last-iterate convergence rate. Importantly, its base learning rate schedule is horizon-independent, and the training horizon is needed only to determine when to begin the final cooldown. Empirically, on language-model pretraining using the SlimPajama corpus, WSqD matches or outperforms carefully tuned WSD and other baselines across multiple training horizons while reusing a single peak learning rate.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "UTA: Universal Training Adaptive Learning Rate Decay",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2610.35113",
+   "arxiv": "2610.35113",
+   "authors": [
+    "Anda Tang",
+    "Junjie Wang",
+    "Xuanlin Yang",
+    "Cong Fang",
+    "Zhouchen Lin"
+   ],
+   "abstract": "Learning rate decay (LRD) is critical for training high-performance models, yet most designs remain empirically driven. Although the Universal Budget Aware (UBA) LRD offers a theoretical framework, its reliance on SGD dynamics limits its applicability to modern Adam-type optimizers and leaves its key `optimization difficulty parameter' opaque. To bridge this gap, we propose the Universal Training Adaptive (UTA) LRD. Unlike UBA's fixed offline trajectory anchored solely to iterations, UTA treats LRD as a closed-loop shape-and-scale problem. By continuous-time formulation, UTA is training-state adaptive with segment-wise optimal shape. This adaptivity links external iterations with internal training states, enabling a near-optimal path in both progression shape and learning rate (LR) scale, a property unattainable by other LRDs, including UBA. Empirically, we demonstrate consistent improvements across language models (LLaMA 60M to 1B) and vision models (ResNet50, ViT-B) on ImageNet with plug-and-play ease and negligible overhead. Extensive ablation studies further confirm UTA's robustness across dimensions, including peak LR, final decay ratio, its parameter $φ_0$, component efficacy and generalization to fine-tuning scenarios, underscoring its practical implementability.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Data Schedules and Learning Rate Schedules Should Be Designed Together",
+   "year": 2026,
+   "doi": "https://doi.org/10.48550/arxiv.2610.29348",
+   "arxiv": "2610.29348",
+   "authors": [
+    "Haodong Wen",
+    "Kairong Luo",
+    "Tingkai Yan",
+    "Wenguang Chen",
+    "Kaifeng Lyu"
+   ],
+   "abstract": "Mid-training (MT) is a training phase in LLM training pipelines that continues pretraining (PT) on smaller datasets of higher value. Taking the PT and MT phases as a whole, training usually starts with only PT data and then transitions completely to MT data. In this work, we view this complete transition from PT to MT data as a special case of a broader class of data mixing schedules that specify how the proportions of PT and MT tokens in each batch change over training. Under fixed total training compute and MT token budgets, we ask: Is this complete transition to MT data optimal for minimizing final MT loss? We show that the answer depends on the learning rate (LR) schedule: one data schedule may outperform another under one LR schedule, but changing only the LR schedule can reverse the outcome. Specifically, when the LR decays throughout continued training, introducing MT data earlier and mixing it with PT data lowers the final MT loss compared with placing all MT data at the end of training, but this result is reversed if we use constant LR. We therefore study how to jointly choose when to introduce MT data and when to decay the LR through ablation studies, and find that it is better to decay the LR only after MT data enters training. Finally, we develop a theoretical model that explains why the optimal data schedule for a fixed MT token budget depends on the LR schedule.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

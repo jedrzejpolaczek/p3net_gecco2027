@@ -1,0 +1,59 @@
+{
+ "query": {
+  "id": "M36",
+  "cls": "P3/P4",
+  "q": "Q3",
+  "query": "Min learning rate weight decay batch size joint tuning"
+ },
+ "utc": "2026-11-25T12:08:10+00:00",
+ "hits": [
+  {
+   "title": "Power Lines: Scaling laws for weight decay and batch size in LLM pre-training",
+   "year": 2025,
+   "doi": "https://doi.org/10.52202/085713-4171",
+   "arxiv": "2505.13738",
+   "authors": [
+    "Shane Bergsma",
+    "Nolan Dey",
+    "Gurpreet Gosal",
+    "Gavia Gray",
+    "Daria Soboleva",
+    "Joel Hestness"
+   ],
+   "abstract": "Efficient LLM pre-training requires well-tuned hyperparameters (HPs), including learning rate $η$ and weight decay $λ$. We study scaling laws for HPs: formulas for how to scale HPs as we scale model size N, dataset size D, and batch size B. Recent work suggests the AdamW timescale, $τ= B/(ηλD)$, should remain constant across training settings, and we verify the implication that optimal $λ$ scales linearly with B, for a fixed N and D. However, as N and D scale, we show optimal $τ$ obeys a precise power law in the tokens-per-parameter ratio, D/N. This law thus provides a method to accurately predict $λ$opt in advance of large-scale training. We also study scaling laws for optimal batch size Bopt (the B enabling lowest loss at a given N,D) and critical batch size Bcrit (the B beyond which further data parallelism becomes ineffective). In contrast to prior work, we find both Bopt and Bcrit scale as power laws in D, independent of model size, N. Finally, we analyze how these findings inform the real-world selection of Pareto-optimal N and D under dual training time and compute objectives. All experiments were run on Cerebras CS-3 systems.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Interactive Effect of Learning Rate and Batch Size to Implement Transfer Learning for Brain Tumor Classification",
+   "year": 2023,
+   "doi": "https://doi.org/10.3390/electronics12040964",
+   "arxiv": "",
+   "authors": [
+    "Irfan Ahmed Usmani",
+    "Muhammad Tahir Qadri",
+    "Razia Zia",
+    "Fatma S. Alrayes",
+    "Oumaima Saidani",
+    "Kia K. Dashtipour"
+   ],
+   "abstract": "For classifying brain tumors with small datasets, the knowledge-based transfer learning (KBTL) approach has performed very well in attaining an optimized classification model. However, its successful implementation is typically affected by different hyperparameters, specifically the learning rate (LR), batch size (BS), and their joint influence. In general, most of the existing research could not achieve the desired performance because the work addressed only one hyperparameter tuning. This study adopted a Cartesian product matrix-based approach, to interpret the effect of both hyperparameters and their interaction on the performance of models. To evaluate their impact, 56 two-tuple hyperparameters from the Cartesian product matrix were used as inputs to perform an extensive exercise, comprising 504 simulations for three cutting-edge architecture-based pre-trained Deep Learning (DL) models, ResNet18, ResNet50, and ResNet101. Additionally, the impact was also assessed by using three well-known optimizers (solvers): SGDM, Adam, and RMSProp. The performance assessment showed that the framework is an efficient framework to attain optimal values of two important hyperparameters (LR and BS) and consequently an optimized model with an accuracy of 99.56%. Further, our results showed that both hyperparameters have a significant impact individually as well as interactively, with a trade-off in between. Further, the evaluation space was extended by using the statistical ANOVA analysis to validate the main findings. F-test returned with p < 0.05, confirming that both hyperparameters not only have a significant impact on the model performance independently, but that there exists an interaction between the hyperparameters for a combination of their levels.",
+   "abstract_src": "openalex"
+  },
+  {
+   "title": "Surge Phenomenon in Optimal Learning Rate and Batch Size Scaling",
+   "year": 2024,
+   "doi": "https://doi.org/10.52202/079017-4219",
+   "arxiv": "2405.14578",
+   "authors": [
+    "Shuaipeng Li",
+    "Penghao Zhao",
+    "Hailin Zhang",
+    "Xingwu Sun",
+    "Hao Wu",
+    "Dian Jiao"
+   ],
+   "abstract": "In current deep learning tasks, Adam style optimizers such as Adam, Adagrad, RMSProp, Adafactor, and Lion have been widely used as alternatives to SGD style optimizers. These optimizers typically update model parameters using the sign of gradients, resulting in more stable convergence curves. The learning rate and the batch size are the most critical hyperparameters for optimizers, which require careful tuning to enable effective convergence. Previous research has shown that the optimal learning rate increases linearly or follows similar rules with batch size for SGD style optimizers. However, this conclusion is not applicable to Adam style optimizers. In this paper, we elucidate the connection between optimal learning rates and batch sizes for Adam style optimizers through both theoretical analysis and extensive experiments. First, we raise the scaling law between batch sizes and optimal learning rates in the sign of gradient case, in which we prove that the optimal learning rate first rises and then falls as the batch size increases. Moreover, the peak value of the surge will gradually move toward the larger batch size as training progresses. Second, we conducted experiments on various CV and NLP tasks and verified the correctness of the scaling law.",
+   "abstract_src": "openalex"
+  }
+ ]
+}

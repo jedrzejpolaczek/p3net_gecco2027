@@ -1,0 +1,59 @@
+{
+ "id": "M75",
+ "spec": [
+  "a",
+  "Hou",
+  2025,
+  "evolutionary transfer neural architecture search"
+ ],
+ "params": {
+  "per-page": 3,
+  "select": "id,title,publication_year,authorships,doi,abstract_inverted_index",
+  "filter": "raw_author_name.search:Hou,publication_year:2025",
+  "search": "evolutionary transfer neural architecture search"
+ },
+ "hits": [
+  {
+   "title": "Evolutionary Transfer Neural Architecture Search Across Spaces via Representation Learning",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/tevc.2025.3565326",
+   "authors": [
+    "Boyu Hou",
+    "Liang Feng",
+    "Xuefeng Chen",
+    "Jing Tang",
+    "Kay Chen Tan",
+    "Xiaofeng Liao"
+   ],
+   "abstract": "Neural Architecture Search (NAS) has emerged as a crucial method for automating the design of deep learning models. Despite its potential, NAS frequently requires substantial computational and hardware resources. To mitigate these challenges, transferable NAS (TNAS) has been introduced, leveraging prior NAS results to enhance performance on new tasks. However, existing methods largely focus on knowledge transfer within identical neural search spaces, overlooking the potential for cross-domain transferability. Motivated by this gap, we explore evolutionary TNAS across heterogeneous search spaces by learning common neural representations. In particular, we introduce a novel approach that encodes both operational and topological information of neural architectures into a unified sequence using a simple tokenizer. This sequence is then processed by a variational auto-encoder, with a Transformer-based encoder to capture rich neural representations and a decoder that reconstructs the original sequence. By utilizing these latent representations, we further establish an inter-domain mapping that acts as a bridge, enabling effective explicit solution transfer among diverse search spaces to enhance the evolutionary NAS process. To harness this capability, we develop an evolutionary sequential transfer optimization approach that transfers knowledge during population initialization, providing both flexibility and adaptability. To the best of our knowledge, this work serves as the first attempt in the literature exploring evolutionary TNAS across diverse spaces. Moreover, we demonstrate the utility of our method through comprehensive empirical studies using different architecture spaces, including NAS-Bench-101, NAS-Bench-201, and the DARTS search space. Our results show that the proposed method significantly enhances the adaptability and performance of NAS across varied domains."
+  },
+  {
+   "title": "Multiple Population Alternate Evolution Neural Architecture Search",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/ijcnn64981.2025.11228925",
+   "authors": [
+    "Juan Zou",
+    "Han Chu",
+    "Yizhang Xia",
+    "Junwen Xu",
+    "Yuan Liu",
+    "Zhanglu Hou"
+   ],
+   "abstract": "The effectiveness of Evolutionary Neural Architecture Search (ENAS) is influenced by the design of the search space. Nevertheless, common methods including the global search space, scalable search space and hierarchical search space have certain limitations. Specifically, the global search space requires a significant amount of computational resources and time, the scalable search space sacrifices the diversity of network structures and the hierarchical search space increases the search cost in exchange for network diversity. To address above limitation, we propose a novel paradigm of searching neural network architectures and design the Multiple Population Alternate Evolution Neural Architecture Search (MPAE), which can achieve module diversity with a smaller search cost. MPAE converts the search space into L interconnected units and sequentially searches the units, then the above search of the entire network be cycled several times to reduce the impact of previous units on subsequent units. To accelerate the population evolution process, we also propose the the population migration mechanism establishes an excellent migration archive and transfers the excellent knowledge and experience in the migration archive to new populations. The proposed method requires only 0.3 GPU days to search a neural network on the CIFAR dataset and achieves the state-of-the-art results."
+  },
+  {
+   "title": "Dense Optimizer: An Information Entropy-Guided Structural Search Method for Dense-Like Neural Network Design",
+   "year": 2025,
+   "doi": "https://doi.org/10.1109/tnnls.2025.3547331",
+   "authors": [
+    "Tianyuan Liu",
+    "Libin Hou",
+    "Xiyu Song",
+    "Linyuan Wang",
+    "Bin Yan"
+   ],
+   "abstract": "Dense convolutional network has been continuously refined to adopt a highly efficient and compact architecture, owing to its lightweight and efficient structure. However, as the current dense-like architectures are mainly designed manually, it becomes increasingly difficult to adjust the channels and reuse level based on past experience. As such, we propose an architecture search method called dense optimizer that can search high-performance dense-like network automatically. In dense optimizer, we view the dense network as a hierarchical information system, maximizing the network's information entropy while constraining the effectiveness and the distribution of the entropy across each stage via a power law, thereby constructing an optimization problem. We also propose a branch-and-bound optimization algorithm that tightly integrates power-law principle with search space scaling to solve the optimization problem efficiently. The superiority of dense optimizer has been validated on different computer vision benchmark datasets. Our searched model DenseNet-OPT achieved a top-1 accuracy of 84.3% on CIFAR-100, which is 5.97% higher than the original one. Specifically, dense optimizer achieves high-quality search results while only requiring 4 h of computation time on a single CPU."
+  }
+ ],
+ "utc": "2026-11-25T12:45:43+00:00"
+}
