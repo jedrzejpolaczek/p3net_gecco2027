@@ -477,7 +477,7 @@ def main(argv=None) -> int                                           # te same a
 | W-H6 | `build_substrate_v006` / `build_search_space_v006`: konfiguracje v005 dają te same obiekty co funkcje v005 | R2-D17 (duch) |
 | W-H7 | `run_pipeline_v006 --plan configs/pipeline/v006.yaml` w trybie bez obliczeń (`preflight` / rozwinięcie etapów) daje dokładnie 4 620 punktów etapu głównego; manifest zawiera hashe nowych plików konfiguracji | W-C6, `run_pipeline.py:312-344` |
 | W-H8 | Determinizm: ten sam punkt dwa razy → identyczny plik runu poza polami czasu | v005 checks |
-| W-H9 | `git diff` plików śledzonych w `implementation/experiments/` pusty (tylko nowe pliki) | decyzja autora I2-14 |
+| W-H9 | ~~`git diff` plików śledzonych w `implementation/experiments/` pusty (tylko nowe pliki)~~ → pliki istniejące w `f6925d70b` bez zmian względem tego commitu (R9-I, §13.21) | decyzja autora I2-14; R9-I |
 
 **Poza §12** (osobne punkty przed etapem, który ich używa): `v006-selection.yaml` (runy selekcji q\* na źródłach,
 seedy deweloperskie, foldy (T, S) — plik sił per fold) — przed G6a; `v006-nhb2plus-baselines.yaml`, `p3net.v006.oracle`
@@ -834,3 +834,141 @@ Pełne odpowiedzi: `g4/v006-g4-answers.md` runda 19 (I2-28). Przy sprzeczności 
   substratu, konfiguracje przestrzeni v006): (a) substrat nie dostaje komórki bez ścieżki wejście–wyjście (NB201,
   G0-6); (b) liczba zapytań substratu = `evaluations_used` + `"v006"["shadow_evaluations"]` (rozliczenie zapytań poza
   budżetem, W-H4). Ramiona: V0, KG, KG-losowy; tryb cieni wg konfiguracji przestrzeni. Na II-Plus atrapa nie dała żadnej ewaluacji cieniowej — (b) sprawdza tam tylko brak zapytań spoza rozliczenia; ścieżka cienia sprawdzona na NB201 (49–230 cieni) [Q3-50 (a), runda 27].
+
+### 13.19 Runda R9 — kalibracja n, c per cel, pomiar bazy NB201, cele NB201 (2026-11-29)
+
+Źródła: rejestr G1 R9 (R9-A–R9-F, zapis 2026-11-29); decyzje autora z AskUserQuestion 2026-11-29: **c per cel**
+i **jedna lista kontekstów, seed 6060** (wpis R9-G, R9-H do rejestru na „zapisz”); szkic `g6a/v006-g6a-round-r9-draft.md`;
+SP2, G1-V15, A8-I, A4, D-G3, D-G4, D-G4a, D-G4d, R2-D6. Moduł oracle: osobna runda R10 (R9-F), nie tu.
+Testy: autor testów 1 (I-D24, I-D25, część lib I-D27) i autor testów 3 (I-D26, część potoku I-D27).
+
+**Stałe (`p3net.v006.measure_base`; decyzje w karcie, CLAUDE.md §4):**
+`N_GRID_KAL = (2, 4, 8, 16, 32)` (R9-B); `C_GRID = tuple(i / 4 for i in range(33))` = 0; 0,25; …; 8 (R9-A; wartości
+dokładne w arytmetyce binarnej); `JACCARD_MIN = 0.9` (G1-V15, „nasz wybór”); `BASE_CONTEXT_SEED = 6060`,
+`N_CONTEXT_LIST = 64` (= 2 · max `N_GRID_KAL`; R9-H); `NB201_TARGET_SEEDS = tuple(range(182, 212))` (A8-I);
+`NB201_GRAPH_REPLICA = 777` (D-G3; replika 2 = 888, `graph.NB201_NOISE_SEEDS`).
+
+- **I-D25 — c per cel (R9-G; zmienia `measure_source`):** `measure_source(..., c: Mapping[int, float], ...)`: `c[k]`
+  filtruje wyłącznie D_k (k ∈ {0, 1}), tak jak σ_k; `c` jako liczba (nie mapa) albo brak klucza 0 / 1 → `ValueError`
+  („c per objective, R9-G”). Kalibracja c_k: `calibrate_from_replicas(f_rep1_k, f_rep2_k, space, contexts, sigma=σ_k,
+  grid=C_GRID)` (I-D4 bez zmian); σ_k = `sigma_estimate` na konfiguracjach przebiegu D bez filtra (jak dziś).
+  Manifest wyniku: dodatkowo `"c": {0: c_0, 1: c_1}`. Istniejące testy z `c` liczbowym aktualizuje autor testów 1.
+- **I-D24 — kalibracja n (G1-V15, R9-B–R9-E):** `calibrate_n(substrates, space, *, target, contexts,
+  n_grid=N_GRID_KAL, c_grid=C_GRID, q_grid=SELECTION_GRID) -> dict`; `substrates = {instance: (rep1, rep2)}`
+  (obiekty z `query(genotype) -> (f1, f2)`); kolejność źródeł = kolejność mapy.
+  1. `SOURCE_ONLY_GUARD(instance, target)` dla każdego źródła, zanim padnie jakiekolwiek zapytanie.
+  2. `len(contexts) < 2 · max(n_grid)` → `ValueError`. Dla m ∈ {n, 2n : n ∈ n_grid} (rosnąco, bez powtórzeń)
+     konteksty = `contexts[:m]` (prefiks jednej listy, SP2).
+  3. Per (źródło, m, cel k): σ_k (jak w I-D25), c_k = kalibracja na `c_grid`; c_k = `None` → (źródło, m, k) „brak c”,
+     bez D; inaczej D_k = `pair_strength(rep1_k, …, c=c_k, sigma=σ_k)` dla 15 par, P⁺_k = pary z D_k > 0,
+     E_k(q) = `top_k_edges(D_k, q)` dla q ∈ q_grid.
+  4. Porównanie (źródło, k, q) przy n **przechodzi** ⇔ c_k istnieje przy n i przy 2n, |P⁺_k(n)| > 0, |P⁺_k(2n)| > 0
+     i J = |E_n ∩ E_2n| / |E_n ∪ E_2n| ≥ `JACCARD_MIN`. Przy pustym P⁺ albo braku c: J = `None`, porównanie nie przechodzi
+     (R9-D; konwencji I1-08 tu nie używamy).
+  5. n przechodzi ⇔ przechodzą wszystkie porównania (źródła × 2 cele × q_grid; dla NB201 2 × 2 × 6 = 24).
+     `n_kal` = najmniejsze przechodzące n z n_grid. Brak → `n_kal = None` i WARNING w loggerze `p3net.v006`
+     (stop do decyzji autora, R9-B; brak c przy n oznacza „n nie przechodzi”, R9-E).
+  Wyjście: `{"n_kal", "n_grid", "c_grid", "jaccard_min", "passes": {n: bool}, "jaccard": {źródło: {k: {q: {n: J | None}}}},
+  "per_source": {źródło: {m: {"c": {k: c | None}, "sigma": {k}, "p_plus": {k: int}, "edges": {k: {q: [[i, j], …]}}}}},
+  "manifest": {"target", "sources", "context_seed", "context_generator", "n_contexts_list", "graph_replica"}}`.
+  Klucze n / m / q / k jako `int` w pamięci (w pliku JSON jako tekst, jak w `targets_sha256`). Determinizm: te same
+  wejścia → identyczne wyjście.
+- **I-D26 — sterownik pomiaru bazy NB201 (`experiments/scripts/v006_measure_nb201_base.py`; implementuje I2):**
+  - Tryby `calibrate` i `measure`; zawsze oba źródła `graph.NB201_SOURCES`, target `graph.NB201_TARGET`;
+    substraty `NB201SourceSubstrate(dataset, seed=777)` (replika 1, grafu) i `seed=888` (replika 2);
+    przestrzeń z `configs/search_spaces/nb201_source_<dataset>_v006.yaml`; konteksty
+    `context_lists(space, N_CONTEXT_LIST, seed=BASE_CONTEXT_SEED)`.
+  - Przed pierwszym zapytaniem: `stages.check_base_measurement({"instances": [oba źródła], "measured_at": teraz,
+    "g6a_hash_at": None})`. ~~Niezatwierdzone zmiany w `implementation/`~~ → zmiany w `FRONT_CODE_DIRS` (§13.20, Q3-55) → odmowa (`source_commit` bez `-dirty`, jak
+    strażnik frontów §13.11).
+  - `calibrate` → `results/v006/base/n_kal__NB201.json` = wyjście I-D24 + `"source_commit"`. `n_kal = None` → plik
+    zapisany, kod wyjścia ≠ 0.
+  - `measure` → wymaga pliku `n_kal__NB201.json` z tego samego commitu i `n_kal` ≠ `None` (inaczej `ValueError`);
+    per źródło `measure_source(…, contexts[:n_kal], c={k: c_k z pliku kalibracji przy m = n_kal})` →
+    `results/v006/base/measure__NB201__<dataset>.json` (D, N, σ, c, manifest, `source_commit`). Następnie pliki baz
+    pilotażowych EX2 / EX4 / EX5 (A10, „baza z drugiego źródła”): `base_strengths_path("NB201/cifar100")` ←
+    `save_base_strengths(D z ImageNet16-120, target="NB201/cifar100", sources=["NB201/ImageNet16-120"], q_star=None,
+    q_r_star=None)` i symetrycznie dla ImageNet16-120. Baza `NB201/cifar10-valid` (oba źródła, q\*) — poza R9 (po EX1).
+  - Brak c dla któregokolwiek (źródło, cel) przy n_kal → `ValueError` (D-G4a; nie powinno wystąpić, bo n_kal
+    przechodzi tylko z c).
+  - Bez odczytu jakiejkolwiek instancji docelowej; bez walidacji filtra D-G15 (osobny krok analizy, poza R9).
+- **I-D27 — cele NB201 (A8-I, R2-D6):**
+  - lib (T1): `targets_from_traces(traces, *, budgets=TARGET_BUDGETS, seeds=V005_SEEDS)` — nowy parametr `seeds`;
+    domyślne zachowanie bez zmian (62–91; istniejące testy W-D14 zielone); `seeds=NB201_TARGET_SEEDS` wymaga dokładnie
+    seedów 182–211; komunikat błędu podaje oczekiwany zakres.
+  - potok (T3): plan `configs/pipeline/v006-nb201-targets.yaml`: metoda `v005_p3_canonical` (kod metod = `c674c91e`
+    co do AST, R2-D17), przestrzenie `v006_tgt__NB201-cifar100` i `v006_tgt__NB201-ImageNet16-120` (kopie
+    `nb201_source_*_v006.yaml` z `item: TGT`, `source_seed: null`, R7-A), b = 350, seedy 182–211, 60 runów,
+    run root ~~`<commit>-TGT`~~ `<commit>-tgt` (§13.20, Q3-53). Strażnik `stages.check_targets_manifest(m)` przyjmuje wyłącznie: metoda
+    `v005_p3_canonical`, instancje = 2 źródła NB201, seedy 182–211, b = 350; cokolwiek innego → `ValueError`.
+    Pozycja TGT **nie** należy do `ITEMS` (A11a: tylko ramiona toru G); `ITEMS` bez zmian.
+  - skrypt `scripts/v006_nb201_targets.py`: `check_front_for_hash` obu frontów źródeł → `indicator_traces(history,
+    space)` dla każdego runu (IGD+ względem frontu I-D23, `analysis_v006/traces.py`) → `targets_from_traces(…,
+    seeds=NB201_TARGET_SEEDS)` → `results/v006/targets/targets__NB201_sources.json` z `"sha256"` (`targets_sha256`),
+    `"seeds"`, `"source_commit"`, `"front_sha256"` obu frontów. Brakujący run albo duplikat (przestrzeń, seed) →
+    `ValueError` z nazwą.
+- **W (nowe):**
+  - W-D21 (I-D24): n_kal = najmniejsze n spełniające kroki 4–5; konteksty m są prefiksem listy; puste P⁺ albo brak c →
+    J = `None`, n nie przechodzi; brak przechodzącego n → `None` + WARNING; odmowa celu przed zapytaniem; determinizm.
+  - W-D22 (I-D25): `c[k]` filtruje tylko D_k (zmiana c_1 nie zmienia D_0); liczba zamiast mapy → `ValueError`.
+  - W-D23 (I-D26): odmowa przy drzewie `-dirty` i przy instancji spoza źródeł NB201; `measure` bez pliku n_kal z tego
+    commitu → odmowa; plik bazy pilotażowej cifar100 zawiera D ImageNet16-120 i odwrotnie (`load_base_strengths`
+    przechodzi); c w pomiarze = c z kalibracji przy m = n_kal.
+  - W-D24 (I-D27): domyślne `seeds` = dotychczasowe zachowanie; strażnik celów odrzuca każde odstępstwo; cele z 60 runów
+    na atrapie równe medianom policzonym ręcznie; `ITEMS` bez pozycji TGT.
+- **Koszt (podawany osobno przed „uruchom”):** kalibracja n [SZACUNEK z D-G4c: 19–84 s na replikację przy n = 8–32 →
+  ~20–40 min CPU na oba źródła; NIESPRAWDZONE na NB201]; cele: 60 runów ≈ 0,04 worker-h (A8-I, `g1:308`).
+- **Kolejność po R9:** commit → przebudowa frontów NB201 (strażnik §13.11) → `calibrate` → `measure` → cele → EX2 / EX4.
+
+### 13.20 Runda R9-1 — odpowiedzi na pytania autorów testów 1 i 3 (2026-11-29)
+
+Pełne odpowiedzi: `g4/v006-g4-answers.md` runda 33. Zapis na polecenie autora „zapisz” (2026-11-29). Przy sprzeczności
+z §13.19 obowiązuje §13.20.
+
+- **`calibrate_n` (Q1-68):** sygnatura `calibrate_n(substrates, space, *, target, contexts, context_seed: int,
+  graph_replica: int, n_grid=N_GRID_KAL, c_grid=C_GRID, q_grid=SELECTION_GRID) -> dict`; manifest: `context_seed`
+  i `graph_replica` z argumentów, `n_contexts_list = len(contexts)`, `context_generator = CONTEXT_GENERATOR` (ta sama
+  stała co `measure_source`). Sterownik I-D26 podaje `BASE_CONTEXT_SEED` i `NB201_GRAPH_REPLICA`.
+- **Brak c w `per_source` (Q1-69):** `c[k] = None`, `sigma[k]` = σ_k (policzone), `p_plus[k] = None`,
+  `edges[k] = None` (nie 0 i nie `[]` — te znaczą „D policzone, wszystkie pary zerowe”).
+- **`targets_from_traces(seeds=…)` (Q1-70):** zamknięta lista: `V005_SEEDS` albo `NB201_TARGET_SEEDS`; inna wartość →
+  `ValueError`; seedy śladów = dokładnie ten zbiór.
+- **Sterownik pomiaru bazy (Q3-51, wariant (b)):** `calibrate_nb201(*, substrates=None, out_dir=BASE_DIR,
+  repo=REPO_ROOT) -> Path`, `measure_nb201(*, substrates=None, out_dir=BASE_DIR, repo=REPO_ROOT) -> list[Path]`,
+  cienki `main(argv)` (`calibrate` | `measure`); `substrates=None` → `{ds: (NB201SourceSubstrate(ds, seed=777),
+  NB201SourceSubstrate(ds, seed=888))}`; bazy pilotażowe przez `base_strengths_path(..., root=out_dir)` (wzór
+  `build_source_front(..., out_dir=, repo=)`, Q3-44; brak zapisu poza `out_dir`).
+- **Manifest celów (Q3-52 (a)):** pola `method`, `instances`, `seeds`, `b`.
+- **Run root TGT (Q3-53):** ~~`<commit>-TGT`~~ → `<commit>-tgt`; `RUN_ROOT_ITEMS` + `"tgt"`; w konfiguracji przestrzeni
+  `item: TGT` (jak `EX1` → `ex1`, `stages.py:322`).
+- **Skrypt celów (Q3-54 (a)):** `build_nb201_targets(run_root, *, front_dir=FRONT_DIR, out_dir=TARGETS_DIR,
+  repo=REPO_ROOT) -> Path` + `main(argv)`.
+- **`-dirty` w I-D26 (Q3-55 (a)):** ~~„niezatwierdzone zmiany w `implementation/`”~~ → zmiany w `FRONT_CODE_DIRS`
+  (4 katalogi §13.11), ten sam pomocnik `source_commit(repo)`; zmiana poza nimi nie daje odmowy.
+- **Uwaga do testów (bez zmiany kontraktu):** filtr B działa tylko przy zmianie znaku (`graph.py:178`), więc
+  na funkcji addytywnej `c` nie jest używane — `test_R8_E_measure_source_additive_gives_zero_d` nie sprawdza formy c
+  (sprawdzają ją testy W-D22). Przekroczenie ~30 s na plik T3 dopuszczalne; odniesienie `calibrate_n` raz (fixture modułu).
+
+- **Klucze `substrates` w I-D26 (Q3-56 (a), runda 34, zapis 2026-11-29):** `calibrate_nb201` i `measure_nb201`
+  przyjmują `substrates` wyłącznie z kluczami dokładnie {`cifar100`, `ImageNet16-120`}; klucz brakujący albo
+  nadmiarowy (np. `cifar10-valid`) → `ValueError` przed pierwszym zapytaniem (W-D23 (a); bez cichego pomijania).
+
+### 13.21 Runda R9-1 (implementacja) — odpowiedzi na I2-29–I2-34 (2026-11-30)
+
+Pełne odpowiedzi: `g4/v006-g4-answers.md` runda 35. Zapis na polecenie autora „zapisz” (2026-11-30). Przy sprzeczności
+z §13.19 i §13.20 obowiązuje §13.21.
+
+- **Konfiguracje źródeł NB201 (I2-29):** 12 plików: dotychczasowe 10 + `v006_tgt__NB201-cifar100`
+  i `v006_tgt__NB201-ImageNet16-120`.
+- **Run TGT w `run_item` (I2-30 (a)):** `item: TGT` przyjęte tylko, gdy metoda = `v005_p3_canonical`, instancja ∈ źródła
+  NB201, seed ∈ 182–211, b = 350, bez `fold`; inaczej `ValueError`.
+- **Pliki runów celów (I2-31 (a)):** wszystkie `*.json` pod run rootem z `search_space` ∈ `v006_tgt__*`, z pominięciem
+  `quarantine/`; plik TGT z inną metodą, innym b albo seedem spoza 182–211 → `ValueError`; pozostałe pliki JSON ignorowane.
+- **`front_sha256` (I2-32):** mapa `{instancja: sha256}` dla obu źródeł.
+- **Szczegóły I2-33:** pkt 1 (format `measure__NB201__<dataset>.json`), 2 (przestrzeń z `nb201_source_cifar100_v006.yaml`
+  dla obu źródeł), 3 (kolejność strażników) i 5 (`workers: 6`, bez `checks`) przyjęte. **Pkt 4 zmieniony:**
+  `build_nb201_targets` odmawia (`ValueError`) przy `source_commit(repo)` z `-dirty`, przed odczytem frontów i śladów;
+  pliku celów nie zapisuje (hash celów wchodzi do manifestu G6a).
+- **W-H9 (I2-34, R9-I):** dla `scripts`, `substrates`, `methods`, `configs`, `measurement`, `analysis_v005`
+  w `implementation/experiments/`: żaden plik istniejący w commicie `f6925d70b` nie jest zmieniony ani usunięty w drzewie
+  roboczym względem tego commitu. Pliki nowsze nie podlegają.

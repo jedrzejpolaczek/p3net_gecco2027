@@ -35,7 +35,8 @@ from p3net.harness.evaluation_cache import EvaluationCache  # noqa: E402
 from p3net.harness.runner import Observation, Runner, RunState  # noqa: E402
 from p3net.problem.genotype import CategoricalDomain, Genotype, SearchSpace  # noqa: E402
 from p3net.v006.arms import BUDGET, RUN_INSTANCES, prefix_record, run_record  # noqa: E402
-from p3net.v006.graph import SELECTION_GRID, DomainGraph  # noqa: E402
+from p3net.v006.graph import NB201_SOURCES, SELECTION_GRID, DomainGraph  # noqa: E402
+from p3net.v006.measure_base import NB201_TARGET_SEEDS, V005_BUDGET, V005_METHOD  # noqa: E402
 from p3net.v006.stages import ITEMS  # noqa: E402
 
 from measurement.resources import ResourceMeter, TimedSubstrate  # noqa: E402
@@ -152,6 +153,8 @@ def base_strengths_path(instance: str, *, fold: tuple[str, str] | None = None, r
 
 #: A11a: items with runs of their own (EX3 = the V0 runs of EX2, R5-A).
 RUN_ITEMS: tuple[str, ...] = tuple(k for k, v in ITEMS.items() if v["runs"] > 0)
+#: §13.19 I-D27, §13.20 Q3-53: `item` of the NB201 source target runs (configs v006_tgt__*); not in `ITEMS`.
+TARGETS_ITEM = "TGT"
 #: §13.13 (I2-23 (a)): items whose KG / KG-random runs take q from `params.q`, with the allowed q (EX1: the
 #: selection grid of D-G7; EX2, EX4: q in {10, 30}, A11a).
 Q_GRID_OF: dict[str, tuple[int, ...]] = {"EX1": SELECTION_GRID, "EX2": (10, 30), "EX4": (10, 30)}
@@ -181,6 +184,18 @@ def run_item(method_config: dict[str, Any], search_space_config: dict[str, Any],
         if v006 and "q" in params:
             raise ValueError("params.q outside a selection / pilot run: main runs take q* from the base file")
         return None, None
+    if item == TARGETS_ITEM:  # §13.21 I2-30 (a): the values of check_targets_manifest (I-D27)
+        if fold is not None:
+            raise ValueError("TGT: fold only in selection runs (EX1) (Q3-29)")
+        if method_config.get("method") != V005_METHOD:
+            raise ValueError(f"TGT: method {method_config.get('method')!r} != {V005_METHOD!r} (I-D27)")
+        if instance not in NB201_SOURCES:
+            raise ValueError(f"TGT: instance {instance!r} is not an NB201 source (I-D27)")
+        if seed not in NB201_TARGET_SEEDS:
+            raise ValueError(f"TGT: seed {seed} outside {NB201_TARGET_SEEDS[0]}-{NB201_TARGET_SEEDS[-1]} (A8-I)")
+        if isinstance(budget, bool) or budget != V005_BUDGET:
+            raise ValueError(f"TGT: b = {budget}, I-D27: {V005_BUDGET}")
+        return item, None
     if item == "EX3":
         raise ValueError("EX3 has no runs of its own: Y is computed from the V0 runs of EX2 (R5-A)")
     if item not in RUN_ITEMS:

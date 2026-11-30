@@ -11,7 +11,7 @@ without c counts as share 1.
 
 Seeds: w and noise default_rng([20261122, 4040, level, r]); contexts seed 4040 * 1000 + r.
 Usage: dg4c_synthetic.py time --n-contexts N   (3 replications per level, prints seconds; no result file)
-       dg4c_synthetic.py run  --n-contexts N   (300 replications per level, writes dg4c_result.json)
+       dg4c_synthetic.py run  --n-contexts N   (300 replications per level, writes dg4c_result_n<N>.json)
 """
 import argparse
 import json
@@ -124,7 +124,7 @@ def main():
         rows = p.map(replication, jobs)
     res = dict(spec="g6a/v006-g6a-helper-jobs-spec.md §1", n_contexts=a.n_contexts, grid=list(GRID),
                seconds=time.perf_counter() - t0, summary=summary(rows), rows=rows)
-    out = Path(__file__).with_name("dg4c_result.json")
+    out = Path(__file__).with_name(f"dg4c_result_n{a.n_contexts}.json")
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res["summary"]))
 

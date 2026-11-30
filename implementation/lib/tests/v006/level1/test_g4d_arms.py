@@ -239,7 +239,7 @@ def test_W_D13_measure_source_refuses_target_before_any_evaluation(instance, tar
     space, _, _ = trap_problem()
     ctx = context_lists(space, 3, seed=1)
     with pytest.raises(ValueError):
-        measure_source(_Untouchable(), _Untouchable(), space, ctx, c=1.0, instance=instance, target=target,
+        measure_source(_Untouchable(), _Untouchable(), space, ctx, c={0: 1.0, 1: 1.0}, instance=instance, target=target,
                        replicas=(777, 888), context_seed=1)
 
 
@@ -270,7 +270,7 @@ def _measure(seed=20261128, n=4, rep2=None):
     space, f, _ = trap_problem()
     ctx = context_lists(space, n, seed=seed)
     s1, s2 = _Substrate(f), _Substrate(rep2(f) if rep2 else f)
-    out = measure_source(s1, s2, space, ctx, c=1.0, instance="NB201/cifar100", target="NB201/cifar10-valid",
+    out = measure_source(s1, s2, space, ctx, c={0: 1.0, 1: 1.0}, instance="NB201/cifar100", target="NB201/cifar10-valid",
                          replicas=(777, 888), context_seed=seed)
     return space, out, s1, s2
 

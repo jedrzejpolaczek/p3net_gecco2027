@@ -983,3 +983,66 @@ wyłącznie genotypy z nazwami operacji, a każdy inny kończą błędem. Pokryc
   Wcześniejsze źródło wtórne (`nb201_dep.py`) usunięte.
 
 **Nowe pytania:** brak.
+
+
+---
+
+# Runda R9-1 (2026-11-29)
+
+**Źródła:** `int` §13.19; rejestr G1 R9 (R9-A–R9-F), SP2, G1-V15, A8-I; karta grafu D-G3, D-G4, D-G4a, D-G5; szkic
+`g6a/v006-g6a-round-r9-draft.md` (tylko jako źródło wartości `SELECTION_GRID`, `:39`).
+
+**Markery:** brak — żaden test nie zależy od pytań poniżej (sprawdzane są tylko klucze albo przypadek jest pominięty).
+
+## Q1-68 — wartości manifestu `calibrate_n`
+
+`calibrate_n(substrates, space, *, target, contexts, n_grid, c_grid, q_grid)` nie przyjmuje seeda kontekstów ani
+numeru repliki, a manifest ma mieć `context_seed`, `context_generator`, `n_contexts_list`, `graph_replica` (§13.19
+„Wyjście”).
+- (i) `context_seed` / `graph_replica`: (a) stałe `BASE_CONTEXT_SEED` / `NB201_GRAPH_REPLICA` niezależnie od wejścia;
+  (b) nowe parametry wywołania (jakie?); (c) inaczej.
+- (ii) `n_contexts_list`: (a) `len(contexts)`; (b) stała `N_CONTEXT_LIST`.
+- **W testach:** `test_W_D21_output_and_manifest_fields` sprawdza tylko obecność tych kluczy, bez wartości.
+
+## Q1-69 — `p_plus` i `edges` przy braku c
+
+§13.19 krok 3: „c_k = `None` → (źródło, m, k) „brak c”, bez D”. Jakie są wtedy `per_source[src][m]["p_plus"][k]`
+i `["edges"][k]`: (a) `None`; (b) brak klucza k; (c) 0 i `{}`; (d) inaczej? Czy `sigma[k]` jest raportowane?
+- **W testach:** `test_W_D21_no_c_at_every_m_fails_all_n_and_continues` sprawdza `c[k] is None` i J = `None`, nie
+  sprawdza `p_plus`, `edges`, `sigma` celu bez c.
+
+## Q1-70 — `targets_from_traces(seeds=…)` z innym zbiorem niż dwa nazwane
+
+§13.19 I-D27 opisuje `seeds=V005_SEEDS` (domyślne) i `seeds=NB201_TARGET_SEEDS`. Czy inny zbiór w parametrze
+(np. `range(1, 31)`) jest (a) odrzucany `ValueError` niezależnie od śladów; (b) dozwolony, a wymaganie dotyczy
+zgodności śladów z parametrem?
+- **W testach:** sprawdzam tylko niezgodność śladów z `seeds=NB201_TARGET_SEEDS` (4 przypadki) i zachowanie domyślne.
+
+## Uwagi bez pytania
+
+- `SELECTION_GRID`: §13.19 nie podaje modułu stałej; testy nie importują jej, sprawdzają klucze q wyjścia =
+  (5, 10, 20, 30, 50, 75) wg szkicu R9 (`g6a/v006-g6a-round-r9-draft.md:39`) i domyślnej siatki `select_q`
+  (`int:62`).
+- W-D21 (d): przypadku „brak c tylko przy małym n, większe n przechodzi” nie skonstruowałem. Na atrapie, w której
+  szum dotyka tylko kontekstów z początku listy, D szumu > 0 utrzymuje się przy każdym większym m, a σ maleje,
+  więc brak c przy małym m pociąga brak c przy 2m [MÓJ RACHUNEK]. Test (d) sprawdza brak c przy każdym m jednego
+  (źródło, cel): kalibracja nie przerywa się, wszystkie m obu źródeł są w `per_source`, żadne n nie przechodzi.
+- W-D21 (b), (e): „przed jakimkolwiek zapytaniem” przy za krótkiej liście kontekstów to mój wniosek z numeracji
+  kroków 1 → 2 → 3 §13.19 (przy strażniku celu jest to zapis wprost).
+
+
+---
+
+# Runda R9-2 (2026-11-29)
+
+**Źródła:** `int` §13.20; `g4/v006-g4-answers.md` runda 33 (Q1-68–Q1-70).
+
+**Rozstrzygnięte:** Q1-68 (wymagane `context_seed`, `graph_replica`; manifest z argumentów, `len(contexts)`,
+`CONTEXT_GENERATOR`), Q1-69 (brak c: `c`, `p_plus`, `edges` = None, `sigma` policzone), Q1-70 (zamknięta lista seedów).
+Testy w `test_r9_calibration.py` (opis w COVERAGE_1.md, stan R9-2).
+
+**Założenie bez pytania:** `CONTEXT_GENERATOR` i `V005_SEEDS` importuję z `p3net.v006.measure_base` (odpowiedź
+Q1-68 wskazuje `measure_base.py:117`; moduł `V005_SEEDS` wynika z sygnatury `targets_from_traces` w tym module).
+Manifest sprawdzam dodatkowo przez równość z polem `measure_source`, które nie zależy od miejsca stałej.
+
+**Nowe pytania:** brak.

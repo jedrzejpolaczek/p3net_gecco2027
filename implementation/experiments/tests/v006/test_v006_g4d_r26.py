@@ -8,7 +8,7 @@ wartościach domen); I-S8 (`shadow` = `"all"` poza JAHS); §12.5 / W-H4 (zapytan
 Krawędzie komórki: `p3net.v005.common.CELL_EDGES` (`implementation/lib/src/p3net/v005/common.py:22`; współrzędna i
 = krawędź `CELL_EDGES[i]`, komentarz `common.py:19-20`); poprawność ścieżki liczona niezależnie w teście.
 
-Identyfikator: W-H10 (§13.18 po poprawce, runda 27, Q3-49); W-H9 = `git diff` pusty (I2-14, testy `test_W_H9_*`
+Identyfikator: W-H10 (§13.18 po poprawce, runda 27, Q3-49); W-H9 = pliki v005 bez zmian od `f6925d70b` (R9-I, testy `test_W_H9_*`
 w `test_v006_harness.py`). Q3-50 (a), runda 27: na II-Plus atrapa nie daje ewaluacji cieniowych — (b) sprawdza tam
 tylko brak zapytań spoza rozliczenia; ścieżka cienia sprawdzona na NB201.
 

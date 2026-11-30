@@ -1,0 +1,15 @@
+# v006 TGT (interfaces §13.19 I-D27, §13.20 Q3-53; registry g1 A8-I, R2-D6, R7-A): canonical P3 of v005 on the
+# NB201 source ImageNet16-120 -- the runs whose IGD+ medians are the NB201 source targets. Copy of
+# nb201_source_imagenet16_120_v006.yaml with `item: TGT` (`source_seed: null`, mean over seeds 777 / 888, R7-A).
+# Run only through configs/pipeline/v006-nb201-targets.yaml (run root <commit>-tgt).
+
+instance: NB201/ImageNet16-120
+default_grid: false
+search_space: nas_bench_201_genotype
+fidelity: {epochs: 200}
+f1_source: valid
+f2_source: energy
+substrate: nb201_source
+dataset: ImageNet16-120
+source_seed: null
+item: TGT

@@ -530,3 +530,243 @@ Odpowiedzi z kodu i reguł, bez nowej decyzji autora; zapis na polecenie autora 
 
 1. Interfejs §13.18 (W-H9 → W-H10, uwaga Q3-50). 2. Prompt T3 runda 13 → sumy kontrolne SHA-256 testów
 (`g4/tests-v006-sha256-before-g4d-impl-6.txt`) → przebieg autora kart → skrypt D-G4c.
+
+# Runda 28 (2026-11-29) — zamknięcie poprawek R8-A, R8-E, W-H10; wynik S23
+
+Zapis na polecenie autora (2026-11-29: „zapisał efekt drugiego przebiegu testów”). Weryfikacja autora kart [SPR]: sumy
+kontrolne SHA-256 32 / 32 = `g4/tests-v006-sha256-before-g4d-impl-6.txt`; markery 0; przebieg autora kart z
+`P3NET_NB201_DATA`: `lib/tests/v006/level1` **704 passed** (180 s), `experiments/tests/v006` **338 passed** (516 s; 316 +
+22 W-H10), 0 failed, 0 skipped. Kod po commicie autora `f39a5b191` (katalogi `source_commit` czyste). Poprawki R8-A
+(`test_b` / `tost` bez obcinania, `main_measure_sum`), R8-E (pomiar bazy w kodowaniu wartości, `cell_valid`), W-H10
+zamknięte; runda I2 niepotrzebna. Otwarte bez zmian: `OPEN I2-25` (runda oracle).
+
+**S23 (start na polecenie autora 2026-11-29) [SPR, `g6a/calc/s23_run.log`]:** dane uczące II-Plus (Zenodo 20721374,
+32 pliki, `data/cache/nhb2plus-data/`) zawierają **4 096** różnych kodów komórek (`count_distinct_cellcodes`, wyłącznie
+kolumny `cellcode_*`), commit `f39a5b191`, 155 s. Interpretacja wyniku nie była ustalona przed odczytem (rejestr S23
+`g1/v006-g1-decisions.md:621` formułuje tylko pytanie 4 096 vs 1 011) — odstępstwo od `CLAUDE.md` §3, jawne;
+interpretacja i skutek dla adaptera / karty N-1 **[otwarte] — decyzja autora**. Siódme ujawnione spojrzenie na II-Plus
+(lista w karcie N-1).
+
+# Runda 29 (2026-11-29) — fronty NB201, D-G4c n = 8 / 16, siatka c, kalibracja n, rundy R9 / R10
+
+Zapis na polecenie autora „zapisz” (2026-11-29). Kopie przed edycją: `g4/backup-round29/` (SHA256SUMS).
+
+- **Fronty źródeł NB201 (start na polecenie autora 2026-11-29)** [SPR, `g6a/calc/fronts_run.log`]: commit
+  `f39a5b191`; cifar100 517 s, ImageNet16-120 319 s, exit 0; `results/reference_fronts/oracle__nb201_cifar100_v006.json`
+  (35 punktów), `oracle__nb201_ImageNet16-120_v006.json` (44 punkty); oba przechodzą `stages.check_front_for_hash`.
+  Do przebudowy po każdym późniejszym commicie kodu (R9, R10).
+- **D-G4c** (start na polecenie autora 2026-11-29, n ∈ {8, 16, 32}): n = 8 i 16 przechodzą na wszystkich poziomach,
+  „brak c” 0 / 1 800; tabela w `g6a/v006-g6a-helper-jobs-spec.md` §1 „Wynik”. n = 32 w toku [otwarte].
+- **Rejestr R9** (`g1/v006-g1-decisions.md`, przed R2-D21): R9-A siatka c 0–8 co 0,25 z warunkiem c ≥ 7 przy n = 32;
+  R9-B siatka n {2, 4, 8, 16, 32}; R9-C D z filtrem, c per n; R9-D puste P⁺ nie przechodzi; R9-E brak c = n nie
+  przechodzi; R9-F dwie rundy (R9: kalibracja n, sterownik bazy, cele NB201 182–211; R10: oracle). R8-B odsyła do R9-A.
+- **S15 / S21:** skrypt `g6a/calc/s15_s21_power.py` napisany; pomiar czasu na „uruchom” (specyfikacja §4 pkt 2).
+
+## Następne kroki
+
+1. Wynik D-G4c n = 32 → sprawdzenie warunku R9-A. 2. Interfejs §13.19 (runda R9) z `g6a/v006-g6a-round-r9-draft.md`
+→ prompty T1 / T3. 3. Pomiar czasu S15 / S21 → koszt → „uruchom”.
+
+# Runda 30 (2026-11-29) — interfejs §13.19 i prompty R9
+
+Zapis na polecenie autora „zapisz” (2026-11-29). Kopie: `g4/backup-round30/` (interfejsy), `g4/backup-round31/`
+(rejestr, odpowiedzi); SHA256SUMS w obu.
+
+- Interfejs `g3/v006-interfaces.md` §13.19 (I-D24 kalibracja n, I-D25 c per cel, I-D26 sterownik pomiaru bazy NB201,
+  I-D27 cele NB201 182–211; W-D21–W-D24).
+- Rejestr R9-G (c per cel) i R9-H (jedna lista kontekstów, seed 6060, długość 64) — decyzje autora z AskUserQuestion
+  2026-11-29.
+- Prompty T1 / T3 rundy R9-1: `g6a/v006-g6a-r9-prompts.md`; następnie sumy kontrolne SHA-256 testów
+  (`g4/tests-v006-sha256-before-r9-impl-1.txt`) → prompty I1 / I2.
+- Mój błąd (runda 29): kontrola końców linii przez `grep $''` w Git Bash nie wykrywa CR; 20 linii rundy 29 miało LF
+  w pliku CRLF; poprawione (568 / 568 CRLF), kontrola teraz w Pythonie.
+
+# Runda 31 (2026-11-29) — wynik D-G4c n = 32, start pomiaru czasu S15 / S21
+
+Zapis na polecenie autora „zapisz i uruchom pomiar czasu S15/S21” (2026-11-29). Kopia: `g4/backup-round32/`
+(specyfikacja, odpowiedzi); SHA256SUMS.
+
+- **D-G4c n = 32:** 3 / 3 poziomy przechodzą, „brak c” 0 / 900; granica bootstrapu 0,020 / 0,042 / 0,049; c mediana
+  4,5, zakres 3,75–5,5; 18 986 s. Tabela: `g6a/v006-g6a-helper-jobs-spec.md` §1. Cały job zakończony 17:44, kod 0.
+- **Warunek R9-A** (c ≥ 7 przy n = 32) nie zachodzi (max 5,5); siatka c 0–8 co 0,25 zostaje, prompty R9 bez zmian.
+- **S15 / S21:** pomiar czasu (`time`) uruchomiony; koszt pełnego runu podam po pomiarze, start pełnego runu na „uruchom”.
+
+# Runda 32 (2026-11-29) — pomiar czasu S15 / S21
+
+Zapis na polecenie autora „zapisz” (2026-11-29). Kopia: `g4/backup-round33/` (specyfikacja, odpowiedzi); SHA256SUMS.
+
+- **Pomiar czasu S15 / S21** (`calc/s15_s21_timing.log`, kod 0, 33 s): 0,92 s / test S15, 1,20 s / test S21; koszt pełnego
+  runu ≈ 34 worker-h (S15 30,6; S21 3,3); zegar [SZACUNEK] 2–9 h na 16 procesach. Szczegóły: `g6a/v006-g6a-helper-jobs-spec.md`
+  §4 pkt 2. Pełny run na „uruchom” [otwarte].
+
+# Runda 33 (2026-11-29) — R9-1, pytania autorów testów 1 i 3
+
+Odpowiedzi z kodu i kart; propozycje [MÓJ WNIOSEK] zatwierdzone przez autora („zapisz”, 2026-11-29). Kopia:
+`g4/backup-round34/` (interfejsy, odpowiedzi, prompty R9); SHA256SUMS. Interfejs: `g3/v006-interfaces.md` §13.20.
+Raporty: T1 — 43 nowe testy (41 pada, oczekiwane), 12 zmienionych (tylko forma c), 0 markerów; T3 — 51 nowych testów
+(50 pada, oczekiwane), 47 z markerami Q3-51–Q3-54.
+
+## Autor testów 1
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| Q1-68 | wymagane `context_seed: int`, `graph_replica: int` w `calibrate_n`; `n_contexts_list = len(contexts)`; `context_generator = CONTEXT_GENERATOR` | `measure_base.py:117`; [MÓJ WNIOSEK] |
+| Q1-69 | brak c: `c[k] = None`, `sigma[k]` = σ_k, `p_plus[k] = None`, `edges[k] = None` | R9-E; [MÓJ WNIOSEK] |
+| Q1-70 | zamknięta lista `V005_SEEDS` / `NB201_TARGET_SEEDS`; inne → `ValueError` | A8-I; CLAUDE.md §3 |
+| uwaga | `test_R8_E_measure_source_additive_gives_zero_d` przechodzi niezależnie od formy c: filtr tylko przy zmianie znaku [SPR `graph.py:178`] | — |
+
+## Autor testów 3
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| Q3-51 | **(b)** (zmiana wyboru autora testów): `calibrate_nb201(*, substrates=None, out_dir=BASE_DIR, repo=REPO_ROOT)`, `measure_nb201(...)`, cienki `main(argv)`; bazy pilotażowe `base_strengths_path(..., root=out_dir)`; przeróbka 19 testów | `run_experiment_v006.py:140`, `v006_build_source_fronts.py:119`, Q3-44 |
+| Q3-52 | (a) `method`, `instances`, `seeds`, `b` | §13.19 I-D27 |
+| Q3-53 | `<commit>-tgt` (małe litery), `RUN_ROOT_ITEMS` + `"tgt"`, `item: TGT` w konfiguracji; mój nieprecyzyjny zapis w §13.19 | `stages.py:322` |
+| Q3-54 | (a) `build_nb201_targets(run_root, *, front_dir, out_dir, repo) -> Path` + `main(argv)` | jak Q3-51 |
+| Q3-55 | (a) tylko `FRONT_CODE_DIRS`, pomocnik `source_commit(repo)`; mój nieprecyzyjny zapis „`implementation/`” w §13.19 | `v006_build_source_fronts.py:50-53`; §13.11 |
+| czas | przekroczenie ~30 s dopuszczalne; odniesienie `calibrate_n` w fixture modułu | [MÓJ WNIOSEK] |
+
+## Następne kroki
+
+1. Prompty T1 / T3 runda R9-2 (`g6a/v006-g6a-r9-prompts.md`). 2. Po raportach: sumy kontrolne SHA-256 testów
+(`g4/tests-v006-sha256-before-r9-impl-1.txt`) → prompty I1 / I2.
+
+# Runda 34 (2026-11-29) — R9-2, raporty autorów testów 1 i 3
+
+Zapis na polecenie autora „zapisz” (2026-11-29). Kopia: `g4/backup-round35/` (interfejsy, odpowiedzi, prompty R9);
+SHA256SUMS. Interfejs: `g3/v006-interfaces.md` §13.20 (dopisek Q3-56).
+Raporty: T1 — 7 nowych testów, plik 48 failed / 2 passed (oczekiwane), 0 markerów, bez pytań; T3 — 70 testów,
+69 pada (oczekiwane), markery Q3-56 na 2 testach. Czas plików (T1 176 s, T3 ~124 s) zmierzony podczas runu S15 / S21
+na 16 rdzeniach — [MÓJ WNIOSEK] obciążenie maszyny; przyczyna NIESPRAWDZONA, pomiar powtórzyć po runie.
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| Q3-56 | **(a)**: klucze `substrates` dokładnie {`cifar100`, `ImageNet16-120`}; inny albo brakujący → `ValueError` przed zapytaniem; markery zdjąć, testy bez zmian | W-D23 (a), §13.19; [MÓJ WNIOSEK] |
+
+## Następne kroki
+
+1. Prompt T3 runda R9-3 (zdjęcie markerów Q3-56). 2. Sumy kontrolne SHA-256 testów
+(`g4/tests-v006-sha256-before-r9-impl-1.txt`) → prompty I1 / I2.
+
+# Runda 35 (2026-11-30) — raporty I1 i I2 (R9-1), awaria systemu
+
+Zapis na polecenie autora „zapisz” (2026-11-30). Kopia: `g4/backup-round36/`; SHA256SUMS. Interfejs: §13.21; rejestr R9-I.
+
+Raporty (liczby implementujących, niepowtórzone przez autora kart): level1 754 / 754; `experiments/tests/v006` 405
+przechodzi, 3 nie. Pliki testów zgodne z `tests-v006-sha256-before-r9-impl-1.txt` [SPR 2026-11-30]. I1: bez pytań.
+
+| ID | Odpowiedź | Źródło |
+|---|---|---|
+| I2-29 | 12 plików zamiast 10; luka karty (§13.19 nie wskazało testu r17); T3 dopisuje `tgt` | `test_v006_g4d_r17.py:66-80` |
+| I2-30 | (a); T3 dopisuje testy odmów | [MÓJ WNIOSEK] |
+| I2-31 | (a), `quarantine/` pominięte | `run_pipeline.py:496, 542` |
+| I2-32 | błąd testu: T3 różnicuje atrapę frontu per zbiór; `front_sha256` = mapa | `test_v006_r9.py:684` |
+| I2-33 | pkt 1, 2, 3, 5 przyjęte (konfiguracje źródeł różnią się tylko instancją i datasetem [SPR]); **pkt 4: odmowa przy `-dirty`** | [MÓJ WNIOSEK] |
+| I2-34 | decyzja autora: porównanie z `f6925d70b` | R9-I |
+
+- **Awaria systemu 2026-11-29 ok. 22:35** (zdarzenia 41 i 6008, BugcheckCode 270; przyczyna NIESPRAWDZONA): run S15 / S21 od
+  18:23 przerwany bez wyników (najwyżej 4 h 12 min); żadna porcja nie została zapisana ani obejrzana. Pozostałe pliki bez
+  uszkodzeń (63 pliki bez bajtów NUL, kopie rund 28–35 zgodne).
+- **Skrypt S15 / S21:** zapis częściowy i wznawianie, 8 procesów (decyzja autora 2026-11-30, AskUserQuestion); funkcje modelu
+  bez zmian (AST); powtórka pełnego runu uruchomiona na polecenie autora 2026-11-30 (`calc/s15_s21_run2.log`).
+- **Sprostowanie:** §13.19 nie miało przekreśleń `<commit>-TGT` i „`implementation/`” (były tylko cytaty w §13.20);
+  poprawione. Czas 48 min testu kalibracji niewyjaśniony — szacunek 20–40 min prawdziwej kalibracji niepotwierdzony.
+
+## Następne kroki
+
+1. T3 runda R9-4 → sumy kontrolne SHA-256 testów (`g4/tests-v006-sha256-before-r9-impl-2.txt`) → I2 runda R9-2.
+
+# Runda 36 (2026-11-30) — raport T3 (R9-4) i sprostowania autora testów 3
+
+Zapis na polecenie autora „zapisz” (2026-11-30). Kopia: `g4/backup-round37/`; SHA256SUMS. Testy **niezamrożone**: pełny
+przebieg `experiments/tests/v006` autora testów 3 w toku; sumy kontrolne SHA-256
+(`g4/tests-v006-sha256-before-r9-impl-2.txt`) po jego wyniku.
+
+- **Raport (liczby autora testów 3, niepowtórzone przez autora kart):** nowe testy: I2-30 34, I2-31 12, I2-33 pkt 4 3,
+  W-H9 44; przed I2 padają 2 (`-dirty`, oczekiwane); markery 0, pytania 0. Zmienione pliki [SPR]: `test_v006_r9.py`,
+  `test_v006_harness.py`, `test_v006_g4d_r17.py`, `test_v006_g4d_r26.py` (tylko docstring; brak w raporcie, jest
+  w COVERAGE_3), `COVERAGE_3.md`, `QUESTIONS_3.md`; kod źródłowy v006 bez zmian (daty plików).
+- **Odczytania przyjęte** [MÓJ WNIOSEK]: „przed odczytem śladów” (I2-33 pkt 4) = żaden plik runu ani frontu nie jest
+  otwarty; `quarantine/` (I2-31) = bezpośrednio pod run rootem (`run_pipeline.py:496`).
+
+## Niezależność testów (do Limitations, „niezależność częściowa”)
+
+1. **G4d-12:** autor testów 3 wyświetlił `v005/common.py:15-35` (raport mówił: tylko `:19-22`), w tym `_is_cell_space`
+   i początek docstringu `is_valid`; sprawdzacz ścieżki w teście W-H10 napisał po tym odczycie. Algorytm ścieżki `is_valid`
+   zaczyna się po l. 35 [SPR]. To zamrożony kod v005; linię 22 wskazał prompt, odczyt wykraczał poza prompt.
+2. **G4d-12:** zablokowane polecenie obejmowało też ciało `build_search_space_v006` i wypisanie domen; według autora
+   testów 3 nie zostało wykonane (NIESPRAWDZONE).
+3. **R9-1:** wzorcowa suma SHA-256 `ITEMS` pochodzi z importu implementacji: test wykrywa zmianę od 2026-11-29, nie
+   zgodność z kartą. Zgodność z A11a sprawdza `test_W_D9_items_equal_a11a_table` (`test_v006_g4d.py:247`); pochodzenie
+   jego stałych wzorcowych NIESPRAWDZONE.
+4. **R9-4:** autor testów 3 czytał I2-30–I2-34 w `v006-implementer-questions.md` (opis wdrożenia). Autor kart przepisał
+   z tego samego opisu reguły I2-30 i I2-31 do §13.21, więc testy I2-30 i I2-31 sprawdzają regułę powstałą z kodu.
+
+Testów nie powtarzamy z tego powodu (propozycja autora kart, zatwierdzona „zapisz”).
+
+## Następne kroki
+
+1. Wynik pełnego przebiegu T3 → sumy kontrolne SHA-256 testów → I2 runda R9-2.
+
+# Runda 37 (2026-11-30) — pełny przebieg T3, sumy kontrolne przed R9-2, wyniki S15 / S21
+
+Zapis na polecenie autora „zapisz wyni S15/S21 i rundę 37” (2026-11-30). Kopia: `g4/backup-round38/`; SHA256SUMS.
+
+- **Pełny przebieg T3** (`experiments/tests/v006`, liczby autora testów 3, niepowtórzone przez autora kart): 501 przeszło,
+  2 padły (`test_W_D24_targets_dirty_repo_refused_before_reading[tracked]`, `[untracked]`; oczekiwane przed I2), 0
+  pominiętych, 1 h 02 min 24 s; markery 0, pytań 0. Zgodność liczby [MÓJ RACHUNEK]: 408 + 93 nowe + 2 przypadki
+  parametryzowanego testu r17 (konfiguracje `v006_tgt__*`) = 503.
+- **Testy zamrożone przed I2 R9-2:** `g4/tests-v006-sha256-before-r9-impl-2.txt` (34 pliki, `sha256sum -c` zgodne)
+  [SPR]. Ostatnia zmiana pliku z testami 01:36:23, start przebiegu 01:37:16; po starcie zmieniły się tylko
+  `COVERAGE_3.md` i `QUESTIONS_3.md` (01:37:47). Względem `…-before-r9-impl-1.txt` różni się 6 plików z rundy 36. Markerów
+  `needs_clarification` w obu katalogach testów brak. Kod źródłowy v006 bez zmian od 2026-11-29 (daty plików).
+- **Czas testu kalibracji** (`test_W_D23_calibrate_file_equals_calibrate_n_plus_source_commit`): setup 1242,7 s + call
+  1183,4 s = 2426,1 s (40,4 min; 65 % przebiegu) w warunkach obciążenia: S15 / S21 liczyło przez cały przebieg [SPR,
+  `s15_s21_run2.log`]. Przyczyna długiego czasu NIESPRAWDZONA; zadanie 3 I2 R9-2 zostaje, pomiar bez S15 / S21.
+- **S15 / S21 zakończone** (08:32:29, exit 0): wyniki i braki w `g6a/v006-g6a-helper-jobs-spec.md` §5.
+
+## Następne kroki
+
+1. I2 runda R9-2 (prompt: `g6a/v006-g6a-r9-prompts.md`; testów nie zmienia).
+2. Skrypt przeliczenia MDE na ewaluacje (§5 specyfikacji) — na „napisz”, potem „uruchom”.
+
+# Runda 38 (2026-11-30) — raport I2 (R9-2), czas testu kalibracji, nazwa S21
+
+Zapis na polecenie autora „zapisz” (2026-11-30). Kopia: `g4/backup-round39/`; SHA256SUMS.
+
+- **I2 R9-2 domknięte** (zmiany plików 08:27; pytest 08:39–09:07 wg I2; raport wklejony później). Prompt I2 przekazany
+  autorowi drugi raz był zbędny: autor kart nie sprawdził stanu plików.
+- **Sprawdzone przez autora kart [SPR]:** sumy testów 34 / 34 (`tests-v006-sha256-before-r9-impl-2.txt`), 34 pliki;
+  `v006_nb201_targets.py`: odmowa przy `-dirty` pierwszym krokiem `build_nb201_targets`; `OPEN` w kodzie i konfiguracjach
+  v006 tylko I2-25 (`run_experiment_v006.py:286`, komentarz w `v006-pilots.yaml:12`); I2-29–I2-34 zamknięte
+  w `v006-implementer-questions.md`; istniejące pliki v005 bez zmian względem `f6925d70b` (6 katalogów `experiments/` + `p3net/v005/`).
+- **Liczby implementującego I2, niepowtórzone przez autora kart:** `experiments/tests/v006` 503 / 503,
+  `lib/tests/v006/level1` 754 / 754; pytań brak.
+- **Czas testu kalibracji (zadanie 3), przebiegi jednokrotne, bez rozrzutu:** 1053 s bez S15 / S21 wobec 2426 s (T3) i 2906 s
+  (I2, 2026-11-29) przy S15 / S21. Dwa przebiegi pod obciążeniem i jeden bez zgodne z konkurencją o CPU; przyczyna
+  niedowiedziona (taktowania nie sprawdzono, przebiegi różniły się też innymi warunkami) [MÓJ WNIOSEK]. Test liczy pełne
+  `calibrate_n` dwa razy, wg I2 ok. 526 s na wywołanie; udział `calibrate_from_replicas` 93 % z profilu, w którym ok. 3 min
+  biegło jeszcze S15 / S21 (sprostowanie I2).
+- **Prawdziwa kalibracja:** ok. 9 min, najwyżej ok. 18 min przy 33 krokach siatki [SZACUNEK I2], bez wczytania danych
+  i kosztu prawdziwych zapytań (NIESPRAWDZONE). Zastępuje szacunek 20–40 min, też niepotwierdzony.
+- **Nazwa S21:** „rozmiar testu (B)” (rejestr R8-F). Wyniki S15 / S21: `g6a/v006-g6a-helper-jobs-spec.md` §5; skrypt
+  `g6a/calc/s15_mde_raw.py` napisany, nieuruchomiony.
+
+## Następne kroki
+
+1. `s15_mde_raw.py` na „uruchom”.
+2. Decyzja autora o kolejności: rundy kodu (R10, Q-3, brakujące skrypty) przed jobami NB201 czy odwrotnie [otwarte].
+
+# Runda 39 (2026-11-30) — MDE H1′ w ewaluacjach
+
+Zapis na polecenie autora „zapisz, raportujemy obie bez wyróżniania głównej” (2026-11-30). Kopia: `g4/backup-round40/`;
+SHA256SUMS.
+
+- `g6a/calc/s15_mde_raw.py` uruchomiony na polecenie autora „uruchom” (55 s, exit 0); wynik i tabela:
+  `g6a/v006-g6a-helper-jobs-spec.md` §5; decyzja R8-G (różnica median i różnica średnich, bez głównej).
+- S15 / S21 zamknięte: MDE (δ i ewaluacje), rozmiar testu (B). Do prerejestracji: założenia s, τ; nazwa „rozmiar”
+  (R8-F); zakres MDE po s.
+
+## Następne kroki
+
+1. Decyzja autora o kolejności: rundy kodu (R10, Q-3, brakujące skrypty) przed jobami NB201 czy odwrotnie [otwarte].

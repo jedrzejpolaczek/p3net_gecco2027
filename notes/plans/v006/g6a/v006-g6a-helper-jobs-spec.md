@@ -31,6 +31,32 @@ D-G4c → wybór siatki c (R8-B) i prerejestracja.
 - **Raport.** Na poziom: średnia, mediana i IQR odsetka; liczba replikacji z wynikiem i „brak c”; rozkład c (mediana,
   IQR, min, max); granica bootstrapu. Siatka prawdziwej kalibracji: [otwarte] — autor po wyniku (R8-B).
 - **Koszt.** NIESPRAWDZONY; pomiar czasu 3 replikacji na poziom przed „uruchom” pełnego joba.
+- **Wykonanie (zapis 2026-11-29).** n kontekstów: ~~n = n_kal~~ → n ∈ {8, 16, 32} (decyzja autora 2026-11-29; n_kal
+  jeszcze nie istnieje). Pomiar czasu [SPR, `calc/dg4c_timing.log`]: 19,06 / 40,23 / 83,83 s na replikację (n = 8 / 16 /
+  32; replikacje r = 0–2 obejrzane w pomiarze i wchodzą do pełnego przebiegu — reguła ustalona wcześniej). Pełny przebieg
+  od 2026-11-29 08:31, commit `f39a5b191`, skrypt sha256 `9c3880b6…bcae39` [SPR, `calc/dg4c_run.log`]. Mój szacunek
+  zegara (18 min dla n = 8) był błędny: 4 683 s (×4,3; przyczyna NIESPRAWDZONA).
+- **Wynik n = 8 i n = 16** [SPR, `calc/dg4c_result_n8.json`, `calc/dg4c_result_n16.json`; 300 replikacji na poziom,
+  „brak c” 0 na każdym poziomie]:
+
+  | n | σ_ε | średni odsetek (mediana; IQR) | górna granica bootstrapu | przechodzi | c: mediana [IQR], min–max |
+  |---|---|---|---|---|---|
+  | 8 | 0,1 | 0,017 (0; [0; 0]) | 0,023 | tak | 4,0 [4,0; 4,25], 3,5–5,0 |
+  | 8 | 0,5 | 0,035 (0; [0; 0,067]) | 0,042 | tak | 4,125 [4,0; 4,25], 3,5–5,5 |
+  | 8 | 1,0 | 0,041 (0; [0; 0,067]) | 0,049 | tak | 4,0 [4,0; 4,25], 3,5–5,25 |
+  | 16 | 0,1 | 0,013 (0; [0; 0]) | 0,017 | tak | 4,25 [4,0; 4,5], 3,75–5,25 |
+  | 16 | 0,5 | 0,039 (0; [0; 0,067]) | 0,045 | tak | 4,25 [4,0; 4,5], 3,75–5,5 |
+  | 16 | 1,0 | 0,040 (0; [0; 0,067]) | 0,048 | tak | 4,25 [4,0; 4,5], 3,75–5,25 |
+
+  | 32 | 0,1 | 0,015 (0; [0; 0]) | 0,020 | tak | 4,5 [4,25; 4,75], 4,0–5,5 |
+  | 32 | 0,5 | 0,035 (0; [0; 0,067]) | 0,042 | tak | 4,5 [4,25; 4,5], 4,0–5,5 |
+  | 32 | 1,0 | 0,042 (0; [0; 0,067]) | 0,049 | tak | 4,5 [4,25; 4,5], 3,75–5,25 |
+
+  Czas: n = 8 4 683 s, n = 16 9 511 s, ~~n = 32: w toku [otwarte]~~ n = 32 18 986 s; koniec 2026-11-29 17:44, kod
+  wyjścia 0 [SPR, `calc/dg4c_run.log`, `calc/dg4c_result_n32.json`; zapis 2026-11-29]. Siatka prawdziwej kalibracji:
+  rejestr R9-A (0–8 co 0,25, warunek c ≥ 7 przy n = 32). **Warunek R9-A nie zachodzi:** max c przy n = 32 = 5,5 < 7;
+  siatka zostaje. [MÓJ WNIOSEK] Mediana c rośnie z n (4,0 → 4,25 → 4,5), prawie nie zależy od σ_ε; σ_ε = 1,0 ma
+  najmniejszy zapas do 0,05 (granica 0,049 / 0,048 / 0,049) — do ujawnienia w prerejestracji.
 
 ## 2. S15 — MDE H1′ na modelu trzech celów (R8-C)
 
@@ -63,3 +89,80 @@ D-G4c → wybór siatki c (R8-B) i prerejestracja.
    pomiar czasu ~20 testów → koszt → „uruchom”. Odniesienie: G2-D13 (podobny rozmiar, z wczesnym stopem permutacji)
    trwał ~5 h zegara; `test_b` v006 bez wczesnego stopu, siatka 2× większa → [SZACUNEK: kilka do kilkunastu godzin;
    do zastąpienia pomiarem].
+   Stan 2026-11-29: skrypt `calc/s15_s21_power.py` napisany (sprawdzone tylko funkcje pomocnicze: miara 650 przy L = 0,
+   monotoniczność, obcięcie do [1, 351], pierwiastek u); pomiar czasu (`time`) na „uruchom”, po D-G4c (zajęte rdzenie
+   zafałszowałyby pomiar). Wybory skryptu spoza specyfikacji, jawne: T_b ≥ 1 ewaluacja; strumień u per (s, σ_KG), nie
+   per punkt (u nie zależy od ρ); seed danych S21 `[20261122, 2121, r]`.
+   Pomiar czasu (`time`) uruchomiony na polecenie autora „uruchom pomiar czasu S15/S21” (2026-11-29), po zakończeniu
+   D-G4c; log `calc/s15_s21_timing.log`. Wynik pomiaru — nie wchodzi do analiz.
+   **Wynik pomiaru** [SPR, `calc/s15_s21_timing.log`; 2026-11-29 18:18–18:19, commit `f39a5b191`, skrypt sha256
+   `47a19e71…773299`; zapis 2026-11-29]: punkt najcięższy (s = 1,0, σ_KG = 2); 0,92 s / test S15, 1,20 s / test S21,
+   2,6 s / pierwiastek u. Koszt: S15 120 000 testów = 30,6 worker-h; S21 10 000 testów = 3,3 worker-h; u 24 × 2,6 s =
+   0,02 worker-h; razem ≈ 34 worker-h. Zegar na `Pool()` = 16 procesów [SZACUNEK]: ~2,1 h przy idealnym skalowaniu,
+   ~9 h przy wydajności z D-G4c (~3,7 rdzenia efektywnie); NIESPRAWDZONE, który koniec. Ryzyko: brak zapisu stanu —
+   uśpienie / restart maszyny = start od zera. ~~Pełny run (`all`) na „uruchom” [otwarte].~~
+   **Awaria (infrastruktura), 1 raz:** pełny run z 2026-11-29 18:23 przerwany przez awarię systemu ok. 22:35, bez wyników
+   (`calc/s15_s21_run.log` = sam nagłówek). Powtórka całości od zera.
+   **Wersja 2 skryptu** (decyzja autora 2026-11-30): zapis częściowy po każdej porcji 50 testów (`s15_partial.jsonl`,
+   `s21_partial.jsonl`), wznawianie tą samą komendą, odmowa przy innym skrypcie / `stats.py` / liście porcji,
+   `PROCESSES = 8`; sha256 `be3852c7…666825`; funkcje modelu i seedy bez zmian (porównanie AST). Wznawianie sprawdzone na
+   atrapie funkcji porcji; na prawdziwych porcjach NIESPRAWDZONE. Pole `seconds` = tylko ostatnia sesja.
+   Pełny run wersji 2 uruchomiony na polecenie autora 2026-11-30, log `calc/s15_s21_run2.log`; ~~zegar ~4–9 h [SZACUNEK]~~ → 7 h 08 min (S15 6 h 36 min, S21 31 min).
+
+## 5. Wyniki S15 / S21 (zapis na polecenie autora 2026-11-30)
+
+Run wersji 2: 2026-11-30 01:24:38 – 08:32:29, exit 0, HEAD `f39a5b191`, porcje S15 2400 / 2400, S21 200 / 200; sumy
+kontrolne SHA-256 skryptu (`be3852c7…666825`) i `stats.py` (`c67eb0d2…1e53c`) na końcu równe startowym [SPR,
+`calc/s15_s21_run2.log`]. Wyniki: `calc/s15_mde.json` (`0023e0ef…`), `calc/s15_power_grid.json` (`bf3cb7a8…`),
+`calc/s21_fwer.json` (`81c6e15d…`). W tle run biegł równolegle z pełnym pytest T3 (01:37–02:40 [RACHUNEK]).
+
+**S15: MDE H1′ (δ Cliffa przy mocy 0,8; K = 10, n = 60 par, α = 0,05, R = 1 000, 120 punktów, τ = 0,3):**
+
+| ρ | s = 0,5, σ_KG = 1 | s = 1,0, σ_KG = 1 | s = 0,5, σ_KG = 2 | s = 1,0, σ_KG = 2 |
+|---|---|---|---|---|
+| 0 | 0,097 | 0,094 | 0,100 | 0,098 |
+| 0,5 | 0,074 | 0,072 | 0,078 | 0,077 |
+| 0,7 | 0,061 | 0,057 | 0,071 | 0,069 |
+| 0,85 | 0,052 | 0,043 | 0,064 | 0,059 |
+| 0,95 | 0,042 | 0,030 | 0,056 | 0,052 |
+
+- **Dokładność.** Błąd MC każdego MDE ok. 0,0003–0,0021 [SZACUNEK: √(0,16 / 1000) / nachylenie odcinka interpolacji].
+  Wszystkie MDE wewnątrz siatki δ; moc rośnie monotonicznie z δ w każdym wierszu [SPR, `calc/s15_power_grid.json`].
+- **Względem G2-D13** (K = 9; 0,099–0,025 przy σ = 1; 0,102–0,054 przy σ = 2): przy ρ ≤ 0,5 różnica ≤ ok. 0,005; przy
+  ρ = 0,95 i σ = 1 nowe MDE wyższe (0,030–0,042 wobec 0,025). Modele różnią się też K i miarą; przyczyny NIESPRAWDZONE.
+- **Ograniczenie.** s, τ = założenia (R8-C) → Limitations.
+- **Brak w wyniku:** przełożenie MDE na surową różnicę sumy i średniej w ewaluacjach (§2; R4 S15) — skrypt tego nie liczy
+  (przeoczenie autora kart, niewykryte przed startem). Wymaga osobnego skryptu na tym samym modelu, bez powtarzania
+  testów, < 2 min [SZACUNEK]; ~~nienapisany~~ → napisany 2026-11-30: `calc/s15_mde_raw.py` (sha256
+  `b51e47f9…3832674`; ~~nieuruchomiony, na „uruchom”~~ → uruchomiony na polecenie autora 2026-11-30, wynik niżej). ~~Główna
+  różnica = różnica median (propozycja autora kart [otwarte]); obok różnica średnich.~~ → obie, bez głównej (R8-G). Koszt ok. 1,5 min, jeden proces
+  [SZACUNEK: 20 × (2,6 s pierwiastek u, pomiar z 2026-11-29 na punkcie najcięższym, + ok. 2 s statystyk)].
+
+**S21: odsetek odrzuceń testu (B) przy globalnym H0 i różnym s w warstwach (ρ = 0,7, τ = 0,3, σ_KG = 1, s_k od 0,5 do
+1,0):** 480 / 10 000 = **0,0480**, błąd MC 0,0021, 95 % CI [0,0439; 0,0524] (Clopper–Pearson) [SPR / MÓJ RACHUNEK].
+
+- 0,05 leży w przedziale; inflacji w tym układzie nie widać. Wniosek tylko o tym układzie; bez zdania „kontroluje FWER na
+  0,05 we wszystkich układach” (A1).
+- **Nazwa [MÓJ WNIOSEK z kodu skryptu]:** jeden test jednego kontrastu na zbiór, więc zmierzono rozmiar testu (błąd I
+  rodzaju), nie FWER rodziny hipotez; ~~do prerejestracji propozycja nazwy „rozmiar” [otwarte].~~ →
+  nazwa „rozmiar testu (B)” (decyzja autora 2026-11-30, rejestr R8-F).
+
+**MDE H1′ w ewaluacjach** [SPR, `calc/s15_mde_raw.json` (`875ea9c9…`), log `calc/s15_mde_raw_run.log`; 2026-11-30
+13:49:51–13:50:50, 55 s, exit 0, HEAD `f39a5b191`]: V0 − KG (dodatnie = KG potrzebuje mniej ewaluacji) na średniej trzech
+celów (suma / 3), populacja 10⁶ losowań na ramię, u z δ = MDE (δ przy u zgodne z MDE do 4 miejsc w 20 / 20 wierszy).
+Różnica median (różnica średnich); raportujemy obie, bez głównej (R8-G). Suma = 3 × wartość.
+
+| ρ | s = 0,5, σ_KG = 1 | s = 1,0, σ_KG = 1 | s = 0,5, σ_KG = 2 | s = 1,0, σ_KG = 2 |
+|---|---|---|---|---|
+| 0 | 13,3 (11,8) | 24,7 (16,8) | 19,7 (17,3) | 35,3 (22,4) |
+| 0,5 | 10,0 (9,0) | 18,7 (12,8) | 15,0 (14,2) | 25,7 (18,6) |
+| 0,7 | 8,3 (7,4) | 14,7 (10,2) | 13,3 (13,1) | 22,3 (17,2) |
+| 0,85 | 7,0 (6,3) | 11,3 (7,7) | 12,0 (12,1) | 18,0 (15,3) |
+| 0,95 | 5,7 (5,1) | 7,7 (5,3) | 10,3 (11,1) | 15,3 (14,2) |
+
+- **Rozrzut (średnia trzech celów):** V0: mediana 211, IQR 106 (s = 0,5) / 182 (s = 1,0); IQR KG 107–299. Błąd MC różnicy średnich 0,10–0,17
+  ewaluacji; różnicy median nie policzono.
+- **Cel @350 nieosiągnięty** (T = 351): V0 51 %, KG 44–49 %; dla V0 skutek definicji celu (mediana referencji) [MÓJ WNIOSEK].
+- **Zastrzeżenia.** s, τ = założenia; populacja dwóch niezależnych ramion, ρ wpływa tylko przez MDE; różnica median
+  zależy od s mocniej niż różnica średnich. Pole `main` w JSON i docstring skryptu zawierają dawną propozycję (różnica
+  median); zastępuje ją R8-G.

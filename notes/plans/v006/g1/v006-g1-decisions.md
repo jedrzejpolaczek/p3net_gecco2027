@@ -670,7 +670,7 @@ Stare oznaczenia L3–L6 (pomiary G0), K-1, K-2 i K2 w istniejących wierszach r
   Surowa różnica raportowana na średniej (suma / 3). Runda: interfejs §13.16 → T1 → I1.
 - **R8-B (siatka c; decyzja autora 2026-11-28).** Karta D-G4 / D-G4a nie podaje siatki c [SPR: brak w karcie
   i interfejsie]. Decyzja: **najpierw syntetyk D-G4c na siatce 0–8 co 0,25 (33 punkty); siatka prawdziwej kalibracji
-  [otwarte] — wybór autora po wyniku D-G4c**, przed kalibracją NB201. Do prerejestracji: decyzja po pilotażu na funkcji
+  ~~[otwarte] — wybór autora po wyniku D-G4c~~** → R9-A (2026-11-29): 0–8 co 0,25, z warunkiem przy n = 32; przed kalibracją NB201. Do prerejestracji: decyzja po pilotażu na funkcji
   syntetycznej, bez danych instancji docelowych.
 - **R8-C (model S15; decyzja autora 2026-11-28).** Trzy cele b ∈ {100, 200, 350}: log T_b = log b + s·L + τ·ε_b,
   T_b monotoniczne po b, obcięte na 351; siatka czułości **s ∈ {0,5; 1,0}, τ = 0,3**; ρ ∈ {0; 0,5; 0,7; 0,85; 0,95},
@@ -689,9 +689,64 @@ Stare oznaczenia L3–L6 (pomiary G0), K-1, K-2 i K2 w istniejących wierszach r
   `elympus.py:157, 247, 293`, `gate.py:159` też wołają `is_valid` v005 — NIESPRAWDZONE, czy runy dotyczy ten sam problem.
   Decyzja: **pomiar bazy działa w kodowaniu przestrzeni (wartości)**; interfejs §13.17; runda T1 (10) → I1 (3, rozszerzona),
   I1 sprawdza i zgłasza kodowanie w `elympus`, `gate` i adapterze.
+- **R8-F (nazwa wyniku S21; decyzja autora 2026-11-30).** S21 w prerejestracji i w tekście nazywamy **„rozmiar testu (B)”**
+  (błąd I rodzaju jednego kontrastu przy globalnym H0), nie FWER. Powód [MÓJ WNIOSEK z kodu
+  `g6a/calc/s15_s21_power.py`, `s21_chunk`]: jeden test jednego kontrastu na zbiór danych. Uzupełnia R4 S21 i R8-C, treść
+  ich bez zmian; wynik 0,0480 [0,0439; 0,0524] w `g6a/v006-g6a-helper-jobs-spec.md` §5. Zakaz zdania „kontroluje FWER na
+  0,05 we wszystkich układach” (A1) bez zmian.
+- **R8-G (surowa różnica przy MDE; decyzja autora 2026-11-30).** Przełożenie MDE H1′ na ewaluacje (R4 S15) raportujemy jako
+  **różnicę median i różnicę średnich, bez wyróżniania głównej**, z zakresem po s. Wybór po obejrzeniu obu liczb
+  (`g6a/calc/s15_mde_raw.json`), jawny; propozycja autora kart sprzed wyniku: różnica median jako główna. Wartości
+  opisowe, MDE i decyzje bez zmian.
 - **W:** `test_b` / `tost` odmawiają wartości niecałkowitej; skrypty analiz podają sumę; specyfikacja i reguła D-G4c
   zapisane przed runem; pomiar bazy na prawdziwym układzie NB201 (wartości) bez błędu.
 - **Data:** 2026-11-28.
+
+### R9. Siatka c, kalibracja n i rundy R9 / R10 (2026-11-29)
+
+Zapis na polecenie autora „zapisz” (2026-11-29). Decyzje autora z AskUserQuestion 2026-11-29; szkic i uzasadnienia:
+`g6a/v006-g6a-round-r9-draft.md`.
+
+- **R9-A (siatka c; uzupełnia R8-B).** Wejście [SPR, `g6a/calc/dg4c_result_n8.json`, `dg4c_result_n16.json`]: D-G4c
+  przy n = 8 i 16 przechodzi na wszystkich 3 poziomach σ_ε (górna granica bootstrapu 0,017–0,049 ≤ 0,05), „brak c”
+  0 / 1 800 replikacji, c ∈ [3,5; 5,5], mediana 4,0–4,25. Decyzja: **siatka prawdziwej kalibracji c = 0; 0,25; …; 8
+  (33 punkty, ta sama co D-G4c)**, dla każdej kalibracji c (NB201, FCNet, NHB / II-Plus przez c_A, kalibracja n).
+  **Warunek:** jeśli n = 32 da w którejkolwiek replikacji c ≥ 7, decyzja wraca do autora przed promptami R9. Odrzucone:
+  0–16 co 0,25 (zakres niesprawdzony; wysokie c po cichu zeruje krawędzie), 0–8 co 0,5, decyzja po n = 32.
+  Do prerejestracji: siatka wybrana po pilotażu syntetycznym, bez danych instancji; założenie R5-C (szum niezależny
+  między konfiguracjami) → przy c > 8 na prawdziwym szumie „brak c” i stop (D-G4a).
+- **R9-B (siatka n; uzupełnia G1-V15).** **n ∈ {2, 4, 8, 16, 32}**, porównanie n vs 2n (2n ≤ 64); konteksty n =
+  pierwsze n z listy 2n (jak SP2). n_kal = najmniejsze n siatki, przy którym przechodzą wszystkie porównania (2 źródła
+  NB201 × 2 cele × 6 q `SELECTION_GRID`); brak n → stop do decyzji autora.
+- **R9-C (D w kalibracji n).** **D z filtrem B, c i σ kalibrowane osobno dla każdego n** (777 vs 888 na kontekstach n).
+  Odrzucone: D bez filtra (n niezależne od c). Skutek: kalibracja n po R9-A.
+- **R9-D (puste P⁺).** Porównanie (źródło, cel, q) przechodzi tylko przy |P⁺_n| > 0, |P⁺_2n| > 0 i Jaccard ≥ 0,9;
+  raport podaje |P⁺| obok J. Powód [SPR, `graph.py:473-482`, `analysis.py:136-137`]: `top_k_edges` rankuje tylko pary
+  z D > 0, a Jaccard(∅, ∅) = 1,0 (I1-08) dałby trywialne przejście. Konwencja I1-08 zostaje dla walidacji filtra.
+- **R9-E (brak c przy n).** Brak c dla danego n i źródła = **to n nie przechodzi**; stop tylko, gdy żadne n siatki nie
+  przechodzi; brak c raportowany per n i źródło.
+- **R9-F (zakres rund).** **Dwie rundy:** R9 = kalibracja n, sterownik pomiaru bazy (źródła NB201), cele NB201 na
+  seedach 182–211 (A8-I; dziś `targets_from_traces` przyjmuje tylko 62–91 [SPR, `measure_base.py:139-140`]) — blokuje
+  EX2 / EX4; R10 = moduł `p3net.v006.oracle` (R5-B, zamyka `OPEN I2-25`) — blokuje EX5. Skutek: dwa commity kodu,
+  fronty NB201 do przebudowy po każdym (strażnik `check_front_for_hash`).
+- **R9-G (c per cel; decyzja autora 2026-11-29, AskUserQuestion).** Fakt [SPR]: `measure_source` przyjmuje jedno c
+  dla obu celów (`implementation/lib/src/p3net/v006/measure_base.py:87`), `calibrate_from_replicas` kalibruje jedną
+  funkcję celu (`graph.py:256`); karta D-G4 tego nie rozstrzyga. Decyzja: **c_k kalibrowane na szumie celu k i stosowane
+  wyłącznie do D_k** (jak σ_k), w pomiarze bazy i w kalibracji n; brak c dla któregokolwiek celu przy n → to n nie
+  przechodzi (R9-E). Odrzucone: jedno c = max(c_0, c_1); jedno c z f1. Interfejs §13.19 I-D25.
+- **R9-H (lista kontekstów bazy NB201; decyzja autora 2026-11-29, AskUserQuestion).** **Jedna lista
+  `context_lists(space, 64, seed=6060)`, wspólna dla cifar100 i ImageNet16-120**; kalibracja n i baza biorą jej prefiksy
+  (SP2). Seed 6060 = mój wybór, jawny; rozłączny z D-G4c (4 040 000 + r) i G2-D13 (2012–2014). Odrzucone: osobna lista
+  per źródło (6060, 6061). Interfejs §13.19 (stałe `BASE_CONTEXT_SEED`, `N_CONTEXT_LIST`).
+- **R9-I (W-H9; decyzja autora 2026-11-30, AskUserQuestion).** **W-H9 porównuje drzewo robocze z commitem `f6925d70b`**
+  (zamknięcie v005) i obejmuje tylko pliki, które w nim istniały (6 katalogów, §13.21). Uzupełnia I2-14; zastępuje
+  odpowiedź Q3-23 (dosłowny `git diff` względem HEAD). Powód: po commicie `f39a5b191` pliki v006 są śledzone (test czerwony
+  przy każdej zmianie v006), a zatwierdzonej zmiany v005 test nie wykrywał. Różnica względem `f6925d70b` dziś pusta [SPR,
+  `git diff --diff-filter=MD`, 2026-11-30]. Odrzucone: commit przed testem; zawężenie `git diff` względem HEAD. Baza
+  `c674c91e` odpada: 14 plików `scripts`, 2 `substrates`, 2 `methods`, 3 `analysis_v005` zmienione od tamtej pory [SPR].
+- **W:** siatka c w kodzie kalibracji = 33 punkty 0–8; n_kal najmniejsze spełniające R9-B–R9-E; konteksty n prefiksem
+  listy 2n; puste P⁺ nie przechodzi; `c[k]` filtruje tylko D_k; lista kontekstów z seedem 6060 i długością 64.
+- **Data:** 2026-11-29; R9-I 2026-11-30.
 
 ### R2-D21. Minimalny graf
 

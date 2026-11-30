@@ -67,17 +67,19 @@ def _run(item, method_cfg, tmp_path, *, budget=None, seed=None, sub=None):
 
 def _nb201_source_cfg_files():
     files = sorted(SS.glob("nb201_source_*_v006.yaml"))
-    for ex in ("ex1", "ex2", "ex4", "ex5"):
+    for ex in ("ex1", "ex2", "ex4", "ex5", "tgt"):
         files += [p for p in sorted(SS.glob(f"v006_{ex}__*.yaml")) if H._load(p).get("instance") in NB201_SRC]
     return files
 
 
 def test_I2_22_nb201_source_configs_enumerated():
     """I2-22 (§13.13): konfiguracje źródeł NB201 = 2 pliki `nb201_source_*_v006.yaml` (wejście frontów I-D23 i runów
-    kanonicznego P3 na źródłach) + EX1 (2 foldy z runem na źródle), EX2, EX4, EX5 (po 2 źródła) = 10 plików; żadna
-    inna konfiguracja przestrzeni nie wskazuje źródła NB201."""
+    kanonicznego P3 na źródłach) + EX1 (2 foldy z runem na źródle), EX2, EX4, EX5 (po 2 źródła) = 10 plików;
+    §13.21 I2-29: + 2 pliki `v006_tgt__*` (cele, A8-I) = 12; żadna inna konfiguracja przestrzeni nie wskazuje źródła
+    NB201."""
     files = _nb201_source_cfg_files()
-    assert len(files) == 10, [p.name for p in files]
+    assert len(files) == 12, [p.name for p in files]
+    assert {"v006_tgt__NB201-cifar100", "v006_tgt__NB201-ImageNet16-120"} <= {p.stem for p in files}
     others = [p.name for p in SS.glob("*.yaml") if p not in files and H._load(p).get("instance") in NB201_SRC]
     assert not others, others
 

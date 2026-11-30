@@ -797,3 +797,110 @@ Dla (b) potrzebuję wskazania, z jakiego powodu na II-Plus nie ma odpowiedzi z p
 
 Rozstrzygnięte w rundzie 27 (`g4/v006-g4-answers.md`, poprawka §13.18): Q3-49 — nowa własność = W-H10, testy
 `test_W_H10_*`; Q3-50 — (a), równość zostaje, dopisek w COVERAGE_3.md. Nowych niejasności brak.
+
+# Runda R9-1 (2026-11-29) — W-D23 (I-D26) i część potoku W-D24 (I-D27), `implementation/experiments/tests/v006/test_v006_r9.py`
+
+Źródła: §13.19, §13.11, §13.3 / §13.6; rejestr G1 R9-A–R9-F, A4, A8-I, R7-A.
+
+## Q3-51 — wywołanie sterownika pomiaru bazy `scripts/v006_measure_nb201_base.py`
+
+**Miejsce:** §13.19 I-D26 podaje tryby `calibrate` / `measure`, wyjścia i odmowy, ale nie podaje wywołania ani
+sposobu podania atrap substratów, katalogu wyjścia i repo (`source_commit`).
+
+- (a) `main(argv) -> int`, `argv = ["calibrate"]` / `["measure"]`; atrybuty modułu czytane w chwili wywołania:
+  `NB201SourceSubstrate` (fabryka `(dataset, seed=…)`), `BASE_DIR` (wszystkie wyjścia, także bazy pilotażowe
+  `base_strengths_path(instance, root=BASE_DIR)`), `REPO_ROOT`; źródła z `graph.NB201_SOURCES` w chwili wywołania;
+  odmowa = `ValueError` z `main`; `n_kal = None` → kod ≠ 0 (zwrot albo `SystemExit`).
+- (b) Funkcje jak `build_source_front` (§13.10, §13.12): `calibrate(*, substrate=None, base_dir=BASE_DIR,
+  repo=REPO_ROOT) -> Path`, `measure(*, substrate=None, base_dir=BASE_DIR, repo=REPO_ROOT) -> dict`, `main` tylko
+  jako cienka nakładka z kodem wyjścia.
+
+**W testach:** (a) — wszystkie testy sterownika (19) z `needs_clarification("Q3-51")`. Instancja spoza źródeł:
+podmieniam `graph.NB201_SOURCES` (i nazwę w module skryptu, jeśli zaimportowana) na (`NB201/cifar100`,
+`NB201/cifar10-valid`). Ważne dla bezpieczeństwa: w (a) testy podmieniają też `run_experiment_v006.BASE_DIR`, ale
+domyślny `root` funkcji `base_strengths_path` jest związany przy definicji — skrypt, który nie poda `root=`, zapisze
+bazy pilotażowe do prawdziwego `results/v006/base`. Proszę o wskazanie, którą wersję implementuje I2.
+
+## Q3-52 — pola manifestu `stages.check_targets_manifest(m)`
+
+**Miejsce:** §13.19 I-D27: „przyjmuje wyłącznie: metoda `v005_p3_canonical`, instancje = 2 źródła NB201, seedy
+182–211, b = 350” — bez nazw pól.
+
+- (a) `{"method": str, "instances": [2 źródła], "seeds": [182…211], "b": 350}`; brak pola → `ValueError`.
+- (b) Pola manifestu A11 (`item: "TGT"`, `arms` jako lista, `instances`, `seeds`, `b`, `stage`, `code_hash`), jak
+  `check_manifest`.
+
+**W testach:** (a) — 20 testów strażnika (akceptacja, 15 odstępstw, 4 braki pól) + test zgodności planu ze strażnikiem,
+z `needs_clarification("Q3-52")`. Instancje w kolejności `graph.NB201_SOURCES`, seedy rosnąco; czy inna kolejność ma
+przechodzić — nie testuję.
+
+## Q3-53 — nazwa pozycji w run roocie: `TGT` czy `tgt`
+
+**Miejsce:** §13.19 „run root `<commit>-TGT`”, `item: TGT`. Obserwacja z przebiegu (kodu nie czytałem):
+`run_root_for(commit=…, item="TGT")` → `ValueError: item 'TGT' has no run root of its own; expected one of ('ex1',
+'ex2', 'ex4', 'ex5', 'ex6', 'n4', 'n5')` — pozostałe pozycje małymi literami.
+
+- (a) Dosłownie `item="TGT"` → `<commit>-TGT`.
+- (b) `item="tgt"` → `<commit>-tgt` (konwencja istniejących pozycji); `TGT` tylko w polu `item` konfiguracji.
+
+**W testach:** (a) — `test_W_D24_targets_run_root_commit_tgt` z `needs_clarification("Q3-53")`.
+
+## Q3-54 — wywołanie skryptu celów `scripts/v006_nb201_targets.py`
+
+**Miejsce:** §13.19 I-D27 podaje kroki i plik wyjścia, bez wywołania, źródła plików runów i katalogu frontów.
+
+- (a) `build_nb201_targets(run_root, *, front_dir, out_dir, repo) -> Path`; pliki runów = pliki `persist_run`
+  (`*.json`, rekurencyjnie) pod `run_root` (pola `search_space`, `seed`); `front_dir` przekazywany do
+  `check_front_for_hash` i `indicator_traces(…, front_dir=…)`; plik `out_dir / "targets__NB201_sources.json"`.
+- (b) `main(argv)` z run rootem `<commit>-TGT` liczonym z HEAD i stałymi katalogami (`FRONT_DIR`, `results/v006/targets`).
+
+**W testach:** (a) — 6 testów skryptu celów z `needs_clarification("Q3-54")`. `"front_sha256"`: przyjmuję mapę albo
+listę dwóch sum; „ValueError z nazwą” = nazwa konfiguracji przestrzeni albo instancji w komunikacie.
+
+## Q3-55 — zakres „niezatwierdzonych zmian w `implementation/`”, bez markera
+
+**Miejsce:** I-D26 „Niezatwierdzone zmiany w `implementation/` → odmowa (`source_commit` bez `-dirty`, jak strażnik
+frontów §13.11)”; `source_commit` z §13.11 obejmuje tylko `implementation/lib`, `experiments/scripts`, `analysis_v005`,
+`analysis_v006`.
+
+- (a) Zakres §13.11 — zmiana np. w `implementation/experiments/configs/` nie blokuje.
+- (b) Cały `implementation/` — blokuje także konfiguracje i testy.
+
+**W testach:** tylko zmiana w `implementation/lib` (odmowa w obu czytaniach); przypadku spornego nie testuję.
+
+**Koszt testów:** test `calibrate` liczy prawdziwe `calibrate_n` dwa razy (skrypt + odniesienie) na pełnej przestrzeni
+NB201 z 64 kontekstami; czasu nie da się zmierzyć przed implementacją — może przekroczyć ~30 s na plik.
+
+# Runda R9-2 (2026-11-29) — `test_v006_r9.py` po odpowiedziach rundy 33 (§13.20)
+
+Rozstrzygnięte w rundzie 33: Q3-51 (b) — testy przerobione na `calibrate_nb201` / `measure_nb201(*, substrates, out_dir,
+repo)`, `main` po jednym teście na tryb; Q3-52 (a), Q3-54 (a) — markery zdjęte; Q3-53 — `<commit>-tgt`, `"tgt"`
+w `RUN_ROOT_ITEMS`; Q3-55 (a) — `-dirty` tylko w `FRONT_CODE_DIRS`, dodany przypadek „zmiana poza nimi → brak odmowy”.
+
+## Q3-56 — instancja spoza źródeł NB201 przy `substrates` podanym przez wywołującego
+
+**Miejsce:** §13.19 I-D26 „zawsze oba źródła `graph.NB201_SOURCES`”, odmowa instancji spoza źródeł (W-D23); §13.20:
+`substrates = {ds: (rep 777, rep 888)}` (klucz = nazwa zbioru, jak `NB201SourceSubstrate(ds, …)`). Wariant (b) Q3-51
+usuwa podmianę `graph.NB201_SOURCES`; jedyną drogą „instancji spoza źródeł” w teście zostaje klucz `substrates`.
+
+- (a) Klucze `substrates` muszą być dokładnie zbiorami `graph.NB201_SOURCES` (`cifar100`, `ImageNet16-120`); klucz
+  spoza nich (np. `cifar10-valid`) albo brak źródła → `ValueError` przed pierwszym zapytaniem.
+- (b) Sterownik bierze z `substrates` tylko klucze źródeł i ignoruje pozostałe; brak źródła → błąd; odmowa instancji
+  spoza źródeł dotyczy wyłącznie listy `graph.NB201_SOURCES` (dziś nie do wywołania z zewnątrz).
+
+**W testach:** (a) — `test_W_D23_instance_outside_nb201_sources_refused_without_queries` (calibrate, measure) z
+`needs_clarification("Q3-56")`: `{cifar100, cifar10-valid}` → `ValueError`, 0 zapytań, brak nowych plików.
+
+# Runda R9-3 (2026-11-29)
+
+Rozstrzygnięte w rundzie 34 (`g4/v006-g4-answers.md`, dopisek §13.20): Q3-56 — **(a)**, klucze `substrates` dokładnie
+{`cifar100`, `ImageNet16-120`}; inny albo brakujący → `ValueError` przed zapytaniem. Markery zdjęte z 2 testów, treść
+testów bez zmian. Nowych niejasności brak.
+
+# Runda R9-4 (2026-11-30) — §13.21, runda 35
+
+Rozstrzygnięte: I2-29–I2-34 (runda 35, §13.21, rejestr R9-I). I2-32 był błędem testu autora testów 3 (jedna atrapa frontu
+dla obu źródeł). R9-I zastępuje odpowiedź Q3-23 (dosłowny `git diff` względem HEAD). Nowych niejasności brak.
+
+Dwa odczytania przyjęte bez pytania (do sprzeciwu autora kart): „przed odczytem śladów” (I2-33 pkt 4) = żaden plik runu
+ani frontu nie jest otwarty; `quarantine/` (I2-31) = `<run root>/quarantine/` (tylko bezpośrednio pod run rootem).

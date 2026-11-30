@@ -482,3 +482,65 @@ I2-19 (1) wdrożone w `scripts/run_pipeline_v006.py`: `main` podmienia na czas w
   bez ścieżki (jak sprawdzenie wyżej).
 - **Testy:** `test_v006_harness.py` ma run V0 na NB201 z atrapą (przechodzi); żaden test nie sprawdza, że do substratu
   nie trafia komórka bez ścieżki.
+
+### Runda R9, sesja 2, runda 1 (I-D26, część potoku I-D27)
+
+### I2-29 — test r17 `test_I2_22_nb201_source_configs_enumerated` sprzeczny z §13.19 (pliki `v006_tgt__*`)
+- **ZAMKNIĘTE 2026-11-30** (§13.21; `g4/v006-g4-answers.md` runda 35): 12 plików (10 + dwa `v006_tgt__*`); luka karty, test r17 uzupełnił autor testów 3.
+- **Karta / wiersz:** §13.19 I-D27: nowe przestrzenie `v006_tgt__NB201-cifar100`, `v006_tgt__NB201-ImageNet16-120`
+  (kopie `nb201_source_*_v006.yaml` z `item: TGT`); W-D24 (`test_W_D24_tgt_spaces_copy_source_config_with_item_tgt`)
+  ich wymaga. Test r17 (`test_v006_g4d_r17.py:73-80`) wymaga dokładnie 10 konfiguracji źródeł NB201 (bez `tgt`)
+  i żadnej innej konfiguracji z instancją źródła NB201.
+- **Wdrożone:** pliki `v006_tgt__*` dodane wg §13.19; test r17 zostaje czerwony (nie obchodzę go).
+- **Propozycja:** autor testów 3 dopisuje `tgt` do listy w `_nb201_source_cfg_files` (12 plików); `source_seed: null`
+  w plikach TGT już jest (R7-A).
+
+### I2-30 — strażnik pojedynczego runu TGT w `run_item`
+- **ZAMKNIĘTE 2026-11-30** (§13.21; `g4/v006-g4-answers.md` runda 35): (a); `# OPEN I2-30` zdjęte z `run_experiment_v006.py`. Odmowy mają testy.
+- **Karta / wiersz:** §13.19 I-D27 definiuje strażnik manifestu (`check_targets_manifest`); o runie z `item: TGT`
+  karta nie mówi, a `run_item` (Q3-29, Q3-31) odmawia każdej pozycji spoza A11a — bez zmiany runy TGT nie ruszą.
+- **Wdrożone** (~~`# OPEN I2-30`~~, `run_experiment_v006.run_item`): `item: TGT` przyjęte, gdy metoda =
+  `v005_p3_canonical`, instancja ∈ źródła NB201, seed ∈ 182–211, b = 350, bez `fold`; inaczej `ValueError`.
+- **(a)** jak wdrożone. **(b)** TGT bez sprawdzeń w `run_item` (tylko manifest). **(c)** inna reguła.
+- **Testy:** `tgt_world` (W-D24) wymaga, żeby run TGT przechodził; odmów nie sprawdza żaden test.
+
+### I2-31 — które pliki `*.json` w run roocie są runami celów
+- **ZAMKNIĘTE 2026-11-30** (§13.21; `g4/v006-g4-answers.md` runda 35): (a), `quarantine/` bezpośrednio pod run rootem pominięte; `# OPEN I2-31` zdjęte z `v006_nb201_targets.py`.
+- **Karta / wiersz:** §13.19 I-D27: „brakujący run albo duplikat (przestrzeń, seed) → `ValueError`”. Potok pisze runy do
+  `<run root>/raw/`, a podmienione przenosi do `<run root>/quarantine/` (`run_pipeline.py:496, 542`); test duplikatu
+  kładzie kopię w podkatalogu przestrzeni.
+- **Wdrożone** (~~`# OPEN I2-31`~~, `v006_nb201_targets._run_files`): wszystkie `*.json` pod run rootem z `search_space`
+  ∈ `v006_tgt__*`, z pominięciem katalogu `quarantine/`; plik TGT z inną metodą / b albo seedem spoza 182–211 →
+  `ValueError`; pozostałe pliki JSON (manifest, checks) ignorowane.
+- **(a)** jak wdrożone. **(b)** tylko `raw/`. **(c)** `quarantine/` też (kopie → duplikat).
+
+### I2-32 — `test_W_D24_targets_file_fields`: oba fronty atrapy identyczne
+- **ZAMKNIĘTE 2026-11-30** (§13.21; `g4/v006-g4-answers.md` runda 35): błąd testu (poprawiony przez autora testów 3); `front_sha256` = mapa `{instancja: sha256}`, kod bez zmian.
+- **Karta / wiersz:** W-D24 / I-D27: `"front_sha256"` obu frontów. Test buduje oba fronty tą samą `FrontAtrapa`
+  (`fake_objectives`, niezależnie od zbioru), więc oba `sha256` są równe i `len(want) == 2` (`test_v006_r9.py:684`)
+  nie może przejść przy żadnej implementacji [SPR: wynik `got == want`, `len(want) == 1`].
+- **Wdrożone:** `"front_sha256": {instancja: sha256}` dla obu źródeł; test zostaje czerwony.
+- **Propozycja:** autor testów 3 różnicuje atrapę frontu per zbiór albo sprawdza klucze mapy zamiast liczby wartości.
+
+### I2-33 — szczegóły wybrane bez karty (do zatwierdzenia albo zmiany)
+- **ZAMKNIĘTE 2026-11-30** (§13.21; `g4/v006-g4-answers.md` runda 35): pkt 1, 2, 3, 5 przyjęte; pkt 4 zmieniony: `build_nb201_targets` odmawia (`ValueError`) przy `-dirty` przed odczytem
+  frontów i runów — wdrożone.
+1. Plik `measure__NB201__<dataset>.json`: D i N jako `{"0": [[i, j, v], …], "1": …}` (forma list
+   `save_base_strengths`), oraz `instance`, `n_kal`, `sigma`, `c`, `manifest`, `source_commit`.
+2. Przestrzeń kalibracji i pomiaru z `nb201_source_cifar100_v006.yaml` dla obu źródeł (ta sama przestrzeń
+   genotypów; jedna lista kontekstów, R9-H).
+3. Kolejność strażników sterownika: klucze `substrates` → `-dirty` → (measure) plik kalibracji →
+   `check_base_measurement` → budowa substratów; prawdziwe substraty powstają dopiero po wszystkich strażnikach.
+4. ~~Skrypt celów zapisuje `source_commit` bez odmowy przy `-dirty` (karta nie każe odmawiać).~~ → odmowa (§13.21).
+5. Plan `v006-nb201-targets.yaml`: `workers: 6` (jak pilotaże), bez etapu `checks`.
+
+### I2-34 — `test_W_H9_no_tracked_file_in_experiments_modified` czerwony po commicie `f39a5b191`
+- **ZAMKNIĘTE 2026-11-30** (§13.21; `g4/v006-g4-answers.md` runda 35): decyzja autora R9-I: porównanie z `f6925d70b`; pliki nowsze nie podlegają. Kod bez zmian.
+- **Karta / wiersz:** W-H9 (decyzja I2-14: „wyłącznie nowe pliki”) — `git diff` plików śledzonych w
+  `implementation/experiments/` ma być pusty. Commit `f39a5b191` objął `scripts/run_experiment_v006.py`, więc każda
+  zmiana tego pliku (tu: strażnik TGT, I2-30) czyni W-H9 czerwonym; przed commitem plik był nieśledzony i test
+  przechodził.
+- **Stan:** test zostawiony czerwony (jedyny plik w diffie: `run_experiment_v006.py`, +16/−1).
+- **(a)** W-H9 dotyczy plików v005 (zawęzić test do plików śledzonych sprzed v006, np. AST `c674c91e`) — decyzja
+  autora testów. **(b)** autor commituje zmianę
+  przed testem (W-H9 zielony do następnej zmiany).

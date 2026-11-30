@@ -171,7 +171,7 @@ def test_R8_E_measure_source_runs_on_op_names():
     bez wyjątku; każde zapytanie `query` w kodowaniu przestrzeni; wynik z kluczami D, N, sigma, manifest."""
     from p3net.v006.measure_base import measure_source
     s1, s2, ctx = OpsSubstrate(), OpsSubstrate(salt="rep2"), _contexts()
-    out = measure_source(s1, s2, OPS_SPACE, ctx, c=1.0, instance="NB201/cifar100", target="NB201/cifar10-valid",
+    out = measure_source(s1, s2, OPS_SPACE, ctx, c={0: 1.0, 1: 1.0}, instance="NB201/cifar100", target="NB201/cifar10-valid",
                          replicas=(777, 888), context_seed=CTX_SEED)
     assert set(out) == {"D", "N", "sigma", "manifest"}
     assert s1.seen and s2.seen
@@ -221,7 +221,7 @@ def test_R8_E_noise_and_measure_never_evaluate_cells_without_path():
         noise_level(r1, r2, OPS_SPACE, i, j, ctx)
         noise_strength(r1, r2, OPS_SPACE, i, j, ctx, c=1.0, sigma=0.1)
     s1, s2 = OpsSubstrate(), OpsSubstrate(salt="rep2")
-    measure_source(s1, s2, OPS_SPACE, ctx, c=1.0, instance="NB201/cifar100", target="NB201/cifar10-valid",
+    measure_source(s1, s2, OPS_SPACE, ctx, c={0: 1.0, 1: 1.0}, instance="NB201/cifar100", target="NB201/cifar10-valid",
                    replicas=(777, 888), context_seed=CTX_SEED)
     for seen in (r1.seen, r2.seen, s1.seen, s2.seen):
         assert seen and not [v for v in seen if not has_path(v)]
@@ -246,7 +246,7 @@ def test_R8_E_measure_source_additive_gives_zero_d():
     pary obu celów."""
     from p3net.v006.measure_base import measure_source
     s1, s2, ctx = OpsSubstrate("additive"), OpsSubstrate("additive"), _contexts()
-    out = measure_source(s1, s2, OPS_SPACE, ctx, c=1.0, instance="NB201/cifar100", target="NB201/cifar10-valid",
+    out = measure_source(s1, s2, OPS_SPACE, ctx, c={0: 1.0, 1: 1.0}, instance="NB201/cifar100", target="NB201/cifar10-valid",
                          replicas=(777, 888), context_seed=CTX_SEED)
     for obj in (0, 1):
         assert out["D"][obj] and all(v == 0 for v in out["D"][obj].values()), obj

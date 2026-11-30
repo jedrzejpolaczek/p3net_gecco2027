@@ -693,19 +693,98 @@ def test_W_H8_same_point_twice_identical_history_and_v006_key(nb201_v0_run, tmp_
 # --- W-H9 --------------------------------------------------------------------------------------------
 
 
-def _git(*args) -> str:
-    proc = subprocess.run(["git", "-C", str(REPO_ROOT), *args], capture_output=True, text=True, encoding="utf-8")
+W_H9_BASE = "f6925d70b"  # zamknięcie v005 (R9-I, decyzja autora 2026-11-30)
+W_H9_DIRS = tuple(f"implementation/experiments/{d}"
+                  for d in ("scripts", "substrates", "methods", "configs", "measurement", "analysis_v005"))
+
+
+def _git(*args, repo: Path = REPO_ROOT) -> str:
+    proc = subprocess.run(["git", "-C", str(repo), "-c", "core.quotePath=false", *args], capture_output=True,
+                          text=True, encoding="utf-8")
     assert proc.returncode == 0, proc.stderr
     return proc.stdout
 
 
-def test_W_H9_no_tracked_file_in_experiments_modified():
-    """W-H9 (decyzja autora I2-14: wyłącznie nowe pliki): `git diff` (drzewo robocze i indeks) plików śledzonych
-    w `implementation/experiments/` jest pusty."""
-    rel = "implementation/experiments"
-    unstaged = _git("diff", "--name-only", "--", rel).split()
-    staged = _git("diff", "--cached", "--name-only", "--", rel).split()
-    assert not unstaged and not staged, f"zmienione pliki śledzone: {unstaged + staged}"
+def _changed_since(repo: Path, base: str) -> list[str]:
+    """Pliki z `W_H9_DIRS` istniejące w commicie `base`, zmienione albo usunięte w drzewie roboczym względem `base`
+    (także po commicie). Każdy stan poza `A` (plik nowszy od `base`); `--no-renames`: przeniesienie = usunięcie."""
+    out = _git("diff", "--no-renames", "--name-only", "--diff-filter=a", base, "--", *W_H9_DIRS, repo=repo)
+    return sorted(out.splitlines())
+
+
+def test_W_H9_files_of_v005_unchanged_since_f6925d70b():
+    """W-H9 (§13.21 I2-34, R9-I; uzupełnia I2-14, zastępuje Q3-23): w 6 katalogach `implementation/experiments/` żaden
+    plik istniejący w `f6925d70b` nie jest zmieniony ani usunięty w drzewie roboczym względem tego commitu; pliki
+    nowsze nie podlegają. Każdy z 6 katalogów ma w tym commicie pliki (inaczej test byłby pusty)."""
+    for d in W_H9_DIRS:
+        assert _git("ls-tree", "-r", "--name-only", W_H9_BASE, "--", d).split(), d
+    assert _changed_since(REPO_ROOT, W_H9_BASE) == []
+
+
+def _commit_all(repo: Path) -> None:
+    _git("add", "-A", repo=repo)
+    _git("commit", "-q", "-m", "c", repo=repo)
+
+
+@pytest.fixture
+def w_h9_repo(tmp_path):
+    """Tymczasowe repo: commit bazowy z dwoma plikami w każdym z 6 katalogów, potem commit z plikiem nowszym
+    (`new.py`) w każdym katalogu; czyste drzewo. Zwraca (repo, sha commitu bazowego)."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git("init", "-q", repo=repo)
+    for k, v in (("user.name", "t"), ("user.email", "t@example.invalid"), ("commit.gpgsign", "false"),
+                 ("core.autocrlf", "false")):
+        _git("config", k, v, repo=repo)
+    for names in (("a.py", "sub/b.py"), ("new.py",)):
+        for d in W_H9_DIRS:
+            for n in names:
+                p = repo / d / n
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(f"x = '{d}/{n}'\n", encoding="utf-8")
+        _commit_all(repo)
+    return repo, _git("rev-parse", "HEAD~1", repo=repo).strip()
+
+
+@pytest.mark.parametrize("committed", [False, True], ids=["worktree", "committed"])
+@pytest.mark.parametrize("change", ["modified", "deleted", "moved"])
+@pytest.mark.parametrize("d", W_H9_DIRS)
+def test_W_H9_negative_control_base_file_change_detected(d, change, committed, w_h9_repo):
+    """W-H9, kontrola negatywna (§13.21): zmieniony, usunięty albo przeniesiony plik z commitu bazowego jest wykryty —
+    w drzewie roboczym i po commicie (zatwierdzonej zmiany dawny `git diff` względem HEAD nie wykrywał)."""
+    repo, base = w_h9_repo
+    p = repo / d / "sub" / "b.py"
+    if change == "modified":
+        p.write_text("x = 2\n", encoding="utf-8")
+    elif change == "deleted":
+        p.unlink()
+    else:
+        p.rename(repo / d / "moved.py")
+    if committed:
+        _commit_all(repo)
+    assert _changed_since(repo, base) == [f"{d}/sub/b.py"]
+
+
+@pytest.mark.parametrize("committed", [False, True], ids=["worktree", "committed"])
+@pytest.mark.parametrize("change", ["newer_modified", "newer_deleted", "brand_new", "outside_dirs"])
+def test_W_H9_negative_control_newer_files_not_detected(change, committed, w_h9_repo):
+    """W-H9, kontrola odwrotna (§13.21: „pliki nowsze nie podlegają”): zmiana albo usunięcie pliku nowszego od commitu
+    bazowego, całkiem nowy plik i plik poza 6 katalogami nie są zgłaszane."""
+    repo, base = w_h9_repo
+    if change == "outside_dirs":
+        p = repo / "implementation/experiments/tests/t.py"
+        p.parent.mkdir(parents=True)
+        p.write_text("x = 1\n", encoding="utf-8")
+    for d in W_H9_DIRS:
+        if change == "newer_modified":
+            (repo / d / "new.py").write_text("x = 3\n", encoding="utf-8")
+        elif change == "newer_deleted":
+            (repo / d / "new.py").unlink()
+        elif change == "brand_new":
+            (repo / d / "brand_new.py").write_text("x = 4\n", encoding="utf-8")
+    if committed:
+        _commit_all(repo)
+    assert _changed_since(repo, base) == []
 
 
 def test_W_H9_new_files_exist_and_untouched_registries():

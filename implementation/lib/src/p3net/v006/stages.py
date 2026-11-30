@@ -19,6 +19,9 @@ from committed code).
 - `run_root_name(*, commit, item)` (I-D21, W-D18): `<commit>-<item>`; the directory is chosen by
   `scripts/run_pipeline_v006.run_root_for`.
 - `check_front_for_hash(front_file)` (§13.11, §13.12, Q3-43, Q3-45, W-D20).
+- `check_targets_manifest(manifest)` (§13.19 I-D27, §13.20 Q3-52 (a); W-D24): the NB201 source targets (A8-I,
+  R2-D6) -- canonical P3 of v005, both NB201 sources, seeds 182-211, b = 350; run root `<commit>-tgt` (Q3-53).
+  TGT is not an item of `ITEMS` (A11a: only the track-G arms).
 """
 
 from __future__ import annotations
@@ -36,6 +39,7 @@ from typing import Any
 
 from p3net.v006.arms import ARMS, base_sources
 from p3net.v006.graph import FROZEN_MARKER
+from p3net.v006.measure_base import NB201_TARGET_SEEDS, V005_BUDGET, V005_METHOD
 
 # ---------------------------------------------------------------------------
 # Stages and items (A11, A11a, R5-A)
@@ -318,8 +322,9 @@ def check_n4_start(manifest: Mapping[str, Any], plan_path, *, repo) -> None:
 # Base directory after G6b, run roots (I-D21)
 # ---------------------------------------------------------------------------
 
-#: I-D21 (R4 S20), W-D18: items with a run root of their own, `<commit>-<item>` (EX3 has no runs, R5-A).
-RUN_ROOT_ITEMS: tuple[str, ...] = ("ex1", "ex2", "ex4", "ex5", "ex6", "n4", "n5")
+#: I-D21 (R4 S20), W-D18: items with a run root of their own, `<commit>-<item>` (EX3 has no runs, R5-A); "tgt" =
+#: the NB201 source targets (§13.20 Q3-53, I-D27; not in `ITEMS`).
+RUN_ROOT_ITEMS: tuple[str, ...] = ("ex1", "ex2", "ex4", "ex5", "ex6", "n4", "n5", "tgt")
 
 
 def freeze_base_dir(root, *, g6b_hash: str) -> Path:
@@ -343,6 +348,35 @@ def run_root_name(*, commit: str, item: str) -> str:
     if item not in RUN_ROOT_ITEMS:
         raise ValueError(f"item {item!r} has no run root of its own; expected one of {RUN_ROOT_ITEMS}")
     return f"{commit}-{item}"
+
+
+# ---------------------------------------------------------------------------
+# NB201 source targets (I-D27; A8-I, R2-D6)
+# ---------------------------------------------------------------------------
+
+#: §13.20 Q3-52 (a): fields of the targets manifest.
+TARGETS_FIELDS: tuple[str, ...] = ("method", "instances", "seeds", "b")
+
+
+def check_targets_manifest(manifest: Mapping[str, Any]) -> None:
+    """§13.19 I-D27, §13.20 Q3-52 (a) (W-D24): accepted only with `method` = "v005_p3_canonical" (method code =
+    c674c91e by AST, R2-D17), `instances` = both NB201 sources (any order, no duplicates), `seeds` = exactly
+    182-211 (A8-I) and `b` = 350; a missing field or any other value -> ValueError."""
+    missing = [f for f in TARGETS_FIELDS if f not in manifest]
+    if missing:
+        raise ValueError(f"targets manifest: fields {missing} missing (Q3-52)")
+    if manifest["method"] != V005_METHOD:
+        raise ValueError(f"targets manifest: method {manifest['method']!r} != {V005_METHOD!r} (I-D27)")
+    instances = _names(manifest["instances"], "instances")
+    if set(instances) != set(_NB201_SOURCES):
+        raise ValueError(f"targets manifest: instances {instances!r} != the NB201 sources {_NB201_SOURCES} (I-D27)")
+    seeds = _names(manifest["seeds"], "seeds")
+    if any(isinstance(x, bool) or not isinstance(x, int) for x in seeds) or set(seeds) != set(NB201_TARGET_SEEDS):
+        raise ValueError(f"targets manifest: seeds must be exactly {NB201_TARGET_SEEDS[0]}-{NB201_TARGET_SEEDS[-1]}"
+                         " (A8-I)")
+    b = manifest["b"]
+    if isinstance(b, bool) or b != V005_BUDGET:
+        raise ValueError(f"targets manifest: b = {b!r}, I-D27: {V005_BUDGET}")
 
 
 # ---------------------------------------------------------------------------

@@ -1,0 +1,30 @@
+# Experiment plan v006, TGT: targets of the NB201 sources cifar100 and ImageNet16-120 (interfaces §13.19 I-D27,
+# §13.20 Q3-52-Q3-54; registry g1 A8-I, R2-D6; W-D24). DRAFT until the v006 preregistration freezes it.
+#
+# Canonical P3 of v005 (`v005_p3_canonical`, method code AST-equal to c674c91e, R2-D17) on both NB201 sources,
+# b = 350, seeds 182-211: 1 x 2 x 30 = 60 runs (~0.04 worker-h, A8-I). Own run root `<commit>-tgt`
+# (scripts/run_pipeline_v006.run_root_for(commit=..., item="tgt"), Q3-53); its manifest is checked by
+# p3net.v006.stages.check_targets_manifest. Targets afterwards: scripts/v006_nb201_targets.py on this run root.
+# TGT is not an item of A11a (`stages.ITEMS`): no track-G arm here. No `checks` stage (only the 60 runs above).
+
+name: v006-nb201-targets
+
+search_spaces:
+  - v006_tgt__NB201-cifar100
+  - v006_tgt__NB201-ImageNet16-120
+budgets: [350]
+
+method_groups:
+  tgt: &tgt
+    - v005_p3_canonical
+
+parallel:
+  workers: 6
+
+stages:
+  - name: tgt
+    kind: grid
+    methods: [*tgt]
+    search_spaces: [v006_tgt__NB201-cifar100, v006_tgt__NB201-ImageNet16-120]
+    budgets: [350]
+    seeds: {from: 182, to: 211}

@@ -241,3 +241,61 @@ dała 0 ewaluacji cieniowych w 3 runach (V0, KG, KG-losowy; b = 350, seed 122), 
 spoza rozliczenia. Rozliczenie cieni sprawdzone na NB201 (224 / 230 / 49 ewaluacji cieniowych).
 
 Stan 2026-11-29: R26 22 przechodzą. Markery w testach sesji 3: 0.
+
+## Runda R9-1 (2026-11-29) — nowy plik `R9` = `experiments/tests/v006/test_v006_r9.py`, 51 testów
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-D23 (a) | I-D26, §13.19 | R9 `test_W_D23_check_base_measurement_before_first_query` (calibrate, measure), `test_W_D23_instance_outside_nb201_sources_refused_without_queries` |
+| W-D23 (b) | I-D26, §13.11 | R9 `test_W_D23_dirty_tree_refused` (2 tryby × zmiana śledzona / nieśledzona w `implementation/lib`; zakres — Q3-55) |
+| W-D23 (c) | I-D26, I-D24, R9-B | R9 `test_W_D23_calibrate_file_equals_calibrate_n_plus_source_commit`, `test_W_D23_calibrate_n_kal_none_writes_file_and_nonzero_exit`, `test_W_D23_calibrate_n_kal_set_exit_zero` (kontrola) |
+| W-D23 (d) | I-D26, D-G4a | R9 `test_W_D23_measure_refused_without_valid_calibration` (brak pliku, inny commit, `n_kal = None`, brak c przy n_kal) |
+| W-D23 (e) | I-D26, I-D25, R9-H, A10 | R9 `test_W_D23_measure_c_from_calibration_at_n_kal`, `test_W_D23_measure_contexts_are_prefix_of_list_6060`, `test_W_D23_measure_files_with_c_and_source_commit`, `test_W_D23_pilot_base_holds_d_of_the_other_source` (×2) |
+| W-D24 (a) | I-D27 | R9 `test_W_D24_targets_manifest_accepted`, `test_W_D24_targets_manifest_any_deviation_refused` (15), `test_W_D24_targets_manifest_missing_field_refused` (4) |
+| W-D24 (b) | I-D27, A8-I, R7-A, I-D21 | R9 `test_W_D24_targets_plan_60_runs`, `test_W_D24_tgt_spaces_copy_source_config_with_item_tgt` (×2), `test_W_D24_targets_plan_manifest_passes_guard`, `test_W_D24_targets_run_root_commit_tgt` (Q3-53) |
+| W-D24 (c) | I-D27, A11a | R9 `test_W_D24_items_without_tgt_and_unchanged` (klucze EX1–EX6, sha256 `ITEMS` sprzed R9) |
+| W-D24 (d) | I-D27, §13.11 | R9 `test_W_D24_targets_check_fronts_before_traces`, `test_W_D24_targets_file_fields`, `test_W_D24_targets_missing_run_refused_with_name` (×2), `test_W_D24_targets_duplicate_run_refused_with_name` (×2) |
+
+Poza zakresem T3 (autor testów 1): I-D24 `calibrate_n` (W-D21), I-D25 c per cel (W-D22), `targets_from_traces(…, seeds=)`
+i mediany celów (część lib W-D24).
+
+Markery w testach sesji 3: R9 — Q3-51 (19 testów), Q3-52 (21), Q3-53 (1), Q3-54 (6); bez markera 4. Stan 2026-11-29 przed
+implementacją R9: 1 przechodzi (`ITEMS`), 50 pada albo kończy się błędem (brak skryptów, `check_targets_manifest`,
+plików planu i przestrzeni TGT; `run_root_for` odmawia `TGT`).
+
+## Runda R9-2 (2026-11-29) — `R9` 70 testów (po parametryzacji), §13.20
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-D23 (a) | I-D26, §13.20 Q3-51 (b) | R9 `test_W_D23_check_base_measurement_before_first_query` (2; + strażnik „atrapy dostały zapytania”), `test_W_D23_instance_outside_nb201_sources_refused_without_queries` (2, Q3-56) — **zmienione** (wywołanie `calibrate_nb201` / `measure_nb201(*, substrates, out_dir, repo)`) |
+| W-D23 (b) | I-D26, §13.20 Q3-55 (a) | R9 `test_W_D23_dirty_tree_refused` (16 = 2 tryby × śledzony / nieśledzony × 4 `FRONT_CODE_DIRS`) — **zmieniony**; `test_W_D23_change_outside_code_dirs_not_refused` (5 ścieżek spoza katalogów kodu) — **nowy** |
+| W-D23 (c) | I-D26, I-D24, Q1-68 | R9 `test_W_D23_calibrate_file_equals_calibrate_n_plus_source_commit` (odniesienie `calibrate_n` w fixture modułu, `context_seed=6060`, `graph_replica=777`; + brak zapisu poza `out_dir`), `test_W_D23_calibrate_n_kal_none_writes_file` — **zmienione**; `test_W_D23_main_calibrate_exit_code` (kod ≠ 0 przy `n_kal = None`, 0 przy 4), `test_W_D23_main_measure_exit_code` — **nowe**; `test_W_D23_calibrate_n_kal_set_exit_zero` — **usunięty** (zastąpiony testem `main`) |
+| W-D23 (d) | I-D26, D-G4a, Q1-69 | R9 `test_W_D23_measure_refused_without_valid_calibration` (4) — **zmieniony** (wywołanie) |
+| W-D23 (e) | I-D26, I-D25, R9-H, A10, §13.20 | R9 `test_W_D23_measure_c_from_calibration_at_n_kal`, `test_W_D23_measure_contexts_are_prefix_of_list_6060`, `test_W_D23_measure_files_with_c_and_source_commit` (+ zwrócone ścieżki pod `out_dir`, brak zapisu poza `out_dir`, także prawdziwego `results/v006/base`), `test_W_D23_pilot_base_holds_d_of_the_other_source` (2; `base_strengths_path(…, root=out_dir)`) — **zmienione** |
+| W-D24 (a), (d) | I-D27, Q3-52 (a), Q3-54 (a) | jak w R9-1 — markery zdjęte |
+| W-D24 (b) | I-D27, Q3-53 | R9 `test_W_D24_targets_run_root_commit_tgt` — **zmieniony**: `<commit>-tgt`, `"tgt"` w `RUN_ROOT_ITEMS`; marker zdjęty |
+
+Markery w testach sesji 3: R9 — Q3-56 (2 testy). Stan 2026-11-29 przed implementacją R9: 1 przechodzi (`ITEMS`),
+69 pada albo kończy się błędem (brak skryptów, `calibrate_n`, `check_targets_manifest`, plików planu i przestrzeni TGT;
+`RUN_ROOT_ITEMS` bez `"tgt"`). Czas pliku dziś ~124 s (przekroczenie ~30 s dopuszczone, §13.20).
+
+## Runda R9-3 (2026-11-29) — `R9` 70 testów, bez zmian treści
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-D23 (a) | I-D26, §13.20 (dopisek Q3-56 (a), runda 34) | R9 `test_W_D23_instance_outside_nb201_sources_refused_without_queries` (2) — marker Q3-56 zdjęty; Q3-56 rozstrzygnięte |
+
+Markery w testach sesji 3: 0.
+
+## Runda R9-4 (2026-11-30) — §13.21; `R9` 119 testów (było 70), `HARN` +44
+
+| ID | źródło | test(y) |
+|---|---|---|
+| I2-29 | §13.21 | R17 `test_I2_22_nb201_source_configs_enumerated` — **zmieniony**: 12 plików zamiast 10, obie nazwy `v006_tgt__*` wymagane; `_nb201_source_cfg_files` obejmuje `tgt`, więc `test_I2_22_source_seed_null` ma 2 nowe przypadki (asercje bez zmian) |
+| I2-30 (a) | §13.21 | R9 `test_I2_30_run_item_tgt_accepted` (4: 2 źródła × seed 182, 211), `test_I2_30_run_item_tgt_refused` (30: 15 odstępstw — metoda 3, instancja 3, seed 5, b 3, `fold` 1 — × `run_item` / `run_single_v006` bez zapytań) — **nowe** |
+| I2-31 (a) | §13.21 | R9 `test_W_D24_targets_quarantine_and_other_json_ignored`, `test_W_D24_targets_quarantined_run_does_not_fill_a_gap`, `test_W_D24_targets_bad_tgt_file_refused` (10: metoda, b, seed 181 / 212 / 62 × zły plik dodany / zamiast dobrego) — **nowe** |
+| I2-32 | §13.21 | R9 `test_W_D24_targets_file_fields` — **zmieniony**: `FrontAtrapa(dataset)` daje różne fronty per zbiór (dawna jedna atrapa = błąd testu), `front_sha256` = dokładnie mapa `{instancja: sha256}` (dawniej zbiór wartości) |
+| I2-33 pkt 4 | §13.21 | R9 `test_W_D24_targets_dirty_repo_refused_before_reading` (3: zmiana śledzona, plik nieśledzony → `ValueError`, żaden plik frontu ani runu nie otwarty, brak pliku celów; kontrola na czystej kopii repo) — **nowy**; `_run_targets` ma argument `repo` |
+| W-H9 | I2-34, R9-I (zastępuje Q3-23) | HARN `test_W_H9_no_tracked_file_in_experiments_modified` → `test_W_H9_files_of_v005_unchanged_since_f6925d70b` — **zmieniony** (6 katalogów względem `f6925d70b`, każdy z plikami w tym commicie); `test_W_H9_negative_control_base_file_change_detected` (36: 6 katalogów × zmieniony / usunięty / przeniesiony × drzewo / po commicie), `test_W_H9_negative_control_newer_files_not_detected` (8) — **nowe**; R26: opis W-H9 w docstringu modułu |
+
+Markery w testach sesji 3: 0.
