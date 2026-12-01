@@ -277,9 +277,9 @@ Stare oznaczenia L3–L6 (pomiary G0), K-1, K-2 i K2 w istniejących wierszach r
 
 ### A5. Pilotaż czasu GPU
 
-- **Stan:** decyzja autora 2026-11-23.
+- **Stan:** decyzja autora 2026-11-23; **moment zastąpiony przez R13-K (2026-12-01): po G6a, w G6.5**; reszta bez zmian.
 - **Uzupełnia:** G1-O4, `plan:25`.
-- **Treść.** Opcja **(a)**: jawny wyjątek przed G6a, **8 treningów** na CIFAR-100, z kontekstów z osobnego strumienia, poza listą bazy. Odczytywany jest wyłącznie czas. Na wyjściu: łączny i średni czas oraz liczba awarii. Surowy log idzie do pliku objętego hashem. Wpływ na n wyłącznie przez regułę SP2. Ujawnienie: sekcja „Pomiary projektowe przed G6a” w prerejestracji, nie P11. Koszt ≈ 0,16–0,38 GPU-h [SZACUNEK].
+- **Treść.** Opcja **(a)**: ~~jawny wyjątek przed G6a~~ (→ R13-K), **8 treningów** na CIFAR-100, z kontekstów z osobnego strumienia, poza listą bazy. Odczytywany jest wyłącznie czas. Na wyjściu: łączny i średni czas oraz liczba awarii. Surowy log idzie do pliku objętego hashem. Wpływ na n wyłącznie przez regułę SP2. Ujawnienie: ~~sekcja „Pomiary projektowe przed G6a” w prerejestracji~~ (→ R13-K: opis procedury n), nie P11. Koszt ≈ 0,16–0,38 GPU-h [SZACUNEK].
 - **W:** konteksty pilotażu rozłączne z kontekstami bazy; plik wynikowy ma tylko pola czasu i awarii; żaden trening pilotażu nie wchodzi do bazy.
 - **Źródło:** decyzja autora; f4 A5, ad3 §6, ad5 §2.
 - **Data:** 2026-11-23. **Zależność a–d:** nie zależy.
@@ -384,7 +384,7 @@ Stare oznaczenia L3–L6 (pomiary G0), K-1, K-2 i K2 w istniejących wierszach r
   | **EX3** | pilotaż Y | V0 | jw. | ~~31–60~~ → 31–45 (R5-A) | 100 | przed G6a | ~~60~~ → 0 nowych: runy V0 z EX2 (R5-A) |
   | **EX4** | pilotaż s (b_class = b-1) | V0; KG i KG-losowy przy q ∈ {10, 30} | jw. | ~~31–60~~ → 46–60 (R5-A) | 350 | przed G6a | ~~300~~ → 150 (R5-A) |
   | **EX5** | pilotaż skryptów analiz, baza zastępcza | 7 ramion eLyMPuS + MO-LS | jw. | 31–40 | 350 | w G6a, przed hashem | 8 × 2 × 10 = 160 |
-  | **EX6** | pilotaż kosztu, układ wewnętrzny foldu | 6 ramion bez oracle + MO-LS | JAHS jako źródło foldu | 31–32 | 350 | po selekcji, przed hashem G6b | 7 × 3 × 2 = 42 |
+  | **EX6** | pilotaż kosztu, układ wewnętrzny foldu | 6 ramion bez oracle + MO-LS | JAHS jako źródło foldu | 31–32 | 350 | ~~po selekcji, przed hashem G6b~~ → przed G6a, baza sztuczna, q = 30 (R13-O) | 7 × 3 × 2 = 42 |
 
   Liczby runów [RACHUNEK]; siatka q z D-G7 (6 punktów, `transfer_q` grid). ~~Otwarte w partii 3 syntezy: EX2 i EX3 są prefiksami runów EX4 (te same seedy 31–60, C-12).~~ → ~~R4 S17 (2026-11-28): EX2 i EX3 liczone z prefiksów runów EX4, bez osobnych runów.~~ → R5-A (2026-11-28): osobne seedy, EX3 z runów V0 EX2.
 - **W:** jak A11 (strażnik odmawia ramienia, instancji, seeda, b lub układu spoza pozycji A11a).
@@ -476,17 +476,17 @@ Stare oznaczenia L3–L6 (pomiary G0), K-1, K-2 i K2 w istniejących wierszach r
 - **Stan:** decyzja autora 2026-11-23: opcja (a).
 - **Uzupełnia:** G1-O4, kroki 3, 5, 11, `plan:25, 35`.
 - **Treść.** **G6a → treningi → G6b → G7.** G6a: hash kodu, procedur, siatki, reguły q\*, seedów, analiz, n, Y i celów NB201, logu EX2 i, przy b_class = b-1, logu EX4. G6b: hash baz, q\*, q_r\* i celów II-Plus. Kolejność:
-  1. Przed G6a: CPU na NB201 cifar100 i ImageNet16-120 (kalibracja n, cele NB201, EX2, EX3, przy b_class = b-1 także EX4, zgodność f2 wg R2-D18), pilotaż GPU A5 i, jako jawny wyjątek, N-4.
+  1. Przed G6a: CPU na NB201 cifar100 i ImageNet16-120 (kalibracja n, cele NB201, EX2, EX3, przy b_class = b-1 także EX4, zgodność f2 wg R2-D18), ~~pilotaż GPU A5~~ (→ po G6a, w G6.5: R13-K) i, jako jawny wyjątek, N-4.
   2. **G6a** (w nim EX5).
-  3. Treningi G1-15 → baza NHB. Bazy JAHS, FCNet i NB201.
+  3. Treningi G1-15 → baza NHB. Bazy JAHS, FCNet i NB201. **[od R13-K: kroki 3, 4 i 6 oraz A5 = etap G6.5]**
   4. Selekcja q\* i q_r\* na źródłach (EX1).
-  5. Pilotaż kosztu EX6.
+  5. ~~Pilotaż kosztu EX6.~~ → EX6 przed G6a (R13-O).
   6. Kanoniczne P3 na II-Plus → cele II-Plus.
   7. Kappa na pełnej tabeli, ~~sprawdzenie „NKG-1/x ≈ KG”~~ (traci przedmiot po b-1 — brak ramion NKG; decyzja autora 2026-11-28, A11a).
   8. **G6b** → G7.
 
   Kontrola G1-V9 i tabela kappa nie zmieniają żadnej decyzji projektu. Zmiana procedury po G6a jest odstępstwem.
-- **W:** hash G6b zawiera hash G6a; n w manifeście treningów = n z G6a; pierwszy run G7 jest późniejszy niż G6b; hash celów NB201 i Y jest w G6a; przed G6b skrypt selekcji zapisuje log tylko do pliku objętego hashem, a na wyjście podaje wyłącznie q\*, q_r\* i liczbę awarii.
+- **W:** hash G6b zawiera hash G6a; ~~n w manifeście treningów = n z G6a~~ → n w manifeście treningów = wynik reguły n zamrożonej w G6a, zastosowanej do raportu A5 (R13-K); pierwszy run G7 jest późniejszy niż G6b; hash celów NB201 i Y jest w G6a; przed G6b skrypt selekcji zapisuje log tylko do pliku objętego hashem, a na wyjście podaje wyłącznie q\*, q_r\* i liczbę awarii.
 - **Źródło:** decyzja autora; f4 R2-D4, ad4 U5.6–U5.7, ad5 §1.
 - **Data:** 2026-11-23. **Zależność a–d:** treningi nie zależą; użycie bazy NKG zależy od b).
 
@@ -820,6 +820,63 @@ Decyzje autora 2026-11-30 (karty decyzji na czacie).
 - **R12-F (decyzje autora 2026-12-01, AskUserQuestion):** I2-36 (b) — liczniki bramki i przebieg α w rekordzie runu Q-3; I1-19 (b) — oracle II-Plus na
   podprzestrzeni 8 zmiennych (28 par). Treść: §13.24 / §13.23 („Doprecyzowania R13”).
 - **Data:** 2026-11-30; R12-E, R12-F 2026-12-01.
+
+### R13. Decyzje do rund kodu R14 i R16 oraz ustalenia (2026-12-01)
+
+Decyzje autora z AskUserQuestion 2026-12-01 (chyba że oznaczono inaczej); szkice: `g6a/v006-g6a-round-r14-draft.md`, `g6a/v006-g6a-round-r15-r16-draft.md`.
+
+- **R13-A (id strumienia A10):** jawna lista 0–3 (KG-V0 / 10, KG-V0 / 30, KG-KG-random / 10, KG-KG-random / 30). Uzupełnia A10.
+- **R13-B (EX4, e_i):** koniec 2. wywołania FIHC w V0 = przed pierwszym zdarzeniem `mixing` / `init` / `oneoverx_call(call_no = 3)` po `oneoverx_call(call_no = 2)`; brak → 350. Uzupełnia EX4, aneks 5 §5.2.
+- **R13-C (selekcja EX1):** identyczne grafy (hash) wykonywane raz, pozostałe q = kopia z `copied_from_q`; rekomendacja autora kart była inna („bez zmian”). Skutki: plan EX1 i strażnik 7 200 (R17).
+- **R13-D (strefy A10, MDE):** strefa zależy tylko od L, U (aneks 2 §6.3); MDE nieliczone w kodzie. Ustalenie z tekstu rejestru (nie decyzja).
+- **R13-E (treningi G1-15, R16):** podział 25 000 / 25 000 i augmentacja walidacji jak NHB-II; seedy 222 i 555; f2 = `total_trainval_time` (poprawka autora kart w rozmowie: wcześniejsza nazwa opcji
+  „total_train_time” była błędna, substrat NHB-II woła API w trybie `valid`, `nashpobench2api/api.py:122-162`); pody uruchamia autor.
+- **R13-F (I2-38 (a)):** ostatni krok bramki przed wyczerpaniem budżetu może nie mieć zdarzenia `cluster_step` (≤ 1 na run zakończony budżetem); zostaje, do ujawnienia. Zapisane na polecenie autora „zapisz”.
+- **R13-I (pakiet R14, decyzje autora 2026-12-01, AskUserQuestion):** odpowiedzi na Q1-81–Q1-86 i Q3-69–Q3-74 w §13.25 („Doprecyzowania R14”); w tym
+  poprawka autora kart: raport EX2 bez sumy SHA-256 (Q3-70).
+- **R13-E, potwierdzenie (autor 2026-12-01, „ok”):** f2 treningów G1-15 = `total_trainval_time`.
+- **R13-J (decyzje autora 2026-12-01):** I1-20 (`undetermined` → θ, L, U = None), I1-21 (Jaccard pustych zbiorów = 1,0); suma granic HV II-Plus liczona na
+  treści z końcami LF (opcja A, wdrożenie w R15). Treść: §13.25 („Doprecyzowania R14”).
+- **R13-K (etap G6.5; decyzja autora 2026-12-01, pomysł autora):** nowy etap **G6.5** między hashem G6a a hashem G6b: wszystko, co trzeba policzyć, żeby eksperymenty G7 mogły działać,
+  a czego nie potrzebuje implementacja ani sprawdzenie. Efektem są tylko pliki z danymi; etap **nie zawiera implementacji, testów ani decyzji** i biegnie na maszynie docelowej.
+  Pozycje: A5 i n_bud; treningi G1-15 i baza NHB; bazy JAHS i FCNet; składanie baz (także NB201); EX1; cele II-Plus. Lokalnie przed G6a: tylko poprawność implementacji
+  (testy; dla treningów krótki smoke test na GPU laptopa, konfiguracje spoza list A5 i bazy, wyniki kasowane, nic z nich nie wchodzi do bazy ani do n).
+  **Zastępuje:** moment A5 („przed G6a”, A5, R2-D4 krok 1). **Uzupełnia:** R2-D4 (kolejność G6a → … → G6b → G7 bez zmian), SP2 (reguła n i budżet 168 GPU-h w manifeście przed pierwszym
+  treningiem A5 bez zmian). **Skutek:** G6a zamraża regułę n, nie wartość n; A5 przestaje być wyjątkiem przed G6a, więc jego wynik nie może wpłynąć na nic zamrożonego.
+  **Warunek „bez decyzji”:** każde „stop do decyzji autora” w pozycjach G6.5 musi mieć regułę ustaloną przed G6a ~~**[otwarte]**~~ → reguły w R13-P: n_bud < 4 lub brak udanych treningów A5 (R11-I);
+  FCNet > 3 h na źródło (R11-H); wyczerpanie listy kontekstów po awariach treningów (R2-D19). ~~**[Otwarte]** także: czy EX6 jest potrzebny (dyskusja 2026-12-01).~~ → R13-O.
+  Zmiana kodu po G6a = jawne odstępstwo; poprawka środowiska maszyny bez zmiany kodu nie jest odstępstwem, ale jest opisana [MÓJ WNIOSEK].
+- **R13-L (R14, część 2; decyzje autora 2026-12-01, AskUserQuestion):** I2-40–I2-45: losowanie bootstrapu jak wdrożono; h tylko KG-V0 i awarie na trójkę w logu (aneks 2 §8); nieczytelna
+  kwarantanna po nazwie; run krótszy niż b wchodzi, cel = h + 1, liczba w zamkniętym logu; osobny `manifest_a11.json` sprawdzany przed startem (A11, „każdego przebiegu”); cele v005: inne metody
+  pomijane bez otwierania. Padnięcie między logiem a raportem = stop i decyzja autora. Treść: §13.25 („Doprecyzowania R14, część 2”). Zastępuje Q3-73 / Q3-74 w tych punktach (R13-I).
+- **R13-M (R16; decyzje autora 2026-12-01, AskUserQuestion):** formaty treningów (nazwy operacji; nazwa pliku; `status` / `attempts`); seed podziału CIFAR-100 6065; A5: plan i n na laptopie, czas zegarowy, 3 próby bez
+  wymiany, zbieg z pierwszymi 64 kontekstami → następny; baza NHB: udział krawędzi pełnej listy, σ i c z pełnej listy, reguły wymian, po 28 par w obu bazach. Treść: §13.27 („Doprecyzowania R16”).
+  Wybory autora kart bez źródła: 6064, 6065, 6066, próg 64. **Korzysta z:** R2-D19, SP2, A5, R11-B, R3-N6.
+- **R13-N (c na NHB-II i II-Plus; decyzja autora 2026-12-01, AskUserQuestion):** c liczone z **własnych treningów G1-15** (repliki 222 i 555, lista kontekstów jak D, kwantyl 0,99, f1 i f2 osobno)
+  zamiast c_A z NB201 cifar100. **Zastępuje** D-G4d w części NHB-II / II-Plus (karta grafu D-G4g) i wpis `c_from` I-D5. Powód: D-G4d uzasadniało c_A tylko „najbliższym zbiorem” [MÓJ WNIOSEK przyjęty przez autora];
+  szum NHB może mieć inny kształt (12 epok, LR do 0,4); reguła zgodna z NB201 i FCNet (każda rodzina swoje c). Reguła zamrożona w G6a, wartość liczona w G6.5; bez dodatkowych treningów i bez instancji docelowej.
+  Diagnostyka opisowa: zgodność grafu z c_NHB i z c_A. Ograniczenia: mało kontekstów (ok. 4–10 [SZACUNEK]); c i D z tych samych dwóch seedów (jak NB201, L6). Rekomendacja autora kart zgodna z wyborem.
+- **R13-O (poprawka etapu G6.5 i kontrole „czy się nie wywala”; decyzja autora 2026-12-01: „wprowadź poprawki”):** w R13-K autor kart pomylił się: EX6 sprawdza, czy ramiona się nie wywalają na JAHS, więc nie może
+  stać w G6.5 (po zamrożeniu kodu poprawka jest odstępstwem), a bazy JAHS i FCNet biegłyby tam po raz pierwszy. Ustalenia:
+  (1) **zasada G6.5:** kod każdej pozycji był uruchomiony przed G6a, choćby na sztucznych danych; pozycja bez takiego sprawdzenia nie wchodzi;
+  (2) **EX6 przed G6a** („EX6′”): 42 runy bez zmian (ramiona, instancje, seedy 31–32, b = 350), ale baza **sztuczna** (losowe siły, bez danych JAHS) i q\* = q_r\* = 30 (jak EX5, R12-C); raport 4 pola;
+  rekordy objęte hashem G6a, wartości celów nie są czytane przez człowieka ani przez skrypty poza raportem. **Zastępuje** moment i bazę EX6 w A11, A11a, R2-D4 krok 5.
+  Rzetelność: ramiona na instancjach JAHS przed G6a, do ujawnienia; precedens: N-4 na II-Plus (SP1); wynik nie wpływa na q, bazy, ramiona, hipotezy (R2-D5 bez zmian);
+  (3) **test wszystkich ramion na przestrzeniach 10 instancji** ze sztuczną funkcją celu i bazą (W-D52), bez danych benchmarków;
+  (4) **smoke adaptera i mostka** JAHS i II-Plus bez ramienia (A11: „Test adaptera bez ramienia nie jest objęty zakazem”), wynik tylko „działa / nie działa”, wartości nie są zapisywane ani wypisywane; uruchamia autor na serwerze;
+  (5) **czas bazy FCNet** (R11-H, > 3 h → decyzja autora) mierzony na sztucznej tablicy tego samego rozmiaru **przed G6a**, nie w G6.5 (runda R17);
+  (6) **G6.5 bez walidacji D-G15 / D-G16 i kappa** (opisowe, po EX1, przed G6b).
+  Wybory autora kart bez źródła: strumienie 6067 (sztuczna baza EX6′) i 6068 (zapytania smoke).
+- **R13-P (R17 i c własne na FCNet; decyzje autora 2026-12-01, „zatwierdzam szkic” i AskUserQuestion):** §13.29 zatwierdzony. **c własne na każdym źródle** (FCNet: szum połówek A vs B tego samego zbioru). **Zastępuje** D-G4b i D-G4e
+  w części FCNet (karta D-G4h) i 22 wpisy `calibration_plan` (I-D5). Powód: zgodność z NB201 i NHB (R13-N); zakaz wartości z celu (D-G4b) nadal spełniony, bo T i S nie są źródłami swojej bazy.
+  **Reguły „stop” dla G6.5 (zamykają [otwarte] w R13-K):** (1) n_bud < 4 albo 0 udanych treningów A5 → NHB-II i II-Plus bez ramion z grafem; test główny na 8 warstwach, te dwie przestrzenie raportowane jako niewykonane;
+  (2) FCNet > 3 h na źródło (pomiar czasu na sztucznej tablicy przed G6a, I-D74) → 2 048 losowych kontekstów na parę (seed 6070) zamiast wszystkich; (3) koniec kontekstów zapasowych → liczba kontekstów = kompletne, minimum 4, inaczej jak (1).
+  Reguły i liczby: wybory autora kart bez źródła. **Do zrobienia:** moc na 8 warstwach (S15 / S21 przy K = 8) liczona tylko, gdy reguła (1) zadziała; brak tej mocy ujawniany. Seedy 6069 (czas FCNet), 6070 (konteksty awaryjne).
+  **EX1:** kopie runów identycznych grafów = osobne pliki z `copied_from_q` (R13-C).
+- **R13-H (R15; decyzje autora 2026-12-01, AskUserQuestion):** wyniki analiz w `results/v006/analysis/`; runy Q-3 z `exploration_collapse` wchodzą do Q-4 bez zmian
+  (odsetek i wrażliwość opisowo); EX5 przed hashem, błąd skryptu → poprawka i EX5 od nowa. §13.26.
+- **R13-G (M. Przewoźniczek):** kodowanie tabeli par ustalone przez autora (2026-12-01: „uznaj to za zrobione/ustalone”); termin prowadzi autor, autor kart go nie śledzi.
+- **Data:** 2026-12-01.
 
 ### R2-D21. Minimalny graf
 

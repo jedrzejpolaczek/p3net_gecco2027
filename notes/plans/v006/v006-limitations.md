@@ -18,7 +18,7 @@ angielskiej zdań tam, gdzie rejestr je podaje. [P] = do sprawdzenia przed użyc
 | # | Ograniczenie | Źródło |
 |---|---|---|
 | L6 | NB201: tylko dwa źródła i dwie repliki (777 / 888); D na jednej replice, runy na średniej; σ i c z tej samej pary replik. | R7-A, D-G4c, D-G4d |
-| L7 | Grube ogony szumu NB201 (kurtoza nadmiarowa 6 / 73); reguła c ma stałą formę kwantyla, przeniesienie c_A z cifar100 na NHB i II-Plus. | runda 41, D-G4d |
+| L7 | Grube ogony szumu NB201 (kurtoza nadmiarowa 6 / 73); reguła c ma stałą formę kwantyla, ~~przeniesienie c_A z cifar100 na NHB i II-Plus~~ → c na NHB z własnych treningów (R13-N). | runda 41, ~~D-G4d~~ → R13-N |
 | L8 | Pary prawie remisowe: krawędzie top-k nie są stabilne nawet przy wielu kontekstach; grafy z replik 777 / 888 bez filtra zgadzają się tylko częściowo. | runda 41 |
 | L9 | Baza NHB i II-Plus z n_bud ≈ 4–10 kontekstów [SZACUNEK], budżet 168 GPU-h; niepewność z bootstrapu po kontekstach; q z NB201, nie z NHB. | R11-B, SP2, G1-O11, G1-O13 |
 | L10 | G1-13 („zależności ogólne vs specyficzne dla instancji”) to nasza interpretacja bez bezpośredniego źródła. | G1-13, CLAUDE.md |
@@ -67,6 +67,11 @@ angielskiej zdań tam, gdzie rejestr je podaje. [P] = do sprawdzenia przed użyc
 | L33 | C-V09 i C-V10 (pomijanie komórek niepoprawnych, pełny porządek wartości dla k > 2) bez niezależnego testu. | v006-claims |
 | L34 | Odtwarzalność dawnych wyników pomocniczych (D-G4c, diagnoza) z commitów, nie z bieżącego kodu. | R11-E |
 | L35 | Awarie infrastruktury: awaria systemu podczas S15 / S21 (powtórzony od zera); most JAHS; pełna liczba w raporcie. | helper-spec, R2-D19 |
+| L36 | NHB-II / II-Plus: c i σ z tych samych dwóch seedów treningów (222 i 555), z których powstaje D, i z ok. 4–10 kontekstów [SZACUNEK]; niepewność c i σ poza bootstrapem. | R13-N, R13-M |
+| L37 | NHB-II / II-Plus: konteksty z treningami nieudanymi po 3 próbach wymieniane na następne z listy (selekcja kontekstów nieudanych); lista wymian w pliku wyniku. | R2-D19, R13-M |
+| L38 | A5: 8 treningów do szacunku czasu; nieudane nie wchodzą do czasu, więc koszt może być zaniżony; próg 64 i seed 6064 to wybory autora kart bez źródła. | R13-K, R13-M |
+| L39 | Run krótszy niż budżet w EX2 / EX4: cel nieosiągnięty = h + 1, liczba takich runów w zamkniętym logu. | R13-L |
+| L40 | Reguły „stop” G6.5 (n_bud < 4, FCNet > 3 h, brak kontekstów zapasowych), seedy 6069 / 6070 i 2 048 kontekstów to wybory autora kart bez źródła; test na 8 warstwach bez analizy mocy przed danymi. | R13-P |
 
 ## 7. Literatura do zacytowania (wymaga PDF-u / `refs.bib`)
 

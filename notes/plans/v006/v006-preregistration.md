@@ -34,6 +34,7 @@ Nie stawiamy progów „zaliczone / niezaliczone”. Raportujemy każdy wynik, t
 | ramiona toru G | 122–181 | G1-V11 |
 | selekcja q\*, q_r\* | 1–30 | R2-D13 |
 | pilotaże EX2 / EX3 · EX4 · EX5 · EX6 | 31–45 · 46–60 · 31–40 · 31–32 | R5-A, A11a |
+| EX6′ (R13-O): przed G6a, baza sztuczna, q = 30, tylko czas i awarie | 31–32 | R13-O, A11a |
 | krzywe P4 | 122–151 | R2-D13 |
 | cele NB201 (kanoniczne P3) | 182–211 | A8-I; policzone 2026-11-30, commit `3568b9627` |
 | N-5, Q-3 (II-Plus) | 62–91 (nowe runy) | A8-II |
@@ -62,7 +63,8 @@ Nie stawiamy progów „zaliczone / niezaliczone”. Raportujemy każdy wynik, t
 
 ## 6. Baza wiedzy i parametry metody (θ, q)
 
-- Siła pary D-G3; filtr szumu: c = kwantyl 0,99 (R11-A, R11-G), σ jak D-G4c; konteksty R11-B / R11-H; źródła D-G10; reguła grafu D-G5, D-G7.
+- Siła pary D-G3; filtr szumu: c = kwantyl 0,99 (R11-A, R11-G), **c własne na każdym źródle** (R13-N, R13-P), σ jak D-G4c; konteksty R11-B / R11-H; źródła D-G10; reguła grafu D-G5, D-G7.
+- **Etap G6.5 (R13-K):** po hashu G6a tylko obliczenia: A5 → n, treningi G1-15 → baza NHB, bazy JAHS i FCNet, składanie baz, EX1, cele II-Plus; kod, reguły i listy zamrożone w G6a, wyniki w hashu G6b.
 - Dane w hashu G6a: c i σ z NB201 [do uzupełnienia po jobie bazy]; D-G4c (nowa reguła R11-C) [do uzupełnienia]; zestawienie dawnej reguły w §9.
 - Selekcja q\* i q_r\*: D-G8 (EX1, foldy zagnieżdżone, remis → mniejsze q); NB201 → NHB / II-Plus: `transfer_q` (A3). [q\* i q_r\* w hashu G6b]
 - Walidacja filtra B (D-G15, D-G15a) i leave-one-source-out (D-G16): po EX1, przed G6b, opisowo, bez stopu; interpretacja zapisana w G6a [do uzupełnienia].
@@ -89,7 +91,7 @@ Nie stawiamy progów „zaliczone / niezaliczone”. Raportujemy każdy wynik, t
 3. S15 / S21 (syntetyk); awaria systemu podczas pierwszego runu S15 / S21 (powtórzony od zera).
 4. Cele NB201 (60 runów, 2026-11-30).
 5. EX2 / EX3 / EX4 (NB201, zamknięte logi): [do uzupełnienia].
-6. Pilotaż GPU A5 (8 treningów, tylko czas): [do uzupełnienia]. N-4 (II-Plus, koszt): [do uzupełnienia]. R3-Q3: [do uzupełnienia].
+6. EX6′ (R13-O; ramiona na JAHS przed G6a, baza sztuczna, raport 4 pola): [do uzupełnienia]. Smoke adaptera JAHS / II-Plus bez ramienia: [do uzupełnienia]. ~~Pilotaż GPU A5 (8 treningów, tylko czas): [do uzupełnienia].~~ → A5 w G6.5, po G6a (R13-K): opis procedury n w §6, nie w tej sekcji. N-4 (II-Plus, koszt): [do uzupełnienia]. R3-Q3: [do uzupełnienia].
 7. S23: odczyt kolumn `cellcode_*` II-Plus (siódme ujawnione spojrzenie; lista w karcie N-1) i decyzja A+.
 
 ## 9. Lista ujawnień (zebrana z R4–R12; każda pozycja → tekst)
@@ -100,7 +102,7 @@ Nie stawiamy progów „zaliczone / niezaliczone”. Raportujemy każdy wynik, t
   q = 30 w EX5 (R12-C); seedy kontekstów 6061 / 6062 / 6063.
 - **Test i moc:** A1 (zakres FWER; zdanie do Limitations w rejestrze), R8-F (S21 = rozmiar), R8-C (s, τ założenia), S15 bez przełożenia na ewaluacje do czasu
   runu, margines 0,147 konwencja (R3-ROM), q_r\* i gęstość losowa (R2-D20a), próg „min 3 krawędzi” z syntetyku (R2-D21).
-- **Baza wiedzy:** bazy z 777 / 888 przy σ z tej samej pary replik; c_A z cifar100 dla NHB i II-Plus (D-G4d); kalibracja i walidacja D-G15 na tych samych
+- **Baza wiedzy:** bazy z 777 / 888 przy σ z tej samej pary replik; ~~c_A z cifar100 dla NHB i II-Plus (D-G4d)~~ → c NHB i II-Plus z własnych treningów (R13-N, reguła zamrożona w G6a); kalibracja i walidacja D-G15 na tych samych
   źródłach (D-G4e); G1-13 = nasza interpretacja bez źródła; NHB i II-Plus: baza z n_bud kontekstów (ok. 4–10 [SZACUNEK]), błąd z bootstrapu.
 - **II-Plus:** surogat benchmarku, S23-A+ (komórki równoważne), τ 0,940 (Hirose 2026 s. 11), porównanie z API; ok. 1,4 % ustawień HP w danych uczących.
 - **Wykonanie:** awarie infrastruktury (R2-D19; liczba w raporcie), powtórzenia S15 / S21, W-H9 wg `f6925d70b` (R9-I), fronty NB201 przebudowane po `3568b9627`.
@@ -121,5 +123,5 @@ Awarie: R2-D19 (przyczyna i liczba w raporcie; żaden run nie znika). Odstępstw
 ## 12. Pola do uzupełnienia przed hashem G6a (lista kontrolna)
 
 - [ ] q\* i progi selekcji → G6b · [ ] c, σ, n (R11) · [ ] D-G4c (R11-C) · [ ] EX2 / EX3 / EX4 (raporty) · [ ] S15 raport MDE (jest) · [ ] S21 (jest)
-- [ ] R2-D18 · [ ] cele z v005 (S16) · [ ] A5, n_bud, SP2 (R11-B) · [ ] N-4, R3-Q3 · [ ] interpretacja D-G15 / D-G16 · [ ] lista plików hashowanych (S14)
+- [ ] R2-D18 · [ ] cele z v005 (S16) · [ ] ~~A5, n_bud,~~ reguła n i manifest budżetu, SP2 (R11-B; A5 w G6.5, R13-K) · [ ] N-4, R3-Q3 · [ ] interpretacja D-G15 / D-G16 · [ ] lista plików hashowanych (S14)
 - [ ] przegląd karta ↔ kod ↔ prerejestracja · [ ] C-V03 i inne claimy po R11–R13 · [ ] zgoda autora

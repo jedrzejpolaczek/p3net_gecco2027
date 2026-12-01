@@ -66,3 +66,15 @@ brzegowych), aneks 2 §6 (miara dyskretna, midrangi), A11a / R5-A (EX2: seedy 31
 3. **EX4, e_i:** „koniec 2. wywołania FIHC w V0”: które zdarzenie logu to 2. wywołanie (pierwsze FIHC startowe liczone czy nie)? NIESPRAWDZONE w kodzie V0; wymaga odczytu
    `elympus.py` i testu na atrapie. Bez tego s nie jest jednoznaczne.
 4. **S7, miara EX2 i cele:** @50 / @75 / @100 z celów NB201 (A8-I) z `targets__NB201_sources.json` (już policzone, b = 350, prefiksy); brak celu = 101. Potwierdź horyzont 100 (A10 „b = 100”).
+
+## Decyzje autora (2026-12-01, AskUserQuestion) i ustalenia z rejestru
+
+- **Pyt. 1 (id strumienia A10):** jawna lista: 0 = KG-V0 / q 10, 1 = KG-V0 / q 30, 2 = KG-KG-random / q 10, 3 = KG-KG-random / q 30; zapisana w stałej i w teście.
+- **Pyt. 2 (MDE w strefach):** rozstrzygnięte tekstem rejestru (aneks 2 §6.3, Y6.2): „raport podaje dla strefy stały zakres MDE i wartość zachowawczą, a nie MDE przy zmierzonym L”; strefa wynika
+  tylko z L, U. Kod nie liczy MDE; wartości zachowawcze (≤ 0,080 / ≤ 0,102) to stały tekst prerejestracji (dla K = 9; S15 podaje osobno K = 10). Nie wymaga decyzji.
+- **Pyt. 3 (EX4, e_i):** e_i = liczba zdarzeń `evaluation` w `mechanism_log` przed pierwszym zdarzeniem po `oneoverx_call(call_no = 2)`, które jest `evaluation` ze źródłem `mixing` albo `init`, albo
+  `oneoverx_call(call_no = 3)`; brak takiego zdarzenia → e_i = 350. Powód: mixing po FIHC 2 ma to samo `call_no` (`elympus.py:312-318`), wynik FIHC może być z pamięci (brak zdarzenia). Do I-D49.
+- **Pyt. 4 (horyzont EX2):** rozstrzygnięte tekstem: A10 mówi o mierze G1-V2 (cele @50 / @75 / @100, brak = 101, horyzont 100) i b = 100 (aneks 2 §6.1). Nie wymaga decyzji.
+- **q na NB201 (selekcja EX1):** identyczny graf (ten sam hash grafu) wykonujemy **raz** na run; pozostałe q dostają kopię rekordu z polem `copied_from_q` i tym samym hashem grafu. Dotyczy
+  każdego foldu i ramienia (KG i KG-losowy), nie tylko NB201; liczba wykonanych runów ≤ 7 200, raport podaje osobno wykonane i skopiowane. Reguła remisu bez zmian (mniejsze q).
+  **Skutek:** plan `v006-selection.yaml` i strażnik liczby runów (A11a EX1 7 200) wymagają zmiany; w rundzie R17 (S6). Ujawnić w prerejestracji (§8).

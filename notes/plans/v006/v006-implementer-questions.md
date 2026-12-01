@@ -629,3 +629,80 @@ I2-19 (1) wdrożone w `scripts/run_pipeline_v006.py`: `main` podmienia na czas w
   parzyste; skrócony (150) 7 z 12, wszystkie 7 parzyste i 0 prawdziwych ewaluacji. Pozostałe asercje z tych testów (`_check_gate_fields`)
   przechodzą na obu runach (sprawdzone doraźnie).
 - **Propozycja:** autor testów 3 podnosi `COLLAPSE_AT` ponad długość pierwszego FIHC i dobiera atrapę z obiema decyzjami.
+
+### Sesja 1, runda R14 (po §13.25 i odpowiedziach Q1-81–Q1-86; 2026-12-01)
+
+### I1-20 — `a10_interval`: pola `theta`, `L`, `U`, `n_clipped` przy `undetermined`
+- **Karta / wiersz:** I-D45 podaje klucze wyjścia, Q1-86 rozstrzyga tylko `valid_share` (wypełniane, gdy policzone; inaczej `None`).
+  Wartości `theta`, `L`, `U` przy `undetermined` i `n_clipped`, gdy nie liczono obcięcia, nie są ustalone.
+- **(a) wdrożone** (`pilot_stats.py` `a10_interval`, `# OPEN I1-20`): `theta = L = U = None` przy każdym `undetermined` (aneks 3, X3.2:
+  „θ nie jest określone”); `n_clipped` = liczba, gdy krok 7 był liczony (`ok` i `undetermined` z kroku 8), inaczej `None` (kroki 1, 2, 4, 6),
+  analogicznie do `valid_share`.
+- **(b)** `theta` = θ̂ z kroku 3 także przy `undetermined` z kroków 6 i 8 (np. 0 dla „ρ = +1 i ρ = −1”), `L`, `U` = `None`; **(c)** `n_clipped = 0`
+  zamiast `None`.
+- **Testy:** nie rozróżniają (strefa wynika ze statusu; `n_clipped` sprawdzany tylko przy `ok`). Dotyczy treści zamkniętego logu EX2 (I-D48).
+
+### I1-21 — `f2_agreement`: Jaccard przy obu zbiorach pustych
+- **Karta / wiersz:** I-D52 (Jaccard = |A ∩ B| / |A ∪ B|) nie określa przypadku A = B = ∅ (q dowolne, P⁺ puste w obu źródłach); pytanie
+  Q1-84 (iii) o ten przypadek zostało bez odpowiedzi.
+- **(a) wdrożone** (`pilot_stats.py` `f2_agreement`, `# OPEN I1-21`): 1,0, jak I-L4 (`filter_validation`: Jaccard(∅, ∅) = 1,0).
+- **(b)** „undefined”, jak Kuncheva przy k = 0.
+- **Testy:** nie sprawdzają Jaccarda w przypadku k = 0 (`test_W_D43_kuncheva_undefined_at_k_zero_or_n` sprawdza rozmiary i Kunchevę).
+
+### Sesja 2, runda R14 (po §13.25 i odpowiedziach Q3-69–Q3-74; 2026-12-01)
+
+### I2-40 — losowanie indeksów bootstrapu A10
+- **ZAMKNIĘTE 2026-12-01 (decyzja autora, R13-L):** (a).
+- **Karta / wiersz:** I-D47 i R13-A ustalają strumień `default_rng([20261122, 730, id])`, losowanie w obrębie źródła i kolejność źródeł, ale nie
+  wywołanie numpy; od niego zależą wartości L, U w logu, a przez nie strefy P / N / W.
+- **(a) wdrożone** (`analysis_v006/ex2_report.py` `boot_indices`, `# OPEN I2-40`): jeden generator na (kontrast, q); dla każdego źródła po kolei
+  `rng.integers(0, n_S, size=(4000, n_S))`.
+- **(b)** `rng.choice` albo losowanie wiersz po wierszu na przemian między źródłami (inne indeksy).
+- **Testy:** nie rozróżniają (strefy w atrapach nie zależą od indeksów).
+
+### I2-41 — h w logu EX2: dla których kontrastów
+- **ZAMKNIĘTE 2026-12-01 (decyzja autora, R13-L):** (a) + awarie na trójkę (kontrast, źródło, q) w logu, jak aneks 2 §8.
+- **Karta / wiersz:** I-D48: „per kontrast, źródło i q: ρ̂, s, h, liczba par”; aneks 2 §8 Y8.1: „dla KG–V0 także h”. Y8.1 ma też „liczbę awarii”
+  na trójkę, której I-D48 nie wymienia.
+- **(a) wdrożone** (`ex2_report.py`, `# OPEN I2-41`): h tylko dla KG-V0; historia wg aneksu 1 (uporządkowana lista genotypów do b = 100, SHA-256
+  kanonicznego JSON-u); bez liczby awarii na trójkę (awarie tylko łącznie).
+- **(b)** h dla obu kontrastów; **(c)** także liczba awarii na trójkę.
+- **Testy:** nie rozróżniają.
+
+### I2-42 — nieczytelny plik w `quarantine/`
+- **ZAMKNIĘTE 2026-12-01 (decyzja autora, R13-L):** (a).
+- **Karta / wiersz:** Q3-71: `failures` = pliki runów pozycji w `quarantine/`. Potok przenosi tam pliki niepoprawne, także nieczytelne
+  (`run_pipeline.py` `validate_run_file`: „unreadable”), czyli bez pola `search_space`.
+- **(a) wdrożone** (`ex2_report.py` `count_quarantine`, `# OPEN I2-42`): plik czytelny przypisany po `search_space`; plik bez tego pola lub
+  nieczytelny po nazwie (`__<przestrzeń>__`).
+- **(b)** nieczytelnych nie liczyć (zaniża awarie); **(c)** `ValueError`.
+- **Testy:** nie sprawdzają plików nieczytelnych.
+
+### I2-43 — run krótszy niż b
+- **ZAMKNIĘTE 2026-12-01 (decyzja autora, R13-L):** (a) + liczba takich runów w zamkniętym logu.
+- **Karta / wiersz:** I-D48 / I-D51 podają b = 100 / 350; nie mówią, co z runem o `evaluations_used` < b, który potok uznaje za poprawny
+  (`validate_run_file`: 0 < `evaluations_used` ≤ b).
+- **(a) wdrożone** (`ex2_report.py` `_identify`, `# OPEN I2-43`): run wchodzi; cel nieosiągnięty = h + 1; w raporcie bez osobnej liczby.
+- **(b)** `ValueError` (raport nie powstaje).
+- **Testy:** nie rozróżniają.
+
+### I2-44 — `manifest.json` w run roocie EX4: dwa różne manifesty w tej samej ścieżce
+- **ZAMKNIĘTE 2026-12-01 (decyzja autora, R13-L):** (b): `manifest_a11.json`, sprawdzany przed startem runów.
+- **Karta / wiersz:** Q3-73: `b_class` z `run_root/manifest.json` przez `check_manifest` (pola A11: `item`, `arms`, `instances`, `seeds`, `b`,
+  `stage`, `code_hash`, `b_class`, `b_class_recorded_at`, `created_at`). Potok zapisuje w tej samej ścieżce własny manifest
+  (`run_pipeline.py` `build_manifest`: `plan`, `plan_hash`, `git`, `config_hashes`, `python`, `created_at`), więc na prawdziwym run roocie
+  `check_manifest` odmówi („manifest item None …”) i raport EX4 nie powstanie [MÓJ WNIOSEK z kodu; nieuruchamiane].
+- **(a) wdrożone** (`ex4_report.py` `_read_manifest`, `# OPEN I2-44`): dosłownie Q3-73, czyli `run_root/manifest.json`.
+- **(b)** manifest A11 w osobnym pliku (np. `<run_root>/manifest_a11.json`) i argument albo stała ścieżka; **(c)** potok dopisuje pola A11 do
+  swojego manifestu.
+- **Testy:** wymagają (a).
+
+### I2-45 — `build_v005_targets`: prawdziwy `raw/` z innymi metodami v005
+- **ZAMKNIĘTE 2026-12-01 (decyzja autora, R13-L):** (b): odmowa tylko obcych plików kanonicznego P3, inne metody nieotwierane.
+- **Karta / wiersz:** Q3-74: plik `raw/v005_*.json` spoza zamkniętej listy → `ValueError`. Plan `configs/pipeline/v005.yaml` ma też inne metody o nazwach
+  `v005_*` (`v005_p3net`, `v005_nsga3`, …), więc run root `c674c91e` z pełnym planem zostanie odrzucony w całości (zawartości
+  katalogu nie sprawdzałem: NIESPRAWDZONE).
+- **(a) wdrożone** (`scripts/v006_targets_v005.py`, `# OPEN I2-45`): dosłownie Q3-74; `records_root` musi zawierać dokładnie 1 080 plików
+  (kopia samej listy do osobnego katalogu).
+- **(b)** odmowa tylko plików `v005_p3_canonical__*` spoza listy, pozostałe metody pomijane bez otwierania.
+- **Testy:** `test_W_D44_record_outside_list_refused_unread[other_method]` wymaga (a).

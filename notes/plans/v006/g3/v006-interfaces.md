@@ -527,7 +527,7 @@ pliki w `experiments/`; istniejące pliki śledzone bez zmian.
 | I-D2 | ramię `oracle-KG` bez pliku bazy z `p3net.v006.oracle` → `ValueError` w moście i w `run_single_v006`, zanim padnie pierwsza ewaluacja | S2; I-H8 |
 | I-D3 | `sigma_estimate(f_rep1, f_rep2, configs) -> float` = √(½ · średnia (f_rep1 − f_rep2)²) — jedna wartość na (źródło, cel); replika: NB201 seed, FCNet połówka (średnia 2 seedów), wycinek NHB seed | D-G4c |
 | I-D4 | szum do kalibracji c liczony na **tej samej strukturze przypadków co D**: funkcja szumu e(x) = (f_rep1(x) − f_rep2(x)) / √2 (brak struktury, wariancja σ² na punkt przy niezależnym szumie) i `noise_strength = pair_strength(e, …)` tą samą procedurą co D (pary (u, w) × pary (b, b′), C(kb, 2), filtr c); kalibracja: najmniejsze c z siatki, przy którym odsetek par z D(e) > 0 ≤ 0,05 [MÓJ WNIOSEK: konstrukcja; założenie niezależnego szumu sprawdzane syntetykiem D-G4c] | D-G4c; `graph.py:126, 153` |
-| I-D5 | `calibration_plan()`: NB201 — c_A (cifar100) filtruje D cifar100, c_B (ImageNet16-120) filtruje D ImageNet16-120; NHB-II, II-Plus — `c_from = ("NB201", "cifar100")` (c_A); FCNet — wpisy **per (T, S)**: kalibracja i walidacja na źródłach \ {S, T} (szum połówek A vs B); NB201 w foldzie (T, S): c z S z flagą `"from_selection_source": true` | D-G4d, D-G4e |
+| I-D5 | `calibration_plan()`: NB201 — c_A (cifar100) filtruje D cifar100, c_B (ImageNet16-120) filtruje D ImageNet16-120; NHB-II, II-Plus — ~~`c_from = ("NB201", "cifar100")` (c_A)~~ → c z własnych treningów G1-15 (R13-N); FCNet — wpisy **per (T, S)**: kalibracja i walidacja na źródłach \ {S, T} (szum połówek A vs B); NB201 w foldzie (T, S): c z S z flagą `"from_selection_source": true` | D-G4d, D-G4e |
 | I-D6 | walidacja D-G15: wzorzec z **repliki rozłącznej** z badanym grafem (NB201: graf 777, wzorzec 888; FCNet: graf A, wzorzec B); `reference_graph(...)` z jawnym argumentem repliki | D-G15a |
 | I-D7 | nowe ramiona `"KG-f1"`, `"KG-f2"`: graf KG tylko dla jednego celu, drugi cel `EMPTY`; tylko `NB201/cifar10-valid`; poza H1′ / H2′; `v006.yaml` + 120 runów (4 740 łącznie) | R4 S22 |
 
@@ -1123,3 +1123,260 @@ Zapis na polecenie autora „zapisz” (2026-11-30); rejestr R12-B, R12-D.
 - **I1-19 (b), decyzja autora 2026-12-01 (uzupełnia §13.23, A7):** oracle na II-Plus mierzony na podprzestrzeni 8 zmiennych (28 par); wartości
   pozostałych zmiennych [otwarte], do ustalenia przed kodem oracle II-Plus (po G6b). Zdejmuje `# OPEN I1-19` w rundzie oracle II-Plus.
 - **Q3COST:** plan potoku `configs/pipeline/v006-q3cost.yaml` (6 runów, nazwa: wybór autora kart); pozostałe jak I-D43.
+
+### 13.25 R14: raporty EX2–EX4, zgodność f2, cele v005, składanie baz (S5, S7–S11; 2026-12-01)
+
+Zapis na polecenie autora „zapisz” (2026-12-01); decyzje autora: rejestr R13-A–R13-D. Pilotaż źródeł, nie analizy potwierdzające. Nowy moduł
+`p3net.v006.pilot_stats` (lib), skrypty w `experiments/scripts` i `analysis_v006`. Logi surowe zapisane raz, atomowo, zamknięte do G6b (A10, X2).
+
+- **I-D45 — `pilot_stats.a10_interval(pairs_by_source, *, boot_indices) -> dict`** (S7; A10, aneks 3 §3 kroki 1–9). Wejście: `{źródło: [(a_i, b_i), …]}`
+  (miary całkowite, ten sam seed i), dwa źródła; `boot_indices` = `{źródło: tablica (4 000, n_S)}` indeksów par. Wyjście: `{"status", "theta", "L", "U",
+  "valid_share", "n_clipped"}`; `status` ∈ {`ok`, `boundary`, `undetermined`}. Kroki: n_S < 3 albo miara stała w którymkolwiek ramieniu źródła → `undetermined`
+  (drugie źródło nie zastępuje); ρ̂ = Spearman z midrangami, ±1 rozpoznawane dokładnie z rang; θ̂ = średnia z dwóch źródeł; oba ±1 tego samego znaku → `boundary`, L = U = θ̂;
+  replikacja ważna, gdy ρ̂\* istnieje w obu źródłach; < 95 % ważnych → `undetermined`; |θ̂\*| ≥ 1 − 10⁻⁶ jawnie obcinane przed atanh; SE\* = odchylenie standardowe
+  (ddof = 1 [wybór autora kart: aneks mówi „odchylenie standardowe”, do potwierdzenia testem z tabelą]) atanh(θ̂\*) po ważnych; SE\* = 0 → `undetermined`;
+  L, U = tanh(atanh(θ̂) ∓ 1,645·SE\*).
+- **I-D46 — `a10_zone(result) -> str`, `worst_zone(zones) -> str`:** z L, U: W gdy L ≥ 0,5; P gdy L < 0,5 ≤ U; N gdy 0 ≤ U < 0,5; A gdy U < 0; `undetermined` → "undetermined".
+  Kolejność najgorsza A < undetermined < N < P < W. Kod **nie** liczy MDE (aneks 2 §6.3: wartości zachowawcze 0,080 / 0,102 to stały tekst; R13-D). `boundary` ±1 → W / A.
+- **I-D47 — strumienie A10:** `A10_STREAM_IDS = {("KG-V0", 10): 0, ("KG-V0", 30): 1, ("KG-KG-random", 10): 2, ("KG-KG-random", 30): 3}`; indeksy z
+  `default_rng([20261122, 730, id])`, seedy losowane w obrębie źródła, kolejność źródeł: NB201/cifar100, NB201/ImageNet16-120 (R13-A).
+- **I-D48 — `analysis_v006/ex2_report.py`** (S7): `ex2_report(run_root, *, targets_file, out_dir, log_path) -> dict`. Wejście: tylko rekordy EX2 (V0, KG i KG-losowy przy q 10 / 30;
+  2 źródła; seedy 31–45; b = 100; inne → `ValueError`, w tym brak runu). Miara: `main_measure_sum(traces, targets, horizon=100)` z celami @50 / @75 / @100 z
+  `targets__NB201_sources.json` (101 = brak; aneks 2 §6.1). Kontrasty `KG-V0`, `KG-KG-random` (`A10_CONTRASTS`); dla każdego q: przedział, strefa; strefa kontrastu = najgorsza po q.
+  B̄(q) = średnia z dwóch źródeł (1 − s²) w ułamkach dokładnych dla KG-V0, s = udział par o identycznej mierze; B̄\* = min po q. Wyjście przez `closed_report("EX2", …)` (5 pól);
+  surowy log (per kontrast, źródło i q: ρ̂, s, h, liczba par; zbiorczo θ̂, L, U, status, valid_share, n_clipped) tylko do `log_path`, odmowa nadpisania, suma SHA-256 w raporcie.
+  stdout, stderr i pliki pośrednie bez wartości per q.
+- **I-D49 — `analysis_v006/ex3_report.py`** (S8): runy V0 EX2 (te same pliki), miara (m₁, m₂, m₃) = budżet do celu @50 / @75 / @100 (101 = brak); `stats.y_pilot(…)`; wyjście:
+  `{"Y_A", "Y_B"}` (liczba albo null), bez nowych runów; odmowa innych runów.
+- **I-D50 — `pilot_stats.fihc2_end(mechanism_log) -> int | None`** i **`ex4_rows(…)`** (S9; R13-B): e_i = liczba zdarzeń `evaluation` przed pierwszym zdarzeniem po
+  `oneoverx_call(call_no = 2)`, które jest `evaluation` ze źródłem `mixing` albo `init`, albo `oneoverx_call(call_no = 3)`; brak `oneoverx_call(call_no = 2)` albo
+  takiego zdarzenia → `None` (w `ex4_rows` zastępowane przez 350). M = `main_measure_sum` (cele @100 / @200 / @350, brak = 351); wszystko w ułamkach dokładnych (3M); D_i = max(M^V0_i − e_i, 0),
+  s = Σ(M^V0_i − M^KG_i) / ΣD_i (`None`, gdy ΣD_i = 0); T_q, V_{S,q} z A1 kroki 1–2 (ta sama implementacja co `stats`); Moc przez `stats.power_class(…, n_pilot=15)`.
+- **I-D51 — `analysis_v006/ex4_report.py`:** rekordy EX4 (seedy 46–60, b = 350) → `closed_report("EX4", …)` (4 pola); s, s^los i wartości per q tylko w zamkniętym logu; odmowa, gdy
+  w manifeście `b_class != "b-1"` (A11a, EX4). Wejście nie czyta logów EX2, EX3 ani EX5.
+- **I-D52 — `pilot_stats.f2_agreement(measure_files, *, q_grid=SELECTION_GRID) -> dict`** (S10; R2-D18): z `measure__NB201__cifar100.json` i `measure__NB201__ImageNet16-120.json` per q:
+  zbiory krawędzi top-q D f2, rozmiary, część wspólna, Jaccard, Kuncheva (równe rozmiary, inaczej „unequal”); opisowo, bez progu. Inny plik (instancja docelowa, brak `source_commit`) → `ValueError`.
+- **I-D53 — `scripts/v006_targets_v005.py`** (S11; R4 S16, P11): `targets_from_v005` na 9 przestrzeniach (budżety 50 / 75 / 100 / 200 / 350, seedy 62–91, rekordy `c674c91e`, odczyt tylko z
+  zamkniętej listy) → `results/v006/targets/targets__v005.json` z `sha256`, listą plików rekordów i ich sumami, `source_commit`; odmowa `-dirty`, brakujących seedów, rekordów spoza listy.
+- **I-D54a — `p3net.v006.base_build.build_target_files(measure_dir, out_dir, *, target, fold=None, …)`** (S5; D-G6, D-G10, I-D8): `combine_sources` (średnia D) ze źródeł celu wg „Źródło → cel”;
+  główna baza celu `q_star = q_r_star = None` (przed EX1); fold (T, S): źródła bez S i T; nie czyta instancji docelowej ani `EXCLUDED_EVERYWHERE` (NB201: cele NB201 / cifar10-valid z dwóch
+  źródeł; fold NB201 = jedno źródło); II-Plus z krawędzią z definicji poza P⁺ (R3-N6). Katalog zamrożony → odmowa (`FROZEN_MARKER`). W R14 tylko NB201, pozostałe przestrzenie po G6a (S1, S2, S4).
+- **W:** W-D38: 12 przypadków brzegowych z aneksu 3 §3 (status i strefa); ρ̂ = ±1 z rang; żadne źródło nie pomijane; test zgodności θ̂, L, U z niezależną referencją na losowych danych. W-D39:
+  kolejność stref, „najgorsza po q”, raport EX2 = 5 pól; zamiana etykiet q nie zmienia raportu; dwa logi o tych samych strefach najgorszych, B̄\* i liczbach → bajtowo identyczny raport (niezmienniczość).
+  W-D40: odmowa rekordów spoza EX2; log zapisany raz, odmowa nadpisania; brak wartości per q na stdout / stderr. W-D41: Y zgodne z `y_pilot`; odmowa innych runów. W-D42: `fihc2_end` na sztucznych logach
+  (bez call 2, mixing, init, call 3, wynik z pamięci bez zdarzenia); s, V ręcznie; `power_low` przy SE_d = 0 i braku ΣD_i; raport EX4 = 4 pola. W-D43: odmowa plików docelowych. W-D44: cele v005 na
+  atrapie rekordów; nic nie trafia na stdout. W-D45: żadna wartość z instancji docelowej; hash pliku zgodny; wpisy `calibration_plan()` pokryte; zamrożenie → odmowa.
+
+**Selekcja EX1 (R13-C):** identyczny graf (ten sam hash) wykonywany raz na run; pozostałe q dostają kopię rekordu z polem `copied_from_q`; raport podaje osobno wykonane i skopiowane. Zmienia plan `v006-selection.yaml`
+i strażnik liczby runów (A11a EX1 7 200) → runda R17 (S6).
+
+### 13.27 R16: treningi GPU (A5, G1-15) i baza NHB (S3, S4; 2026-12-01)
+
+Zapis na polecenie autora („A4, A5, A6”, 2026-12-01); decyzje autora R13-E (podział, seedy, f2, pody). §13.26 (R15) zapisany po odpowiedziach autora. Nowy kod
+**poza `implementation/lib` i `implementation/experiments/scripts`** (`implementation/experiments/train_nhb/`, jak `scripts/retrain_v005.py` bez importu projektu), żeby nie
+zatrzymywać strażnika `-dirty`; agent nie loguje się do RunPod i nie uruchamia treningów, pody uruchamia autor.
+
+- **I-D62 — `train_nhb/train_one.py`:** `train_one(config, *, data_dir, seed, device, out_dir) -> dict`: CIFAR-100, protokół NAS-HPO-Bench-II (`retrain_v005.py`: skeleton nasbench201like, xautodl
+  TinyNetwork, C = 16, N = 5; SGD, momentum 0,9, Nesterov, WD 5·10⁻⁴, CosineAnnealingLR T_max = 12 na epokę, 12 epok, cross-entropy; augmentacja (crop 32 z marginesem 4, flip) także w walidacji, test bez);
+  podział 25 000 / 25 000 z treningu CIFAR-100, indeksy stałe z pliku `train_nhb/cifar100_split.json` (seed zapisany w pliku, R13-E); LR ∈ {0,003125; …; 0,4}, batch ∈ {16, …, 512} (siatka
+  NHB-II); seed ∈ {222, 555}. Wynik na trening (JSON, atomowo, nazwa = SHA-256 konfiguracji i seedu, pominięcie gdy istnieje i kompletny): `f1` = 100 − dokładność walidacji po 12 epokach, `f2` =
+  `total_trainval_time` (trening + walidacja, 12 epok; R13-E), dokładność testu, czas per epoka, sprzęt, sterownik, wersje torch / CUDA, wersja kodu.
+- **I-D63 — `train_nhb/plan.py`:** `plan_trainings(contexts, *, seeds) -> list[dict]`: dla każdego kontekstu konfiguracje pomiaru D (pełne siatki 28 par przez punkt bazowy; 417 na kontekst i seed
+  przed usunięciem powtórzeń między kontekstami); lista posortowana, z sumą SHA-256, zapis `train_nhb/plan_<n>.json`; konteksty = `context_lists(NHB-space, n, seed=6062)`.
+- **I-D64 — A5:** `train_nhb/a5.py`: 8 treningów z osobnego strumienia kontekstów (`seed = 6064`, rozłączne z listą bazy; sprawdzane), seed 222; raport tylko `total_ms`, `mean_ms`, `failures` (surowe logi w pliku
+  objętym hashem); dalej `stages.n_contexts_nhb(total_ms, count, budget_gpu_h=168)`.
+- **I-D65 — `scripts/v006_nhb_base.py`** (S4; w `experiments/scripts`): wyniki treningów (seedy 222 i 555 jako repliki 1 i 2) → substraty `query(genotype) -> (f1, f2)`, `measure_source` (lista kontekstów n_bud,
+  seed 6062; ~~c_A z `measure__NB201__cifar100.json`~~ → c własne (R13-N); bez instancji docelowej), bootstrap po kontekstach (B = 1 000 losowań ze zwracaniem, seed `[20261122, 6066, k]`): odsetek krawędzi top-q zgodnych z pełną listą, per cel i q z
+  `SELECTION_GRID`; zapis plików jak I-D35 (`measure__NAS-HPO-Bench-II__cifar100.json`) i bazy głównej / foldów (S5). Brak treningu (awaria po 3 próbach, R2-D19) → kontekst wymieniony na następny z listy,
+  lista wymian w pliku.
+- **W-D50:** `plan_trainings` = siła brutalna na małej przestrzeni (28 par), bez duplikatów; `train_one` na atrapie modelu (bez GPU, bez danych, z podstawionym `train_step`) zapisuje pola, wznawia, odrzuca uszkodzony plik;
+  podział CIFAR-100 stały i rozłączny (25 000 / 25 000); A5: pola wyjścia wyłącznie czas i awarie, konteksty rozłączne z listą bazy; `n_contexts_nhb` wywołane z tymi wartościami. W-D51: baza z atrapy wyników: D, N, σ = `measure_source`
+  na tych samych wartościach; ~~c z pliku cifar100 (inne źródło → odmowa)~~ → R13-N; bootstrap deterministyczny przy seedzie; wymiana kontekstu po 3 awariach.
+- **Niesprawdzone / do R16:** licencja i pobranie CIFAR-100; zgodność xautodl z modułem autorów NHB-II (znane różnice w v005); czas treningu na RTX 4090 (A5); pamięć GPU przy batch 512; definicja f2 II-Plus (`total_time` XGBoost).
+- **Seedy dodane przez autora kart:** 6064 (konteksty A5), strumień bootstrapu 6066 (wybory bez źródła).
+
+### 13.26 R15: EX5, analizy główne, hash G6a / G6b, koszty (S12–S15; 2026-12-01)
+
+Zapis 2026-12-01; decyzje autora R13-H. Treść = szkic `g6a/v006-g6a-round-r15-r16-draft.md` §13.26 (I-D54–I-D61, W-D46–W-D49) z rozstrzygnięciami:
+
+- **Wyniki analiz:** `results/v006/analysis/<nazwa>.json` (z `code_hash`, sumami wejść i wersją prerejestracji).
+- **Q-3 / Q-4:** runy zakończone `exploration_collapse` wchodzą bez zmian (miara na wykonanych ewaluacjach); raport podaje w każdej komórce odsetek i liczbę
+  skróconych runów oraz opisową analizę wrażliwości bez nich.
+- **EX5:** przed hashem G6a; błąd skryptu wykryty przez EX5 → poprawka i EX5 od nowa; liczba powtórzeń EX5 w prerejestracji. Kryterium `status` ustalone z góry.
+- Szczegóły I-D54–I-D61 i W-D46–W-D49: jak w szkicu, do przepisania tutaj przy rundzie testów R15 (szkic jest wiążący do tego czasu).
+
+**Doprecyzowania R14 (decyzje autora 2026-12-01, pakiet pytań testerów; przy sprzeczności z §13.25 obowiązują one):**
+
+- Q3-70 (poprawka autora kart): raport EX2 ma dokładnie 5 pól, **bez** sumy SHA-256 logu (suma zależy od wartości per q, łamałaby niezmienniczość);
+  suma w pliku `<log_path>.sha256.json` obok logu (wariant wybrany przez autora testów 3).
+- Q3-69: ślady przez `analysis_v006.traces.indicator_traces`; cele z `targets__NB201_sources.json` (klucz `targets`); run root `<commit>-ex2` / `<commit>-ex4`,
+  rekordy w `raw/`, `quarantine/` pomijane. Q3-71: `failures` = pliki runów w `quarantine/`; brak wymaganego runu → `ValueError`.
+- Q3-72: `ex3_report(run_root, *, targets_file, out_dir)` czyta tylko V0 z run rootu EX2 (KG pomijane), odmowa rekordów spoza EX2.
+- Q3-73: `ex4_report(run_root, *, targets_file, out_dir, log_path)`; `b_class` z `manifest.json` przez `check_manifest`; para a = KG, b = V0 (`stats.test_b`).
+- Q3-74: skrypt celów v005: `build_v005_targets(records_root, spaces, *, indicator, out_dir, repo)` (nazwa przyjęta przez autora testów 3), plik
+  `out_dir/targets__v005.json`; pliki spoza listy → `ValueError` i nie są otwierane; pole `records` (ścieżka → sha256); `source_commit` = commit kodu,
+  `records_commit` = `c674c91e`.
+- Q1-81: SE\* z ddof = 1. Q1-82: `ex4_rows(pairs_by_source, e_by_source)` na źródło; M = suma / 3 jako `Fraction`; a = KG, b = V0; n = 15 par na źródło (inaczej
+  `ValueError`); s i s^los per źródło do logu; wiersz dla `power_class` = {"T", "V": (V_S1, V_S2), "s"}, "s" = None, gdy którekolwiek s nieokreślone.
+- Q1-83: plik pomiaru jak sterownik bazy (`instance`, `D`, `N`, `sigma`, `c`, `c_quantile`, `manifest`, `source_commit`); instancja z pola `instance`.
+- Q1-84: `f2_agreement(measure_files={instancja: ścieżka})` → {q: {"edges", "sizes", "intersection", "jaccard", "kuncheva"}}; Kuncheva n = 15, k = 0 lub n → "undefined".
+- Q1-85: `build_target_files` zwraca ścieżkę; nazwa jak `base_strengths_path` (fold: `target = S`, `fold = (T, S)`); `FROZEN_MARKER` sprawdzany w katalogu wyjścia.
+- Q1-86: `valid_share` wypełniane, gdy policzone, inaczej None.
+- **I1-20 (decyzja autora 2026-12-01):** `a10_interval` przy statusie `undetermined`: `theta = L = U = None`; `n_clipped = None`, gdy obcięcia nie liczono
+  (kroki 1, 2, 4, 6), jak `valid_share` (Q1-86). **I1-21:** Jaccard dwóch pustych zbiorów krawędzi = 1,0 (jak I-L4). Zdejmują `# OPEN I1-20`, `# OPEN I1-21`.
+- **Suma granic HV II-Plus (decyzja autora 2026-12-01, opcja A; runda R15):** `HV_BOUNDS_SHA256` liczona na treści pliku `nhb2plus_hv_bounds.json` po
+  sprowadzeniu końców linii do LF (wynik niezależny od CRLF / LF kopii roboczej); nowa wartość w kodzie i w karcie N-1 (D-N8a); test: kopia LF i CRLF dają tę samą sumę.
+  Powód [SPR, I1 R14]: zapisana suma `fc71bd28…` = kopia CRLF z laptopa autora; git przechowuje plik z `eol: lf` (blob `8451d22c…`), więc w świeżej kopii (serwer, RunPod)
+  odczyt granic odmawia.
+
+**Doprecyzowania R14, część 2 (decyzje autora 2026-12-01, I2-40–I2-45; przy sprzeczności z §13.25 i „Doprecyzowaniami R14” obowiązują te; rejestr R13-L):**
+
+- **I2-40:** bootstrap A10: jeden generator na (kontrast, q); dla każdego źródła po kolei `rng.integers(0, n_S, size=(4000, n_S))`. Seed przypisany jak w R13-A.
+- **I2-41:** log EX2 zawiera h tylko dla KG-V0 i **liczbę awarii na (kontrast, źródło, q)** (aneks 2 §8, Y8.1); awaria liczona w ramionach kontrastu.
+  Historia = uporządkowana lista genotypów do b, SHA-256 kanonicznego JSON-u.
+- **I2-42:** nieczytelny plik w `quarantine/` (bez `search_space`) liczony po nazwie (`__<przestrzeń>__`), nie pomijany.
+- **I2-43:** run o `evaluations_used` < b wchodzi do miary; cel nieosiągnięty = h + 1; **liczba takich runów w zamkniętym logu**, w raporcie bez nowego pola.
+- **I2-44 (zastępuje Q3-73 w części o `manifest.json`):** manifest A11 w osobnym pliku `<run_root>/manifest_a11.json`, zapisywany i sprawdzany (`stages.check_manifest`) **przed**
+  startem runów przez skrypt tworzący go; run roota bez pliku lub z plikiem odrzuconym przez `check_manifest` runy nie ruszają. Dotyczy wszystkich pozycji A11a z własnymi runami
+  (EX1, EX2, EX4, EX5, EX6); A11: „Manifest każdego przebiegu”. Manifest potoku (`manifest.json`) bez zmian. Raport EX4 czyta `manifest_a11.json`.
+- **I2-45 (zastępuje Q3-74 w części o plikach spoza listy):** odmowa tylko plików `raw/v005_p3_canonical__*` spoza listy 1 080; pliki innych metod są pomijane **bez otwierania**.
+- **Awaria między zapisem logu a raportu:** stop i decyzja autora; logu nie kasuje się i nie nadpisuje. Log, suma i raport zapisywane w tej kolejności.
+
+**Doprecyzowania R16 (decyzje autora 2026-12-01; przy sprzeczności z §13.27 obowiązują te; rejestr R13-M, R13-K, R13-N):**
+
+- **Konfiguracja treningu (Q1-87, Q3-76):** `{"cell": [6 nazw operacji], "lr": float, "batch": int}`; nazwy = domeny przestrzeni NHB (`nor_conv_3x3`, `avg_pool_3x3`, `skip_connect`, `none`).
+  Komórki bez ścieżki wejście–wyjście zostają w planie.
+- **Plan (Q1-88):** pozycja `{"config", "seed"}`; sortowanie po kanonicznym JSON-ie pozycji (`sort_keys=True`, `separators=(",", ":")`); zapis z podaną ścieżką osobną funkcją z sumą SHA-256;
+  seedy spoza {222, 555} i pusta lista kontekstów → `ValueError`.
+- **Wynik treningu (Q1-89, Q3-76):** pola T1 oraz `attempts` i `status` (`"ok"` / `"failed"`; przy `failed` bez f1 i f2); nazwa pliku = SHA-256 kanonicznego JSON-u `{"config", "seed"}`; treść
+  niezgodna z nazwą = plik uszkodzony; `train_step` = jeden trening (12 epok) zwracający pomiary; `torch` importowany dopiero w treningu; f2 = zmierzony `total_trainval_time` (nie suma epok); zapis `os.replace`.
+- **Podział (Q1-90):** klucze `seed`, `train`, `valid`; plik w repozytorium; `make_split(seed)` = `numpy.random.default_rng(seed)`; **seed podziału 6065** (wybór autora kart, bez źródła).
+- **A5 (Q1-91; moment wg R13-K: w G6.5):** plan 8 kontekstów (`context_lists`, seed 6064) powstaje na laptopie osobną funkcją, zapisuje manifest z `budget_gpu_h` = 168 i sumę SHA-256;
+  rozłączność z **pierwszymi 64** kontekstami listy bazy (seed 6062), zbieg → następny kontekst z podmianą zapisaną w planie (64 = wybór autora kart, bez źródła; przy n_bud > 64 skrypt bazy odmawia).
+  Pod tylko trenuje (kod bez importu projektu): jeden trening na kontekst w punkcie bazowym, seed 222; do 3 prób z tym samym seedem, bez wymiany kontekstu. Raport: `total_ms` (czas **zegarowy** udanych treningów),
+  `mean_ms` (= `total_ms` / udane; `None` przy 0 udanych), `failures` (konteksty nieudane po 3 próbach). n liczone na laptopie: `n_contexts_nhb(total_ms, udane, budget_gpu_h=168)`.
+  Surowe logi objęte hashem; wyniki A5 w osobnym katalogu, którego skrypt bazy nie czyta.
+- **Baza NHB (Q3-75, Q3-77–Q3-81):** `measure_nhb(..., n_bud, g6a_hash_at)` woła `check_base_measurement` (odmowa przed G6a; test); n_bud < 4 lub `None` → odmowa; instancja pliku `"G1-15/cifar100"`.
+  - **Bootstrap:** k = cel (0 / 1), strumień `default_rng([20261122, 6066, k])`, `integers(0, n, size=(1000, n))`; miara = |E_b ∩ E| / |E|, średnia po 1 000; E puste → `None`; c i σ z pełnej listy;
+    pole `bootstrap` = `{cel: {q: udział}}`.
+  - **Wymiana kontekstu (R2-D19):** po 3 nieudanych próbach treningu; w obu replikach, w każdym kontekście potrzebującym tej konfiguracji, na to samo miejsce, następny z listy `context_lists` (prefiksowej),
+    kaskadowo; lista w `replacements` (zastąpiony i wstawiony kontekst); brakujące treningi → `ValueError` z ich listą.
+  - **Bazy:** dwa wywołania `save_base_strengths` (NHB-II i II-Plus po 28 par), bez foldów; krawędź momentum–optymalizator tylko w `definition_edges` (R3-N6). Źródło `["G1-15/cifar100"]`.
+- **c na NHB (R13-N, zastępuje c_A z D-G4d):** `calibrate_c_quantile` osobno dla f1 i f2 na replikach 222 i 555 i tej samej liście kontekstów co D (po wymianach), σ jak w `measure_source`; wartość c nie jest
+  parametrem wywołania. Diagnostyka opisowa: graf top-q z c_NHB wobec grafu z c_A z pliku `measure__NB201__cifar100.json` (zgodność krawędzi per cel i q); nie zmienia bazy.
+
+### 13.26a R15: treść §13.26 przepisana ze szkicu (2026-12-01; przy sprzeczności z rozstrzygnięciami §13.26 obowiązują rozstrzygnięcia)
+
+**S13. Analizy główne (najpierw, bo S12 sprawdza ich skrypty)**
+
+Zakres = zaplanowane analizy z prerejestracji §7; każda ma jeden skrypt, jeden plik wejścia i wyjścia, hash w G6a. Wszystkie czytają **wyłącznie** rekordy runów
+i bazy z manifestem; wyniki zapisują atomowo do `results/v006/analysis/<nazwa>.json` z `code_hash`, sumą wejść i wersją prerejestracji.
+
+- **I-D54 — `analysis_v006/main_tests.py`:** H1′ (KG vs V0), H2′ (KG vs KG-losowy, tylko po odrzuceniu H1′ na korzyść KG; `h2_mode`), KG vs V0 TOST (horyzont 100),
+  10 warstw (9 przestrzeni v005 + II-Plus), n = 60 par (seedy 122–181), miara D-G12: suma trzech budżetów (`main_measure_sum`, R8-A); `test_b`, `tost`, `h2_report`,
+  `interpretation_sentence`; raport: T, p, SE, CI, δ per warstwa, surowa różnica (mediana i średnia, IQR), liczba runów i runów z wynikiem, h_k, N_B, B̄, T′ obok.
+- **I-D55 — `analysis_v006/exploratory.py`:** V0-v005-order, słaba, zła, oracle, KG-f1 / KG-f2, KG vs MO-LS, efekt per rodzina i bez każdej rodziny (R2-D16), krzywe P4 (R2-D13),
+  PAR2 / PAR10 (R3-PAR). Opisowe: bez p-value poza tam, gdzie rejestr każe; wynik każdego kontrastu osobno, z n i IQR.
+- **I-D56 — `analysis_v006/p3_comparison.py`:** HV / IGD+ przy 100 / 200 / 350 (S18) ramion v006 vs kanoniczne P3 (v005 rekordy, N-5 na II-Plus); opisowo; Q-3 i Q-4
+  (§13.24) w osobnym pliku `q3_report.py` (Q-4: Holm w komórce, TOST, jak Q2 v005; R12-B).
+- **I-D57 — wejście:** `analysis_v006/records.py`: jedna funkcja wczytania runów (manifest → lista plików; kwarantanna pominięta; brak runu = `missing`, nigdy cicho pominięty);
+  ramię, przestrzeń, seed, b z rekordu, nie z nazwy pliku.
+- **W-D46:** na syntetycznych rekordach (atrapa) każdy skrypt odtwarza wartości z `test_b` / `tost`; brakujący run → `missing` w raporcie (nie wyjątek, nie ciche pominięcie);
+  odmowa rekordów spoza manifestu i spoza listy ramion; determinizm bajtowy; p-value tylko w dozwolonych miejscach (`_is_p_value_key`).
+
+**S12. EX5: pass / fail skryptów (I-D58)**
+
+`analysis_v006/ex5_check.py`: uruchamia wszystkie skrypty S13 na runach EX5 (160 runów, NB201 źródła, seedy 31–40) i zwraca przez `closed_report("EX5", …)` **wyłącznie** `status`
+(`pass` / `fail`) i `missing` (lista brakujących pól i analiz). Wartości nie trafiają do wyjścia ani do logów czytelnych (A11). **W-D47:** pola raportu dokładnie dwa; te same schematy
+→ bajtowo identyczne wyjście; skrypty czytają tylko EX5; `fail` gdy którykolwiek skrypt rzuci wyjątek albo brakuje pola.
+
+**S14. Hash G6a i G6b (I-D59, I-D60)**
+
+- **I-D59 — `scripts/v006_freeze.py --stage g6a`:** lista plików i katalogów do hashu (kod `lib/src/p3net/v006`, `experiments/scripts|methods|analysis_v006|configs` z pliku
+  `configs/pipeline/v006-freeze-g6a.txt`; prerejestracja; karty v006; cele NB201 i v005; D-G4c; logi EX2 / EX4 zamknięte; c, σ, n; raport EX5) → `results/v006/freeze/G6A.json`
+  (`{"files": {ścieżka: sha256}, "hash", "created_at", "commit"}`), odmowa `-dirty` i brakujących plików, `created_at` = moment zamrożenia w ISO 8601 ze strefą. **G6b:** `--stage g6b`
+  + sumy baz, q\*, q_r\*, celów II-Plus, hash G6a; potem `freeze_base_dir`. Raport różnic: plik z listą → aktualny stan (`--check`).
+- **W-D48:** zmiana jednego bajtu w liście zmienia hash; plik spoza listy → brak wpływu; `--check` wykrywa zmianę; G6b zawiera hash G6a (R2-D4 W); pierwszy run G7 później niż G6b.
+
+**S15. Koszty i awarie (I-D61)**
+
+`scripts/v006_cost_report.py`: czyta runy N-4, EX6 i Q3COST, liczy `seconds_total`, `runs`, `failures`; N-4: F = Σ (T_m / c_m) · runs_m w ułamkach dokładnych, 2 cyfry znaczące,
+`fits_limit` (N-4); raport przez `closed_report` (6, 4 i 4 pola). **W-D49:** tabela N-4 zgodna z rejestrem na atrapie; remis = mieści się; metoda bez udanego runu = nie mieści się.
+
+### 13.28 Kontrole przed G6a (R15; rejestr R13-O, R13-J; 2026-12-01)
+
+Zapis na polecenie autora („wprowadź poprawki, zapisz, dodaj brakujący test”, 2026-12-01).
+
+- **W-D52 (test wszystkich ramion na wszystkich przestrzeniach):** dla każdego z 8 ramion (`v006_v0`, `v006_v0_v005_order`, `v006_kg`, `v006_kg_random`, `v006_weak`, `v006_bad`, `v006_oracle_kg`, `v005_mo_ls`) i każdej z 10
+  instancji docelowych (konfiguracje `*_v006.yaml` przestrzeni głównych) run `run_single_v006` z **prawdziwą przestrzenią zmiennych** (`build_search_space_v006`), podstawionym substratem o sztucznej, deterministycznej
+  funkcji celu dwuwartościowej (parametr `substrate=`), bazą w katalogu testu (`base_dir=`, `oracle_dir=`; losowe siły) i b = 350, seed deweloperski. Sprawdzane: brak wyjątku; 350 ewaluacji albo jawny wczesny koniec metody;
+  rekord przechodzi zapis, `validate_run_file` i odczyt; `v006.arm` zgodne; ponowny run tym samym seedem daje identyczną historię; ramiona z grafem mają graf niepusty (KG, KG-random, weak, bad, oracle), V0 pusty;
+  żaden plik danych benchmarku nie jest otwierany (rejestr `open`); ramię spoza listy pozycji bez zmian. Ramiona KG-f1 / KG-f2 na NB201/cifar10-valid tym samym testem. Test nie czyta tablic, surogatów ani frontów.
+- **I-D66 — `scripts/v006_adapter_smoke.py`:** `adapter_smoke(instances=…) -> dict`: dla JAHS ×3 i II-Plus: `build_substrate_v006` (start mostka), 5 zapytań o konfiguracje z `build_search_space_v006` (`random.Random(6068)`),
+  sprawdzenie, że wynik to para liczb skończonych, zamknięcie mostka. Wyjście **wyłącznie** `{instancja: {"status": "ok" | "fail", "error_type"}}`; żadna wartość celu nie jest zapisywana, wypisywana ani logowana (także na stderr
+  przy wyjątku: tylko typ wyjątku). Bez ramienia. **W-D53:** atrapa substratu: wartości wartownicze nie występują w wyjściu, stdout, stderr; wyjątek → `fail` z typem, pozostałe instancje sprawdzone; wynik niefinitywny → `fail`;
+  most zamykany także po wyjątku; inna instancja → `ValueError`.
+- **I-D67 — EX6′ (zastępuje EX6 w A11 / A11a):** `stages.ITEMS["EX6"]["stage"] = "pre_G6a"` (pozostałe pola bez zmian, układ rotacji A11 EX6 zostaje jako metryczka manifestu). Sztuczne bazy: `scripts/v006_synthetic_base.py`
+  (`write_synthetic_bases(out_dir)`): dla każdego zbioru JAHS i siły par wszystkich zmiennych `default_rng([20261122, 6067, i])`, `uniform(0, 1)`, wartości < 0,2 → 0, osobno f1 i f2; plik przez `save_base_strengths`
+  z `target` = zbiór, `sources` = [(i + 1) mod 3], `q_star = q_r_star = 30` i polem `"synthetic": true` dopisanym bez wpływu na `strengths_hash`; katalog `results/v006/base_synthetic/`. Runner EX6 czyta wyłącznie ten katalog
+  (odmowa, gdy plik nie ma `"synthetic": true`); inne pozycje odmawiają plików `"synthetic": true`. **W-D54:** siły deterministyczne i niezależne od danych JAHS (skrypt nie otwiera tablic ani surogatów);
+  EX6 z bazą bez pola `synthetic` → `ValueError`; EX2 / EX4 / EX5 / main / EX1 z plikiem `synthetic` → `ValueError`; manifest EX6 przyjmowany w `pre_G6a`, odrzucany w `between_G6a_G6b`.
+- **HV granice II-Plus (R13-J, opcja A):** `HV_BOUNDS_SHA256` na treści po sprowadzeniu końców linii do LF. **W-D55:** kopia LF i CRLF dają tę samą sumę; zmiana wartości → odmowa; nowa wartość zgodna z kartą N-1 (D-N8a). Suma i zapis karty: I1.
+- **Poza R15:** pomiar czasu bazy FCNet na sztucznej tablicy (R17); uruchomienia na serwerze i danych = autor, na „uruchom”.
+
+### 13.29 R17: bazy FCNet i JAHS, selekcja q, walidacje, czas FCNet (R13-P; 2026-12-01)
+
+Szkic 2026-12-01 (na polecenie autora, R13-O); zatwierdzony 2026-12-01, treść w `v006-interfaces.md` §13.29. Skrypty S1, S2, S6, S16 ze spisu `v006-g6a-scripts.md`;
+kod przed G6a, uruchomienie w G6.5 (S16: po EX1, przed G6b). Wzór: `scripts/v006_measure_nb201_base.py` (strażniki `-dirty`, `check_base_measurement`, atomowy zapis).
+
+**S1. Baza FCNet (I-D68)**
+
+- `scripts/v006_measure_fcnet.py`, `measure_fcnet(*, substrates=None, g6a_hash_at, out_dir=BASE_DIR, repo=REPO_ROOT) -> list[Path]`.
+- **Repliki (G1-V6 (v), D-G4b):** połówka A = średnia seedów 0 i 1, połówka B = średnia seedów 2 i 3; D na A, N = A vs B; σ z obu. Dzisiejszy substrat `fcnet` uśrednia 4 seedy
+  [SPR `substrates/fcnet.py:28-29`], więc potrzebny nowy odczyt per seed (nowy plik, v005 bez zmian).
+- **Konteksty:** wszystkie na parę (`pair_contexts`, D-G10a). **c (R13-P, D-G4h):** każde źródło X ma **własne c_X** (`calibrate_c_quantile` na szumie A vs B tego samego źródła, f1 i f2 osobno), które filtruje tylko D źródła X;
+  dla każdej bazy (T) i foldu (T, S) te same c_X.
+- **Pliki:** 4 pliki pomiarów surowych (jedno źródło, własne c); baza główna T (średnia D z 3 źródeł, `combine_sources`) i 12 plików foldów (T, S) (średnia z 2 źródeł), `q_star = q_r_star = None` (przed EX1), składane z pomiarów.
+- **W-D56:** odmowa przed G6a; D na małej przestrzeni = siła brutalna; plik foldu nie zawiera S ani T wśród źródeł; c_X z szumu samego źródła X; dokładnie 4 pomiary; baza T i fold (T, S) bez T (i S) wśród źródeł.
+- **Koszt NIESPRAWDZONY:** FCNet ma 62 208 konfiguracji na zadanie; 4 pomiary.
+
+**S2. Baza JAHS (I-D69)**
+
+- `scripts/v006_measure_jahs.py`, jw.; 64 konteksty (`context_lists`, seed 6061), surogat deterministyczny, więc N = 0, σ = 0, c = 0 (Q1-41: brak wpisu kalibracji; D-G4b: „filtr nie zmienia D”).
+- Repliki: ten sam surogat dwa razy; D_1 = D_2. Plik jak I-D35. **W-D57:** D z σ = 0 = D bez filtra; odmowa przed G6a; konteksty dokładnie `context_lists(space, 64, seed=6061)`.
+
+**Składanie (S5, uzupełnienie I-D54a; I-D70)**
+
+`build_target_files` rozszerzone z NB201 na JAHS (źródła \ {T}), FCNet, oraz (przez S4) NHB-II i II-Plus; dla foldów (T, S). **W-D58:** plik T nie zawiera T; plik (T, S) nie zawiera T ani S; średnia D ze
+źródeł (R11 D-G6) siłą brutalną; zamrożony katalog → odmowa.
+
+**EX1: plan bez powtórzeń i q\* (S6; I-D71, I-D72; R13-C)**
+
+- **I-D71 — plan EX1:** dla foldu (T, S) ramię KG przy q i q′ z identycznym grafem (hash grafu): run tylko raz (mniejsze q), drugi plik = kopia rekordu z `copied_from_q` i nową metryczką `q`; liczba plików = 7 200
+  jak dotąd (strażnik liczby i plan YAML bez zmian liczb), liczba uruchomionych ≤ 7 200. KG-losowy: bez deduplikacji między q (losowanie ze strumienia zależy od seedu i k; równość k → identyczny graf, ten sam hash → także kopia).
+  **W-D59:** grafy równe → jeden run i kopia; grafy różne → dwa runy; kopia różni się od oryginału tylko metryczką; kopie wchodzą do selekcji jak runy.
+- **I-D72 — `scripts/v006_select_q.py`** (G1-V4, R2-D2, D-G7, D-G8, A11 EX1): q\*(T) = argmin po q ∈ SELECTION_GRID **średniej po foldach (T, S) z mediany po 30 seedach** miary D-G12 (3 cele @100 / @200 / @350,
+  brak = 351); remis → mniejsze q; brak grafu w żadnym foldzie → q\* nie istnieje (ramię = kontrola q = 0); q_r\* tak samo na KG-losowym; NHB-II i II-Plus: `transfer_q` z NB201 (D-G9). Na wyjściu **wyłącznie** q\*, q_r\*,
+  liczba awarii (zamknięty log `closed_report("EX1", …)`); miary i wartości per q nigdzie poza logiem. **W-D60:** kontrast z brutalną selekcją na atrapie; remis; foldy bez grafu; brak runu → odmowa;
+  wartości nie na stdout / stderr; raport 3 pola.
+
+**S16. Walidacje D-G15, D-G16 (I-D73; po EX1, przed G6b, opisowo)**
+
+`analysis_v006/graph_validation.py`: `filter_validation` (krawędzie top q\* z filtrem i bez wobec wzorca z replik rozłącznych, D-G15a) i `leave_one_source_out` (D-G16) per cel; NHB bez wzorca z trzeciego seeda (bez D-G15, do ujawnienia).
+Wynik opisowy, bez p-value i bez stopu. Kappa: `cohen_kappa` na plikach kodowania (R13-G prowadzi autor). **W-D61:** wartości z atrapy siłą brutalną; nigdy nie zmienia pliku bazy ani q.
+
+**Czas bazy FCNet, przed G6a (I-D74; R13-O (5), R11-H)**
+
+`scripts/v006_fcnet_timing.py`: ta sama procedura pomiaru D i c co S1 na **sztucznej tablicy** w przestrzeni FCNet (62 208 wpisów, losowe f1, f2 i dwie repliki; `default_rng(6069)`), 1 źródło, 1 c; raport: sekundy na źródło i
+prognoza dla 4 pomiarów. Żadna tablica FCNet nie jest otwierana. **W-D62:** atrapa małej przestrzeni; raport tylko czas i liczba wpisów.
+
+**Reguły „stop” dla G6.5 (do decyzji przed G6a; dziś [otwarte] w R13-K)**
+
+Proponuję: (1) n_bud < 4 lub brak udanych treningów A5 → NHB-II i II-Plus bez ramion z grafem, główny test na 8 warstwach, raport NHB i II-Plus jako niewykonane;
+(2) FCNet > 3 h na źródło → baza z 2 048 losowych kontekstów na parę (seed 6070) zamiast wszystkich; (3) koniec kontekstów zapasowych → n_bud zmniejszone do liczby kompletnych kontekstów, minimum 4, inaczej jak (1).
+Każda jest **propozycją bez źródła** [MÓJ WNIOSEK]; główny test na 8 warstwach wymaga powtórzenia S15 / S21 lub jawnego oznaczenia jako odstępstwo w mocy.
+
+**Pytania: odpowiedziane 2026-12-01 (c własne per źródło, reguły „stop” jak wyżej, kopie EX1 = własne pliki)**
+
+**Doprecyzowanie `calibration_plan` (I-D5; R13-N, R13-P):** c jest własnością źródła, nie celu ani foldu. `calibration_plan()` zwraca dokładnie 7 wpisów `{"source", "replicas"}`: NB201/cifar100 i NB201/ImageNet16-120
+(777 vs 888), FCNet protein, slice, naval, parkinsons (A vs B, seedy (0, 1) vs (2, 3)), `G1-15/cifar100` (222 vs 555); JAHS bez wpisu. Bez pól `target`, `fold`, `c_from`, `validate_on`. Zastępuje 22 wpisy I-D5.

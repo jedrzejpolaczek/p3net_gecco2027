@@ -7,7 +7,7 @@ w `p3net.v006`; „nowe” = nie znalazłem funkcji (sprawdzone grep na `def` w 
 |---|---|---|---|---|
 | S1 | baza FCNet | tablice A / B → D, N, c per fold i główna | `measure_source`, `calibration_plan` | po G6a (A4), przed EX1 |
 | S2 | baza JAHS | surogat → D (64 konteksty, seed 6061) | `measure_source` | jw. |
-| S3 | treningi GPU (A5, G1-15) | konteksty NHB → czasy i wyniki per trening | nowe (torch, RunPod) | A5 (przed G6a) |
+| S3 | treningi GPU (A5, G1-15) | konteksty NHB → czasy i wyniki per trening | nowe (torch, RunPod) | ~~A5 (przed G6a)~~ → kod przed G6a, uruchomienie w G6.5 (R13-K) |
 | S4 | baza NHB z treningów | wyniki S3 → D, N, bootstrap grafu po kontekstach | `n_contexts_nhb` | po S3 |
 | S5 | składanie baz i foldów | D źródeł → pliki (T, S) i główne | `combine_sources`, `save_base_strengths` | EX1, EX2 |
 | S6 | wybór q\* i q_r\* | runy EX1 → q\*, q_r\*, awarie | `select_q`, `transfer_q`, `closed_report` | po EX1, przed G6b |
@@ -26,3 +26,7 @@ w `p3net.v006`; „nowe” = nie znalazłem funkcji (sprawdzone grep na `def` w 
 **Proponowane rundy** (ok. 1 dnia każda [SZACUNEK]): R13 = R10 + Q-3 · R14 = S5, S7–S11 · R15 = S12–S15 · R16 = S3, S4 · R17 = S1, S2, S6, S16. S17: skrypt
 i test przed G7. Krytyczne dla punktu kontrolnego 7.12 (propozycja): R13 i R14; R16 równolegle, bo A5 czeka na S3. S7 ma algorytm w rejestrze
 (A10), ale jest najtrudniejszy.
+
+**Uzupełnienie 2026-12-01 (R13-K, etap G6.5):** S1, S2, S3, S4, S5 (bazy główne i foldy poza EX2 / EX4) i S6 mają kod i testy gotowe i objęte hashem G6a; uruchamiane w G6.5.
+
+**Uzupełnienie 2026-12-01 (R13-O):** R15 + sztuczna baza i przebieg EX6′ (przed G6a), test W-D52, smoke adaptera (I-D66); R17 + pomiar czasu bazy FCNet na sztucznej tablicy.

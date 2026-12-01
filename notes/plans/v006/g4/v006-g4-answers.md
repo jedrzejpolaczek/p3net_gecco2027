@@ -967,3 +967,76 @@ Zapis na polecenie autora „zapisz” (2026-12-01). Kopia: `g4/backup-round48/`
 ## Następne kroki
 
 1. R13-3 (T3: I2-37, testy pól bramki) → nowe zamrożenie → I2 → pełne testy. 2. Commit autora. 3. Baza NB201 (pamięć!), EX2 / EX4.
+
+# Runda 48 (2026-12-01) — R13-3, R13-4, I2 (R13-2), §13.25, decyzje R13-A–R13-G
+
+Zapis na polecenie autora „zapisz” (2026-12-01). Kopia: `g4/backup-round49/`; SHA256SUMS.
+
+- **R13-3 (T3):** `test_v006_r13.py` 142 przypadki (I2-37 naprawione, testy pól bramki), zamrożone `g4/tests-v006-sha256-before-r13-impl-2.txt`; przed implementacją 132 przechodzi, 10 pada.
+- **I2 (R13-2):** tylko `v006_gate_adapter.py` (`gate_passed`, `gate_rejected`, `gate_real_evaluations`, `alpha_trace`; iteracja przerwana budżetem dostaje zdarzenie); raport: `level1` 948 / 948,
+  `experiments/tests/v006` 676 przechodzi, 5 pada (I2-39: błędy atrap T3). Pytania I2-38 → R13-F; I2-39 → T3.
+- **R13-4 (T3):** atrapy poprawione (bez zmian asercji merytorycznych). Sprawdzenie autora kart [SPR]: w kopii repo (`git archive b9309ee19`, `_p3net_runs/r13check`) 142 / 142 przechodzi (82 s). **Scalenie do repo po jobie bazy**
+  (COVERAGE_3.md leży w katalogu strażnika `-dirty`).
+- **§13.25** (R14) zapisane w interfejsach; decyzje R13-A–R13-G w rejestrze.
+- **Job bazy NB201:** czeka na wolne 18 GB i koniec procesu `aviarium` (`g6a/calc/nb201_base_run.log`); start 2026-12-01 08:30, warunek sprawdzany co minutę.
+
+## Następne kroki
+
+1. Prompty T1 / T3 dla R14 (§13.25), agenci. 2. R15 (§13.26) i R16 (§13.27): interfejsy po odpowiedziach autora. 3. Scalenie R13-4 i pełny przebieg po bazie.
+
+- **Uzupełnienie rundy 48:** §13.27 (R16) zapisane w interfejsach (decyzje R13-E); R13-4 — wpisy `COVERAGE_3.md` / `QUESTIONS_3.md` odtworzone przez agenta T3 po skasowaniu jego katalogu roboczego przez autora kart
+  (strata dotyczyła tylko tych dwóch plików; test zachowany w kopii `r13check`). T1 i T3 (R14, §13.25) uruchomione (agenci).
+
+- **Uzupełnienie rundy 48 (2):** R13-H (R15) w rejestrze, §13.26 w interfejsach. T1 i T3 (R14) przerwane limitem API i wznowione (praca zachowana).
+
+# Runda 49 (2026-12-01) — R14-1 / R14-2 (testy), drzewo robocze, R16 w testach, instrukcja RunPod
+
+Zapis na polecenie autora „zapisz” (2026-12-01). Kopia: `g4/backup-round51/`; SHA256SUMS.
+
+- **R14 testy (agenci):** T1 `test_r14_pilot_stats.py` 113 przypadków; T3 `test_v006_r14.py` 85 przypadków; markery 0; pytania Q1-81–Q1-86, Q3-69–Q3-74 → R13-I.
+- **Drzewo robocze** `C:\Workspace\Uczelnia\_p3net_runs\r14wt` (`git worktree --detach`, commit `b9309ee19`): implementacja R14 poza głównym repo, bo job bazy NB201 czeka
+  na czyste drzewo; dane i środowiska podłączone połączeniami katalogów (junction) z głównego repo; testy w nim: R13-4 (142, sprawdzone 142 / 142 w kopii), R14;
+  `COVERAGE_3.md` / `QUESTIONS_3.md` scalone (R13-4 wstawione przed R14-1 przez autora kart). Zamrożone `g4/tests-v006-sha256-before-r14-impl-1.txt` (40 plików).
+  PYTHONPATH musi wskazywać `r14wt/implementation/lib/src` (pakiet zainstalowany z głównego repo) [SPR].
+- **I1 (R14):** w toku w drzewie roboczym. **R16 testy:** T1 (`test_v006_r16_train.py`) i T3 (`test_v006_r16_base.py`) w toku.
+- **Instrukcja RunPod:** `g6a/v006-runpod-instrukcja.md` (szkic; komendy wg §13.27, kod jeszcze nie istnieje).
+- **Job bazy NB201:** nadal czeka na pamięć (proces `aviarium`).
+
+- **Uzupełnienie rundy 49:** I1 (R14) w drzewie roboczym: nowe `pilot_stats.py`, `base_build.py`; raport `level1` 1 059 przechodzi, 2 padają (`test_W_N11_*`, suma granic HV II-Plus
+  zależna od końców linii; w drzewie roboczym plik podmieniony na kopię CRLF z głównego repo, jak na laptopie autora, bez zmiany treści). Pytania I1-20, I1-21 i suma HV → R13-J.
+  I2 (R14) uruchomiony. Liczby z raportu agenta, niepowtórzone.
+
+# Runda 50 (2026-12-01) — etap G6.5 w planie i rejestrze
+
+Zapis na polecenie autora („zaktualizuj rejestr prac”, 2026-12-01). Kopia: `g4/backup-round53/`; SHA256SUMS.
+
+- Plan: wiersz **G6.5**, kolejność etapów, kamień 3; rejestr: **R13-K**, odsyłacze w A5 i R2-D4; spis skryptów: S3 i dopisek. **Niezapisane (czekają na osobne „zapisz”):** decyzje z
+  2026-12-01 o R14 (I2-40–I2-45), R16 (format, A5, baza NHB) i własnym c na NHB zamiast c_A (D-G4d).
+- Zależne pliki do zmiany po poleceniu: `v006-preregistration.md` (§8 poz. 6, §12), `g6a/v006-runpod-instrukcja.md`, §13.27.
+- Job bazy NB201: zakończony 2026-12-01 14:27, exit 0, 1 776 s, commit `b9309ee19`; pliki w `results/v006/base/`; pamięć procesu 22,1 GB wobec szacunku 17 GB.
+
+# Runda 51 (2026-12-01) — zapis decyzji R14, R16 i c na NHB
+
+Zapis na polecenie autora („zapisz wszystko to co jest nie zapisane”, 2026-12-01). Kopia: `g4/backup-round54/`; SHA256SUMS.
+
+- **R13-L** (R14: I2-40–I2-45), **R13-M** (R16: Q1-87–Q1-91, Q3-75–Q3-81), **R13-N** (c na NHB). Treść: §13.25 i §13.27 („Doprecyzowania”). Karta grafu: D-G4g. Limitations: L7, L36–L39. Prerejestracja: §6, §8, §9, §12.
+  Instrukcja RunPod: nagłówek, kroki 2 i 3.
+- **Raporty (agenci, testy nieuruchamiane przez T3):** T1 R16 50 przypadków, 32 / 32 sabotaży wykryte na własnym szkicu; T3 R16 35 przypadków [RACHUNEK agenta]; I2 R14: 85 / 85, 766 / 766, 1 061 / 1 061 w `r14wt`
+  (liczby z raportu, niepowtórzone; zamrożone sumy 40 / 40 zgodne po przebiegu [SPR]).
+- **Do ujawnienia:** T1 przed przerwą skopiował szkic do `/tmp/_bk` i go usunął; I2 uruchamiał testy z dodatkowym `PYTHONPATH` (wcześniejsze przebiegi `experiments/tests/v006` w `r14wt` z samym `lib/src` mogły testować moduły
+  głównego repo).
+- **Do zmiany w testach:** T1 R16 (formaty, A5, c na NHB, `calibration_plan` I-D5), T3 R16 (format, c, `g6a_hash_at`), T3 R14 (`manifest_a11.json`, cele v005, krótki run, awarie na trójkę).
+- **Niezmienione, do aktualizacji:** C-V03 (opis reguły c sprzed R11) i nowe wiersze claimów po R11–R16.
+
+# Runda 52 (2026-12-01) — poprawka G6.5, EX6′, test wszystkich ramion, R15 w interfejsach
+
+Zapis na polecenie autora („wprowadź poprawki które zauważyłeś, zapisz, należy dodać brakujący test”, 2026-12-01). Kopia: `g4/backup-round55/`; SHA256SUMS.
+
+- **R13-O:** EX6 przed G6a z bazą sztuczną (EX6′), zasada G6.5, test W-D52, smoke adaptera I-D66, czas FCNet w R17, D-G15 / D-G16 poza G6.5. §13.28, §13.26a (pełna treść R15 ze szkicu).
+- **Uruchomione (agenci testerzy, bez jobów na danych):** T1 R16-2; T3 R16-2; T3 R14-3 (poprawki) i W-D52 / W-D53 / W-D54; T3 R15 (analizy, EX5, hash, koszty); W-D55 (T1). R17: szkic do napisania.
+
+# Runda 53 (2026-12-01) — R17 zatwierdzony, c własne na FCNet, reguły stop G6.5
+
+Zapis na polecenie autora („Zapisz i uruchom testy”, 2026-12-01). Kopia: `g4/backup-round56/`; SHA256SUMS.
+
+- **R13-P**, karta D-G4h, §13.29 i doprecyzowanie `calibration_plan` (7 wpisów); prerejestracja §6; L40. T3 R17 i poprawka `calibration_plan` u T1 uruchomione (agenci, bez danych).
