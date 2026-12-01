@@ -405,6 +405,9 @@ I2-19 (1) wdrożone w `scripts/run_pipeline_v006.py`: `main` podmienia na czas w
 - **Testy:** brak testu uruchamiającego EX2.
 
 ### I2-25 — ścieżka pliku bazy oracle-KG
+- **ZAMKNIĘTE 2026-11-30 / 12-01** (§13.23 I-D38, I-D39, Q3-62, Q3-63): osobny plik `oracle__<przestrzeń>__<zbiór>.json`
+  w `results/v006/oracle`; wdrożone w R13 (`run_experiment_v006.py`, `v006_adapter.py`), `# OPEN I2-25` zdjęte. Komentarz w nagłówku
+  `configs/pipeline/v006-pilots.yaml` (ex5) nadal mówi „OPEN I2-25” (istniejących konfiguracji nie zmieniam).
 - **Karta / wiersz:** I-D2, I-H8, Q3-28: oracle-KG wymaga pliku z `"oracle": true` (moduł `p3net.v006.oracle`, R5-B,
   osobna runda); §12.1 definiuje jedną ścieżkę `base_strengths_path(instance)`, wspólną z KG.
 - **Wdrożone** (`# OPEN I2-25`): oracle-KG czyta `base_strengths_path(instance)` i wymaga flagi; KG i reszta odmawiają
@@ -554,6 +557,8 @@ I2-19 (1) wdrożone w `scripts/run_pipeline_v006.py`: `main` podmienia na czas w
   i nie wnosi nic do c. Wszystkie pary puste → `ValueError` z `sigma_estimate` (brak konfiguracji), `calibrate_c_quantile` → 0.0.
 - **(b)** pusta lista dla którejkolwiek pary → `ValueError` przed zapytaniem.
 - **Testy:** nie rozróżniają (a) i (b); `pair_contexts` nigdy nie daje pustej listy.
+- **ZAMKNIĘTE 2026-11-30** (decyzja autora, koniec §13.22): (b); wdrożone w R13 (`graph.py` `contexts_by_pair`),
+  `# OPEN I1-18` zdjęte.
 
 ### Sesja 2, runda R11 (po §13.22; 2026-11-30)
 
@@ -563,3 +568,64 @@ I2-19 (1) wdrożone w `scripts/run_pipeline_v006.py`: `main` podmienia na czas w
 - **(a) wdrożone** (`v006_measure_nb201_base.py` `measure_nb201`, `# OPEN I2-35`): pola `n_kal` nie ma; pozostałe pola jak w I2-33.
 - **(b)** `"n_kal": null`.
 - **Testy:** nie rozróżniają (a) i (b).
+- **ZAMKNIĘTE 2026-12-01** (§13.24 „Doprecyzowania R13”, R12-E): (a), pola nie ma; `# OPEN I2-35` zdjęte.
+
+### Sesja 1, runda R13 (po §13.23; 2026-12-01)
+
+### I1-19 — oracle na II-Plus: 28 par wobec rdzenia mierzącego wszystkie pary
+- **Karta / wiersz:** A7 („oracle KG na 28 parach”; W: „zbiór par oracle = zbiór par KG na II-Plus”) i R12-C („II-Plus 28 par, 64
+  konteksty”) wobec I-D33 / I-D34 / I-D37: `_measure_core` mierzy wszystkie pary `space`, a mapa bez pary → `ValueError`.
+  `measure_oracle` nie ma parametru par.
+- **(a) wdrożone** (`oracle.py` `measure_oracle`, `# OPEN I1-19`): sygnatura i rdzeń jak w I-D37, bez listy par. Na pełnej przestrzeni
+  II-Plus plik miałby siły wszystkich par; przy budowie grafu `arms._eligible` zostawia 28 wspólnych, więc graf i P⁺ są liczone
+  z 28, ale pomiar kosztuje więcej zapytań niż 28 par, a σ i c obejmują też przypadki pozostałych par.
+- **(b)** wywołujący podaje podprzestrzeń 8 zmiennych wspólnych i opakowuje `query` (pozostałe zmienne ustalone na wartościach,
+  których karta nie podaje). **(c)** nowy parametr par w `_measure_core` / `measure_oracle`.
+- **Testy:** nie rozróżniają (a), (b), (c) (atrapa z 3 zmiennymi). Do rozstrzygnięcia przed sterownikiem oracle II-Plus (po G6b);
+  EX5 (źródła NB201) nie zależy.
+
+### Sesja 2, runda R13 (po §13.23–13.24; 2026-12-01)
+
+### I2-36 — zdarzenia bramki w rekordzie runu
+- **ZAMKNIĘTE 2026-12-01** (decyzja autora, koniec §13.24; R12-F): (b); wdrożone w R13-3 (`GateEvents`), `# OPEN I2-36` zdjęte.
+- **Karta / wiersz:** §8 (Z-4): „Każda miara z kart musi być w rekordzie runu od pierwszego runu: … zdarzenia bramki (§4)” wobec
+  I-D44 (§13.24): rekord ma `stop_reason`, liczbę ewaluacji i przeuczeń surogatu. Zdarzenie `cluster_step` z §4 zawiera
+  `reference_log_preds` (para liczb dla każdej pozycji H_t, do 350) przy każdym kroku bramki; rozmiar pełnego logu NIESPRAWDZONY.
+- **(a) wdrożone** (`methods/v006_gate_adapter.py` `gate_record`, `# OPEN I2-36`): pola I-D44 oraz pola rekordu v005 (`class`,
+  `config`, `diagnostics`, `events` = liczniki zdarzeń jak w v005), `seed` (I2-01 (a)), `budget`. Zdarzeń per krok nie ma, więc
+  z rekordu nie da się odczytać liczby kandydatów przepuszczonych i odrzuconych przez bramkę ani przebiegu α.
+- **(b)** dodatkowo liczniki `gate_passed` / odrzuconych / `real_evaluation` i α per iteracja. **(c)** zdarzenia §4 bez
+  `reference_log_preds`. **(d)** pełne zdarzenia §4.
+- **Testy:** nie rozróżniają (a)–(d). Do rozstrzygnięcia przed pierwszym runem bramki (Q3COST).
+
+### I2-37 — `test_W_D36_run_item_refused[instance_*]` czerwony z powodu budowy testu
+- **ZAMKNIĘTE 2026-12-01:** test poprawiony przez autora testów 3 (R13-3).
+- **Miejsce:** `test_v006_r13.py:678` — `_q3c_cfg(**{"instance": …})`; pierwszy parametr `_q3c_cfg` nazywa się `instance` (wiersz 642),
+  więc nadpisanie trafia w wybór pliku (`_q3cost_files()[instance]`) i daje `KeyError` w teście, przed wywołaniem kodu.
+  Przypadki `instance_target`, `instance_jahs`, `instance_iiplus` × (`run_item`, `run_single_v006`) = 6.
+- **Stan:** testy zostawione czerwone; zielone byłyby tylko z konfiguracjami `q3cost__*` dla tych instancji (sprzeczne z I-D43).
+- **Kod sprawdzony doraźnie:** te same trzy instancje wpisane w konfigurację `q3cost__NB201-cifar100` → `ValueError` z `run_item`
+  i z `run_single_v006`, bez zapytań.
+- **Propozycja:** autor testów 3 zmienia nazwę parametru albo podaje `instance` przez osobny słownik.
+
+### Sesja 2, runda R13, implementacja 2 (po I2-36 (b); 2026-12-01)
+
+### I2-38 — krok bramki, którego ewaluacja wyczerpała budżet
+- **Karta / wiersz:** I2-36 (b): liczniki kroków bramki ze zdarzeń `cluster_step`. `gate.py` emituje `cluster_step` dopiero po
+  wznowieniu kroku z wynikiem ewaluacji, a pętla harnessu (`Runner.run`) po wyczerpaniu budżetu metody już nie pyta.
+- **(a) wdrożone** (`methods/v006_gate_adapter.py` `update`, `# OPEN I2-38`): kroku, którego ewaluacja była ostatnią w budżecie, nie ma
+  w licznikach: `gate_passed` i `gate_real_evaluations` są wtedy o 1 mniejsze (najwyżej o 1 na run zakończony budżetem). Iterację
+  przerwaną budżetem zamyka adapter przez `_end_iteration` i `_stop("budget")` metody, więc `alpha_trace` ją zawiera.
+- **(b)** wznowić metodę przez `propose` po wyczerpaniu budżetu: krok zostałby policzony, ale metoda mogłaby liczyć dalej bez
+  ewaluacji (kolejne kroki bramki i przeuczenia po końcu runu, w skrajności `exploration_collapse` przy pełnym budżecie).
+- **Testy:** liczniki porównywane ze zdarzeniami, więc (a) przechodzi.
+
+### I2-39 — 5 testów W-D37 (I2-36 (b)) czerwonych przez strażniki atrapy
+- **Testy:** `test_W_D37_gate_fields_in_full_and_short_record[*-collapsed]` (3) i `test_W_D37_gate_counts_on_known_gate[full]`, `[collapsed]`
+  (2); zostawione czerwone. Padają strażniki „test byłby próżny” przed sprawdzeniem pól rekordu.
+- **Przyczyna 1 (3 testy):** run skrócony po 20 ewaluacjach kończy się w pierwszym FIHC, a `gate.py` nie emituje przed jego końcem
+  żadnego zdarzenia (`fihc_end` jest pierwsze); lista zdarzeń jest pusta na wszystkich trzech przestrzeniach.
+- **Przyczyna 2 (2 testy):** atrapa nie daje kandydatów nieparzystych; seed 62: run pełny (b = 250) 30 kroków z bramką z 48, wszystkie 30
+  parzyste; skrócony (150) 7 z 12, wszystkie 7 parzyste i 0 prawdziwych ewaluacji. Pozostałe asercje z tych testów (`_check_gate_fields`)
+  przechodzą na obu runach (sprawdzone doraźnie).
+- **Propozycja:** autor testów 3 podnosi `COLLAPSE_AT` ponad długość pierwszego FIHC i dobiera atrapę z obiema decyzjami.

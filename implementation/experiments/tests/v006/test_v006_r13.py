@@ -1,4 +1,4 @@
-"""Testy poziomu 1: runda R13 (sesja 3, rundy 1–2, 2026-11-30 / 12-01) — W-D32–W-D37 (część potoku), W-D28 (jedno API).
+"""Testy poziomu 1: runda R13 (sesja 3, rundy 1–3, 2026-11-30 / 12-01) — W-D32–W-D37 (część potoku), W-D28 (jedno API).
 
 Źródła: `notes/plans/v006/g3/v006-interfaces.md` §13.23 (I-D39, I-D40, R12-C; W-D32, W-D33) i §13.24 (I-D41–I-D44;
 W-D34–W-D37); §12.1 / §12.3 (`run_single_v006`, `persist_run_v006`), §12.4 I-H5 (harness = wartości domen), §13.8 (flaga
@@ -289,10 +289,18 @@ class CellSubstrate(R26.DomainCheckingSubstrate):
         return _cell_objectives(genotype.values)[1]
 
 
-def _gate_run(key: str, tmp: Path, *, seed: int = GATE_SEED, stop_at: int | None = None) -> dict:
+def _even(genotype) -> bool:
+    return sum((i + 1) * int(v) for i, v in enumerate(genotype.values)) % 2 == 0
+
+
+def _gate_run(key: str, tmp: Path, *, seed: int = GATE_SEED, stop_at: int | None = None, budget: int = GATE_B,
+              fake_surrogate: bool = False) -> dict:
     """Run bramki przez `run_single_v006` z atrapą; rejestr propozycji i obserwacji metody (`P3NetQuantileGate`) oraz
     liczby `PairwiseSurrogate.fit`. `stop_at`: symulacja `exploration_collapse` po tylu ewaluacjach (pusta propozycja,
-    `stop_reason` ustawiony jak po D-Q8) — 1 000 iteracji bez ewaluacji sprawdza W-Q10 (sesja 2)."""
+    `stop_reason` ustawiony jak po D-Q8) — 1 000 iteracji bez ewaluacji sprawdza W-Q10 (sesja 2). Zdarzenia bramki
+    zapisuje osobny obserwator dołożony w `__init__` (obserwator adaptera działa dalej). `fake_surrogate`: predykcje
+    historii = 0, kandydat −1 (parzysty `_even`) albo +1 na obu celach — bramka przepuszcza dokładnie parzystych przy
+    każdym α."""
     from p3net.v005.surrogates.pairwise import PairwiseSurrogate
     from p3net.v006.gate import P3NetQuantileGate
 
@@ -300,7 +308,17 @@ def _gate_run(key: str, tmp: Path, *, seed: int = GATE_SEED, stop_at: int | None
     cfg = _space_cfg(name)
     domains = [tuple(d.values) for d in R26._space(cfg).domains]
     sub = CellSubstrate(epochs, domains, R26._cell_edges())
-    proposed, observed, fits = [], [], []
+    proposed, observed, fits, events = [], [], [], []
+    init = P3NetQuantileGate.__init__
+
+    def rec_init(self, *a, observer=None, **k):
+        def tee(event, payload):
+            events.append((event, dict(payload)))
+            if observer is not None:
+                observer(event, payload)
+
+        init(self, *a, observer=tee, **k)
+
     propose, update, fit = P3NetQuantileGate.propose, P3NetQuantileGate.update, PairwiseSurrogate.fit
 
     def rec_propose(self, state, *a, **k):
@@ -318,16 +336,26 @@ def _gate_run(key: str, tmp: Path, *, seed: int = GATE_SEED, stop_at: int | None
 
     def rec_fit(self, *a, **k):
         fits.append(1)
-        return fit(self, *a, **k)
+        return None if fake_surrogate else fit(self, *a, **k)
+
+    def fake_chain(self, anchor, chain, *a, **k):
+        return (-1.0, -1.0) if _even(list(chain)[-1]) else (1.0, 1.0)
+
+    def fake_history(self, anchor, history, *a, **k):
+        return [(0.0, 0.0) for _ in history]
 
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(P3NetQuantileGate, "propose", rec_propose)
         mp.setattr(P3NetQuantileGate, "update", rec_update)
         mp.setattr(PairwiseSurrogate, "fit", rec_fit)
-        res = H._run(H._r5().load_method_config(GATE), cfg, GATE_B, seed, sub, tmp / "base_missing")
-        rec = H._persist(res, tmp / "raw", GATE, name, seed=seed, budget=GATE_B)
+        mp.setattr(P3NetQuantileGate, "__init__", rec_init)
+        if fake_surrogate:
+            mp.setattr(PairwiseSurrogate, "predict_chain", fake_chain)
+            mp.setattr(P3NetQuantileGate, "predict_history", fake_history)
+        res = H._run(H._r5().load_method_config(GATE), cfg, budget, seed, sub, tmp / "base_missing")
+        rec = H._persist(res, tmp / "raw", GATE, name, seed=seed, budget=budget)
     return {"result": res, "record": rec, "sub": sub, "domains": domains, "proposed": proposed, "observed": observed,
-            "fits": len(fits)}
+            "fits": len(fits), "events": events}
 
 
 @pytest.fixture(scope="module")
@@ -639,8 +667,9 @@ def test_W_D36_q3cost_spaces_two_nb201_sources():
         assert {k: v for k, v in cfg.items() if k != "item"} == {k: v for k, v in src.items() if k != "item"}
 
 
-def _q3c_cfg(instance: str = SRC, **over) -> dict:
-    cfg = dict(H._load(_q3cost_files()[instance]))
+def _q3c_cfg(source: str = SRC, **over) -> dict:
+    """Konfiguracja `q3cost__*` źródła `source` (wybór pliku) z nadpisanymi polami `over` (także `instance`; I2-37)."""
+    cfg = dict(H._load(_q3cost_files()[source]))
     cfg.update(over)
     return cfg
 
@@ -760,6 +789,92 @@ def test_W_D37_surrogate_refits_recorded(which, gate_runs, collapsed_runs):
     assert got == r["fits"]
     if which == "full":
         assert got > 0, "run nie doszedł do bramki — test byłby pusty"
+
+
+# --- I2-36 (b): liczniki bramki i ślad α w rekordzie -------------------------------------------------------------
+
+GATE_COUNTS = ("gate_passed", "gate_rejected", "gate_real_evaluations")
+FAKE_B, FAKE_STOP = 250, 150
+
+
+@pytest.fixture(scope="module")
+def fake_gate_runs(tmp_path_factory):
+    """Dwa runy na źródle NB201 z atrapą surogatu (bramka = parzystość kandydata): pełny b = 250 i skrócony
+    (`exploration_collapse` po 150 ewaluacjach); ten sam seed."""
+    out = {}
+    for which, stop in (("full", None), ("collapsed", FAKE_STOP)):
+        out[which] = _gate_run("NB201_source", tmp_path_factory.mktemp(f"fake_{which}"), stop_at=stop, budget=FAKE_B,
+                               fake_surrogate=True)
+    return out
+
+
+def _expected_alpha(events) -> list[float]:
+    """D-Q7: start 1; po iteracji bez zmiany archiwum × 0,999, po zmianie = 1 (`iteration.archive_changed`)."""
+    alpha, out = 1.0, []
+    for name, p in events:
+        if name == "iteration":
+            alpha = 1.0 if p["archive_changed"] else alpha * 0.999
+            out.append(alpha)
+    return out
+
+
+def _check_gate_fields(r) -> None:
+    v = r["record"]["v006"]
+    for k in GATE_COUNTS:
+        assert isinstance(v[k], int) and not isinstance(v[k], bool) and v[k] >= 0, k
+    assert v["gate_real_evaluations"] <= v["gate_passed"]
+    steps = [p for e, p in r["events"] if e == "cluster_step" and p["gate_passed"] is not None]
+    assert v["gate_passed"] + v["gate_rejected"] == len(steps)
+    assert v["gate_passed"] == sum(bool(p["gate_passed"]) for p in steps)
+    assert v["gate_real_evaluations"] == sum(bool(p["real_evaluation"]) for p in steps)
+    want = _expected_alpha(r["events"])
+    assert isinstance(v["alpha_trace"], list) and len(v["alpha_trace"]) == len(want)
+    assert all(0 < a <= 1 for a in v["alpha_trace"])
+    assert v["alpha_trace"] == pytest.approx(want, rel=1e-12, abs=0.0)
+
+
+@pytest.mark.parametrize("which", ["full", "collapsed"])
+@pytest.mark.parametrize("key", sorted(GATE_SPACES))
+def test_W_D37_gate_fields_in_full_and_short_record(key, which, gate_runs, collapsed_runs):
+    """W-D37 (I2-36 (b)): rekord runu pełnego i krótkiego, prawdziwy surogat: `gate_passed`, `gate_rejected`,
+    `gate_real_evaluations` (int ≥ 0) i `alpha_trace` zgodne ze zdarzeniami bramki (niezależny obserwator)."""
+    r = (gate_runs if which == "full" else collapsed_runs)(key)
+    assert r["events"], "obserwator pusty — test byłby próżny"
+    _check_gate_fields(r)
+
+
+@pytest.mark.parametrize("which", ["full", "collapsed"])
+def test_W_D37_gate_counts_on_known_gate(which, fake_gate_runs):
+    """W-D37 (I2-36 (b)): bramka o znanej decyzji — `gate_passed` = liczba kroków z bramką (`changed`, `valid`) z kandydatem
+    parzystym, `gate_rejected` = z nieparzystym, suma = liczba kroków z bramką; kroki bez zmiany i niepoprawne nie są
+    liczone; `gate_real_evaluations` ≤ `gate_passed`. Obie decyzje i prawdziwa ewaluacja występują."""
+    r = fake_gate_runs[which]
+    v = r["record"]["v006"]
+    all_steps = [p for e, p in r["events"] if e == "cluster_step"]
+    gated = [p for p in all_steps if p["changed"] and p["valid"]]
+    even = sum(_even(p["candidate"]) for p in gated)
+    assert 0 < even < len(gated) < len(all_steps), "atrapa nie daje obu decyzji albo kroków poza bramką"
+    assert v["gate_passed"] == even
+    assert v["gate_rejected"] == len(gated) - even
+    assert v["gate_passed"] + v["gate_rejected"] == len(gated)
+    assert 0 < v["gate_real_evaluations"] <= v["gate_passed"]
+    _check_gate_fields(r)
+    assert v["stop_reason"] == ("budget" if which == "full" else "exploration_collapse")
+
+
+@pytest.mark.parametrize("which", ["full", "collapsed"])
+def test_W_D37_alpha_trace_rule(which, fake_gate_runs):
+    """W-D37 (I2-36 (b), D-Q7): `alpha_trace[t]` = α po iteracji t: 1 po zmianie archiwum, poprzednie × 0,999 bez zmiany
+    (start 1); długość = liczba iteracji; run ma iteracje z α = 1 i z α < 1."""
+    r = fake_gate_runs[which]
+    trace = r["record"]["v006"]["alpha_trace"]
+    changed = [bool(p["archive_changed"]) for e, p in r["events"] if e == "iteration"]
+    assert len(trace) == len(changed) and set(changed) == {True, False}, "brak obu rodzajów iteracji"
+    prev = 1.0
+    for a, ch in zip(trace, changed):
+        assert 0 < a <= 1
+        assert a == (1.0 if ch else pytest.approx(prev * 0.999, rel=1e-12, abs=0.0))
+        prev = a
 
 
 # ==============================================================================================================

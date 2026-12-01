@@ -22,6 +22,9 @@ from committed code).
 - `check_targets_manifest(manifest)` (§13.19 I-D27, §13.20 Q3-52 (a); W-D24): the NB201 source targets (A8-I,
   R2-D6) -- canonical P3 of v005, both NB201 sources, seeds 182-211, b = 350; run root `<commit>-tgt` (Q3-53).
   TGT is not an item of `ITEMS` (A11a: only the track-G arms).
+- `check_q3cost_manifest(manifest)` (§13.24 I-D43, Q3-66; W-D36): the cost of the gate arm (R3-Q3, R12-D) -- the method
+  `v006_p3net_gate_q`, both NB201 sources, seeds 31-33, b = 350; run root `<commit>-q3cost`, report `closed_report`
+  with time and failures only. Q3COST is not an item of `ITEMS` either.
 - `n_contexts_nhb(total_ms, count, *, budget_gpu_h, ...)` (§13.22 I-D36, SP2, R11-B, R11-F, R11-I; W-D29).
 """
 
@@ -241,7 +244,7 @@ def n_contexts_nhb(total_ms, count, *, budget_gpu_h, s_tr=NHB_S_TR, per_context=
 # ---------------------------------------------------------------------------
 
 #: I-D11 (W-D11): the only output fields per item. EX1: A11 EX1; EX2: A10 after b-1 (Q3-32); EX4: EX4 (4 fields);
-#: EX5: A11 EX5; EX6: A11 EX6; N-4: N-4 (6 fields).
+#: EX5: A11 EX5; EX6: A11 EX6; N-4: N-4 (6 fields); Q3COST: I-D43 (R3-Q3: time and failures only).
 REPORT_FIELDS: dict[str, tuple[str, ...]] = {
     "EX1": ("q_star", "q_r_star", "failures"),
     "EX2": ("item", "zones", "B_bar_star", "runs", "failures"),
@@ -249,6 +252,7 @@ REPORT_FIELDS: dict[str, tuple[str, ...]] = {
     "EX5": ("status", "missing"),
     "EX6": ("item", "runs", "failures", "worker_seconds_total"),
     "N-4": ("item", "runs", "failures", "pilot_seconds", "grid_forecast_seconds", "fits_limit"),
+    "Q3COST": ("item", "runs", "failures", "seconds_total"),
 }
 #: A10 after b-1 (card of the graph §13 q. 2; Q3-32): the two contrasts and the zones (worst over q).
 A10_CONTRASTS: tuple[str, ...] = ("KG-V0", "KG-KG-random")
@@ -272,9 +276,9 @@ def _atomic_json(path: Path, obj: Any) -> None:
 
 
 def closed_report(item: str, values: Mapping[str, Any], *, log_path) -> dict[str, Any]:
-    """I-D11 (A10, EX4, A11 EX1 / EX5 / EX6, N-4; Q3-32; W-D11): writes every value to the closed log `log_path`
-    (a file covered by the hash; atomic) and returns only the registry fields of the item. EX2 (A10): `zones` =
-    exactly {"KG-V0", "KG-KG-random"} with a zone in A10_ZONES, `B_bar_star` = a fraction as text (min over q for
+    """I-D11 (A10, EX4, A11 EX1 / EX5 / EX6, N-4, Q3COST; Q3-32, Q3-66; W-D11, W-D36): writes every value to the
+    closed log `log_path` (a file covered by the hash; atomic) and returns only the registry fields of the item.
+    EX2 (A10): `zones` = exactly {"KG-V0", "KG-KG-random"} with a zone in A10_ZONES, `B_bar_star` = a fraction as text (min over q for
     KG-V0, no q label). Times of EX6 / N-4 with 2 significant digits. A missing field -> ValueError, nothing
     written."""
     if item not in REPORT_FIELDS:
@@ -348,8 +352,9 @@ def check_n4_start(manifest: Mapping[str, Any], plan_path, *, repo) -> None:
 # ---------------------------------------------------------------------------
 
 #: I-D21 (R4 S20), W-D18: items with a run root of their own, `<commit>-<item>` (EX3 has no runs, R5-A); "tgt" =
-#: the NB201 source targets (§13.20 Q3-53, I-D27; not in `ITEMS`).
-RUN_ROOT_ITEMS: tuple[str, ...] = ("ex1", "ex2", "ex4", "ex5", "ex6", "n4", "n5", "tgt")
+#: the NB201 source targets (§13.20 Q3-53, I-D27; not in `ITEMS`); "q3" = Q-3 on II-Plus, "q3s9" = Q-3 on the 9 spaces
+#: of v005, "q3cost" = Q3COST (§13.24 I-D42, I-D43, Q3-65, Q3-66; W-D35, W-D36; not in `ITEMS`).
+RUN_ROOT_ITEMS: tuple[str, ...] = ("ex1", "ex2", "ex4", "ex5", "ex6", "n4", "n5", "tgt", "q3", "q3s9", "q3cost")
 
 
 def freeze_base_dir(root, *, g6b_hash: str) -> Path:
@@ -402,6 +407,41 @@ def check_targets_manifest(manifest: Mapping[str, Any]) -> None:
     b = manifest["b"]
     if isinstance(b, bool) or b != V005_BUDGET:
         raise ValueError(f"targets manifest: b = {b!r}, I-D27: {V005_BUDGET}")
+
+
+# ---------------------------------------------------------------------------
+# Cost of the gate arm (I-D43; R3-Q3, R12-D)
+# ---------------------------------------------------------------------------
+
+#: §13.24 I-D43, Q3-66: fields of the Q3COST manifest.
+Q3COST_FIELDS: tuple[str, ...] = ("method", "instances", "seeds", "b")
+#: I-D41, I-D43: the method kind of P3Net-gate-q.
+Q3COST_METHOD = "v006_p3net_gate_q"
+#: R3-Q3, I-D43: the run instances (both NB201 sources) and the seeds of the cost measurement.
+Q3COST_INSTANCES: tuple[str, ...] = _NB201_SOURCES
+Q3COST_SEEDS: tuple[int, ...] = (31, 32, 33)
+#: R12-D, I-D43: the budget of the cost measurement.
+Q3COST_BUDGET = 350
+
+
+def check_q3cost_manifest(manifest: Mapping[str, Any]) -> None:
+    """§13.24 I-D43, Q3-66 (R3-Q3, R12-D; W-D36): accepted only with `method` = "v006_p3net_gate_q", `instances` = both
+    NB201 sources (any order, no duplicates), `seeds` = exactly 31-33 and `b` = 350; a missing field or any other
+    value -> ValueError."""
+    missing = [f for f in Q3COST_FIELDS if f not in manifest]
+    if missing:
+        raise ValueError(f"Q3COST manifest: fields {missing} missing (Q3-66)")
+    if manifest["method"] != Q3COST_METHOD:
+        raise ValueError(f"Q3COST manifest: method {manifest['method']!r} != {Q3COST_METHOD!r} (I-D43)")
+    instances = _names(manifest["instances"], "instances")
+    if set(instances) != set(Q3COST_INSTANCES):
+        raise ValueError(f"Q3COST manifest: instances {instances!r} != {Q3COST_INSTANCES} (I-D43, R3-Q3)")
+    seeds = _names(manifest["seeds"], "seeds")
+    if any(isinstance(x, bool) or not isinstance(x, int) for x in seeds) or set(seeds) != set(Q3COST_SEEDS):
+        raise ValueError(f"Q3COST manifest: seeds {seeds!r} != {Q3COST_SEEDS} (I-D43, R3-Q3)")
+    b = manifest["b"]
+    if isinstance(b, bool) or b != Q3COST_BUDGET:
+        raise ValueError(f"Q3COST manifest: b = {b!r}, I-D43: {Q3COST_BUDGET}")
 
 
 # ---------------------------------------------------------------------------

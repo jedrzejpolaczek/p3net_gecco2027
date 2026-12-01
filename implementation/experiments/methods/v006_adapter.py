@@ -12,8 +12,9 @@ I-C2, §11.6 I-B6, I-C1 (change), I-C3; W-C1-W-C3).
 - `shadow_objective` (on domain values, as the harness objective) is required by every arm whose shadow
   measurement is on (I-C3, I1-01 (a), Q3-16).
 - Genotypes: the harness holds domain values, the v006 methods indices -- the v005 codec / wrapper is reused.
-- G4d (interfaces §13.1 I-D2, I-D7, §13.2 I-D8, §13.8 Q3-28, Q1-47, Q1-48): `oracle-KG` takes only a strengths
-  file with `"oracle": true` and every other arm refuses such a file (W-D2); the exploratory arms KG-f1 / KG-f2
+- G4d (interfaces §13.1 I-D2, I-D7, §13.2 I-D8, §13.8 Q3-28, Q1-47, Q1-48), R13 (§13.23 I-D39, I-D40): `oracle-KG`
+  takes only an oracle file (`"oracle": true`, read by `p3net.v006.oracle.load_oracle_strengths`; q* = q_star of that
+  file) and every other arm refuses such a file (W-D2, W-D32); the exploratory arms KG-f1 / KG-f2
   (`p3net.v006.arms.EXPLORATORY_ARMS`, W-D7) read the strengths file as KG; `fold = (T, S)` of a selection run is
   passed to `load_base_strengths` (W-D8); `params.q` of a selection / pilot run sets q* (KG) or q_r* (KG-random)
   (§13.13, I2-23 (a); the grid per item is checked by `run_experiment_v006.run_item`). `wrapper.q` = the q
@@ -39,6 +40,7 @@ from p3net.v006.arms import (
     guard_no_nkg,
 )
 from p3net.v006.graph import load_base_strengths
+from p3net.v006.oracle import load_oracle_strengths
 
 from methods.v005_adapter import V005Method, _Codec, _info
 
@@ -88,7 +90,7 @@ def oracle_flag(base_strengths_file) -> bool:
 
 
 def check_oracle_file(arm: str, base_strengths_file) -> None:
-    """I-D2 (S2, I-H8), Q3-28 (W-D2): `oracle-KG` needs a file with `"oracle": true` (a base of
+    """I-D2 (S2, I-H8), Q3-28, I-D39 (W-D2, W-D32): `oracle-KG` needs a file with `"oracle": true` (a base of
     `p3net.v006.oracle`); every other arm refuses such a file (a base from the target must not reach a transfer
     arm). Without a file: `oracle-KG` -> ValueError; the other arms are checked by Q3-11."""
     if base_strengths_file is None:
@@ -107,6 +109,7 @@ def _arm_and_config(params: dict, *, budget: int, seed: int, instance: str, base
     """I-C1 (§11.6), I2-12: `arm_config(arm, space, dataset=..., q_star, q_r_star, seed, base_strengths)` with the
     values of the strengths file (None without a file, which graph arms refuse). `fold` (I-D8) is passed to
     `load_base_strengths`; `params.q` (§13.13, I2-23 (a)) replaces q* (KG) or q_r* (KG-random) of the file.
+    oracle-KG (W-D32; I-D39, I-D40): the file is read by `load_oracle_strengths` (strengths and q_star); no fold.
     Returns (configuration, q used by the arm, §13.15 I2-28 (c))."""
     arm = params.get("arm")
     guard_no_nkg({"arm": arm})
@@ -124,6 +127,10 @@ def _arm_and_config(params: dict, *, budget: int, seed: int, instance: str, base
         if arm in STRENGTHS_ARMS:
             raise ValueError(f"graph arm {arm!r} needs base_strengths_file (Q3-11 (a)), never a silent V0")
         base = {"base_strengths": None, "q_star": None, "q_r_star": None}
+    elif arm == ORACLE_ARM:
+        if fold is not None:
+            raise ValueError("oracle-KG: fold only in selection runs (EX1: KG, KG-random) (Q3-29, A11a)")
+        base = {**load_oracle_strengths(Path(base_strengths_file), target=instance), "q_r_star": None}
     else:
         kw = {} if fold is None else {"fold": tuple(fold)}  # fold=None = the default of load_base_strengths
         base = dict(load_base_strengths(Path(base_strengths_file), target=instance, **kw))

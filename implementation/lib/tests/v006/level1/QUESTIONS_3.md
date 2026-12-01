@@ -1053,3 +1053,11 @@ Wszystkie pytania zamknięte, markery zdjęte:
 Odczytania przyjęte bez pytania (do sprzeciwu): `item: Q3COST` i `run_item` wg wzoru I2-30 (odpowiedź Q3-66 go nie wymienia);
 `ORACLE_DIR` w `scripts/run_experiment_v006.py` obok `BASE_DIR`; plan potoku dla Q3COST nadal nienazwany (bez testu).
 Nowych pytań brak.
+
+# Runda R13-3 (2026-12-01) — I2-36, I2-37
+
+- **I2-37:** błąd testu autora testów 3: nadpisanie pola `instance` trafiało w parametr wyboru pliku. Poprawione (`_q3c_cfg(source=…)`).
+- **I2-36 (b), decyzja autora 2026-12-01:** rekord bramki ma `gate_passed`, `gate_rejected`, `gate_real_evaluations`, `alpha_trace`.
+
+Odczytania przyjęte bez pytania (do sprzeciwu): pola leżą bezpośrednio w `"v006"`; krok z bramką = `cluster_step` z
+`gate_passed` ≠ `None` (I-G2); iteracja = zdarzenie `iteration` (I-G3, także przerwana budżetem). Nowych pytań brak.

@@ -945,3 +945,25 @@ Zapis na polecenie autora „zapisz i uruchom I1 i I2 po T1 i T3” (2026-12-01)
 - **Błąd autora kart znaleziony przez T1:** strażnik I-D37 (1) przez `EXCLUDED_EVERYWHERE` odrzuciłby oracle na NHB-II i II-Plus (poprawione).
 - **Decyzje autora:** R12-E; testerzy robią R13-2 (zdjęcie markerów, zgodność sygnatur, wspólne API, I2-35).
 - **R13-2:** w toku (agenci T1 i T3). **Po niej:** sumy kontrolne `g4/tests-v006-sha256-before-r13-impl-1.txt`, I1, potem I2 (agenci; polecenie autora 2026-12-01).
+
+# Runda 47 (2026-12-01) — R13-2, implementacja I1 i I2, D-G4c v2
+
+Zapis na polecenie autora „zapisz” (2026-12-01). Kopia: `g4/backup-round48/`; SHA256SUMS.
+
+- **R13-2 (T1, T3, agenci):** markery 0; T1 `test_r13_oracle.py` 33 testy / 120 przypadków (Q1-77–Q1-80 zamknięte); T3 `test_v006_r13.py` 41 / 132
+  (Q3-62–Q3-68 zamknięte, testy wspólnego API i I2-35, dwa stare testy zmienione). Zamrożone `g4/tests-v006-sha256-before-r13-impl-1.txt`
+  (38 plików; 1 617 zebranych). Commit autora `c19ff4e27` obejmuje scalone testy.
+- **I1 (agent):** `graph.py` (I1-18 (b)), `measure_base.py` (`_context_fields`), nowy `oracle.py`; raport `level1` 948 / 948; sumy testów zgodne; kod
+  strażnika oracle przeczytany przez autora kart [SPR]. Pytanie I1-19 → R12-F.
+- **I2 (agent):** `stages.py`, `run_experiment_v006.py`, `v006_measure_nb201_base.py` (jedno API, `PILOT_Q = 30`), `v006_adapter.py`, nowe `v006_gate_adapter.py`,
+  konfiguracje Q-3 i Q3COST, plan `v006-q3cost.yaml`. Raport: `level1` 948 / 948; `experiments/tests/v006` 665 przechodzi, 6 pada (I2-37: błąd testu,
+  potwierdzony przez autora kart w kodzie). Pytania I2-36 → R12-F; I2-37 → T3 (R13-3, agent). Weryfikacja autora kart [SPR]: sumy testów, brak zmian
+  istniejących konfiguracji, przeczytane zmiany sterownika, `run_experiment_v006` i adaptera; liczb pytest nie powtórzono.
+- **D-G4c v2:** wynik w `g6a/v006-g6a-helper-jobs-spec.md` §6 (przechodzi). Pliki wyniku skopiowane do `g6a/calc/`.
+- **Baza NB201:** job czeka na wolną pamięć (wg I2 szczyt ok. 17 GB; 2026-12-01 wolne 4,4 GB, obcy proces `python` 11,7 GB, pochodzenie
+  NIESPRAWDZONE).
+- **Przedziały i liczby agentów:** czas i liczby testów z raportów agentów, niepowtórzone, chyba że oznaczono [SPR].
+
+## Następne kroki
+
+1. R13-3 (T3: I2-37, testy pól bramki) → nowe zamrożenie → I2 → pełne testy. 2. Commit autora. 3. Baza NB201 (pamięć!), EX2 / EX4.

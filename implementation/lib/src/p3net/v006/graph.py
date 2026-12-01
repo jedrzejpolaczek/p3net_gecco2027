@@ -14,7 +14,7 @@
   W-D5), reference_graph (I-D6, D-G15a; W-D6), per-fold strengths file (I-D8; W-D8) and the G6b marker (I-D21;
   W-D18) -- round G4d (interfaces §13.1, §13.2, §13.8).
 - calibrate_c_quantile (I-D31, R11-A, R11-G; W-D25), pair_contexts (I-D32, R11-B; W-D26), contexts_by_pair (I-D33,
-  Q1-71; W-D27) -- round R11 (interfaces §13.22).
+  Q1-71, I1-18 (b); W-D27) -- rounds R11, R13 (interfaces §13.22).
 - top_k_edges (D-G5, R2-D21), combine_sources (D-G6), select_q (D-G7), transfer_q (D-G9, A3), random_graph /
   perturbed_graph / arm_rng (R2-D12, R2-D20, G1-V7).
 
@@ -261,8 +261,9 @@ def pair_contexts(space: SearchSpace, i: int, j: int) -> list[Genotype]:
 
 
 def contexts_by_pair(space: SearchSpace, contexts) -> dict[Pair, list[Genotype]]:
-    """W-D25, W-D27 (I-D31, I-D33; Q1-71): `contexts` as a map {(i, j): list} in the order of `all_pairs(space.n)`.
-    A list gives the same list for every pair; a map with a missing or a foreign pair -> ValueError."""
+    """W-D25, W-D27 (I-D31, I-D33; Q1-71, I1-18 (b)): `contexts` as a map {(i, j): list} in the order of
+    `all_pairs(space.n)`. A list gives the same list for every pair; a map with a missing or a foreign pair, or with an
+    empty list for any pair -> ValueError."""
     pairs = all_pairs(space.n)
     if not isinstance(contexts, Mapping):
         shared = list(contexts)
@@ -271,8 +272,11 @@ def contexts_by_pair(space: SearchSpace, contexts) -> dict[Pair, list[Genotype]]
         missing = [p for p in pairs if p not in contexts]
         foreign = [p for p in contexts if p not in set(pairs)]
         raise ValueError(f"contexts per pair (I-D33): missing pairs {missing}, foreign pairs {foreign}")
-    # OPEN I1-18: an empty list of a pair is accepted (no case, D = N = 0)
-    return {p: list(contexts[p]) for p in pairs}
+    by_pair = {p: list(contexts[p]) for p in pairs}
+    empty = [p for p, ctx in by_pair.items() if not ctx]
+    if empty:
+        raise ValueError(f"contexts per pair: empty list for pairs {empty} (I1-18 (b))")
+    return by_pair
 
 
 def sigma_estimate(f_rep1: Callable[[Genotype], float], f_rep2: Callable[[Genotype], float],
@@ -302,8 +306,8 @@ def calibrate_c_quantile(f_rep1: Callable[[Genotype], float], f_rep2: Callable[[
                          sigma: float, quantile: float = 0.99, step: float = 0.25) -> float:
     """W-D25 (I-D31; R11-A, R11-G; D-G4c): c from the pure noise e = (f_rep1 - f_rep2) / sqrt(2).
 
-    `contexts` = list or map {(i, j): list} as in I-D33 (missing / foreign pair -> ValueError before any query,
-    Q1-71). Cases: the cases of D (`_PairCells.cases`: all pairs together, both directions, cases with an invalid
+    `contexts` = list or map {(i, j): list} as in I-D33 (missing / foreign pair, empty list of a pair -> ValueError
+    before any query, Q1-71, I1-18 (b)). Cases: the cases of D (`_PairCells.cases`: all pairs together, both directions, cases with an invalid
     cell skipped) with a change of sign; x = |Delta e| / (2 sigma), Delta e as in D-G4. sigma = 0 or no case -> 0.0;
     otherwise q = `numpy.quantile(x, quantile, method="linear")`, c = ceil(q / step - 1e-12) * step. No upper limit,
     always a number. Defaults = `measure_base.C_QUANTILE`, `measure_base.C_STEP` (R11-A)."""

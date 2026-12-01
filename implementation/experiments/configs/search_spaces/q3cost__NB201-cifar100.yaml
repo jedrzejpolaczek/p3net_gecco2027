@@ -1,0 +1,14 @@
+# v006 Q3COST (interfaces §13.24 I-D43; registry g1 R3-Q3, R12-D, R7-A): cost of P3Net-gate-q on the NB201 source
+# cifar100. Copy of nb201_source_cifar100_v006.yaml with `item: Q3COST` (`source_seed: null`, mean over seeds
+# 777 / 888, R7-A). Run only through configs/pipeline/v006-q3cost.yaml (run root <commit>-q3cost).
+
+instance: NB201/cifar100
+default_grid: false
+search_space: nas_bench_201_genotype
+fidelity: {epochs: 200}
+f1_source: valid
+f2_source: energy
+substrate: nb201_source
+dataset: cifar100
+source_seed: null
+item: Q3COST

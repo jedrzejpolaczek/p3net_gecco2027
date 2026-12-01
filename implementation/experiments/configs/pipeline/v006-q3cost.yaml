@@ -1,0 +1,30 @@
+# Experiment plan v006, Q3COST: cost of the gate arm before N-4 (interfaces §13.24 I-D43, Q3-66; registry g1 R3-Q3,
+# R12-D; W-D36). DRAFT until the v006 preregistration freezes it.
+#
+# P3Net-gate-q (`v006_p3net_gate_q`) on the NB201 sources cifar100 and ImageNet16-120, b = 350, seeds 31-33: 1 x 2 x 3 =
+# 6 runs (R3-Q3, R12-D). Only time and failures are reported (p3net.v006.stages.closed_report("Q3COST", ...)); the
+# result does not change the Q-3 grid. Own run root `<commit>-q3cost`
+# (scripts/run_pipeline_v006.run_root_for(commit=..., item="q3cost")); its manifest is checked by
+# p3net.v006.stages.check_q3cost_manifest. Not an item of A11a (`stages.ITEMS`). No `checks` stage (only the 6 runs).
+
+name: v006-q3cost
+
+search_spaces:
+  - q3cost__NB201-cifar100
+  - q3cost__NB201-ImageNet16-120
+budgets: [350]
+
+method_groups:
+  q3cost: &q3cost
+    - v006_p3net_gate_q
+
+parallel:
+  workers: 6
+
+stages:
+  - name: q3cost
+    kind: grid
+    methods: [*q3cost]
+    search_spaces: [q3cost__NB201-cifar100, q3cost__NB201-ImageNet16-120]
+    budgets: [350]
+    seeds: {from: 31, to: 33}

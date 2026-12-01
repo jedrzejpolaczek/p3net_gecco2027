@@ -179,3 +179,18 @@ Różnica median (różnica średnich); raportujemy obie, bez głównej (R8-G). 
 - **Skrypt nowej wersji** (2026-11-30): `calc/dg4c_synthetic_v2.py` (sha256 `4f47d14c…e69a083e`), wszystkie konteksty (`pair_contexts`), zapis częściowy,
   reguła R11-C (0,975 kwantyl bootstrapu średniego D par ≤ 0,01); nieuruchomiony; koszt ok. 0,5–1 h zegara na 6 procesach [SZACUNEK; `time`
   poda pomiar]; uruchomić po zmianie `graph.py` z I1-18 (b).
+
+**Wynik D-G4c v2 (R11-C)** [SPR, `calc/dg4c_v2_result.json` (`7013e2be…7e7437`), log `calc/dg4c_v2_run.log`; zapis na polecenie autora 2026-12-01]:
+run 2026-12-01 01:38–02:22, commit `c19ff4e27` (wyeksportowany `git archive`, katalog `C:\Workspace\Uczelnia\_p3net_runs\dg4c_c19ff4e27`; skrypt z gita
+różni się od roboczego tylko końcami linii), 900 / 900 replikacji, 2 384 s na 6 procesach, exit 0. Wszystkie konteksty na parę, seedy danych jak w dawnym D-G4c.
+
+| Poziom szumu | Średnie D par (mediana [IQR]) | Górna granica bootstrapu 95 % | Najgorsza replikacja | c (wszystkie replikacje) | przechodzi (≤ 0,01) |
+|---|---|---|---|---|---|
+| 0,1 | 0,0006 (0,0006 [0,0005; 0,0008]) | 0,0007 | 0,0014 | 3,0 | tak |
+| 0,5 | 0,0022 (0,0022 [0,0020; 0,0023]) | 0,0022 | 0,0027 | 3,0 | tak |
+| 1,0 | 0,0026 (0,0026 [0,0025; 0,0028]) | 0,0027 | 0,0032 | 3,0 | tak |
+
+- Przechodzi na wszystkich poziomach z zapasem ok. 4×; kontrola mechanizmu, nie test jakości grafu. Odsetek par z D > 0: 0,999 / 1,0 / 1,0 (tak jak w dawnej
+  regule, która dlatego była nieadekwatna). Na prawdziwym NB201 przy 64 kontekstach c = 3,5 / 3,25; przy pełnych kontekstach nieliczone.
+- **Ujawnienie:** przed runem obejrzano jedną replikację (poziom 0,5, r = 0: c = 3,0, średnie D = 0,0022) jako próbę środowiska; reguła R11-C ustalona
+  wcześniej. Run na kodzie przed I1-18 (b) (odmowa pustej listy kontekstów; D-G4c jej nie używa) [MÓJ WNIOSEK].

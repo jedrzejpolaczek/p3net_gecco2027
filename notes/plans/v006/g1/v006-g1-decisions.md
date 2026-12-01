@@ -817,7 +817,9 @@ Decyzje autora 2026-11-30 (karty decyzji na czacie).
 - **R12-E (decyzje autora 2026-12-01, AskUserQuestion; pakiet R13):** odpowiedzi na Q1-77–Q1-80 i Q3-62–Q3-68 (§13.23 / §13.24 „Doprecyzowania R13”);
   wspólna instancja API NATS dla czterech substratów bazy NB201 (powód [SPR, pomiar]: 16,9 GB po przejściu tablicy jedną instancją; cztery
   przekroczyłyby 31,7 GB [MÓJ WNIOSEK]); pole `n_kal` usunięte z pliku bazy (I2-35).
-- **Data:** 2026-11-30; R12-E 2026-12-01.
+- **R12-F (decyzje autora 2026-12-01, AskUserQuestion):** I2-36 (b) — liczniki bramki i przebieg α w rekordzie runu Q-3; I1-19 (b) — oracle II-Plus na
+  podprzestrzeni 8 zmiennych (28 par). Treść: §13.24 / §13.23 („Doprecyzowania R13”).
+- **Data:** 2026-11-30; R12-E, R12-F 2026-12-01.
 
 ### R2-D21. Minimalny graf
 

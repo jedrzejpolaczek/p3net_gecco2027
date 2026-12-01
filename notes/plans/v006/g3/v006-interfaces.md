@@ -1117,3 +1117,9 @@ Zapis na polecenie autora „zapisz” (2026-11-30); rejestr R12-B, R12-D.
 - **I2-35:** plik `measure__NB201__<dataset>.json` nie ma pola `n_kal`.
 - R12-D, warunek stopu: `is_valid` v005 zgodne na wszystkich 4 096 komórkach II-Plus (test `test_W_D34_v005_is_valid_agrees_on_iiplus`,
   przechodzi 2026-12-01 [SPR]).
+- **I2-36 (b), decyzja autora 2026-12-01 (uzupełnia I-D44, W-D37):** rekord runu bramki `"v006"` zawiera dodatkowo `gate_passed`,
+  `gate_rejected`, `gate_real_evaluations` (liczniki kroków bramki) i `alpha_trace` (α po każdej iteracji). Nazwy pól: wybór autora kart.
+  Pełnych zdarzeń kroków (`reference_log_preds`) rekord nie zawiera.
+- **I1-19 (b), decyzja autora 2026-12-01 (uzupełnia §13.23, A7):** oracle na II-Plus mierzony na podprzestrzeni 8 zmiennych (28 par); wartości
+  pozostałych zmiennych [otwarte], do ustalenia przed kodem oracle II-Plus (po G6b). Zdejmuje `# OPEN I1-19` w rundzie oracle II-Plus.
+- **Q3COST:** plan potoku `configs/pipeline/v006-q3cost.yaml` (6 runów, nazwa: wybór autora kart); pozostałe jak I-D43.

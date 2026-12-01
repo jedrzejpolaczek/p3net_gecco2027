@@ -1,17 +1,19 @@
 """Measurement of the base on the NB201 sources cifar100 and ImageNet16-120 (interfaces §13.22 I-D35, §13.19 I-D26,
-§13.20 Q3-51 (b), Q3-55 (a), Q3-56 (a); registry g1 R11-A, R11-B, R11-D, R11-E, R11-H, A4, A10, D-G3; W-D23, W-D28).
+§13.20 Q3-51 (b), Q3-55 (a), Q3-56 (a); §13.23 R12-C, §13.24 clarifications R13; registry g1 R11-A, R11-B, R11-D, R11-E,
+R11-H, R12-C, R12-E, A4, A10, D-G3; W-D23, W-D28, W-D33).
 
 - `measure_nb201(*, substrates=None, out_dir=BASE_DIR, repo=REPO_ROOT) -> list[Path]`: contexts = the map
   {(i, j): `graph.pair_contexts(space, i, j)`} over all pairs (R11-B, R11-H), the same for c and D; per source
   c_k = `graph.calibrate_c_quantile` (replicas 777 / 888, k in {0, 1}; R11-A, R11-D) at sigma_k of the unfiltered pass
   of D on these contexts (Q3-57), then `measure_source(rep1, rep2, space, contexts, c={0: c_0, 1: c_1})` ->
   `out_dir/measure__NB201__<dataset>.json`; then the pilot bases of EX2 / EX4 / EX5 (A10, "base from the other
-  source"): `base_strengths_path(S, root=out_dir)` <- D of the other source, q* = q_r* = None.
+  source"): `base_strengths_path(S, root=out_dir)` <- D of the other source, q* = q_r* = `PILOT_Q` (R12-C).
 - Measurement file: {"instance", "D", "N", "sigma", "c", "c_quantile", "manifest", "source_commit"}; "c_quantile" =
   `C_QUANTILE` (Q3-58); the manifest of a map of contexts has `context_seed` = None and `n_contexts` =
   [[i, j, number], ...] (Q1-74, Q1-76, Q3-61).
 - `substrates` = {dataset: (replica 777, replica 888)}, keys exactly {cifar100, ImageNet16-120} (Q3-56 (a));
-  None -> `NB201SourceSubstrate(dataset, seed=777 / 888)`, built only after every guard.
+  None -> `NB201SourceSubstrate(dataset, seed=777 / 888, api=api)` with one `nats_bench` API shared by the four
+  substrates (R12-E: memory of the job), all built only after every guard.
 - Guards before the first query (and before any substrate is built): the keys of `substrates`; `source_commit(repo)`
   without "-dirty" (changes in `FRONT_CODE_DIRS`, Q3-55 (a));
   `stages.check_base_measurement({"instances": both sources, "measured_at": now, "g6a_hash_at": None})` (A4).
@@ -70,6 +72,8 @@ from scripts.v006_build_source_fronts import REPO_ROOT, source_commit  # noqa: E
 SPACE_CONFIGS: dict[str, str] = {"NB201/cifar100": "nb201_source_cifar100_v006.yaml",
                                  "NB201/ImageNet16-120": "nb201_source_imagenet16_120_v006.yaml"}
 SPACE_DIR = EXPERIMENTS_ROOT / "configs" / "search_spaces"
+#: §13.23 R12-C (W-D33): q_star = q_r_star of the pilot bases (EX5; EX2 / EX4 override it by `params.q`).
+PILOT_Q = 30
 #: §13.19 I-D26: measurement file in `out_dir`.
 MEASURE_FILE = "measure__NB201__{dataset}.json"
 
@@ -111,11 +115,15 @@ def _space():
 
 
 def _replicas(substrates) -> dict[str, tuple]:
-    """{instance: (rep1, rep2)} in the order of `NB201_SOURCES`; None -> the real substrates 777 / 888."""
+    """{instance: (rep1, rep2)} in the order of `NB201_SOURCES`; None -> the real substrates 777 / 888 on one API
+    (W-D28, R12-E), created as `NB201SourceSubstrate._get_api` creates it."""
     if substrates is None:
+        import nats_bench
+
         rep1, rep2 = NB201_NOISE_SEEDS
-        substrates = {ds: (nb201_source.NB201SourceSubstrate(ds, seed=rep1),
-                           nb201_source.NB201SourceSubstrate(ds, seed=rep2))
+        api = nats_bench.create(str(nb201_source.DEFAULT_DATA_DIR), "tss", fast_mode=True, verbose=False)
+        substrates = {ds: (nb201_source.NB201SourceSubstrate(ds, seed=rep1, api=api),
+                           nb201_source.NB201SourceSubstrate(ds, seed=rep2, api=api))
                       for ds in (_dataset(s) for s in NB201_SOURCES)}
     return {s: tuple(substrates[_dataset(s)]) for s in NB201_SOURCES}
 
@@ -155,8 +163,8 @@ def _calibrate_c(instance: str, rep1, rep2, space, contexts) -> dict[int, float]
 
 
 def measure_nb201(*, substrates=None, out_dir=BASE_DIR, repo=REPO_ROOT) -> list[Path]:
-    """W-D23, W-D28 (I-D35; §13.19 I-D26, §13.20 Q3-51 (b)): returns the two measurement files and the two pilot base
-    files, all in `out_dir`. No calibration file is read (R11-E)."""
+    """W-D23, W-D28, W-D33 (I-D35; §13.19 I-D26, §13.20 Q3-51 (b); R12-C): returns the two measurement
+    files and the two pilot base files, all in `out_dir`. No calibration file is read (R11-E) and no `n_kal` is written (I2-35)."""
     _check_substrates(substrates)
     commit = _clean_commit(repo)
     _guard_measurement()
@@ -173,7 +181,6 @@ def measure_nb201(*, substrates=None, out_dir=BASE_DIR, repo=REPO_ROOT) -> list[
                              replicas=tuple(NB201_NOISE_SEEDS), context_seed=None)
         d_of[s] = res["D"]
         path = out_dir / MEASURE_FILE.format(dataset=_dataset(s))
-        # OPEN I2-35: no "n_kal" field (R11-B, R11-E: n_kal no longer exists)
         _atomic_json(path, {"instance": s, "D": _pairs_json(res["D"]), "N": _pairs_json(res["N"]),
                             "sigma": {str(k): v for k, v in res["sigma"].items()},
                             "c": {str(k): v for k, v in c.items()}, "c_quantile": C_QUANTILE,
@@ -182,7 +189,7 @@ def measure_nb201(*, substrates=None, out_dir=BASE_DIR, repo=REPO_ROOT) -> list[
     for pilot in NB201_SOURCES:  # A10: base of the pilot on S = D of the other source
         (other,) = [s for s in NB201_SOURCES if s != pilot]
         path = base_strengths_path(pilot, root=out_dir)
-        save_base_strengths(d_of[other], path, target=pilot, sources=[other], q_star=None, q_r_star=None)
+        save_base_strengths(d_of[other], path, target=pilot, sources=[other], q_star=PILOT_Q, q_r_star=PILOT_Q)
         paths.append(path)
     return paths
 

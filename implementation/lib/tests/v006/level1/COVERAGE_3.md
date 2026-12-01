@@ -379,3 +379,13 @@ Markery w testach sesji 3: 14 funkcji, 71 przypadków (Q3-62–Q3-67).
 | W-D36, W-D37 | Q3-66–Q3-68 | markery zdjęte, asercje bez zmian |
 
 Markery w testach sesji 3: 0.
+
+## Runda R13-3 (2026-12-01) — I2-36 (b), I2-37; `R13` 44 funkcji, 142 przypadków (było 132)
+
+| ID | źródło | zmiana |
+|---|---|---|
+| W-D36 | I2-37 | R13 `_q3c_cfg(source, **over)`; `test_W_D36_run_item_refused`: przypadki `instance_*` (6) podmieniają pole `instance` konfiguracji `q3cost__NB201-cifar100`; liczba przypadków bez zmian (24) |
+| W-D37 | I2-36 (b), D-Q7, I-G2, I-G3 | R13 `test_W_D37_gate_fields_in_full_and_short_record` (6), `test_W_D37_gate_counts_on_known_gate` (2), `test_W_D37_alpha_trace_rule` (2) — **nowe** |
+
+Pomocnik `_gate_run`: obserwator w `P3NetQuantileGate.__init__`, parametry `budget`, `fake_surrogate`.
+Markery w testach sesji 3: 0.

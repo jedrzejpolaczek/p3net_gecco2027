@@ -147,6 +147,21 @@ def _check_context_seed(contexts, context_seed) -> None:
         raise ValueError("a list of contexts needs context_seed (Q1-76)")
 
 
+def _context_fields(space: SearchSpace, contexts, context_seed) -> dict:
+    """W-D27, W-D30 (I-D33, Q1-73, Q1-74, Q1-76, Q1-80): refusals of the contexts and of `context_seed` before any
+    query, and the context fields of the manifest; shared by `measure_source` and `oracle.measure_oracle`. List ->
+    "sampled", its seed and generator, number of contexts; map -> "all", None, None, [[i, j, number], ...] sorted by
+    (i, j). `contexts` = a sequence or a map."""
+    _check_context_seed(contexts, context_seed)
+    if isinstance(contexts, Mapping):
+        mode, generator = CONTEXT_MODE_ALL, None
+        n_contexts = [[i, j, len(ctx)] for (i, j), ctx in contexts_by_pair(space, contexts).items()]
+    else:
+        mode, generator, n_contexts = CONTEXT_MODE_SAMPLED, CONTEXT_GENERATOR, len(contexts)
+    return {"context_mode": mode, "context_seed": context_seed, "context_generator": generator,
+            "n_contexts": n_contexts}
+
+
 def _measure_core(rep1, rep2, space: SearchSpace, contexts, c) -> dict:
     """W-D27 (I-D34, R11-J; Q1-75): the measurement without the guard, shared by `measure_source` and the oracle
     module (§13.23). `rep1`, `rep2` = substrates with `query(genotype) -> (f1, f2)`; `contexts` = list or map
@@ -175,8 +190,8 @@ def measure_source(substrate_rep1, substrate_rep2, space: SearchSpace,
     """W-D13, W-D22, W-D27 (I-D13, I-D25, I-D33, I-D34; §13.8 Q1-50 (b), §13.9 Q1-57 (b), §13.19, §13.22):
     `SOURCE_ONLY_GUARD(instance, target)` before any query, then `_measure_core` and the manifest; substrates =
     objects with `query(genotype) -> (f1, f2)`. `contexts` = one list (JAHS, NHB) with its `context_seed`, or a map
-    {(i, j): list} over all pairs (tables) with `context_seed=None`; another combination (Q1-76) or a missing /
-    foreign pair (R11-D, R11-B) -> ValueError before any query.
+    {(i, j): list} over all pairs (tables) with `context_seed=None`; another combination (Q1-76), a missing /
+    foreign pair (R11-D, R11-B) or an empty list of a pair (I1-18 (b)) -> ValueError before any query.
     Per objective k in {0, 1}: sigma_k = `sigma_estimate` over the configurations evaluated by the D measurement in
     both replicas (I-D3); D_k = `pair_strength` of replica 1 (the graph replica, D-G15a) with filter (c[k], sigma_k)
     for every pair -- c[k] filters D_k only (R9-G) and is not computed here (R11-D); c a number or without key 0 / 1
@@ -189,17 +204,11 @@ def measure_source(substrate_rep1, substrate_rep2, space: SearchSpace,
     [[i, j, number], ...] sorted by (i, j) (Q1-73, Q1-74, Q1-76)."""
     c_map = _check_c(c)
     SOURCE_ONLY_GUARD(instance, target)
-    _check_context_seed(contexts, context_seed)
-    if isinstance(contexts, Mapping):
-        mode, generator = CONTEXT_MODE_ALL, None
-        n_contexts = [[i, j, len(ctx)] for (i, j), ctx in contexts_by_pair(space, contexts).items()]
-    else:
-        contexts = list(contexts)
-        mode, generator, n_contexts = CONTEXT_MODE_SAMPLED, CONTEXT_GENERATOR, len(contexts)
+    contexts = contexts if isinstance(contexts, Mapping) else list(contexts)
+    fields = _context_fields(space, contexts, context_seed)
     out = _measure_core(substrate_rep1, substrate_rep2, space, contexts, c_map)
     out["manifest"] = {"instance": instance, "target": target, "replicas": list(replicas),
-                       "graph_replica": replicas[0], "c": c_map, "context_mode": mode,
-                       "context_seed": context_seed, "context_generator": generator, "n_contexts": n_contexts}
+                       "graph_replica": replicas[0], "c": c_map, **fields}
     return out
 
 

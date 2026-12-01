@@ -16,6 +16,11 @@ the author 2026-11-27, I2-14: existing `scripts/`, `substrates/`, `methods/`, `c
 - §13.13 (round 17): `params.q` only in EX1 / EX2 / EX4, only for KG / KG-random, on the grid of the item
   (I2-23 (a)); `"v006"["q"]` = the q used by the arm in every v006 run file (§13.15, I2-28 (c)); an EX2 run (b = 100) is the prefix of the b = 350 run and its file has
   the form of `p3net.v006.arms.prefix_record` (I2-24 (a), §13.14 Q3-47).
+- R13, oracle (§13.23 I-D39, I-D40, Q3-63; W-D32): oracle-KG reads only `oracle_strengths_path(instance)` in `ORACLE_DIR`
+  (`oracle_dir`), every other graph arm only its base file.
+- R13, Q-3 (§13.24 I-D41, I-D43, I-D44; W-D34, W-D36, W-D37): the kind `v006_p3net_gate_q` (`GATE_METHODS`) is built by
+  `build_gate_method` on v005 and v006 spaces, without a strengths file; `"v006"` of its run file = `gate_record`.
+  `item: Q3COST` = the cost measurement (values of `check_q3cost_manifest`); the gate is refused on A11a items (R3-Q3).
 """
 
 from __future__ import annotations
@@ -37,7 +42,13 @@ from p3net.problem.genotype import CategoricalDomain, Genotype, SearchSpace  # n
 from p3net.v006.arms import BUDGET, RUN_INSTANCES, prefix_record, run_record  # noqa: E402
 from p3net.v006.graph import NB201_SOURCES, SELECTION_GRID, DomainGraph  # noqa: E402
 from p3net.v006.measure_base import NB201_TARGET_SEEDS, V005_BUDGET, V005_METHOD  # noqa: E402
-from p3net.v006.stages import ITEMS  # noqa: E402
+from p3net.v006.stages import (  # noqa: E402
+    ITEMS,
+    Q3COST_BUDGET,
+    Q3COST_INSTANCES,
+    Q3COST_METHOD,
+    Q3COST_SEEDS,
+)
 
 from measurement.resources import ResourceMeter, TimedSubstrate  # noqa: E402
 from measurement.training_cost import simulated_training_seconds  # noqa: E402
@@ -50,6 +61,7 @@ from methods.v006_adapter import (  # noqa: E402
     build_v006_method,
     check_oracle_file,
 )
+from methods.v006_gate_adapter import GATE_METHODS, build_gate_method, gate_record  # noqa: E402
 from scripts import run_experiment  # noqa: E402
 from search_spaces._cell_graph import N_EDGES, has_input_output_path  # noqa: E402
 from stopping_rules import BudgetOrExplorationCollapse  # noqa: E402
@@ -60,6 +72,9 @@ from substrates.v006_substrates import (  # noqa: E402
 
 #: §12.1: base strengths files, one per target instance ("<space>__<dataset>.json").
 BASE_DIR = EXPERIMENTS_ROOT / "results" / "v006" / "base"
+#: §13.23 I-D38, Q3-63: oracle strengths files, `oracle__<space>__<dataset>.json` (Q3-62); not `BASE_DIR`, which is
+#: frozen at G6b.
+ORACLE_DIR = EXPERIMENTS_ROOT / "results" / "v006" / "oracle"
 IIPLUS_SPACE = "NAS-HPO-Bench-II-Plus"
 #: `search_space` field of the II-Plus config (configs/search_spaces/nas_hpo_bench_ii_plus_v006.yaml).
 IIPLUS_SEARCH_SPACE = "nhb2plus_genotype"
@@ -149,12 +164,19 @@ def base_strengths_path(instance: str, *, fold: tuple[str, str] | None = None, r
     return Path(root) / f"{_encoded(target)}__{_encoded(held_out)}__fold.json"
 
 
+def oracle_strengths_path(instance: str, *, root: Path = ORACLE_DIR) -> Path:
+    """§13.23 I-D38, Q1-77, Q3-62 (W-D32): `root / "oracle__<space>__<dataset>.json"`."""
+    return Path(root) / f"oracle__{_encoded(instance)}.json"
+
+
 # -- stage guards of a run (G4d: W-D2, W-D8; A11a) --------------------------------------------------------
 
 #: A11a: items with runs of their own (EX3 = the V0 runs of EX2, R5-A).
 RUN_ITEMS: tuple[str, ...] = tuple(k for k, v in ITEMS.items() if v["runs"] > 0)
 #: §13.19 I-D27, §13.20 Q3-53: `item` of the NB201 source target runs (configs v006_tgt__*); not in `ITEMS`.
 TARGETS_ITEM = "TGT"
+#: §13.24 I-D43: `item` of the cost runs of the gate arm (configs q3cost__*); not in `ITEMS`.
+Q3COST_ITEM = "Q3COST"
 #: §13.13 (I2-23 (a)): items whose KG / KG-random runs take q from `params.q`, with the allowed q (EX1: the
 #: selection grid of D-G7; EX2, EX4: q in {10, 30}, A11a).
 Q_GRID_OF: dict[str, tuple[int, ...]] = {"EX1": SELECTION_GRID, "EX2": (10, 30), "EX4": (10, 30)}
@@ -168,7 +190,9 @@ def run_item(method_config: dict[str, Any], search_space_config: dict[str, Any],
     """Q3-29 (a), Q3-31, R5-A (W-D8): `(item, fold)` of a run, checked before any data access.
     - `instance` (when present) must be a run instance of track G (default refusal, Q1-38);
     - no `item` = main run (configs/pipeline/v006.yaml): no `fold`, no `params.q`;
-    - `item` in RUN_ITEMS (EX3 refused); seed, b and instance of the item (A11a); a v006 arm of the item;
+    - `item` TGT / Q3COST: method, instance, seed and b of `check_targets_manifest` / `check_q3cost_manifest`;
+    - `item` in RUN_ITEMS (EX3 and the gate arm refused, R3-Q3); seed, b and instance of the item (A11a); a v006
+      arm of the item;
     - `item == "EX1"` needs `fold: [T, S]` with S = instance and (T, S) one of the 20 folds (A11a EX1); the
       other items take no `fold`."""
     instance = search_space_config.get("instance")
@@ -196,10 +220,24 @@ def run_item(method_config: dict[str, Any], search_space_config: dict[str, Any],
         if isinstance(budget, bool) or budget != V005_BUDGET:
             raise ValueError(f"TGT: b = {budget}, I-D27: {V005_BUDGET}")
         return item, None
+    if item == Q3COST_ITEM:  # W-D36: the values of check_q3cost_manifest (I-D43)
+        if fold is not None:
+            raise ValueError("Q3COST: fold only in selection runs (EX1) (Q3-29)")
+        if method_config.get("method") != Q3COST_METHOD:
+            raise ValueError(f"Q3COST: method {method_config.get('method')!r} != {Q3COST_METHOD!r} (I-D43)")
+        if instance not in Q3COST_INSTANCES:
+            raise ValueError(f"Q3COST: instance {instance!r} outside {Q3COST_INSTANCES} (I-D43, R3-Q3)")
+        if seed not in Q3COST_SEEDS:
+            raise ValueError(f"Q3COST: seed {seed} outside {Q3COST_SEEDS} (I-D43, R3-Q3)")
+        if isinstance(budget, bool) or budget != Q3COST_BUDGET:
+            raise ValueError(f"Q3COST: b = {budget}, I-D43: {Q3COST_BUDGET}")
+        return item, None
     if item == "EX3":
         raise ValueError("EX3 has no runs of its own: Y is computed from the V0 runs of EX2 (R5-A)")
     if item not in RUN_ITEMS:
         raise ValueError(f"item {item!r} is not on the closed list A11a {RUN_ITEMS}")
+    if method_config.get("method") in GATE_METHODS:
+        raise ValueError(f"{item}: {method_config['method']!r} is not a track-G arm and not on A11a (R3-Q3, I-D43)")
     spec = ITEMS[item]
     if seed not in spec["seeds"]:
         raise ValueError(f"{item}: seed {seed} outside A11a {spec['seeds'][0]}-{spec['seeds'][-1]}")
@@ -281,30 +319,42 @@ def _execute(make_method, search_space_config, budget: int, seed: int, substrate
 
 
 def _strengths_file(method_config: dict[str, Any], instance: str, base_dir: Path | None,
-                    fold: tuple[str, str] | None = None) -> Path | None:
-    """W-H3: graph arms (and KG-f1 / KG-f2) read `base_strengths_path(instance, fold=fold)`; V0 / V0-v005-order
-    never open it. I-D2, Q3-28 (W-D2): the oracle flag of the file must match the arm. OPEN I2-25: oracle-KG reads
-    the same path as KG until `p3net.v006.oracle` defines its own file."""
+                    fold: tuple[str, str] | None = None, oracle_dir: Path | None = None) -> Path | None:
+    """W-H3, W-D32 (I-D39, Q3-63): graph arms (and KG-f1 / KG-f2) read `base_strengths_path(instance, fold=fold)`,
+    oracle-KG only `oracle_strengths_path(instance)`; V0 / V0-v005-order open neither. I-D2, Q3-28 (W-D2): the oracle
+    flag of the file must match the arm."""
     arm = (method_config.get("params") or {}).get("arm")
     if arm not in STRENGTHS_ARMS:
         return None
+    if arm == ORACLE_ARM:
+        path = oracle_strengths_path(instance, root=ORACLE_DIR if oracle_dir is None else oracle_dir)
+        if not path.is_file():
+            raise ValueError(f"oracle-KG: no oracle file of p3net.v006.oracle for {instance}: {path} (I-D2, I-D39)")
+        check_oracle_file(arm, path)
+        return path
     path = base_strengths_path(instance, fold=fold, root=BASE_DIR if base_dir is None else base_dir)
     if not path.is_file():
-        if arm == ORACLE_ARM:
-            raise ValueError(f"oracle-KG: no base file of p3net.v006.oracle for {instance}: {path} (I-D2)")
         raise ValueError(f"base strengths file missing for {instance}: {path} (W-H3, Q3-11)")
     check_oracle_file(arm, path)
     return path
 
 
 def run_single_v006(method_config: dict[str, Any], search_space_config: dict[str, Any], budget: int, seed: int, *,
-                    substrate=None, base_dir: Path | None = None):
-    """§12.1, §12.3 I-H3 (W-H1, W-H3, W-H4); G4d guards (`run_item`, `_strengths_file`) before the substrate is
+                    substrate=None, base_dir: Path | None = None, oracle_dir: Path | None = None):
+    """§12.1, §12.3 I-H3 (W-H1, W-H3, W-H4); `oracle_dir` (Q3-63): directory of the oracle files, None = `ORACLE_DIR`;
+    G4d guards (`run_item`, `_strengths_file`) before the substrate is
     built. §13.13 (I2-24 (a)): an item with b < 350 (EX2, b = 100) builds the arm at b = 350 (G1-V3) and stops the
     run at b, i.e. the run is the b-prefix of the b = 350 run; `persist_run_v006` writes its file as
     `prefix_record`."""
     item, fold = run_item(method_config, search_space_config, budget, seed)
     kind = method_config["method"]
+    if kind in GATE_METHODS:  # I-D41 (W-D34): every space of the Q-3 plans, at the requested budget
+
+        def make_gate(search_space, validity, rng, cache, timed, objective_of):
+            return build_gate_method(kind, method_config.get("params") or {}, search_space=search_space,
+                                     budget=budget, seed=seed)
+
+        return _execute(make_gate, search_space_config, budget, seed, substrate)
     if kind not in V006_METHODS:
         if not _is_v006_space(search_space_config):
             return run_experiment.run_single(method_config, search_space_config, budget, seed, substrate=substrate)
@@ -318,7 +368,7 @@ def run_single_v006(method_config: dict[str, Any], search_space_config: dict[str
         return _execute(make_v005, search_space_config, budget, seed, substrate)
 
     instance = search_space_config["instance"]
-    strengths = _strengths_file(method_config, instance, base_dir, fold)
+    strengths = _strengths_file(method_config, instance, base_dir, fold, oracle_dir)
     arm_budget = BUDGET if item is not None and budget < BUDGET else budget  # §13.13, I2-24 (a)
 
     def make_v006(search_space, validity, rng, cache, timed, objective_of):
@@ -379,12 +429,17 @@ def persist_run_v006(result, **kw) -> Path:
     """§12.1, W-H2: `run_experiment.persist_run(result, **kw)`; for a v006 method the file also gets the key
     "v006" (rewritten atomically, as persist_run). §13.13 (I2-24 (a)), §13.14 (Q3-47): a run stopped below the
     arm budget (EX2) is written as `prefix_record(file, b=evaluations_used)`: `budget` = `evaluations_used` = b on
-    both levels, `"v006"["prefix_of"]` = 350, every end-of-run field None (I1-13 (b))."""
+    both levels, `"v006"["prefix_of"]` = 350, every end-of-run field None (I1-13 (b)). A gate run (I-D44, W-D37):
+    "v006" = `gate_record`, also when the run ended before b with `exploration_collapse`."""
     path = Path(run_experiment.persist_run(result, **kw))
-    if getattr(result.method, "kind", None) not in V006_METHODS:
+    kind = getattr(result.method, "kind", None)
+    if kind not in V006_METHODS and kind not in GATE_METHODS:
         return path
     payload = json.loads(path.read_text(encoding="utf-8"))
-    payload["v006"] = v006_record(result)
+    if kind in GATE_METHODS:
+        payload["v006"] = _plain(gate_record(result.method, result.state.evaluations_used))
+    else:
+        payload["v006"] = v006_record(result)
     if getattr(result.method, "prefix_of", None) is not None:  # §13.13, I2-24 (a)
         payload = prefix_record(payload, b=int(payload["v006"]["evaluations_used"]))
     tmp = path.with_name(path.name + ".tmp")

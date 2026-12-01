@@ -1,0 +1,28 @@
+# Experiment plan v006, Q-3 on NAS-HPO-Bench-II-Plus (interfaces §13.24 I-D42; registry g1 R12-B, R12-D, R7-B, A8-II;
+# W-D35). DRAFT until the v006 preregistration freezes it.
+#
+# P3Net-gate-q (`v006_p3net_gate_q`) x II-Plus x b in {50, 100, 200, 350} x seeds 62-91 = 1 x 4 x 30 = 120 runs. New
+# runs, not v005 records (A8-II). Own run root `<commit>-q3` (scripts/run_pipeline_v006.run_root_for(commit=...,
+# item="q3")). Written and committed before N-4 (R7-B, R12-B); the N-5 plan v006-nhb2plus-baselines.yaml is unchanged.
+# A run ended by `exploration_collapse` stays in the grid (I-D44, R12-D). No track-G arm, no `checks` stage (as N-5).
+
+name: v006-q3-iiplus
+
+search_spaces: &spaces
+  - nas_hpo_bench_ii_plus_v006
+budgets: &budgets [50, 100, 200, 350]
+
+method_groups:
+  q3: &q3
+    - v006_p3net_gate_q
+
+parallel:
+  workers: 6
+
+stages:
+  - name: q3
+    kind: grid
+    methods: [*q3]
+    search_spaces: *spaces
+    budgets: *budgets
+    seeds: {from: 62, to: 91}
