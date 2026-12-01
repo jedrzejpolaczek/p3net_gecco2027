@@ -1,6 +1,6 @@
 """Testy poziomu 1 — `p3net.v006.graph` (interfejs §1; karta grafu D-G1–D-G10).
 
-Własności: W-G5, W-G6, W-G7, W-G9 (N), W-G10 (select_q), W-G11 (perturbed_graph), W-G12
+Własności: W-G5, W-G6, W-G9 (N), W-G10 (select_q), W-G11 (perturbed_graph), W-G12
 (random_graph, arm_rng), W-G18 (definition_edges w DomainGraph) oraz W z rejestru, na których
 karta stoi (R2-D12, R2-D21, G1-V6, D-G5, D-G6, D-G7).
 Autor: niezależny autor testów (sesja 1), bez wglądu w implementację.
@@ -9,7 +9,6 @@ Autor: niezależny autor testów (sesja 1), bez wglądu w implementację.
 from __future__ import annotations
 
 import dataclasses
-import math
 import random
 from collections import Counter
 from fractions import Fraction
@@ -32,7 +31,6 @@ from p3net.v006.graph import (
     Q_GRID,
     DomainGraph,
     arm_rng,
-    calibrate_c,
     combine_sources,
     filter_b_counts,
     noise_level,
@@ -176,69 +174,6 @@ def test_W_G6_sigma_zero_equals_no_filter_bytewise():
     ctx3 = [sub.sample_uniform(random.Random(2)) for _ in range(3)]
     for p in all_pairs(3):
         assert pair_strength(rand_f, sub, *p, ctx3, c=2.0, sigma=0.0) == pair_strength(rand_f, sub, *p, ctx3)
-
-
-# ---------------------------------------------------------------------------
-# W-G7 — kalibracja c
-# ---------------------------------------------------------------------------
-
-# Q1-04 (odpowiedź: format potwierdzony): `noise_pairs`: jedna krotka na parę zmiennych z samego szumu (dwa seedy tej
-# samej konfiguracji), elementy = |Δ| / (2σ) przypadków ze zmianą kolejności; para ma D > 0 przy
-# danym c ⇔ któryś element > c.
-_NOISE = [(0.5,), (1.5, 0.2), (3.0,), ()]
-# odsetek par z D > 0: c=0 → 3/4, c=1 → 2/4, c=2 → 1/4, c=4 → 0
-
-
-def test_W_G7_calibrate_c_smallest_grid_value_meeting_alpha():
-    """W-G7 (D-G4, U-4 (1)): najmniejsze c z siatki, przy którym odsetek par z D > 0 na samym
-    szumie ≤ α; α zadeklarowane wprost; równość = spełnione (≤)."""
-    grid = (0.0, 1.0, 2.0, 4.0)
-    assert calibrate_c(_NOISE, grid, alpha=0.05) == 4.0
-    assert calibrate_c(_NOISE, grid, alpha=0.25) == 2.0     # 1/4 ≤ 0.25 (równość)
-    assert calibrate_c(_NOISE, grid, alpha=0.5) == 1.0
-    assert calibrate_c(_NOISE, grid, alpha=0.75) == 0.0
-    assert calibrate_c(_NOISE, grid) == 4.0                 # domyślne α = 0.05 (D-G4)
-
-
-def test_W_G7_calibrate_c_grid_order_irrelevant():
-    """W-G7: „najmniejsze c z siatki” — wynik nie zależy od kolejności siatki."""
-    assert calibrate_c(_NOISE, (4.0, 1.0, 2.0, 0.0), alpha=0.25) == 2.0
-    assert calibrate_c(_NOISE, (2.0, 4.0), alpha=0.5) == 2.0
-
-
-def test_W_G7_calibrate_c_monotone_in_alpha():
-    """W-G7: większe α nie może dać większego c (odsetek par z D > 0 nie rośnie z c)."""
-    grid = (0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 100.0)  # 100 > każdy element → zawsze jest wynik
-    rng = random.Random(20261126)
-    noise = [tuple(rng.expovariate(1.0) for _ in range(rng.randint(0, 4))) for _ in range(40)]
-    cs = [calibrate_c(noise, grid, alpha=a) for a in (0.01, 0.05, 0.1, 0.2, 0.5, 1.0)]
-    assert cs == sorted(cs, reverse=True)
-    assert all(c in grid for c in cs)
-
-
-def test_W_G7a_no_c_meeting_alpha_returns_none():
-    """W-G7a (D-G4a): gdy żadne c z siatki nie spełnia warunku (odsetek par z D > 0 na szumie ≤ α),
-    `calibrate_c` zwraca None — żadnej wartości domyślnej (ani największego c z siatki, ani 0)."""
-    # przy c ∈ {0, 1, 2} odsetek par z D > 0: 3/4, 2/4, 1/4 — każdy > 0.05
-    assert calibrate_c(_NOISE, (0.0, 1.0, 2.0), alpha=0.05) is None
-    assert calibrate_c([(5.0,), (6.0,)], (1.0, 2.0, 4.0), alpha=0.05) is None
-    # kontrola: ta sama siatka z c = 4 daje wynik
-    assert calibrate_c(_NOISE, (0.0, 1.0, 2.0, 4.0), alpha=0.05) == 4.0
-
-
-def test_W_G7a_no_c_writes_log_entry(caplog):
-    """W-G7a / D-G4a („brak wyniku, wpis w logu; stop do decyzji autora”): przy braku c powstaje wpis
-    w logu. Odpowiedź Q1-24 (a): rekord modułu `logging` (poziom ≥ WARNING) z loggera pakietu
-    `p3net.v006`; przy udanej kalibracji takiego wpisu nie ma."""
-    import logging
-    with caplog.at_level(logging.WARNING, logger="p3net.v006"):
-        calibrate_c(_NOISE, (0.0, 1.0, 2.0, 4.0), alpha=0.05)
-    assert not [r for r in caplog.records if r.name.startswith("p3net.v006")]
-    caplog.clear()
-    with caplog.at_level(logging.WARNING, logger="p3net.v006"):
-        assert calibrate_c(_NOISE, (0.0, 1.0, 2.0), alpha=0.05) is None
-    recs = [r for r in caplog.records if r.name.startswith("p3net.v006") and r.levelno >= logging.WARNING]
-    assert len(recs) >= 1
 
 
 # ---------------------------------------------------------------------------

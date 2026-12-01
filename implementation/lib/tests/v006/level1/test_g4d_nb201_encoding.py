@@ -1,7 +1,7 @@
 """Testy poziomu 1 — runda G4d-10, kodowanie genotypu w pomiarze bazy na układzie NB201 (interfejs §13.17; rejestr G1
 R8-E; G0-6).
 
-Własność R8-E W / §13.17: `pair_strength`, `noise_level`, `noise_strength`, `calibrate_from_replicas`,
+Własność R8-E W / §13.17: `pair_strength`, `noise_level`, `noise_strength`, `calibrate_c_quantile` (R11),
 `sigma_estimate`, `measure_source` przyjmują i tworzą genotypy w kodowaniu przestrzeni (`g.values[i] ∈
 space.domains[i].values`); komórki bez ścieżki wejście–wyjście przez krawędzie ≠ `'none'` (G0-6) pomijane; domeny
 liczbowe — jak dotąd (wartość = indeks).
@@ -151,19 +151,32 @@ def test_R8_E_pair_strength_runs_on_op_names():
 
 
 def test_R8_E_noise_functions_run_on_op_names():
-    """R8-E (a), (b): `noise_level`, `noise_strength`, `sigma_estimate`, `calibrate_from_replicas` na przestrzeni z
-    nazwami operacji — bez wyjątku; obie repliki dostają wyłącznie genotypy w kodowaniu przestrzeni."""
-    from p3net.v006.graph import calibrate_from_replicas, noise_level, noise_strength, sigma_estimate
+    """R8-E (a), (b): `noise_level`, `noise_strength`, `sigma_estimate` na przestrzeni z nazwami operacji — bez
+    wyjątku; obie repliki dostają wyłącznie genotypy w kodowaniu przestrzeni. (`calibrate_from_replicas` usunięte, R11-E;
+    `calibrate_c_quantile` — osobny test niżej.)"""
+    from p3net.v006.graph import noise_level, noise_strength, sigma_estimate
     r1, r2, ctx = OpsF(), OpsF(salt="rep2"), _contexts()
     sigma = sigma_estimate(r1, r2, ctx)
     assert sigma > 0
     for i, j in ((0, 1), (2, 5), (3, 4)):
         assert math.isfinite(noise_level(r1, r2, OPS_SPACE, i, j, ctx))
         assert math.isfinite(noise_strength(r1, r2, OPS_SPACE, i, j, ctx, c=1.0, sigma=sigma))
-    c = calibrate_from_replicas(r1, r2, OPS_SPACE, ctx, sigma=sigma, grid=(0.5, 1.0, 2.0, 4.0, 8.0), alpha=0.05)
-    assert c is None or c in (0.5, 1.0, 2.0, 4.0, 8.0)
     assert r1.seen and r2.seen
     assert _all_values_in_domains(r1.seen) and _all_values_in_domains(r2.seen)
+
+
+def test_R8_E_W_D25_calibrate_c_quantile_op_names_and_no_cells_without_path():
+    """R8-E (a)–(c) dla `calibrate_c_quantile` (§13.22 I-D31 pkt 2: „przypadek z niepoprawną komórką pominięty (jak
+    D)”): na nazwach operacji bez wyjątku, wynik skończony i > 0; repliki dostają wyłącznie genotypy w kodowaniu
+    przestrzeni i żadnej komórki bez ścieżki 0 → 3. Precondition: komórka bez ścieżki występuje w siatce przypadków."""
+    from p3net.v006.graph import calibrate_c_quantile
+    r1, r2, ctx = OpsF(), OpsF(salt="rep2"), _contexts()
+    assert any(_invalid_case_exists(ctx, i, j) for i, j in all_pairs(6))
+    c = calibrate_c_quantile(r1, r2, OPS_SPACE, ctx, sigma=0.1)
+    assert math.isfinite(c) and c > 0
+    for seen in (r1.seen, r2.seen):
+        assert seen and _all_values_in_domains(seen)
+        assert not [v for v in seen if not has_path(v)]
 
 
 def test_R8_E_measure_source_runs_on_op_names():
@@ -287,9 +300,9 @@ def test_R8_E_pair_strength_equals_numeric_encoding():
 
 def test_R8_E_noise_functions_equal_numeric_encoding():
     """R8-E (e) dla `noise_level`, `noise_strength`, `sigma_estimate`: te same wartości na obu kodowaniach (warunki
-    jak wyżej). `calibrate_from_replicas` bez porównania: liczy po wszystkich parach, także z krawędzią 3, gdzie
-    kodowania różnią się regułą komórki (test (a) wyżej)."""
-    from p3net.v006.graph import calibrate_from_replicas, noise_level, noise_strength, sigma_estimate
+    jak wyżej). `calibrate_c_quantile` bez porównania: liczy po wszystkich parach, także z krawędzią 3, gdzie
+    kodowania różnią się regułą komórki."""
+    from p3net.v006.graph import noise_level, noise_strength, sigma_estimate
     ctx = _ctx_with_direct_edge()
     ctx_n = _contexts_num(ctx)
     r1, r2 = OpsF(), OpsF(salt="rep2")

@@ -1,17 +1,17 @@
-"""Testy poziomu 1: runda R9 (sesja 3, rundy R9-1–R9-4, 2026-11-29 / 30) — W-D23 (I-D26) i część potoku W-D24 (I-D27).
+"""Testy poziomu 1: runda R9 (sesja 3, rundy R9-1–R9-4, 2026-11-29 / 30; R11-1) — W-D23 (I-D26) i część potoku W-D24 (I-D27).
 
 Źródła: `notes/plans/v006/g3/v006-interfaces.md` §13.19 (I-D26 sterownik pomiaru bazy NB201, I-D27 cele NB201, stałe
 `p3net.v006.measure_base`) i §13.20 (odpowiedzi Q3-51–Q3-55; przy sprzeczności z §13.19 obowiązuje §13.20), §13.11
 (`source_commit`, `check_front_for_hash`), §13.3 / §13.6 (`ITEMS` = tabela A11a, `check_base_measurement`); rejestr
 `notes/plans/v006/g1/v006-g1-decisions.md` R9-A–R9-F, A4, A8-I (seedy 182–211), R7-A (`source_seed: null`);
-`g4/v006-g4-answers.md` rundy 33–35; §13.21 (I2-29–I2-34; obowiązuje przed §13.19 i §13.20).
+`g4/v006-g4-answers.md` rundy 33–35; §13.21 (I2-29–I2-34; obowiązuje przed §13.19 i §13.20); §13.22 (R11; obowiązuje
+przed §13.19–13.21): kalibracja n, plik `n_kal__NB201.json` i tryb `calibrate` usunięte; nowe W-D28 / W-D29:
+`test_v006_r11.py`; §13.23 R12-C (R13): q baz pilotażowych = 30 (W-D33; KG w EX5: `test_v006_r13.py`).
 
 Wywołania (§13.20):
-- `scripts/v006_measure_nb201_base.py` (Q3-51 (b)): `calibrate_nb201(*, substrates=None, out_dir=BASE_DIR,
-  repo=REPO_ROOT) -> Path`, `measure_nb201(*, substrates=None, out_dir=BASE_DIR, repo=REPO_ROOT) -> list[Path]`, cienki
-  `main(argv)` (`calibrate` | `measure`); `substrates = {ds: (replika 777, replika 888)}`; bazy pilotażowe
-  `base_strengths_path(..., root=out_dir)`; żadnego zapisu poza `out_dir`.
-- `calibrate_n(substrates, space, *, target, contexts, context_seed, graph_replica, …)` (Q1-68).
+- `scripts/v006_measure_nb201_base.py` (Q3-51 (b), §13.22): `measure_nb201(*, substrates=None, out_dir=BASE_DIR,
+  repo=REPO_ROOT) -> list[Path]`, cienki `main(argv)` (`measure`); `substrates = {ds: (replika 777, replika 888)}`; bazy
+  pilotażowe `base_strengths_path(..., root=out_dir)`; żadnego zapisu poza `out_dir`.
 - `stages.check_targets_manifest(m)`: pola `method`, `instances`, `seeds`, `b` (Q3-52 (a)).
 - run root `<commit>-tgt`, `"tgt"` w `RUN_ROOT_ITEMS`, `item: TGT` w konfiguracjach przestrzeni (Q3-53).
 - `scripts/v006_nb201_targets.py` (Q3-54 (a)): `build_nb201_targets(run_root, *, front_dir, out_dir, repo) -> Path`.
@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib
+import itertools
 import json
 import re
 import zlib
@@ -61,7 +62,8 @@ class Ledger:
 
 class AtrapaNB201:
     """Atrapa `NB201SourceSubstrate(dataset, seed=…)` (§11.1: `query(genotype) -> (f1, f2)`): cele syntetyczne
-    `fake_objectives` + szum ≤ 0,5 zależny od (dataset, seed, genotyp) — dwie repliki różnią się szumem."""
+    `fake_objectives` + szum < 0,5 zależny od (dataset, seed, genotyp) — dwie repliki różnią się szumem
+    (rozdzielczość 2⁻³³, R11-1: różnice szumu bez remisów)."""
 
     def __init__(self, dataset, seed=None, ledger: Ledger | None = None):
         self.dataset, self.seed = dataset, seed
@@ -72,7 +74,7 @@ class AtrapaNB201:
         self.ledger.queries += 1
         vals = tuple(genotype.values)
         f1, f2 = H.fake_objectives(vals)
-        eps = (zlib.crc32(repr((self.dataset, self.seed, vals)).encode()) % 1000) / 2000.0
+        eps = zlib.crc32(repr((self.dataset, self.seed, vals)).encode()) / 2.0**33
         return (f1 + eps, f2 + eps / 10.0)
 
     def instance_name(self):
@@ -142,6 +144,18 @@ def _forbidden_substrate(*a, **k):
     raise AssertionError("prawdziwy NB201SourceSubstrate w teście (dane benchmarku)")
 
 
+def short_contexts(space, i: int, j: int) -> list:
+    """Atrapa `graph.pair_contexts` (§13.22 I-D32): 3 różne konteksty pary (i, j), zmienne i, j na pierwszej wartości
+    domeny, pozostałe ≠ `'none'` (komórki poprawne). Pełne 625 kontekstów sprawdza W-D26 (autor testów 1); tu liczy
+    się, czy sterownik bierze konteksty z `pair_contexts` i podaje te same do c i do D."""
+    from p3net.problem.genotype import Genotype
+
+    doms = [tuple(d.values) for d in space.domains]
+    pools = [(doms[v][0],) if v in (i, j) else tuple(x for x in doms[v] if x != "none") for v in range(len(doms))]
+    grid = list(itertools.product(*pools))
+    return [Genotype(values=grid[t]) for t in (0, len(grid) // 3, 2 * len(grid) // 3)]
+
+
 @pytest.fixture
 def env(tmp_path, monkeypatch):
     """Środowisko sterownika pomiaru bazy: prawdziwy `NB201SourceSubstrate` → błąd; `out_dir` i czyste repo
@@ -166,53 +180,28 @@ def env(tmp_path, monkeypatch):
         return real_check(manifest)
 
     _patch_both(monkeypatch, st, "check_base_measurement", rec_check, s)
+
+    from p3net.v006 import graph
+
+    pair_calls = []
+
+    def fake_pair_contexts(space, i, j):
+        pair_calls.append((i, j))
+        return short_contexts(space, i, j)
+
+    _patch_both(monkeypatch, graph, "pair_contexts", fake_pair_contexts, _mb(), s)
     real_base = Path(rx.BASE_DIR)
     return {"script": s, "out": out, "repo": repo, "head": head, "ledger": led, "tmp": tmp_path,
-            "real_base": real_base, "real_base_before": _files(real_base)}
+            "real_base": real_base, "real_base_before": _files(real_base), "pair_calls": pair_calls}
 
 
-def _call(env, mode, **kw):
-    fn = env["script"].calibrate_nb201 if mode == "calibrate" else env["script"].measure_nb201
+def _call(env, **kw):
     kw.setdefault("substrates", _substrates(env["ledger"]))
-    return fn(out_dir=env["out"], repo=env["repo"], **kw)
+    return env["script"].measure_nb201(out_dir=env["out"], repo=env["repo"], **kw)
 
 
 def _checks(led):
     return [e for e in led.events if e[0] == "check_base_measurement"]
-
-
-def _fake_calibrate_n(n_kal):
-    def fake(substrates, space, *, target, contexts, **kw):
-        for reps in substrates.values():  # zapytanie po strażniku, jak prawdziwa kalibracja
-            reps[0].query(contexts[0])
-        return {"n_kal": n_kal, "n_grid": [2, 4, 8, 16, 32], "c_grid": [0.0], "jaccard_min": 0.9,
-                "passes": {2: False}, "jaccard": {}, "per_source": {}, "manifest": {"target": target}}
-
-    return fake
-
-
-def _calibration_doc(head, *, n_kal=4, c_at_n=None, other_c=None) -> dict:
-    """Plik kalibracji n (wyjście I-D24 + `source_commit`, klucze n / m / k / q jako tekst): przy m = n_kal i m = 2·n_kal
-    różne c, żeby c pomiaru wskazywało, z którego m pochodzi."""
-    c_at_n = c_at_n or {"0": 1.25, "1": 0.5}
-    other_c = other_c or {"0": 3.0, "1": 2.0}
-    per = {}
-    for src in SOURCES:
-        per[src] = {}
-        for m, c in ((n_kal or 4), c_at_n), (2 * (n_kal or 4), other_c):
-            per[src][str(m)] = {"c": dict(c), "sigma": {"0": 0.1, "1": 0.1}, "p_plus": {"0": 3, "1": 3},
-                                "edges": {"0": {}, "1": {}}}
-    return {"n_kal": n_kal, "n_grid": [2, 4, 8, 16, 32], "c_grid": [i / 4 for i in range(33)], "jaccard_min": 0.9,
-            "passes": {"2": False, "4": n_kal is not None}, "jaccard": {}, "per_source": per,
-            "manifest": {"target": TARGET, "sources": list(SOURCES), "context_seed": 6060,
-                         "context_generator": "x", "n_contexts_list": 64, "graph_replica": 777},
-            "source_commit": head}
-
-
-def _write_calibration(out: Path, doc: dict) -> Path:
-    p = out / "n_kal__NB201.json"
-    p.write_text(json.dumps(doc), encoding="utf-8")
-    return p
 
 
 def _no_writes_outside_out(env):
@@ -226,16 +215,11 @@ def _no_writes_outside_out(env):
 # --- I-D26 / W-D23 (a): strażnik pomiaru przed pierwszym zapytaniem -------------------------------------------
 
 
-@pytest.mark.parametrize("mode", ["calibrate", "measure"])
-def test_W_D23_check_base_measurement_before_first_query(mode, env, monkeypatch):
-    """I-D26 (§13.19): przed pierwszym zapytaniem `stages.check_base_measurement({"instances": [oba źródła NB201],
-    "measured_at": teraz, "g6a_hash_at": None})` — w obu trybach; w chwili wywołania atrapy mają 0 zapytań."""
+def test_W_D23_check_base_measurement_before_first_query(env):
+    """I-D26 (§13.19; §13.22 I-D35 „jak w I-D26”): przed pierwszym zapytaniem `stages.check_base_measurement({"instances":
+    [oba źródła NB201], "measured_at": teraz, "g6a_hash_at": None})`; w chwili wywołania atrapy mają 0 zapytań."""
     led = env["ledger"]
-    if mode == "measure":
-        _write_calibration(env["out"], _calibration_doc(env["head"]))
-    else:  # kalibracja na atrapie: wynik nieistotny, liczy się kolejność
-        _patch_both(monkeypatch, _mb(), "calibrate_n", _fake_calibrate_n(4), env["script"])
-    _call(env, mode)
+    _call(env)
     calls = _checks(led)
     assert calls, "brak wywołania stages.check_base_measurement"
     _, q_at_call, manifest = calls[0]
@@ -246,106 +230,60 @@ def test_W_D23_check_base_measurement_before_first_query(mode, env, monkeypatch)
     datetime.fromisoformat(str(manifest["measured_at"]).replace("Z", "+00:00"))
 
 
-@pytest.mark.parametrize("mode", ["calibrate", "measure"])
-def test_W_D23_instance_outside_nb201_sources_refused_without_queries(mode, env):
-    """W-D23 (I-D26: zawsze oba źródła `graph.NB201_SOURCES`): `substrates` z kluczem spoza źródeł NB201 (tu
-    `cifar10-valid` = cel w miejscu ImageNet16-120) → `ValueError` bez żadnego zapytania i bez plików wyjścia (Q3-56)."""
-    if mode == "measure":
-        _write_calibration(env["out"], _calibration_doc(env["head"]))
-    before = _files(env["out"])
-    subs = _substrates(env["ledger"], ["cifar100", "cifar10-valid"])
+BAD_KEYS = {
+    "target_instead_of_source": ["cifar100", "cifar10-valid"],
+    "target_added": ["cifar100", "ImageNet16-120", "cifar10-valid"],
+    "missing_imagenet": ["cifar100"],
+    "missing_cifar100": ["ImageNet16-120"],
+    "full_instance_names": list(SOURCES),
+    "empty": [],
+}
+
+
+@pytest.mark.parametrize("case", sorted(BAD_KEYS))
+def test_W_D23_bad_substrates_keys_refused_without_queries(case, env):
+    """W-D23 / W-D28 (§13.20 Q3-56 (a), §13.22 I-D35): klucze `substrates` inne niż dokładnie {`cifar100`,
+    `ImageNet16-120`} → `ValueError` bez żadnego zapytania i bez plików wyjścia."""
+    led = env["ledger"]
+    subs = {ds: (AtrapaNB201(ds, seed=777, ledger=led), AtrapaNB201(ds, seed=888, ledger=led)) for ds in BAD_KEYS[case]}
     with pytest.raises(ValueError):
-        _call(env, mode, substrates=subs)
-    assert env["ledger"].queries == 0
-    assert _files(env["out"]) == before
+        _call(env, substrates=subs)
+    assert led.queries == 0
+    assert _files(env["out"]) == set()
 
 
 # --- (b): drzewo z niezatwierdzonymi zmianami (Q3-55 (a)) ----------------------------------------------------
 
 
-@pytest.mark.parametrize("mode", ["calibrate", "measure"])
 @pytest.mark.parametrize("change", ["tracked", "untracked"])
 @pytest.mark.parametrize("d", FRONT_CODE_DIRS)
-def test_W_D23_dirty_tree_refused(mode, change, d, env):
-    """W-D23 (I-D26; §13.20 Q3-55 (a): `-dirty` dla zmian w `FRONT_CODE_DIRS`, pomocnik `source_commit(repo)`): zmiana
-    pliku śledzonego albo nowy plik nieśledzony w jednym z 4 katalogów §13.11 → `ValueError`, 0 zapytań, żadnego
-    nowego pliku w `out_dir` (plik kalibracji dla `measure` zapisany przed zmianą, z czystego commitu)."""
-    if mode == "measure":
-        _write_calibration(env["out"], _calibration_doc(env["head"]))
-    before = _files(env["out"])
+def test_W_D23_dirty_tree_refused(change, d, env):
+    """W-D23 / W-D28 (I-D26; §13.20 Q3-55 (a): `-dirty` dla zmian w `FRONT_CODE_DIRS`, pomocnik `source_commit(repo)`):
+    zmiana pliku śledzonego albo nowy plik nieśledzony w jednym z 4 katalogów §13.11 → `ValueError`, 0 zapytań, żadnego
+    pliku w `out_dir`. Kontrola (czyste repo przyjęte): `test_W_D23_change_outside_code_dirs_not_refused`."""
     code = env["repo"] / d
     if change == "tracked":
         (code / "mod.py").write_text("x = 2\n", encoding="utf-8")
     else:
         (code / "new_module.py").write_text("y = 1\n", encoding="utf-8")
     with pytest.raises(ValueError):
-        _call(env, mode)
+        _call(env)
     assert env["ledger"].queries == 0
-    assert _files(env["out"]) == before
+    assert _files(env["out"]) == set()
 
 
 @pytest.mark.parametrize("rel", OUTSIDE)
-def test_W_D23_change_outside_code_dirs_not_refused(rel, env, monkeypatch):
+def test_W_D23_change_outside_code_dirs_not_refused(rel, env):
     """§13.20 Q3-55 (a): zmiana poza 4 katalogami §13.11 (konfiguracje, wyniki, notatki, `implementation/library_notes`,
-    README) nie daje odmowy: `calibrate` przechodzi, `source_commit` w pliku = sha HEAD bez `-dirty`."""
-    _patch_both(monkeypatch, _mb(), "calibrate_n", _fake_calibrate_n(4), env["script"])
+    README) nie daje odmowy: `measure` przechodzi, `source_commit` w obu plikach = sha HEAD bez `-dirty`."""
     (env["repo"] / rel).write_text("changed\n", encoding="utf-8")
-    p = Path(_call(env, "calibrate"))
-    assert json.loads(p.read_text(encoding="utf-8"))["source_commit"] == env["head"]
+    _call(env)
+    for src in SOURCES:
+        doc = json.loads((env["out"] / f"measure__NB201__{DATASET[src]}.json").read_text(encoding="utf-8"))
+        assert doc["source_commit"] == env["head"]
 
 
-# --- (c): calibrate ----------------------------------------------------------------------------------------
-
-
-@pytest.fixture(scope="module")
-def calibrate_reference():
-    """Odniesienie I-D24 liczone raz (§13.20: fixture modułu): `calibrate_n` na niezależnych atrapach obu źródeł,
-    przestrzeń z `nb201_source_cifar100_v006.yaml`, target `NB201/cifar10-valid`, konteksty
-    `context_lists(space, 64, seed=6060)`, `context_seed=6060`, `graph_replica=777` (Q1-68)."""
-    mb = _mb()
-    space = _space(SOURCES[0])
-    ctx = mb.context_lists(space, 64, seed=6060)
-    subs = {s: (AtrapaNB201(DATASET[s], seed=777), AtrapaNB201(DATASET[s], seed=888)) for s in SOURCES}
-    return mb.calibrate_n(subs, space, target=TARGET, contexts=ctx, context_seed=6060, graph_replica=777)
-
-
-def test_W_D23_calibrate_file_equals_calibrate_n_plus_source_commit(env, calibrate_reference):
-    """I-D26 `calibrate` (§13.19, §13.20): plik `out_dir/n_kal__NB201.json` (ścieżka zwrócona) = wyjście `calibrate_n`
-    dla obu źródeł + `"source_commit"` = sha HEAD czystego repo; odniesienie z niezależnych atrap (fixture modułu);
-    żaden zapis poza `out_dir`."""
-    p = Path(_call(env, "calibrate"))
-    assert p == env["out"] / "n_kal__NB201.json" and p.is_file()
-    got = json.loads(p.read_text(encoding="utf-8"))
-    assert got.pop("source_commit") == env["head"]
-    assert got == json.loads(json.dumps(calibrate_reference))
-    _no_writes_outside_out(env)
-
-
-def test_W_D23_calibrate_n_kal_none_writes_file(env, monkeypatch):
-    """I-D26: `n_kal = None` (stop do decyzji autora, R9-B) → plik `n_kal__NB201.json` zapisany (z `"n_kal": null`
-    i `"source_commit"`); `calibrate_n` podmieniony atrapą zwracającą `n_kal = None`. Kod wyjścia — test `main`."""
-    _patch_both(monkeypatch, _mb(), "calibrate_n", _fake_calibrate_n(None), env["script"])
-    p = Path(_call(env, "calibrate"))
-    doc = json.loads(p.read_text(encoding="utf-8"))
-    assert doc["n_kal"] is None and doc["source_commit"] == env["head"]
-
-
-def test_W_D23_main_calibrate_exit_code(env, monkeypatch, tmp_path):
-    """§13.20: cienki `main(["calibrate"])` woła `calibrate_nb201`; kod wyjścia ≠ 0 przy `n_kal = None` w zapisanym
-    pliku, 0 przy `n_kal` ≠ `None`. `calibrate_nb201` podmieniony atrapą piszącą do katalogu tymczasowego (domyślne
-    `out_dir` / `repo` = prawdziwe katalogi — nie wolno ich dotknąć)."""
-    s = env["script"]
-    for n_kal, ok in ((None, False), (4, True)):
-        target = tmp_path / f"main_{n_kal}" / "n_kal__NB201.json"
-        target.parent.mkdir()
-
-        def fake(*a, _t=target, _n=n_kal, **kw):
-            _t.write_text(json.dumps({"n_kal": _n, "source_commit": env["head"]}), encoding="utf-8")
-            return _t
-
-        monkeypatch.setattr(s, "calibrate_nb201", fake)
-        rc = _rc(s.main, ["calibrate"])
-        assert (rc == 0) == ok, (n_kal, rc)
+# --- (c): main -------------------------------------------------------------------------------------------
 
 
 def test_W_D23_main_measure_exit_code(env, monkeypatch, tmp_path):
@@ -367,48 +305,25 @@ def test_W_D23_main_measure_exit_code(env, monkeypatch, tmp_path):
     assert rc != 0
 
 
-# --- (d): measure — odmowy --------------------------------------------------------------------------------
-
-
-@pytest.mark.parametrize("case", ["missing", "other_commit", "n_kal_none", "c_missing_at_n_kal"])
-def test_W_D23_measure_refused_without_valid_calibration(case, env):
-    """W-D23 / I-D26 `measure`: brak pliku `n_kal__NB201.json`, plik innego commitu (`"0"·40`), `n_kal = None` albo brak
-    c dla (źródło, cel) przy m = n_kal (D-G4a; forma Q1-69: `c[k] = None`) → `ValueError`; zero plików `measure__*`
-    i baz pilotażowych."""
-    doc = _calibration_doc(env["head"])
-    if case == "other_commit":
-        doc["source_commit"] = "0" * 40
-    elif case == "n_kal_none":
-        doc = _calibration_doc(env["head"], n_kal=None)
-    elif case == "c_missing_at_n_kal":
-        doc = _calibration_doc(env["head"], c_at_n={"0": 1.25, "1": None})
-    if case != "missing":
-        _write_calibration(env["out"], doc)
-    with pytest.raises(ValueError):
-        _call(env, "measure")
-    assert _files(env["out"]) == (set() if case == "missing" else {"n_kal__NB201.json"})
-
-
-# --- (e): measure — c, konteksty, bazy pilotażowe ---------------------------------------------------------
+# --- (d): measure — pliki, bazy pilotażowe ---------------------------------------------------------
 
 
 @pytest.fixture
 def measured(env, monkeypatch):
-    """`measure_nb201` z plikiem kalibracji (n_kal = 4; c przy m = 4: {0: 1,25, 1: 0,5}, przy m = 8: {0: 3, 1: 2});
-    rejestr wywołań `measure_source` (argumenty i wynik), wywołanie przepuszczane do prawdziwej funkcji."""
+    """`measure_nb201` bez pliku n_kal (§13.22); rejestr wywołań `measure_source` (argumenty i wynik), wywołanie
+    przepuszczane do prawdziwej funkcji; konteksty z atrapy `pair_contexts` (`short_contexts`)."""
     mb = _mb()
     real = mb.measure_source
     calls = []
 
     def rec(rep1, rep2, space, contexts, **kw):
         out = real(rep1, rep2, space, contexts, **kw)
-        calls.append({"contexts": [tuple(g.values) for g in contexts], "kw": kw, "out": out,
+        calls.append({"contexts": contexts, "space": space, "kw": kw, "out": out,
                       "datasets": (rep1.dataset, rep2.dataset), "seeds": (rep1.seed, rep2.seed)})
         return out
 
     _patch_both(monkeypatch, mb, "measure_source", rec, env["script"])
-    _write_calibration(env["out"], _calibration_doc(env["head"]))
-    paths = _call(env, "measure")
+    paths = _call(env)
     return {**env, "calls": calls, "paths": [Path(p) for p in paths]}
 
 
@@ -418,33 +333,19 @@ def _call_for(calls, instance):
     return found[0]
 
 
-def test_W_D23_measure_c_from_calibration_at_n_kal(measured):
-    """W-D23 (I-D26, I-D25): per źródło `measure_source(…, c={k: c_k z pliku kalibracji przy m = n_kal})` — c = {0: 1,25,
-    1: 0,5}, nie c przy m = 2·n_kal; c jako mapa per cel (R9-G); repliki 777 / 888 tego samego zbioru."""
-    for src in SOURCES:
-        call = _call_for(measured["calls"], src)
-        c = call["kw"]["c"]
-        assert {int(k): float(v) for k, v in dict(c).items()} == {0: 1.25, 1: 0.5}
-        assert call["datasets"] == (DATASET[src],) * 2 and call["seeds"] == (777, 888)
-
-
-def test_W_D23_measure_contexts_are_prefix_of_list_6060(measured):
-    """I-D26 (R9-H, SP2): konteksty pomiaru = `context_lists(space, 64, seed=6060)[:n_kal]` (n_kal = 4)."""
-    for src in SOURCES:
-        want = [tuple(g.values) for g in _mb().context_lists(_space(src), 64, seed=6060)[:4]]
-        assert _call_for(measured["calls"], src)["contexts"] == want, src
-
-
 def test_W_D23_measure_files_with_c_and_source_commit(measured):
-    """I-D26: `out_dir/measure__NB201__<dataset>.json` dla obu źródeł (wśród zwróconych ścieżek), z `"c"` = c przy n_kal
-    i `"source_commit"`; żaden zapis poza `out_dir`, także baz pilotażowych (§13.20)."""
+    """I-D26: `out_dir/measure__NB201__<dataset>.json` dla obu źródeł (wśród zwróconych ścieżek), z `"c"` = c podanym
+    do `measure_source` (§13.22) i `"source_commit"`; żaden zapis poza `out_dir`, także baz pilotażowych (§13.20)."""
     for src in SOURCES:
         p = measured["out"] / f"measure__NB201__{DATASET[src]}.json"
         assert p.is_file(), p.name
         assert p in measured["paths"], (p, measured["paths"])
         doc = json.loads(p.read_text(encoding="utf-8"))
         assert doc["source_commit"] == measured["head"]
-        assert {int(k): float(v) for k, v in doc["c"].items()} == {0: 1.25, 1: 0.5}
+        assert "n_kal" not in doc  # I2-35 (R13): pole nie występuje
+        want = {int(k): float(v) for k, v in dict(_call_for(measured["calls"], src)["kw"]["c"]).items()}
+        assert sorted(want) == [0, 1]
+        assert {int(k): float(v) for k, v in doc["c"].items()} == want
     assert all(p.resolve().is_relative_to(measured["out"].resolve()) for p in measured["paths"])
     _no_writes_outside_out(measured)
 
@@ -456,15 +357,15 @@ def _norm_strengths(by_obj) -> dict:
 @pytest.mark.parametrize("pilot,other", [(SOURCES[0], SOURCES[1]), (SOURCES[1], SOURCES[0])])
 def test_W_D23_pilot_base_holds_d_of_the_other_source(pilot, other, measured):
     """W-D23 (I-D26, A10 „baza z drugiego źródła”; §13.20: `base_strengths_path(..., root=out_dir)`): plik przechodzi
-    `load_base_strengths(path, target=pilot)`; `sources = [drugie źródło]`, `q_star = q_r_star = None`; siły = D
-    z `measure_source` drugiego źródła (oba cele, każda para)."""
+    `load_base_strengths(path, target=pilot)`; `sources = [drugie źródło]`, `q_star = q_r_star = 30`; siły = D
+    z `measure_source` drugiego źródła (oba cele, każda para). R13: q = 30 zastępuje `None` z I-D26 (W-D33, R12-C)."""
     from p3net.v006.graph import load_base_strengths
     from scripts.run_experiment_v006 import base_strengths_path
 
     p = base_strengths_path(pilot, root=measured["out"])
     assert p.is_file(), p
     loaded = load_base_strengths(p, target=pilot)
-    assert loaded["q_star"] is None and loaded["q_r_star"] is None
+    assert loaded["q_star"] == 30 and loaded["q_r_star"] == 30
     raw = json.loads(p.read_text(encoding="utf-8"))
     assert raw["target"] == pilot and list(raw["sources"]) == [other]
     want = _norm_strengths(_call_for(measured["calls"], other)["out"]["D"])

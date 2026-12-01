@@ -22,6 +22,7 @@ from committed code).
 - `check_targets_manifest(manifest)` (§13.19 I-D27, §13.20 Q3-52 (a); W-D24): the NB201 source targets (A8-I,
   R2-D6) -- canonical P3 of v005, both NB201 sources, seeds 182-211, b = 350; run root `<commit>-tgt` (Q3-53).
   TGT is not an item of `ITEMS` (A11a: only the track-G arms).
+- `n_contexts_nhb(total_ms, count, *, budget_gpu_h, ...)` (§13.22 I-D36, SP2, R11-B, R11-F, R11-I; W-D29).
 """
 
 from __future__ import annotations
@@ -39,7 +40,7 @@ from typing import Any
 
 from p3net.v006.arms import ARMS, base_sources
 from p3net.v006.graph import FROZEN_MARKER
-from p3net.v006.measure_base import NB201_TARGET_SEEDS, V005_BUDGET, V005_METHOD
+from p3net.v006.measure_base import N_BUD_MIN, NB201_TARGET_SEEDS, V005_BUDGET, V005_METHOD
 
 # ---------------------------------------------------------------------------
 # Stages and items (A11, A11a, R5-A)
@@ -209,6 +210,30 @@ def check_base_measurement(manifest: Mapping[str, Any]) -> None:
             raise ValueError(f"measurement of {late} before the G6a hash (A4)")
         if not _time(manifest.get("measured_at"), "measured_at") > _time(g6a, "g6a_hash_at"):
             raise ValueError(f"measurement of {late} not later than the G6a hash (A4)")
+
+
+# ---------------------------------------------------------------------------
+# Number of contexts of the NHB base (I-D36, SP2)
+# ---------------------------------------------------------------------------
+
+#: SP2: milliseconds of one GPU-hour (B_ms = budget_gpu_h * 3 600 000).
+MS_PER_GPU_H = 3_600_000
+#: SP2, I-D36: factors s_tr and 417 of the denominator of n_bud.
+NHB_S_TR = 2
+NHB_PER_CONTEXT = 417
+
+
+def n_contexts_nhb(total_ms, count, *, budget_gpu_h, s_tr=NHB_S_TR, per_context=NHB_PER_CONTEXT) -> int | None:
+    """W-D29 (I-D36; SP2, R11-B, R11-F, R11-I): n = n_bud = floor(B_ms * count / (per_context * s_tr * total_ms)),
+    B_ms = `budget_gpu_h` * 3 600 000, in exact fractions; `budget_gpu_h` is a decimal number,
+    `Fraction(str(budget_gpu_h))` (Q3-60). `total_ms` = total time and `count` = number of successful trainings of A5.
+    A cost equal to the budget fits; no upper limit (R11-F). `count` = 0, `total_ms` = 0 or n_bud < `N_BUD_MIN` ->
+    None (stop to the author, R11-I)."""
+    if count == 0 or total_ms == 0:
+        return None
+    budget_ms = Fraction(str(budget_gpu_h)) * MS_PER_GPU_H
+    n_bud = int(budget_ms * Fraction(count) // (Fraction(per_context) * Fraction(s_tr) * Fraction(total_ms)))
+    return n_bud if n_bud >= N_BUD_MIN else None
 
 
 # ---------------------------------------------------------------------------

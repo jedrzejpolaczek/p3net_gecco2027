@@ -206,3 +206,9 @@ TOST i A10 w części NKG, tabele R3-TXT dla NKG. Zostają w rejestrze dla ślad
 - **D-G4e (2026-11-28, decyzja autora; recenzja 3C C-08; synteza S9):** w foldzie zagnieżdżonym (T, S) c liczone **na źródłach \ {S, T}**, gdzie się da: FCNet — c per (T, S) z dwóch pozostałych źródeł (kalibracja na jednym, walidacja na drugim, szum połówek A vs B); NB201 — zostaje jedno źródło, więc c z S, z jawnym zastrzeżeniem w prerejestracji; JAHS — N = 0, nie dotyczy. Zastępuje „per cel, 1. źródło foldu” z D-G4b dla runów selekcji.
 - **D-G13a (2026-11-28, decyzja autora; R4 S16):** cele miary dla 9 przestrzeni v005 (także źródeł S w EX1): @50, @75, @100, @200, @350 = mediany kanonicznego P3 z rekordów `c674c91e` (seedy 62–91), liczone skryptem i zapisane z hashem w G6a. Uzupełnia D-G13 (która wymieniała tylko źródła NB201 i II-Plus).
 - **Ramiona eksploracyjne KG-f1, KG-f2 (2026-11-28, decyzja autora; R4 S22):** KG z grafem tylko dla jednego celu (drugi cel: graf pusty jak V0), tylko NB201 cifar10-valid, seedy 122–181, b = 350, opisowo, poza H1′ / H2′; przypisanie efektu KG do f1 i f2 (struktura f2 wspólna dla zbiorów z definicji, HW-NAS-Bench s. 4). Uzupełnia §2.
+- **D-G4f (2026-11-30, decyzja autora; R11-A, R11-G):** c = kwantyl 0,99 |Δ| / (2σ) po przypadkach czystego szumu ze zmianą znaku
+  (wszystkie pary razem, oba kierunki), w górę do 0,25. Zastępuje regułę „≤ 5 % par” z D-G4, D-G4a („brak c”), W-G7, W-G7a;
+  D-G4c: reguła wyniku R11-C, pozostałe postanowienia o σ i funkcji szumu bez zmian. D-G4b, D-G4d, D-G4e: bez zmian (c wciąż osobno
+  od mierzonego źródła).
+- **D-G10a (2026-11-30, decyzja autora; R11-B, R11-F, R11-H):** konteksty: NB201 i FCNet wszystkie na parę; JAHS 64 (seed 6061); NHB n_bud
+  (seed 6062), bez limitu, stop przy n_bud < 4. Zastępuje n_kal w D-G10, SP2 i G1-V15.

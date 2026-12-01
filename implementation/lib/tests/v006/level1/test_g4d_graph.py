@@ -82,21 +82,6 @@ def _e_of(f1, f2):
     return lambda g: (f1(g) - f2(g)) / math.sqrt(2.0)
 
 
-def test_W_D4_calibrate_from_replicas_hand_example(caplog):
-    """W-D4 / W-G7 / W-G7a przez `calibrate_from_replicas` (odpowiedź Q1-44 (iii) (a), I-D4): ręczny przykład z jedną
-    parą (0, 1): f_rep1 = √2 · tablica, f_rep2 ≡ 0 → e = tablica; jedyna zmiana kolejności ma |Δ| = 1,8. Przy σ = 0,5
-    próg c·2σ = c: c = 1 i c = 1,5 zostawiają D(e) > 0 (odsetek 1/1 > 0,05), c = 2 ≥ 1,8 usuwa ją → wynik 2,0.
-    Bez c = 2 w siatce → None i WARNING w loggerze `p3net.v006` (D-G4a)."""
-    import logging
-    from p3net.v006.graph import calibrate_from_replicas
-    r1 = lambda g: math.sqrt(2.0) * _HAND_TABLE[tuple(g.values)]
-    r0 = lambda g: 0.0
-    assert calibrate_from_replicas(r1, r0, _HAND_SPACE, _HAND_CTX, sigma=0.5, grid=(2.0, 1.0, 1.5), alpha=0.05) == 2.0
-    with caplog.at_level(logging.WARNING, logger="p3net.v006"):
-        assert calibrate_from_replicas(r1, r0, _HAND_SPACE, _HAND_CTX, sigma=0.5, grid=(1.0, 1.5), alpha=0.05) is None
-    assert [r for r in caplog.records if r.name.startswith("p3net.v006") and r.levelno >= logging.WARNING]
-
-
 def test_W_D4_noise_strength_hand_example_has_d_case_structure():
     """W-D4 (I-D4: e(x) = (f_rep1(x) − f_rep2(x)) / √2, `noise_strength = pair_strength(e, …)` tą samą procedurą
     co D). Repliki: f_rep1 = √2 · tablica, f_rep2 ≡ 0 → e = tablica → szum ma tę samą liczbę przypadków co D (3 na
@@ -127,21 +112,18 @@ def test_W_D4_noise_strength_equals_pair_strength_of_e():
             assert close(got, d_rank_reference(e, space, i, j, contexts, c=c, sigma=sigma), tol=1e-9), (c, sigma, i, j)
 
 
-def test_W_D4_identical_replicas_no_noise_pairs_so_smallest_c():
-    """W-D4 („przy identycznych replikach kalibracja daje najmniejsze c siatki”): e ≡ 0 → D(e) = 0 dla każdej pary i
-    każdego c siatki, więc odsetek par z D(e) > 0 = 0 ≤ 0,05 już przy najmniejszym c. Odpowiedź Q1-44 (iii) (a):
-    `calibrate_from_replicas(f_rep1, f_rep2, space, contexts, *, sigma, grid, alpha)`; σ = 0 → `min(grid)`."""
-    from p3net.v006.graph import calibrate_from_replicas, noise_strength
+def test_W_D4_identical_replicas_no_noise_pairs():
+    """W-D4 (I-D4): identyczne repliki → e ≡ 0 → `noise_strength` = 0 dla każdej pary i każdego c. Część o kalibracji
+    (najmniejsze c siatki) usunięta z regułą „≤ 5 % par” (R11-A, R11-E; §13.22)."""
+    from p3net.v006.graph import noise_strength
     space = SearchSpace(domains=(CategoricalDomain(values=(0, 1, 2)), CategoricalDomain(values=(0, 1, 2)),
                                  CategoricalDomain(values=(0, 1))))
     f = random_table_function(space, seed=33)
     rng = random.Random(10)
     contexts = [space.sample_uniform(rng) for _ in range(4)]
-    grid = (0.5, 1.0, 2.0, 4.0)
-    for c in grid:
+    for c in (0.5, 1.0, 2.0, 4.0):
         for i, j in all_pairs(3):
             assert noise_strength(f, f, space, i, j, contexts, c=c, sigma=0.0) == 0
-    assert calibrate_from_replicas(f, f, space, contexts, sigma=0.0, grid=(4.0, 2.0, 0.5, 1.0), alpha=0.05) == 0.5
 
 
 # ---------------------------------------------------------------------------

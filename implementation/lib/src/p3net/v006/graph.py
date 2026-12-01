@@ -10,11 +10,13 @@
   run over indices u in range(k_i), the genotype gets `space.domains[i].values[u]`; cell validity
   `cell_valid` on values.
 - noise_level (D-G3, Q1-05): the same formula with the seed in place of the change of the other variable.
-- sigma_estimate, noise_strength, calibrate_from_replicas (I-D3, I-D4, D-G4c, R5-C; W-D3, W-D4),
-  calibration_plan (I-D5, D-G4d, D-G4e; W-D5), reference_graph (I-D6, D-G15a; W-D6), per-fold strengths file
-  (I-D8; W-D8) and the G6b marker (I-D21; W-D18) -- round G4d (interfaces §13.1, §13.2, §13.8).
-- calibrate_c (D-G4, D-G4a, W-G7, W-G7a), top_k_edges (D-G5, R2-D21), combine_sources (D-G6), select_q
-  (D-G7), transfer_q (D-G9, A3), random_graph / perturbed_graph / arm_rng (R2-D12, R2-D20, G1-V7).
+- sigma_estimate, noise_strength (I-D3, I-D4, D-G4c, R5-C; W-D3, W-D4), calibration_plan (I-D5, D-G4d, D-G4e;
+  W-D5), reference_graph (I-D6, D-G15a; W-D6), per-fold strengths file (I-D8; W-D8) and the G6b marker (I-D21;
+  W-D18) -- round G4d (interfaces §13.1, §13.2, §13.8).
+- calibrate_c_quantile (I-D31, R11-A, R11-G; W-D25), pair_contexts (I-D32, R11-B; W-D26), contexts_by_pair (I-D33,
+  Q1-71; W-D27) -- round R11 (interfaces §13.22).
+- top_k_edges (D-G5, R2-D21), combine_sources (D-G6), select_q (D-G7), transfer_q (D-G9, A3), random_graph /
+  perturbed_graph / arm_rng (R2-D12, R2-D20, G1-V7).
 
 This module measures the base on source instances only. The run code (`p3net.v006.elympus`) never imports
 the filter or the strength measurement (W-G8).
@@ -27,12 +29,15 @@ import json
 import logging
 import math
 import random
-from collections.abc import Callable, Mapping, Sequence
+from array import array
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 from statistics import fmean
+
+import numpy as np
 
 from p3net.problem.genotype import Genotype, SearchSpace
 from p3net.v005.common import CELL_EDGES
@@ -46,8 +51,8 @@ Q_GRID: tuple[int, ...] = (0, 5, 10, 20, 30, 50, 75, 100)
 SELECTION_GRID: tuple[int, ...] = (5, 10, 20, 30, 50, 75)
 #: R2-D21: minimum number of edges for q > 0 (our constant, no literature source).
 MIN_EDGES = 3
-#: D-G4 / U-4 (1): alpha of the calibration of c (declared).
-CALIBRATION_ALPHA = 0.05
+#: I-D31 step 3 (R11-A): tolerance on q / step in the rounding of c up to the step
+CEIL_TOLERANCE = 1e-12
 #: W-G11, W-G12 (G1-V7, R2-D20): the per-run graph stream is seed + 10**6.
 ARM_STREAM_OFFSET = 10**6
 #: G2-D12 D1 (author's decision 2026-11-26): NB201 seeds of the noise measurement (777 vs 888).
@@ -159,24 +164,57 @@ def _with(space: SearchSpace, ctx: Genotype, a: int, b: int, ua: int, ub: int) -
     return ctx.with_values(indices=[a, b], new_values=[space.domains[a].values[ua], space.domains[b].values[ub]])
 
 
-def _directed_strength(f, space: SearchSpace, a: int, b: int, contexts, c, sigma) -> float:
+class _PairCells:
+    """Cells of the pair (i, j) on a list of contexts (D-G3): per context, validity (G0-6) and value of f of every
+    (value of i, value of j). f is called lazily, once per context and cell, never on an invalid cell; both
+    directions share the cells."""
+
+    def __init__(self, f: Callable[[Genotype], float], space: SearchSpace, i: int, j: int,
+                 contexts: Sequence[Genotype]) -> None:
+        self._f, self._space, self._i, self._j = f, space, i, j
+        self._contexts = contexts
+        self._ki, self._kj = len(space.domains[i].values), len(space.domains[j].values)
+        # index of a cell: ui * kj + uj; None = value not computed yet
+        self._valid = [[cell_valid(space, self._genotype(ctx, x)) for x in range(self._ki * self._kj)]
+                       for ctx in contexts]
+        self._values: list[list] = [[None] * (self._ki * self._kj) for _ in contexts]
+
+    def _genotype(self, ctx: Genotype, x: int) -> Genotype:
+        return _with(self._space, ctx, self._i, self._j, *divmod(x, self._kj))
+
+    def cases(self, *, reverse: bool) -> Iterator[Iterator[tuple[float, float]]]:
+        """Direction a <- b = i <- j (reverse=True: j <- i): for every value pair (u, w) of a the stream of the valid
+        cases (d1, d2) = (f_{u,b} - f_{w,b}, f_{u,b'} - f_{w,b'}) over the contexts and value pairs (b, b') of b."""
+        ka, kb = (self._kj, self._ki) if reverse else (self._ki, self._kj)
+        step_a, step_b = (1, self._kj) if reverse else (self._kj, 1)
+        for u, w in combinations(range(ka), 2):
+            yield self._value_pair_cases([(u * step_a + b * step_b, w * step_a + b * step_b,
+                                           u * step_a + b2 * step_b, w * step_a + b2 * step_b)
+                                          for b, b2 in combinations(range(kb), 2)])
+
+    def _value_pair_cases(self, quads: Sequence[tuple[int, int, int, int]]) -> Iterator[tuple[float, float]]:
+        f = self._f
+        for ctx, valid, values in zip(self._contexts, self._valid, self._values):
+            for quad in quads:
+                x0, x1, x2, x3 = quad
+                if not (valid[x0] and valid[x1] and valid[x2] and valid[x3]):
+                    continue
+                for x in quad:
+                    if values[x] is None:
+                        values[x] = f(self._genotype(ctx, x))
+                yield values[x0] - values[x1], values[x2] - values[x3]
+
+
+def _directed_strength(cells: _PairCells, reverse: bool, c, sigma) -> float:
     """D(a <- b): mean over value pairs (u, w) of a of the share of cases (b, b', context) with a change
     of the order of u vs w; cases with an invalid cell are skipped (G0-6)."""
-    ka, kb = len(space.domains[a].values), len(space.domains[b].values)
     per_pair = []
-    for u, w in combinations(range(ka), 2):
+    for cases in cells.cases(reverse=reverse):
         changes = total = 0
-        for ctx in contexts:
-            for bv, bv2 in combinations(range(kb), 2):
-                g = (_with(space, ctx, a, b, u, bv), _with(space, ctx, a, b, w, bv),
-                     _with(space, ctx, a, b, u, bv2), _with(space, ctx, a, b, w, bv2))
-                if not all(cell_valid(space, x) for x in g):
-                    continue
-                d1 = f(g[0]) - f(g[1])
-                d2 = f(g[2]) - f(g[3])
-                total += 1
-                if _sign(d1) != _sign(d2) and (c is None or filter_b_counts(d1 - d2, c, sigma)):
-                    changes += 1
+        for d1, d2 in cases:
+            total += 1
+            if _sign(d1) != _sign(d2) and (c is None or filter_b_counts(d1 - d2, c, sigma)):
+                changes += 1
         if total:
             per_pair.append(changes / total)
     return fmean(per_pair) if per_pair else 0.0
@@ -186,8 +224,8 @@ def pair_strength(f: Callable[[Genotype], float], space: SearchSpace, i: int, j:
                   contexts: Sequence[Genotype], *, c: float | None = None, sigma: float = 0.0) -> float:
     """D-G3 (G1-V6 (i)-(iii)): D_rank of the pair (i, j), max of both directions. c=None: exact sign;
     c, sigma: filter B (D-G4, W-G5, W-G6). Measurement of the base only (W-G8)."""
-    return max(_directed_strength(f, space, i, j, contexts, c, sigma),
-               _directed_strength(f, space, j, i, contexts, c, sigma))
+    cells = _PairCells(f, space, i, j, contexts)
+    return max(_directed_strength(cells, False, c, sigma), _directed_strength(cells, True, c, sigma))
 
 
 def _directed_noise(fa, fb, space: SearchSpace, a: int, b: int, contexts) -> float:
@@ -215,20 +253,26 @@ def noise_level(f_seed_a, f_seed_b, space: SearchSpace, i: int, j: int, contexts
                _directed_noise(f_seed_a, f_seed_b, space, j, i, contexts))
 
 
-def calibrate_c(noise_pairs: Sequence[tuple[float, ...]], grid: Sequence[float],
-                alpha: float = CALIBRATION_ALPHA) -> float | None:
-    """W-G7, W-G7a (D-G4, D-G4a, U-4 (1)): the smallest c of the grid at which the share of pairs with
-    D > 0 on pure noise is <= alpha. `noise_pairs`: one tuple per pair, elements = |Delta| / (2 sigma) of
-    the cases with a change of order (Q1-04); a pair has D > 0 at c iff an element is > c.
-    No c meets the condition -> None and a WARNING in the `p3net.v006` logger (stop to the author)."""
-    pairs = [tuple(p) for p in noise_pairs]
-    for c in sorted(grid):
-        share = sum(any(x > c for x in p) for p in pairs) / len(pairs) if pairs else 0.0
-        if share <= alpha:
-            return c
-    _LOG.warning("calibrate_c: no c in the grid gives a share of noise pairs with D > 0 <= alpha = %s "
-                 "(D-G4a: no calibration result, base construction for this source stopped)", alpha)
-    return None
+def pair_contexts(space: SearchSpace, i: int, j: int) -> list[Genotype]:
+    """W-D26 (I-D32, R11-B; Q1-72): every setting of the other variables, variables i and j at the first value of
+    their domain; lexicographic by the position of the value in the domain (last variable fastest), no repeats."""
+    values = [d.values[:1] if k in (i, j) else d.values for k, d in enumerate(space.domains)]
+    return [Genotype(values=v) for v in product(*values)]
+
+
+def contexts_by_pair(space: SearchSpace, contexts) -> dict[Pair, list[Genotype]]:
+    """W-D25, W-D27 (I-D31, I-D33; Q1-71): `contexts` as a map {(i, j): list} in the order of `all_pairs(space.n)`.
+    A list gives the same list for every pair; a map with a missing or a foreign pair -> ValueError."""
+    pairs = all_pairs(space.n)
+    if not isinstance(contexts, Mapping):
+        shared = list(contexts)
+        return {p: shared for p in pairs}
+    if set(contexts) != set(pairs):
+        missing = [p for p in pairs if p not in contexts]
+        foreign = [p for p in contexts if p not in set(pairs)]
+        raise ValueError(f"contexts per pair (I-D33): missing pairs {missing}, foreign pairs {foreign}")
+    # OPEN I1-18: an empty list of a pair is accepted (no case, D = N = 0)
+    return {p: list(contexts[p]) for p in pairs}
 
 
 def sigma_estimate(f_rep1: Callable[[Genotype], float], f_rep2: Callable[[Genotype], float],
@@ -253,25 +297,30 @@ def noise_strength(f_rep1: Callable[[Genotype], float], f_rep2: Callable[[Genoty
     return pair_strength(_noise_function(f_rep1, f_rep2), space, i, j, contexts, c=c, sigma=sigma)
 
 
-def calibrate_from_replicas(f_rep1: Callable[[Genotype], float], f_rep2: Callable[[Genotype], float],
-                            space: SearchSpace, contexts: Sequence[Genotype], *, sigma: float,
-                            grid: Sequence[float], alpha: float = CALIBRATION_ALPHA) -> float | None:
-    """W-D4, W-G7, W-G7a (I-D4, D-G4, D-G4a, D-G4c; §13.8 Q1-44 (iii)): the smallest c of the grid at which the
-    share of pairs (`all_pairs(n_vars)`) with D(e) > 0 is <= alpha; `sigma` = the one constant of
-    `sigma_estimate` (the same filters D). sigma = 0 -> min(grid) (§13.8). No c meets the condition -> None
-    and a WARNING in the `p3net.v006` logger (D-G4a: stop to the author)."""
-    if not grid:
-        raise ValueError("empty grid of c")
+def calibrate_c_quantile(f_rep1: Callable[[Genotype], float], f_rep2: Callable[[Genotype], float],
+                         space: SearchSpace, contexts: Sequence[Genotype] | Mapping[Pair, Sequence[Genotype]], *,
+                         sigma: float, quantile: float = 0.99, step: float = 0.25) -> float:
+    """W-D25 (I-D31; R11-A, R11-G; D-G4c): c from the pure noise e = (f_rep1 - f_rep2) / sqrt(2).
+
+    `contexts` = list or map {(i, j): list} as in I-D33 (missing / foreign pair -> ValueError before any query,
+    Q1-71). Cases: the cases of D (`_PairCells.cases`: all pairs together, both directions, cases with an invalid
+    cell skipped) with a change of sign; x = |Delta e| / (2 sigma), Delta e as in D-G4. sigma = 0 or no case -> 0.0;
+    otherwise q = `numpy.quantile(x, quantile, method="linear")`, c = ceil(q / step - 1e-12) * step. No upper limit,
+    always a number. Defaults = `measure_base.C_QUANTILE`, `measure_base.C_STEP` (R11-A)."""
+    by_pair = contexts_by_pair(space, contexts)
     if sigma == 0:
-        return min(grid)
-    pairs = all_pairs(space.n)
-    for c in sorted(grid):
-        positive = sum(noise_strength(f_rep1, f_rep2, space, i, j, contexts, c=c, sigma=sigma) > 0 for i, j in pairs)
-        if (positive / len(pairs) if pairs else 0.0) <= alpha:
-            return c
-    _LOG.warning("calibrate_from_replicas: no c in the grid gives a share of noise pairs with D > 0 <= alpha = %s "
-                 "(D-G4a: no calibration result, base construction for this source stopped)", alpha)
-    return None
+        return 0.0
+    e = _noise_function(f_rep1, f_rep2)
+    x = array("d")
+    for (i, j), pair_ctx in by_pair.items():
+        cells = _PairCells(e, space, i, j, pair_ctx)
+        for reverse in (False, True):
+            for cases in cells.cases(reverse=reverse):
+                x.extend(abs(d1 - d2) / (2.0 * sigma) for d1, d2 in cases if _sign(d1) != _sign(d2))
+    if not x:
+        return 0.0
+    q = float(np.quantile(np.frombuffer(x, dtype=float), quantile, method="linear"))
+    return float(math.ceil(q / step - CEIL_TOLERANCE) * step)
 
 
 def calibration_plan() -> list[dict]:

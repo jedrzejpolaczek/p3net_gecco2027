@@ -904,3 +904,152 @@ dla obu źródeł). R9-I zastępuje odpowiedź Q3-23 (dosłowny `git diff` wzgl�
 
 Dwa odczytania przyjęte bez pytania (do sprzeciwu autora kart): „przed odczytem śladów” (I2-33 pkt 4) = żaden plik runu
 ani frontu nie jest otwarty; `quarantine/` (I2-31) = `<run root>/quarantine/` (tylko bezpośrednio pod run rootem).
+
+# Runda R11-1 (2026-11-30) — §13.22, R11, runda 42
+
+## Q3-57 — σ w `calibrate_c_quantile` sterownika NB201
+
+**Miejsce:** §13.22 I-D31 (`sigma` jest argumentem), I-D35 (nie mówi, jakie σ podaje sterownik); I-D25 (σ_k =
+`sigma_estimate` na konfiguracjach przebiegu D bez filtra) jest w części o kalibracji c zastąpione.
+
+- (a) σ_k z tego samego przebiegu D co w `measure_source` (pole `sigma` wyniku), więc c i filtr B mają jedną skalę.
+- (b) σ_k liczone osobno (np. tylko na kontekstach albo na całej siatce).
+
+**W testach:** (a), `test_W_D28_sigma_of_c_equals_sigma_of_d` (tolerancja względna 1e-12).
+
+## Q3-58 — `"c_quantile"` w pliku `measure__NB201__<dataset>.json`
+
+- (a) Rząd kwantyla `C_QUANTILE` = 0,99 (liczba).
+- (b) Wartość kwantyla q przed zaokrągleniem, per cel. `calibrate_c_quantile` zwraca tylko c, więc (b) wymaga osobnego
+  rachunku albo zmiany sygnatury.
+
+**W testach:** (a), `test_W_D28_file_c_quantile`.
+
+## Q3-59 — `"n_noise_cases"`
+
+- (a) Mapa per cel {k: liczba przypadków, które weszły do kwantyla (ze zmianą znaku, I-D31 krok 2)}.
+- (b) Liczba wszystkich poprawnych przypadków szumu, także bez zmiany znaku.
+- (c) Jedna liczba dla obu celów.
+
+Dla (a) i (b): skąd sterownik bierze liczbę, skoro `calibrate_c_quantile` zwraca tylko `float`?
+**W testach:** (a), `test_W_D28_file_n_noise_cases` (liczone niezależnie).
+
+## Q3-60 — `budget_gpu_h` typu `float` w `n_contexts_nhb`
+
+**Miejsce:** I-D36 „w ułamkach dokładnych”.
+
+- (a) Liczba dziesiętna z manifestu: 0,3 = 3/10 (`Fraction(str(x))`); koszt równy budżetowi mieści się (SP2).
+- (b) Dokładna wartość binarna `float` (`Fraction(x)`): 0,3 < 3/10, więc na progu n jest o 1 mniejsze.
+
+**W testach:** (a), `test_W_D29_decimal_budget` (0,3; 2,3; 10,7). Pozostałe testy W-D29 mają budżety całkowite.
+
+## Q3-61 — `context_seed` przy kontekstach `pair_contexts` (bez testu)
+
+`measure_source` wymaga `context_seed` (§13.8, Q1-50), a `pair_contexts` nie losuje i `BASE_CONTEXT_SEED` jest usunięte.
+(a) `context_seed=None`; (b) argument opcjonalny / pominięty. Dotyczy też postaci mapy `n_contexts` w JSON (klucze-pary).
+Testy nie sprawdzają żadnej z tych form.
+
+**Odczytanie przyjęte bez pytania:** odmowa `main(["calibrate"])` = wyjątek `ValueError`, `SystemExit` z kodem ≠ 0 albo
+zwrócony kod ≠ 0.
+
+# Runda R11-2 (2026-11-30) — odpowiedzi autora na Q3-57–Q3-61
+
+Decyzje autora 2026-11-30; przy sprzeczności z §13.22 obowiązują one. Wszystkie pytania zamknięte:
+
+- **Q3-57 — (a):** σ_k dla `calibrate_c_quantile` z tego samego przebiegu D. Marker zdjęty.
+- **Q3-58 — (a):** `"c_quantile"` = 0,99. Marker zdjęty.
+- **Q3-59:** pole `"n_noise_cases"` usunięte; `test_W_D28_file_n_noise_cases` usunięty.
+- **Q3-60 — (a):** `budget_gpu_h` jako liczba dziesiętna (`Fraction(str(x))`). Marker zdjęty.
+- **Q3-61 — (a):** przy kontekstach `pair_contexts` `context_seed = None`, `n_contexts` = lista `[[i, j, liczba], ...]`
+  posortowana po (i, j). Nowy test `test_W_D28_file_context_seed_and_n_contexts`.
+- Odmowa `main(["calibrate"])`: odczytanie z rundy R11-1 przyjęte.
+
+Nowych niejasności brak. Markerów `needs_clarification` w testach sesji 3: 0.
+
+# Runda R13-1 (2026-11-30) — §13.23, §13.24
+
+## Q3-62 — sygnatury `save_oracle_strengths` / `load_oracle_strengths`
+
+**Miejsce:** §13.23 I-D38 podaje nazwy i pola pliku, nie argumenty.
+
+- (a) `save_oracle_strengths(base_strengths, path, *, target, q_star, manifest)` i `load_oracle_strengths(path, *, target)` — wzór
+  I-B6; klucze sił 0 / 1.
+- (b) `save_oracle_strengths(wynik measure_oracle, path, *, q_star)`.
+
+**W testach:** (a), przez `_save_oracle` (jedno miejsce). `load_oracle_strengths` nie jest wołane wprost. Do uzgodnienia z testami
+W-D31. Osobno: czy `load_oracle_strengths` odmawia pliku innego celu (testy: tak, wg W-C2)?
+
+## Q3-63 — skąd `run_single_v006` bierze plik oracle
+
+**Miejsce:** I-D38 (`results/v006/oracle/oracle__<instancja>.json`), I-D39 (`_strengths_file`); brak punktu podstawienia katalogu.
+
+- (a) argument `run_single_v006(..., oracle_dir=None)` i stała `ORACLE_DIR`.
+- (b) katalog `oracle` obok `base_dir` (`base_dir.parent / "oracle"`).
+
+`<instancja>` w nazwie: kodowanie §12.1 (`oracle__NB201__cifar100.json`).
+**W testach:** plik leży w `<tmp>/oracle/` obok `<tmp>/base`; `oracle_dir` podany, jeśli istnieje; `ORACLE_DIR` podmienione, jeśli
+istnieje. Testy przechodzą przy (a) i (b).
+
+## Q3-64 — dwa istniejące testy sprzeczne z §13.24 (poza listą plików tej rundy)
+
+1. `test_v006_harness.py::test_W_H1_v006_kinds_go_through_build_v006_method`: każdy `method` z `configs/methods/v006_*.yaml` musi być
+   w `V006_METHODS`; I-D41 mówi „obok `V006_METHODS`” i każe nazwać plik `v006_p3net_gate_q.yaml`.
+   (a) bramka poza `V006_METHODS`; W-H1 wyłącza `v006_p3net_gate_q`. (b) bramka w `V006_METHODS`.
+2. `test_v006_g4d_r17.py::test_I2_22_nb201_source_configs_enumerated`: dokładnie 12 konfiguracji źródeł NB201 i żadna inna; `q3cost__*`
+   (I-D43) to dwie nowe → 14, a `_nb201_source_cfg_files` musi objąć `q3cost__*` (wtedy `test_I2_22_source_seed_null` + 2 przypadki).
+   Czy `q3cost__*` są w `configs/search_spaces/` (testy: tak)?
+
+**W testach:** (a), `test_W_D34_gate_kind_is_not_a_track_g_kind`; obu plików nie zmieniono (zlecenie wymienia tylko `test_v006_r13.py`
+i `test_v006_r9.py`). Bez zmiany oba testy będą czerwone po implementacji wg (a).
+
+## Q3-65 — nazwy przestrzeni i run root planu `v006-q3-spaces9.yaml`
+
+- (a) `search_spaces` z `v005.yaml` (`*_v005`, jak rekordy `c674c91e`). (b) `*_v006` tych samych instancji.
+
+Run root: I-D42 podaje `<commit>-q3` przy planie II-Plus; czy `spaces9` ma ten sam run root? `v005.yaml:9` (za §11.3): jeden plik =
+jeden plan = jeden run root, więc przy wspólnym commicie kolidują manifesty.
+**W testach:** (a), `test_W_D35_spaces9_are_v005_search_spaces`; run root tylko `run_root_for(item="q3")`.
+
+## Q3-66 — Q3COST: pola manifestu, raport, `run_item`, plan
+
+- Manifest: (a) `method`, `instances`, `seeds`, `b` jak `check_targets_manifest` (Q3-52); (b) inne nazwy.
+- Raport: (a) `closed_report("Q3COST", values, log_path=…)`; (b) osobna funkcja.
+- Strażnik pojedynczego runu: (a) `item: Q3COST` w `q3cost__*`, `run_item` → `("Q3COST", None)` albo `ValueError` (wzór I2-30);
+  (b) tylko manifest.
+- Plan potoku dla 6 runów i run root: §13.24 ich nie nazywa (bez testu).
+
+**W testach:** wszędzie (a).
+
+## Q3-67 — nazwa pola z liczbą przeuczeń surogatu
+
+**Miejsce:** I-D44. `stop_reason` i `evaluations_used` testowane w `"v006"` (§13.9). (a) `"v006"["surrogate_fits"]` = liczba dopasowań w
+runie (= zdarzenia `surrogate_fit`, W-Q9); (b) inna nazwa albo miejsce (`diagnostics`).
+**W testach:** (a), `test_W_D37_surrogate_refits_recorded`.
+
+## Q3-68 — gdzie liczona jest awaria runu (bez testu)
+
+I-D44 / W-D37 „nie jest liczony jako awaria”: interfejs nie nazywa funkcji, która liczy awarie (pole `failures` raportu Q3COST, status
+punktu w potoku, kwarantanna, wznowienie krótkiego runu). Testy sprawdzają: brak wyjątku, zapis przez `persist_run_v006`, format.
+Proszę o nazwę funkcji albo o regułę (awaria = wyjątek / brak pliku).
+
+**Odczytania przyjęte bez pytania (do sprzeciwu):** „każde inne ramię odmawia” = ramiona grafowe (V0, V0-v005-order i MO-LS pliku sił
+nie czytają, W-H3); „plan N-5 bajtowo” = sha256 przy CRLF (kopia robocza) albo LF; II-Plus: komórka niepoprawna = reguła ścieżki
+G0-6 / Validity #33 na `CELL_EDGES`; `exploration_collapse` w teście symulowany pustą propozycją i atrybutem `stop_reason`.
+
+# Runda R13-2 (2026-12-01) — odpowiedzi autora na Q3-62–Q3-68
+
+Wszystkie pytania zamknięte, markery zdjęte:
+
+- **Q3-62 — (a):** `save_oracle_strengths(base_strengths, path, *, target, q_star, manifest)`; `load_oracle_strengths(path, *, target)`
+  → `{"base_strengths", "q_star"}`.
+- **Q3-63 — (a):** `run_single_v006(..., oracle_dir=None)` → `ORACLE_DIR` = `results/v006/oracle`. Wariant (b) usunięty z testów.
+- **Q3-64:** 1 — (a), wyjątek `v006_p3net_gate_q.yaml` w teście W-H1; 2 — dokładnie 14 konfiguracji źródeł NB201.
+- **Q3-65 — (a):** `*_v005`; run root `<commit>-q3s9`.
+- **Q3-66:** pola manifestu i `closed_report` — (a); run root `<commit>-q3cost`.
+- **Q3-67 — (a):** `"v006"["surrogate_fits"]`.
+- **Q3-68:** awaria = wyjątek potoku; `exploration_collapse` nim nie jest.
+- **I2-35:** pole `"n_kal"` w `measure__NB201__<dataset>.json` nie występuje.
+
+Odczytania przyjęte bez pytania (do sprzeciwu): `item: Q3COST` i `run_item` wg wzoru I2-30 (odpowiedź Q3-66 go nie wymienia);
+`ORACLE_DIR` w `scripts/run_experiment_v006.py` obok `BASE_DIR`; plan potoku dla Q3COST nadal nienazwany (bez testu).
+Nowych pytań brak.

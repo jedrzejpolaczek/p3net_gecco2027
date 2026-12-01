@@ -166,3 +166,16 @@ Różnica median (różnica średnich); raportujemy obie, bez głównej (R8-G). 
 - **Zastrzeżenia.** s, τ = założenia; populacja dwóch niezależnych ramion, ρ wpływa tylko przez MDE; różnica median
   zależy od s mocniej niż różnica średnich. Pole `main` w JSON i docstring skryptu zawierają dawną propozycję (różnica
   median); zastępuje ją R8-G.
+
+## 6. D-G4c po decyzji R11 (zapis 2026-11-30)
+
+- **Zmiana reguły wyniku:** rejestr R11-C (górna granica 95 % bootstrapu średniego D par ≤ 0,01). Reguła §1 (R8-D) i jej
+  wyniki n = 8 / 16 / 32 zostają jako wynik **dawnej** reguły. Powtórka D-G4c z nową kalibracją c: po zmianie kodu, na
+  „uruchom”, koszt podany wcześniej (n = 8: 4 683 s, n = 32: 18 986 s dla dawnej reguły; nowa NIESPRAWDZONE).
+- **Symulacja sprawdzająca wyprowadzenie (2026-11-30, bez danych benchmarku, 40 replikacji na wiersz):** średnie D pary przy
+  c zaokrąglonym do siatki: szum normalny 0,0025–0,0039, t₃ 0,0050–0,0055; najgorsza pojedyncza replikacja 0,0121 (t₃, n = 8).
+  Seed zależał od `hash()` Pythona, więc **liczby nieodtwarzalne**; do artykułu nie wchodzą, powtórka ze stałym seedem
+  w skrypcie D-G4c.
+- **Skrypt nowej wersji** (2026-11-30): `calc/dg4c_synthetic_v2.py` (sha256 `4f47d14c…e69a083e`), wszystkie konteksty (`pair_contexts`), zapis częściowy,
+  reguła R11-C (0,975 kwantyl bootstrapu średniego D par ≤ 0,01); nieuruchomiony; koszt ok. 0,5–1 h zegara na 6 procesach [SZACUNEK; `time`
+  poda pomiar]; uruchomić po zmianie `graph.py` z I1-18 (b).

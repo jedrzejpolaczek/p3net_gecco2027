@@ -120,6 +120,12 @@ R2-D14, R3-N3, R3-N6, U-1 (a), U-2 (a), U-4 (3); `../g2/v006-g2-decisions.md` G2
 - f2 to czas na V100 z danych twórców; baza f2 z wycinka G1-15 pochodzi z innego sprzętu (G1-15: transfer między
   sprzętami).
 
+- **Komórki równoważne (S23-A+, decyzja autora 2026-11-30).** Dane uczące: 4 096 kodów [SPR, S23], treningi dla 1 011
+  unikalnych architektur (s. 5) [SPR]. Wejście surogatu: sześć cech „through label encoding” (s. 6) [SPR]; czy równoważne
+  komórki dostają te same wartości: NIESPRAWDZONE, po G7 opisowo. Adapter bez kanonizacji. Wnioski dotyczą funkcji
+  benchmarku, nie prawdziwych treningów; sztucznych zależności między krawędziami nie można wykluczyć (V0 może je odkryć,
+  KG ma graf z G1-15) [MÓJ WNIOSEK].
+
 ## 6. Do sprawdzenia przed zatwierdzeniem lub przy N-3 (fakty, nie decyzje)
 
 1. **Definicja `total_time`:** czy obejmuje walidację (NHB-II v005 używał `total_trainval_time`) — NIESPRAWDZONE;

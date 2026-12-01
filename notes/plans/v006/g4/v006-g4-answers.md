@@ -770,3 +770,178 @@ SHA256SUMS.
 ## Następne kroki
 
 1. Decyzja autora o kolejności: rundy kodu (R10, Q-3, brakujące skrypty) przed jobami NB201 czy odwrotnie [otwarte].
+
+# Runda 40 (2026-11-30) — fronty i kalibracja na `3568b9627`, decyzja S23
+
+Zapis na polecenie autora „zapisz” (2026-11-30). Kopia: `g4/backup-round41/`; SHA256SUMS.
+
+- **Commit autora `3568b9627`** (13:57:41); drzewo czyste; sumy testów zgodne z `tests-v006-sha256-before-r9-impl-2.txt` [SPR].
+- **Fronty NB201 przebudowane** (cifar100 446 s, ImageNet16-120 302 s, exit 0, `g6a/calc/fronts_run2.log`); `sha256` obu
+  frontów równe wersji z `f39a5b191` [SPR]. Sprostowanie: strażnik `check_front_for_hash` nie odrzuca frontu ze starszego
+  czystego commitu (`stages.py:397`); zdania R9-F „fronty do przebudowy po każdym (strażnik)” kod nie egzekwuje.
+- **Kalibracja** (`g6a/calc/nb201_calibrate_run.log`; 14:12:06–14:39:32, 1 646 s, exit 1 = brak n_kal; mój szacunek
+  9–18 min był za niski). Wynik: `results/v006/base/n_kal__NB201.json`, sha256 `f9df22a0…8c54c4`. **`n_kal = None` → stop
+  (R9-B).** Dwie niezależne przyczyny [SPR, plik wyniku]:
+
+  | | cifar100 | ImageNet16-120 |
+  |---|---|---|
+  | c dla f1 przy m = 2 / 4 / 8 | 6,75 / 7,25 / 7,5 | 5 / 5 / 8 |
+  | c dla f1 przy m = 16, 32, 64 | brak (siatka do 8) | brak |
+  | c dla f2 (σ = 0) | 0 | 0 |
+  | Jaccard f2 przy n = 32, q = 5 / 10 / 20 / 30 / 50 / 75 | 1 / 1 / 1 / 0,67 / 0,78 / 1 | 1 / 1 / 1 / 1 / 0,78 / 1 |
+
+  1. f1: c rośnie z liczbą kontekstów ponad siatkę (para szumu „dodatnia”, gdy choć jeden przypadek przekracza próg,
+     [MÓJ WNIOSEK z `graph.py`]); D-G4c (szum normalny) dawał najwyżej 5,5. Cięższe ogony lub niejednorodny szum:
+     hipoteza, NIESPRAWDZONE.
+  2. f2: próg Jaccarda 0,9 przy 15 parach oznacza identyczne zbiory: jedna zamiana krawędzi daje 0,67 / 0,78 / 0,85 przy
+     k = 5 / 8 / 12 [MÓJ RACHUNEK: (k − 1) / (k + 1)]. Sama szersza siatka c nie wystarczy.
+
+  Wstrzymane: `measure`, EX2, EX4, EX5, SP2 po A5. Niewstrzymane: cele NB201 (TGT), interfejs R10, Q-3.
+- **S23: A+** (rejestr R4, S23-A+). Rekomendacja autora kart zmieniała się w rozmowie (A+ → B → „1 + 2” → T → B); decyzja
+  autora: A+. Konfrontacja z literaturą po pytaniu autora (wcześniej tylko Hirose 2021, 2026):
+  - NAS-Bench-201 s. 13: „we train and evaluate every architecture without considering isomorphism”; równoważne komórki
+    „might have different outputs”. Na NB201 różnice pochodzą z osobnych treningów, na II-Plus z surogatu [MÓJ WNIOSEK].
+  - NAS-Bench-101 s. 11: duplikaty usuwane przy zbieraniu danych; BANANAS s. 26: „isomorphism-removing subroutine”, bez
+    niej algorytmy „may perform significantly worse” (kontrargument za kanonizacją).
+  - Nosek i in. 2018 s. 6–7: test na istniejących danych zależy od tego, „whether decisions about the analysis plan are
+    blind to the data” (przeciw C).
+  - Hirose 2026 s. 10: „inherent estimation errors”; s. 11: średni τ 0,940; wartości dla naszych dwóch celów w tabeli-
+    obrazku, nieodczytane. NAS-Bench-301 (Siems i in.): PDF brak, `refs.bib` brak.
+- **Nieskonfrontowane z literaturą:** rekomendacja diagnozy kalibracji, propozycje R10 i Q-3 (tylko rejestr i kod).
+
+## Następne kroki
+
+1. Kalibracja: przegląd literatury (stabilność zbiorów, próg dla maksimum szumu), skrypt diagnozy na „napisz”, potem
+   decyzja autora o c i o n osobno.
+2. Cele NB201 (TGT, 60 runów) na „uruchom”, z kosztem.
+3. Propozycje R10 i Q-3 omówione na czacie; nie są zapisane.
+
+# Runda 41 (2026-11-30) — diagnoza kalibracji, literatura, decyzje R11
+
+Zapis na polecenie autora „zapisz” (2026-11-30). Kopia: `g4/backup-round42/`; SHA256SUMS.
+
+- **Skrypt diagnozy** `g6a/calc/nb201_noise_diag.py` (sha256 `4bba04f3…c25cd`; reguły odczytu w docstringu przed runem, progi =
+  wybór autora kart); run 15:18:51–15:35:09 na polecenie autora „uruchom”, commit `3568b9627`, `table` 871 s, `run` 27 s,
+  exit 0. Źródła NB201 (777 / 888), bez instancji docelowej. Log `nb201_noise_diag_run.log`, tablica
+  `nb201_sources_table.npz`, wynik `nb201_noise_diag.json`. Postęp `table` nie drukował się (indeksy podzielne przez 1 000 to
+  komórki niepoprawne), bez wpływu na wynik.
+- **Kontrola:** σ i c przy m = 2, 4, 8 identyczne jak w kalibracji (6,75 / 7,25 / 7,5; 5 / 5 / 8) [SPR].
+- **Odczyt (reguły sprzed runu):** Q1 wymagane c m = 8 → 64: 7,5 → 8,5 (cifar100), 8 → 17,75 (ImageNet16-120); „wzrost
+  strukturalny” spełniony tylko na ImageNet16-120. Q2 rozrzut kwintyli 1,49 / 1,92 (próg 2: nie); maksimum ze skalą lokalną
+  0,93 / 0,70 (≤ 0,75: tylko ImageNet16-120); kurtoza nadmiarowa 6 / 73. Q3 obserwowane maksimum poniżej kwantyla 0,95 przy
+  losowych znakach (oba). Q4 grafy 777 vs 888, wszystkie konteksty, f1: bez filtra najniższy Jaccard 0,67 / 0,5; c = 4:
+  0,78 (q = 50), poza tym 1; c = 8: 1 wszędzie; „żadne n nie przejdzie” = tak (oba). Q5 D f2 prawie remisowe
+  (0,259 / 0,245 / 0,196 / 0,195 / 0,189…).
+- **n_bud** ok. 4–10 [MÓJ RACHUNEK: 168 GPU-h / (417 × 2 × 0,02–0,0475 GPU-h); czas treningu to szacunek z A5].
+- **Literatura (przegląd celowany, nie systematyczny):**
+  - [W, pobrane i przeczytane, PDF-u w repo brak] Nichols i Hayasaka 2003, s. 4–5: próg FWE = kwantyl rozkładu maksimum;
+    s. 16: permutacja wymaga wymienności. Kuncheva 2007, s. 2: I_C = (rN − k²) / (k(N − k)). Nogueira i in. 2018, s. 45–46:
+    Jaccard bez poprawki na przypadek; s. 14–15: przedziały ufności. „Heed the Noise”, s. 2.
+  - [L] wdVIG GECCO'25, s. 1: „it may be hard to decide what threshold shall we use”; SLL GECCO'26, s. 1: „the weighted
+    non-monotonicity check is not available”, s. 7: test niemonotoniczności „much less sensitive to noise”.
+  - Źródło wtórne: DG2 (próg z błędu zaokrągleń). Do cytowania w tekście: wymaga PDF-u i `refs.bib`.
+- **Karta decyzji (c i n) omówiona na czacie; decyzje: C2, N1 → rejestr R11.** Sprostowanie w rozmowie: reguła wyniku D-G4c
+  (R8-D) przy C2 prawie na pewno nie przejdzie (każda para ma ponad tysiąc przypadków), stąd R11-C.
+
+## Następne kroki
+
+1. Interfejs §13.22 (zmiana kalibracji i pomiaru bazy) i własności W — propozycja do zatwierdzenia, potem rundy testów.
+2. Cele NB201 (TGT) na „uruchom”. 3. D-G4c z nową regułą po zmianie kodu. 4. R10, Q-3: bez zmian (niezapisane).
+
+# Runda 42 (2026-11-30) — cele NB201, §13.22, decyzje R11-D–R11-J i R12
+
+Zapis na polecenie autora „zapisz wszystko” (2026-11-30). Kopia: `g4/backup-round43/`; SHA256SUMS.
+
+- **Cele NB201 (TGT)** uruchomione na polecenie autora „uruchom”; commit `3568b9627`, drzewo czyste; run root
+  `results/runs/3568b962-tgt`; 60 / 60 runów (30 na źródło, seedy 182–211, b = 350, 350 wykorzystanych ewaluacji), kwarantanna
+  pusta, 176 s, exit 0 (`g6a/calc/nb201_tgt_run.log`); skrypt celów 11 s, exit 0 (`nb201_tgt_targets.log`). Plik
+  `results/v006/targets/targets__NB201_sources.json`, sha256 pliku `735cb073…2babb`, sha256 celów `587a7a7f…bf4cb` [SPR]. Mediany IGD+
+  maleją z budżetem (cifar100 0,123 → 0,024; ImageNet16-120 0,118 → 0,027). Runy i cele są nieśledzone w gicie.
+- **§13.22** w interfejsach; decyzje autora R11-D–R11-J; R10 = O1, Q-3 = P1 (R12). Usunięto z propozycji błędną kalibrację c wewnątrz
+  `measure_source` (R11-D).
+- **Niezmienione, do zmiany razem z testami i kodem:** claim C-V03, W-G7 / W-G7a w testach, skrypt D-G4c (nowa wersja z R11-C),
+  opis D-G15.
+
+## Następne kroki
+
+1. Prompty T1 / T3 dla §13.22 — na „napisz prompty”. 2. §13.23 (R10) i §13.24 (Q-3): propozycje do zatwierdzenia.
+3. Po implementacji: D-G4c, baza NB201, EX2 / EX4.
+
+# Runda 43 (2026-11-30) — R11-1 i R11-2: raporty testerów, odpowiedzi, agenci
+
+Zapis na decyzję autora „Zapisz i uruchom I1 i I2” (AskUserQuestion 2026-11-30). Kopia: `g4/backup-round44/`; SHA256SUMS.
+
+- **R11-1 (sesje ręczne T1, T3; liczby autorów testów, niepowtórzone):** T1: 49 nowych testów (93 przypadki), 6 zmienionych, 24 usunięte
+  (36 przypadków), 84 padające przed implementacją, 5 markerów (Q1-71–Q1-75); T3: 48 nowych przypadków (W-D28, W-D29), W-D23
+  przepisane, 6 usuniętych, 4 markery (Q3-57–Q3-60). Kod źródłowy w trakcie rundy niezmieniony [SPR, `git diff HEAD`].
+- **Odpowiedzi Q1-71–Q1-76, Q3-57–Q3-61:** decyzje autora 2026-11-30, w §13.22 („Doprecyzowania”).
+- **R11-2 (agenci bez kontekstu, uruchomieni przez autora kart na ustalenie autora z 2026-11-30; pracowali w katalogu bez `p3net/v006`):**
+  T1 zdjął 5 markerów, zmienił 2 testy, dodał 1; T3 zdjął 3 markery, usunął `test_W_D28_file_n_noise_cases`, dodał 1. Zmienione tylko
+  pliki dozwolone [SPR, porównanie z sumami sprzed rundy], końce linii zachowane. Po scaleniu: 141 przypadków w nowych plikach, 10
+  przechodzi, 131 pada albo kończy się błędem fixture (przed implementacją), markerów `needs_clarification` 0; zbieranie `level1`
+  i `experiments/tests/v006`: 1 349 testów bez błędów.
+- **Niezależność testów (do Limitations):** (a) T3 (R11-1) wypisał sygnatury implementacji (`grep '^def'`) i linie 185–200
+  `v006_measure_nb201_base.py` do `/dev/null`: wyjście poza zakaz czytania kodu, treści nie widział. (b) Od R11-2 testerzy
+  i implementujący to agenci tego samego modelu co autor kart (autor kart pisze prompty i pierwszy widzi raporty); kod źródłowy
+  jest poza katalogiem agenta, zakaz czytania poza nim jest tylko w prompcie. (c) Agent T1 utworzył i usunął poza katalogiem pracy
+  katalog z kopiami własnych plików.
+- **Uzupełnienie R11-2 → R11-3:** test na Q1-76 (T1, agent) przed zamrożeniem.
+
+## Następne kroki
+
+1. Sumy kontrolne SHA-256 testów (`g4/tests-v006-sha256-before-r11-impl-1.txt`). 2. I1, potem I2 (agenci). 3. Weryfikacja autora kart.
+
+# Runda 44 (2026-11-30) — §13.23, §13.24, implementacja I1 (R11), przygotowanie rundy R13
+
+Zapis na polecenie autora „zapisz” (2026-11-30). Kopia: `g4/backup-round45/`; SHA256SUMS.
+
+- **R11-3 (T1, agent):** 3 testy (4 przypadki) na Q1-76; testy zamrożone: `g4/tests-v006-sha256-before-r11-impl-1.txt` (36 plików, markerów 0,
+  145 przypadków w nowych plikach; 132 padały, 10 przechodziło, 3 błędy fixture przed implementacją) [SPR].
+- **I1 (R11, agent):** zmienione `graph.py`, `measure_base.py`, `v006-implementer-questions.md` (I1-18). Raport: `level1` 816 passed
+  (106,6 s). Weryfikacja autora kart [SPR]: sumy testów zgodne, `pair_strength` i `noise_level` stare i nowe na funkcji sztucznej (dwie
+  przestrzenie, 600 porównań) 0 różnic. Pozostałe liczby z raportu niepowtórzone. I2: w toku.
+- **§13.23 (R10) i §13.24 (Q-3)** zapisane; decyzje R12-C, R12-D, I1-18 (b).
+- **Sprawdzone przez autora kart [SPR]:** `arms.py` `_kg_graph` przy `q = None` → pusty graf; `test_v006_r9.py:367` wymaga `q_star is None`
+  (do zmiany w R13); API NHB-II przyjmuje seed i klucz tabeli zawiera seed oraz `hashv` [SPR, `nashpobench2api/api.py:122-165`]; że kody równoważnych komórek mają ten
+  sam wynik w NHB-II: [MÓJ WNIOSEK, hash architektury]; wartości nieczytane.
+
+## Następne kroki
+
+1. Raport I2 i pełne pytesty. 2. Runda R13: T1 i T3 (agenci) dla I1-18 (b), §13.23, §13.24; decyzja autora „uruchom T1 i T3 po I2” (2026-11-30).
+
+# Runda 45 (2026-11-30) — raport I2 (R11), weryfikacja, przygotowanie R13
+
+Zapis na polecenie autora „zapisz” (2026-11-30). Kopia: `g4/backup-round46/`; SHA256SUMS.
+
+- **I2 (R11, agent):** `v006_measure_nb201_base.py` (I-D35), `stages.py` (I-D36), `v006-implementer-questions.md` (I2-35). Raport:
+  `experiments/tests/v006` 537 / 537 (712,6 s), `level1` 816 / 816 (125 s), sumy testów zgodne. Weryfikacja autora kart [SPR]:
+  zmienione tylko te pliki i pliki I1, sumy testów zgodne (36 plików), kod sterownika i `n_contexts_nhb` przeczytane; liczb pytest nie
+  powtórzono.
+- **Nowe pytanie I2-35:** pole `n_kal` w `measure__NB201__<dataset>.json`; wdrożone: pola nie ma. Propozycja autora kart: (a) pola nie ma
+  (R11-B, R11-E) [otwarte — decyzja autora].
+- **Ryzyko znalezione w weryfikacji (autor kart):** `_replicas(None)` tworzy **cztery** `NB201SourceSubstrate`, każdy z własnym API; jedna
+  instancja API po przejściu tablicy trzymała 16,9 GB [SPR, pomiar przy `nb201_noise_diag.py table`; 0,6 GB wolne z 31,7 GB]. Cztery
+  pełne tablice (625 kontekstów na parę) przekroczyłyby pamięć [MÓJ WNIOSEK]. Propozycja: jedna instancja API współdzielona przez cztery
+  substraty (`NB201SourceSubstrate(..., api=api)`), z testem W-D28 (T3); **do zrobienia przed jobem bazy** [otwarte — decyzja autora].
+- **Inne uwagi I2:** sterownik importuje prywatne `_d_configs` i `_Replica` (Q3-57); każda konfiguracja odpytywana dwa razy na replikę;
+  `SOURCE_ONLY_GUARD` wołany także przed kalibracją c; `n_contexts_nhb` bez obsługi wejść ujemnych i NaN.
+- **Skrypt D-G4c v2** `g6a/calc/dg4c_synthetic_v2.py` (sha256 `4f47d14c…e69a083e`; nieuruchomiony; zapis częściowy; nagłówek z sumą `graph.py`
+  i `measure_base.py`, więc uruchomić po zmianie I1-18 (b)).
+- **M. Przewoźniczek** wyraził zgodę na kodowanie tabeli par (podał autor 2026-11-30); **termin: [otwarte]**.
+- **Spis skryptów do G6a / G6b / G7:** `g6a/v006-g6a-scripts.md` (propozycja autora kart).
+
+## Następne kroki
+
+1. R13: T1 i T3 (agenci, uruchamiam na polecenie „uruchom T1 i T3 po I2”). 2. Decyzje: I2-35, wspólne API (pamięć). 3. Termin kodowania.
+
+# Runda 46 (2026-12-01) — R13-1 (T1, T3, agenci), odpowiedzi, przygotowanie R13-2 i implementacji
+
+Zapis na polecenie autora „zapisz i uruchom I1 i I2 po T1 i T3” (2026-12-01). Kopia: `g4/backup-round47/`; SHA256SUMS.
+
+- **T1 (R13-1):** 31 nowych testów (103 przypadki) w `test_r13_oracle.py`, 2 nowe testy I1-18 (b) (12 przypadków); 29 przypadków z markerem, pytania
+  Q1-77–Q1-80. **T3 (R13-1):** `test_v006_r13.py` (36 funkcji, 123 przypadki), 71 przypadków z markerem, `test_v006_r9.py` (baza pilotażowa
+  `q_star = 30`), pytania Q3-62–Q3-68. Zmienione tylko dozwolone pliki [SPR]; wyniki przeniesione do repo. Przebieg nowych plików (przed
+  implementacją): 221 pada, 114 przechodzi [SPR].
+- **Błąd autora kart znaleziony przez T1:** strażnik I-D37 (1) przez `EXCLUDED_EVERYWHERE` odrzuciłby oracle na NHB-II i II-Plus (poprawione).
+- **Decyzje autora:** R12-E; testerzy robią R13-2 (zdjęcie markerów, zgodność sygnatur, wspólne API, I2-35).
+- **R13-2:** w toku (agenci T1 i T3). **Po niej:** sumy kontrolne `g4/tests-v006-sha256-before-r13-impl-1.txt`, I1, potem I2 (agenci; polecenie autora 2026-12-01).

@@ -619,6 +619,13 @@ Stare oznaczenia L3–L6 (pomiary G0), K-1, K-2 i K2 w istniejących wierszach r
 - **S21 (FWER testu (B), 3B R3B-10):** jedna konfiguracja syntetyczna z różnym σ w warstwach, w tym samym przebiegu co S15.
 - **S22 (f2 na NB201, 3A F3; partia 4):** opcja **C**: zdanie w Methods / Setup („struktura f2 na NB201 jest wspólna dla zbiorów z definicji benchmarku; zgodność między źródłami: R2-D18”), Limitations po pomiarze R2-D18, **oraz eksploracyjne ramiona „KG-f1” (graf tylko dla f1) i „KG-f2” (graf tylko dla f2) na NB201 cifar10-valid**, seedy 122–181, b = 350: 2 × 60 = 120 runów poza rodziną H1′ / H2′, opisowo. Wchodzą do G4d (interfejs, testy, `v006.yaml`) i do prerejestracji; liczba runów głównych 4 620 → 4 740 [RACHUNEK] (C-V39 do zmiany).
 - **S23 (komórki równoważne II-Plus, 3A F5):** odczyt **wyłącznie kolumn `cellcode_*`** z danych Zenodo (bez celów), na „uruchom”: czy dane uczące obejmują 4 096 kodów czy 1 011 reprezentantów; siódme ujawnione spojrzenie (lista w karcie N-1).
+- **S23-A+ (decyzja autora 2026-11-30; zamyka [otwarte] po S23).** Dane uczące II-Plus mają 4 096 kodów komórek (S23);
+  czy surogat daje komórkom równoważnym te same wartości: NIESPRAWDZONE. Decyzja: **adapter i `functional_key` bez zmian**
+  (benchmark używany tak, jak go opublikowano; Q2-31 zostaje), opis w karcie N-1 i Limitations, **po G7 opisowo** porównanie
+  wartości surogatu dla komórek równoważnych (miara i interpretacja w G6b; nie zmienia werdyktów; algorytm równoważności
+  Hirose 2021 s. 5–6, kontrola 1 011 klas, skrypt z testem przed G7). Odrzucone: kanonizacja komórki (B), odczyt wartości
+  surogatu przed G6b (C, sprzeczne z R2-D5), test potwierdzający bez surogatów. Konfrontacja z literaturą (po pytaniu
+  autora; PDF-y w `notes/articles`): `g4/v006-g4-answers.md` runda 40.
 - **S24 (źródła przeciwne, 3A §3a):** Pushak i Hoos 2022 oraz Thierens i Bosman 2012 → Related Work / Limitations i lista przed przeszukaniem Scholar / DBLP (etap C).
 - **S25 (G1-13, 3A F7):** zastrzeżenie dopisane w wierszu G1-13.
 - **S26 (opisy, 3A F8–F15, 3B R3B-07, R3B-09, 3C C-11):** poprawki w kartach i rejestrach z dopiskiem „poprawka opisowa 2026-11-28”; EX4 jako ekstrapolacja z dwóch źródeł NB201 przy q ∈ {10, 30} na 10 warstw — zdanie do prerejestracji; NATS-Bench na liście zaległości cytowań (`CLAUDE.md`).
@@ -744,9 +751,73 @@ Zapis na polecenie autora „zapisz” (2026-11-29). Decyzje autora z AskUserQue
   przy każdej zmianie v006), a zatwierdzonej zmiany v005 test nie wykrywał. Różnica względem `f6925d70b` dziś pusta [SPR,
   `git diff --diff-filter=MD`, 2026-11-30]. Odrzucone: commit przed testem; zawężenie `git diff` względem HEAD. Baza
   `c674c91e` odpada: 14 plików `scripts`, 2 `substrates`, 2 `methods`, 3 `analysis_v005` zmienione od tamtej pory [SPR].
+- **R9-B, wynik kalibracji 2026-11-30 (stop): `n_kal = None`.** Żadne n z {2, 4, 8, 16, 32} nie przechodzi; szczegóły i dwie
+  przyczyny: `g4/v006-g4-answers.md` runda 40. ~~Zmiana reguły (c, n, próg Jaccarda) [otwarte] — decyzja autora; zmiana po
+  wyniku = jawne odstępstwo.~~ → R11 (2026-11-30).
 - **W:** siatka c w kodzie kalibracji = 33 punkty 0–8; n_kal najmniejsze spełniające R9-B–R9-E; konteksty n prefiksem
   listy 2n; puste P⁺ nie przechodzi; `c[k]` filtruje tylko D_k; lista kontekstów z seedem 6060 i długością 64.
 - **Data:** 2026-11-29; R9-I 2026-11-30.
+
+### R11. Filtr c i liczba kontekstów po stopie kalibracji (2026-11-30)
+
+Decyzje autora z AskUserQuestion 2026-11-30 po wyniku kalibracji (`n_kal = None`) i diagnozie źródeł
+(`g6a/calc/nb201_noise_diag.json`). **Odstępstwo:** reguły zmienione po obejrzeniu wyniku na źródłach NB201, przed G6a, bez
+danych instancji docelowej; odrzucona reguła, jej wynik i diagnoza do prerejestracji.
+
+- **R11-A (c; opcja C2; zastępuje U-4 (1), R9-A, R9-E; zmienia D-G4, D-G4a, D-G4c).** c = **kwantyl 0,99** wielkości |Δ| / (2σ)
+  po przypadkach czystego szumu (e = (f_rep1 − f_rep2) / √2) ze zmianą znaku, zaokrąglony w górę do 0,25. Powód [SPR]: przy
+  15 parach „≤ 5 % par z D > 0” oznacza 0 par (1/15 = 0,067 > 0,05), więc dawne c było maksimum z próby i rosło z liczbą
+  kontekstów (m = 64: 8,5 / 17,75 wobec siatki do 8). Wartości przy m = 64: 3,33 → 3,5 (cifar100), 3,16 → 3,25
+  (ImageNet16-120); przy wszystkich kontekstach nieliczone. **0,99 bez źródła, wybór po obejrzeniu danych.** Odrzucone: C1
+  (siatka do 20), C2′ (kwantyl 0,95), C3 (maksimum permutacyjne), C4 (zgodność replik 777 / 888: wzorzec D-G15a).
+- **R11-B (n; opcja N1; zastępuje G1-V15, R9-B, R9-C, R9-D; zmienia G1-O5, SP2, G1-V18, D-G10).** Na tablicach (NB201, FCNet)
+  D i c ze **wszystkich** kontekstów (bez losowania, bez n_kal); JAHS n = **64**; NHB: n = n_bud, **stop, gdy n_bud < 4**
+  (4 = wybór autora kart, zamiast ⌈n_kal / 2⌉), raport błędu grafu z bootstrapu po kontekstach. Powód [SPR]: przy 15 parach
+  Jaccard ≥ 0,9 wymaga identycznych zbiorów; nawet 64 konteksty dają Jaccard 0,5 wobec wszystkich dla q = 5–20. Koszt FCNet
+  NIESPRAWDZONY; n_bud ok. 4–10 [SZACUNEK z A5], bazy NHB i II-Plus mogą być niestabilne.
+- **R11-C (reguła D-G4c przy C2; propozycja autora kart, zatwierdzona „zapisz”; zastępuje regułę wyniku R8-D).** „Przechodzi”
+  na poziomie szumu ⇔ górna granica 95 % bootstrapu po replikacjach średniego D par ≤ **0,01**. Wyprowadzenie: 0,01 ×
+  P(zmiana znaku) = 0,01 × ½ = 0,005 na kierunek; D pary = max z dwóch kierunków ≤ suma, więc E[D] ≤ 0,01 [MÓJ RACHUNEK;
+  założenia: szum niezależny i symetryczny]. Kontrola mechanizmu, nie test jakości grafu.
+- **W (do zapisania w §13.22):** c = kwantyl 0,99 (`linear`) po przypadkach obu kierunków wszystkich par; σ = 0 → c = 0;
+  brak przypadków → c = 0; tablice: konteksty bez powtórzeń na parę; n_bud < 4 → stop.
+- ~~**Otwarte (propozycje autora kart, do karty §13.22):** konteksty do c = te same co do D; FCNet: c per fold jak D-G4b / D-G4e;
+  NHB i II-Plus: c_A (D-G4d bez zmian); `pair_strength` z kontekstami per para (zmiana kodu); D-G5 bez zmian; czas FCNet.~~ →
+  R11-D–R11-J; czas FCNet wciąż NIESPRAWDZONY.
+- **Osobno (nierozstrzygnięte):** q = 5, 10, 20 dają na NB201 ten sam graf (reguła min 3 krawędzi, D-G5).
+- **Decyzje autora do §13.22 (2026-11-30; propozycje autora kart 1–7 na czacie):**
+  - **R11-D:** c kalibrowane osobną funkcją; `measure_source` dalej przyjmuje `c: {0, 1}`. Powód: D-G4b, D-G4d, D-G4e (c z innego
+    źródła niż mierzone). Pierwotna propozycja autora kart (c wewnątrz `measure_source`) była z nimi sprzeczna.
+  - **R11-E:** stary kod kalibracji (`calibrate_c`, `calibrate_from_replicas`, `calibrate_n`) **usunąć**; rekomendacja autora kart
+    była inna (zostawić dwie pierwsze). Skutek: dawne D-G4c i diagnoza odtwarzalne tylko z commitów `f39a5b191` / `3568b9627`.
+  - **R11-F:** NHB n = n_bud bez limitu górnego.
+  - **R11-G:** kwantyl po wszystkich parach razem, oba kierunki (nierówne wagi par na FCNet: do ujawnienia).
+  - **R11-H:** konteksty: NB201 625 na parę, FCNet wszystkie, JAHS 64 (seed 6061), NHB n_bud (seed 6062); seedy = wybór autora kart
+    zatwierdzony przez autora. FCNet: pomiar kosztu przed „uruchom”, > 3 h na źródło → powrót do autora.
+  - **R11-I:** stop przy n_bud < 4, `count = 0`, `total_ms = 0`.
+  - **R11-J:** wspólny rdzeń `_measure_core` wydzielony w tej samej rundzie co §13.22.
+- **Data:** 2026-11-30.
+
+### R12. Moduł oracle (R10) i Q-3 na II-Plus (2026-11-30)
+
+Decyzje autora 2026-11-30 (karty decyzji na czacie).
+
+- **R12-A (R10; opcja O1; uzupełnia R5-B, Q-G4b-2):** osobny moduł `p3net.v006.oracle` i osobny plik `oracle__<instancja>.json`
+  z `"oracle": true`; wspólny rdzeń z `measure_source` (I-D34). Przed G6b tylko źródła NB201; po hashu G6b instancje docelowe;
+  `cifar10` nigdy. Interfejs: §13.23. **Propozycje autora kart, niezatwierdzone osobno [otwarte]:** q = 30 w EX5 dla ramion z grafem
+  (dziś `q_star = None`, EX5 poza `Q_GRID_OF`); n = 64 dla oracle na II-Plus (zamiast przykładowych 8, A7); repliki NHB-II i II-Plus.
+- **R12-B (Q-3 na II-Plus; opcja P1; uzupełnia R7-B):** osobny plan, konfiguracja i adapter (120 runów: b = 50 / 100 / 200 / 350 ×
+  seedy 62–91, run root `<commit>-q3`), w commicie przed N-4; plan N-5 bez zmian. Siatka 9 przestrzeni w osobnym planie; R3-Q3
+  (koszt na źródłach NB201, seedy 31–33) przed N-4. Interfejs: §13.24. **Propozycje autora kart niezatwierdzone osobno [otwarte]:** nazwa
+  metody `v006_p3net_gate_q`, kodek adaptera jak v005, jawny manifest R3-Q3.
+- **R12-C (R10) i R12-D (Q-3), decyzje autora 2026-11-30** („zatwierdzam rekomendacje dla paragrafów 13.23 i 13.24”): treść i uzasadnienia
+  w §13.23 i §13.24; zamykają [otwarte] z R12-A i R12-B. R12-C m.in.: `q_star = q_r_star = 30` w bazach pilotażowych (EX5), c oracle z szumu
+  celu, konteksty i repliki na celach. R12-D: R3-Q3 = 6 runów, `exploration_collapse` nie jest awarią, kodek sprawdzony testami.
+- **I1-18 (b), decyzja autora 2026-11-30:** pusta lista kontekstów pary → `ValueError` (§13.22).
+- **R12-E (decyzje autora 2026-12-01, AskUserQuestion; pakiet R13):** odpowiedzi na Q1-77–Q1-80 i Q3-62–Q3-68 (§13.23 / §13.24 „Doprecyzowania R13”);
+  wspólna instancja API NATS dla czterech substratów bazy NB201 (powód [SPR, pomiar]: 16,9 GB po przejściu tablicy jedną instancją; cztery
+  przekroczyłyby 31,7 GB [MÓJ WNIOSEK]); pole `n_kal` usunięte z pliku bazy (I2-35).
+- **Data:** 2026-11-30; R12-E 2026-12-01.
 
 ### R2-D21. Minimalny graf
 

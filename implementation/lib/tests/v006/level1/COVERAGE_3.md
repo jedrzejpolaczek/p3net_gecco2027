@@ -299,3 +299,83 @@ Markery w testach sesji 3: 0.
 | W-H9 | I2-34, R9-I (zastępuje Q3-23) | HARN `test_W_H9_no_tracked_file_in_experiments_modified` → `test_W_H9_files_of_v005_unchanged_since_f6925d70b` — **zmieniony** (6 katalogów względem `f6925d70b`, każdy z plikami w tym commicie); `test_W_H9_negative_control_base_file_change_detected` (36: 6 katalogów × zmieniony / usunięty / przeniesiony × drzewo / po commicie), `test_W_H9_negative_control_newer_files_not_detected` (8) — **nowe**; R26: opis W-H9 w docstringu modułu |
 
 Markery w testach sesji 3: 0.
+
+## Runda R11-1 (2026-11-30) — §13.22; `R9` 105 testów (było 119), nowy `R11` = `experiments/tests/v006/test_v006_r11.py`, 48
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-D28 (tryb) | I-D35 | R11 `test_W_D28_calibrate_function_removed`, `test_W_D28_main_refuses_calibrate` |
+| W-D28 (n_kal) | I-D35, R11-B | R11 `test_W_D28_measure_works_without_n_kal_file`, `test_W_D28_existing_n_kal_file_not_read` |
+| W-D28 (c, konteksty) | I-D35, I-D31, I-D32, R11-D | R11 `test_W_D28_c_from_calibrate_c_quantile_per_source_and_objective` (2), `test_W_D28_same_pair_contexts_for_c_and_d`, `test_W_D28_sigma_of_c_equals_sigma_of_d` (Q3-57) |
+| W-D28 (plik) | I-D35 | R11 `test_W_D28_file_c_quantile` (Q3-58), `test_W_D28_file_context_seed_and_n_contexts` (Q3-61, R11-2); `"c"`: R9 `test_W_D23_measure_files_with_c_and_source_commit` |
+| W-D28 (odmowy, zapis, bazy) | I-D35 „jak w I-D26”, §13.20 | R9 `test_W_D23_dirty_tree_refused` (8), `test_W_D23_change_outside_code_dirs_not_refused` (5), `test_W_D23_bad_substrates_keys_refused_without_queries` (6), `test_W_D23_check_base_measurement_before_first_query`, `test_W_D23_measure_files_with_c_and_source_commit`, `test_W_D23_pilot_base_holds_d_of_the_other_source` (2) |
+| W-D29 | I-D36, SP2, R11-B, R11-F, R11-I | R11 `test_W_D29_*` (38), w tym `test_W_D29_decimal_budget` (3, Q3-60) |
+
+**Zmienione w R9** (6 funkcji, wszystkie przez wspólne `_call` bez trybu i atrapę `graph.pair_contexts` w `env`):
+`check_base_measurement_before_first_query` (tylko `measure`, 2 → 1); `instance_outside_nb201_sources_refused_without_queries` →
+`bad_substrates_keys_refused_without_queries` (2 → 6: także klucz brakujący, nadmiarowy, pełne nazwy, pusta mapa);
+`dirty_tree_refused` (16 → 8, bez `calibrate`); `change_outside_code_dirs_not_refused` (przez `measure`);
+`measure_files_with_c_and_source_commit` (c = podane do `measure_source`, nie z pliku n_kal);
+`pilot_base_holds_d_of_the_other_source` (tylko fixture `measured` bez pliku n_kal). Szum atrapy `AtrapaNB201`: rozdzielczość
+2⁻³³ zamiast 1/2000 (bez remisów szumu).
+
+**Usunięte z R9** (6 funkcji, 9 przypadków; §13.22 zastępuje W-D23 w częściach o n_kal i trybie `calibrate`):
+
+| test | powód |
+|---|---|
+| `test_W_D23_calibrate_file_equals_calibrate_n_plus_source_commit` (i fixture `calibrate_reference`) | `calibrate_n`, tryb `calibrate` i plik `n_kal__NB201.json` usunięte (I-D35, R11-E) |
+| `test_W_D23_calibrate_n_kal_none_writes_file` | j.w. (R9-B zastąpione, R11-B) |
+| `test_W_D23_main_calibrate_exit_code` | tryb nie istnieje; zastępuje `test_W_D28_main_refuses_calibrate` |
+| `test_W_D23_measure_refused_without_valid_calibration` (4) | `measure` nie wymaga pliku n_kal; zastępuje `test_W_D28_measure_works_without_n_kal_file` |
+| `test_W_D23_measure_c_from_calibration_at_n_kal` | c z `calibrate_c_quantile`; zastępuje `test_W_D28_c_from_calibrate_c_quantile_per_source_and_objective` |
+| `test_W_D23_measure_contexts_are_prefix_of_list_6060` | konteksty `pair_contexts` (R11-B); zastępuje `test_W_D28_same_pair_contexts_for_c_and_d` |
+
+**W-D21:** w `experiments/tests/v006` brak testów W-D21; wszystkie są w `test_r9_calibration.py` (autor testów 1), nietknięte.
+W-D24 bez zmian. Poza zakresem T3: W-D25, W-D26, W-D27.
+
+Markery w testach sesji 3: 4 funkcje, 6 przypadków (Q3-57, Q3-58, Q3-59, Q3-60).
+
+## Runda R11-2 (2026-11-30) — odpowiedzi Q3-57–Q3-61; `R11` 48 testów (bez zmiany liczby)
+
+| ID | źródło | zmiana |
+|---|---|---|
+| W-D28 (c) | Q3-57 (a) | `test_W_D28_sigma_of_c_equals_sigma_of_d`: marker zdjęty, asercje bez zmian |
+| W-D28 (plik) | Q3-58 (a) | `test_W_D28_file_c_quantile`: marker zdjęty, asercje bez zmian |
+| W-D28 (plik) | Q3-59 | `test_W_D28_file_n_noise_cases` (i pomocnik `_noise_cases`) **usunięty**: pole `"n_noise_cases"` usunięte decyzją autora |
+| W-D28 (plik) | Q3-61 | `test_W_D28_file_context_seed_and_n_contexts` — **nowy**: manifest pliku `measure__NB201__<dataset>.json` |
+| W-D29 | Q3-60 (a) | `test_W_D29_decimal_budget` (3): marker zdjęty, asercje bez zmian |
+
+Markery w testach sesji 3: 0.
+
+## Runda R13-1 (2026-11-30) — §13.23, §13.24; nowy `R13` = `experiments/tests/v006/test_v006_r13.py`, 36 funkcji, 123 przypadków
+
+| ID | źródło | test(y) |
+|---|---|---|
+| W-D32 | I-D39, I-D40, R12-A | R13 `test_W_D32_oracle_run_uses_strengths_and_q_of_oracle_file` (2), `test_W_D32_oracle_reads_only_oracle_file` (3), `test_W_D32_other_graph_arms_do_not_read_oracle_file` (4), `test_W_D32_oracle_refuses_bad_file_before_first_evaluation` (6), `test_W_D32_bridge_other_arms_refuse_real_oracle_file` (4), `test_W_D32_kg_run_refuses_oracle_file_in_base_place`; sama flaga: G4D `test_W_D2_*` |
+| W-D33 | R12-C | R9 `test_W_D23_pilot_base_holds_d_of_the_other_source` (2) — **zmieniony**: `q_star = q_r_star = 30` zamiast `None` (I-D26 zastąpione); R13 `test_W_D33_kg_in_ex5_has_nonempty_graph` (4) |
+| W-D34 | I-D41, D-Q1, I-H5 | R13 `test_W_D34_method_config`, `test_W_D34_gate_runs_to_budget_on_fake_substrate` (3), `test_W_D34_codec_indices_inside_values_outside` (3), `test_W_D34_invalid_cell_costs_no_evaluation` (3), `test_W_D34_deterministic_at_seed` (3) |
+| W-D34 (`is_valid`) | R12-D | R13 `test_W_D34_v005_is_valid_agrees_on_iiplus` (rozbieżność = stop do autora) |
+| W-D34 (tor G) | I-D41, A11a, R3-Q3 | R13 `test_W_D34_gate_kind_is_not_a_track_g_kind`, `test_W_D34_track_g_arms_unchanged`, `test_W_D34_existing_plans_same_counts_without_gate` (5), `test_W_D34_gate_is_not_on_a11a` (5), `test_W_D34_gate_run_on_a11a_item_refused` (2); `ITEMS`: R9 `test_W_D24_items_without_tgt_and_unchanged` |
+| W-D35 | I-D42, A8-II, S19, R7-B, R12-B | R13 `test_W_D35_iiplus_plan_120_positions`, `test_W_D35_spaces9_plan_1080_positions`, `test_W_D35_spaces9_are_v005_search_spaces`, `test_W_D35_plan_names_distinct_and_configs_exist` (2), `test_W_D35_run_root_q3`, `test_W_D35_n5_plan_unchanged` |
+| W-D36 | I-D43, R3-Q3 | R13 `test_W_D36_manifest_accepted`, `test_W_D36_manifest_any_deviation_refused` (15), `test_W_D36_manifest_missing_field_refused` (4), `test_W_D36_q3cost_not_in_items`, `test_W_D36_q3cost_spaces_two_nb201_sources`, `test_W_D36_run_item_accepted` (6), `test_W_D36_run_item_refused` (24), `test_W_D36_report_has_exactly_four_fields` |
+| W-D37 | I-D44, R12-D | R13 `test_W_D37_budget_stop_reason_in_record` (3), `test_W_D37_collapse_is_a_normal_run_not_a_failure` (3), `test_W_D37_short_run_same_format` (3), `test_W_D37_surrogate_refits_recorded` (2) |
+
+Poza zakresem T3: W-D30, W-D31. Bez testu: licznik awarii potoku (Q3-68), plan i run root Q3COST (Q3-66), run root `spaces9` (Q3-65),
+przepisanie `q_star` z bazy celu przy zapisie pliku oracle (I-D40: sterownik pomiaru oracle nienazwany; testowane q czytane z pliku).
+Dwa istniejące testy do zmiany po decyzji (Q3-64). Testów nie uruchamiano (brak implementacji), tylko `py_compile`.
+
+Markery w testach sesji 3: 14 funkcji, 71 przypadków (Q3-62–Q3-67).
+
+## Runda R13-2 (2026-12-01) — odpowiedzi Q3-62–Q3-68, W-D28 (jedno API); `R13` 41 funkcji, 132 przypadków (było 123)
+
+| ID | źródło | zmiana |
+|---|---|---|
+| W-D32 | Q3-62, Q3-63 | R13: `oracle_dir` podawany zawsze, katalog niezależny od `base_dir`; `test_W_D32_oracle_dir_default` — **nowy** |
+| W-D35 | Q3-65, Q3-66 | R13 `test_W_D35_run_root_q3` (1 → 3: `q3`, `q3s9`, `q3cost`); `test_W_D35_spaces9_are_v005_search_spaces` + końcówka `_v005` |
+| W-D28 | decyzja autora 2026-12-01 | R13 `test_W_D28_single_api_shared_by_four_substrates`, `test_W_D28_replicas_map_to_their_source_and_seed`, `test_W_D28_no_api_before_guards` (3), `test_W_D28_given_substrates_create_no_api` — **nowe** |
+| W-D28 (plik) | I2-35 | R9 `test_W_D23_measure_files_with_c_and_source_commit`: asercja `"n_kal" not in doc` |
+| W-H1 | Q3-64, I-D41 | HARN `test_W_H1_v006_kinds_go_through_build_v006_method` — **zmieniony**: plik `v006_p3net_gate_q.yaml` poza warunkiem `kinds <= V006_METHODS`; że metoda nie należy do `V006_METHODS`: R13 `test_W_D34_gate_kind_is_not_a_track_g_kind` |
+| I2-22 | Q3-64, I-D43 | R17 `test_I2_22_nb201_source_configs_enumerated` — **zmieniony**: 14 zamiast 12, `_nb201_source_cfg_files` obejmuje `q3cost__*` (`test_I2_22_source_seed_null` + 2 przypadki po dodaniu plików); pozostałe asercje bez zmian |
+| W-D36, W-D37 | Q3-66–Q3-68 | markery zdjęte, asercje bez zmian |
+
+Markery w testach sesji 3: 0.

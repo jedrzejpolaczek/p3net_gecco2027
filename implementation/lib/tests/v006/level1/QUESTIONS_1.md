@@ -1046,3 +1046,176 @@ Q1-68 wskazuje `measure_base.py:117`; moduł `V005_SEEDS` wynika z sygnatury `ta
 Manifest sprawdzam dodatkowo przez równość z polem `measure_source`, które nie zależy od miejsca stałej.
 
 **Nowe pytania:** brak.
+
+
+---
+
+# Runda R11-1 (2026-11-30)
+
+**Źródła:** `int` §13.22; rejestr R11 (R11-A–R11-J), R9-G; karta D-G3, D-G4, D-G4a–D-G4f, D-G10a.
+
+## Q1-71 — odmowa mapy z brakującą / obcą parą w `calibrate_c_quantile`
+
+I-D31: „`contexts` = lista albo mapa `{(i, j): lista}` jak w I-D33”. I-D33 wymaga `ValueError` przed zapytaniem przy
+braku pary albo obcej parze. Czy dotyczy to także kalibracji?
+- (a) tak, ta sama kontrola; (b) nie — liczone są pary z mapy; (c) inaczej.
+- **W testach:** (a) w `test_W_D25_map_with_missing_or_foreign_pair_raises` (2 przypadki, marker).
+
+## Q1-72 — „porządek leksykograficzny” w `pair_contexts`
+
+Na nazwach operacji kolejność domeny ≠ kolejność alfabetyczna.
+- (a) po pozycji wartości w domenie (iloczyn kartezjański domen, ostatnia zmienna najszybciej); (b) po samej wartości.
+- **W testach:** (a) w `test_W_D26_lexicographic_order_follows_domain_order` (marker). Pozostałe testy W-D26 używają
+  domen rosnących, gdzie oba porządki są tożsame. Kolejność nie wpływa na D, wpływa na powtarzalność pliku.
+
+## Q1-73 — reguła `context_mode` i `context_seed` przy mapie
+
+- (i) `"context_mode"`: (a) wynika z postaci: lista → "sampled", mapa → "all"; (b) osobny parametr (jaki?).
+- (ii) `context_seed` w wywołaniu z mapą wszystkich kontekstów (nie ma losowania): (a) nadal wymagany `int`;
+  (b) `None` dozwolone. Co wtedy w manifeście (`context_seed`, `context_generator`)?
+- **W testach:** (i) (a) w `test_W_D27_manifest_context_mode` (2 przypadki, marker). (ii): testy zawsze podają `int`
+  i nie sprawdzają manifestu `context_seed` / `context_generator` przy mapie.
+
+## Q1-74 — `n_contexts` w manifeście przy mapie
+
+„liczba albo mapa par”: (a) `{(i, j): liczba}` w pamięci; (b) klucze tekstowe (jakie?), bo manifest trafia do JSON;
+(c) lista `[i, j, liczba]`.
+- **W testach:** (a) w `test_W_D27_manifest_map_n_contexts` (marker).
+
+## Q1-75 — wynik i moduł `_measure_core`
+
+I-D34 podaje sygnaturę `_measure_core(rep1, rep2, space, contexts, c)`, bez modułu i postaci wyniku.
+- (a) `p3net.v006.measure_base`, wynik = mapa z kluczami "D", "N", "sigma" jak w `measure_source`; (b) inaczej.
+- **W testach:** (a) w `test_I_D34_core_equals_measure_source` (2 przypadki, marker). Moduł `measure_base` przyjęty też
+  w dwóch testach bez markera (sygnatura, brak strażnika): `measure_source` z tego modułu = strażnik + rdzeń.
+
+## Uwagi bez pytania
+
+- **W-D26, 15 625 ustawień:** `pair_strength` na 15 625 kontekstach to 12,5 mln obliczeń f na parę i kierunki razem
+  [MÓJ RACHUNEK: 15 625 · 10 · 10 · 4 · 2], za długo na test poziomu 1. Cała siatka policzona referencją wektorową testu
+  (3 pary); `pair_strength` na obu listach porównany na przestrzeni (3, 2, 4, 2).
+- **σ przy mapie:** nie sprawdzam wzoru, tylko zgodność lista ↔ mapa ↔ rdzeń (§13.22 nie zmienia σ z I-D25).
+- **`pair_contexts(space, j, i)` i i = j:** nieopisane, bez testu.
+
+
+---
+
+# Runda R11-2 (2026-11-30)
+
+**Źródła:** odpowiedzi autora 2026-11-30 na Q1-71–Q1-75 (treść z polecenia rundy R11-2; pierwszeństwo przed `int` §13.22).
+
+**Rozstrzygnięte i odznaczone (markerów `needs_clarification` w testach sesji 1: 0):**
+- **Q1-71 (a):** `calibrate_c_quantile` odmawia mapy z brakującą albo obcą parą jak `measure_source`.
+- **Q1-72 (a):** porządek w `pair_contexts` po pozycji wartości w domenie.
+- **Q1-73:** (i) (a) `context_mode` wynika z postaci (lista → "sampled", mapa → "all"); (ii) przy mapie
+  `context_seed` = `None`.
+- **Q1-74 (c):** `n_contexts` przy mapie = lista `[[i, j, liczba], ...]` posortowana po (i, j).
+- **Q1-75 (a):** `_measure_core` w `measure_base`, wynik = mapa z kluczami "D", "N", "sigma".
+
+## Q1-76 — liczba w `context_seed` przy mapie i `context_generator`
+
+Odpowiedź Q1-73 (ii) „przy mapie `context_seed` = `None`” czytam: wywołujący podaje `None`, manifest ma `None`
+[MÓJ WNIOSEK].
+- (i) Wywołanie z mapą i `context_seed` = liczba: (a) `ValueError`; (b) przyjęte, w manifeście `None`;
+  (c) przyjęte, w manifeście podana liczba. A lista z `context_seed=None`: (a) `ValueError`; (b) przyjęte?
+- (ii) `context_generator` w manifeście przy mapie (nic nie jest losowane): (a) bez zmian; (b) `None`.
+- **W testach:** przy mapie zawsze `None`, przy liście zawsze liczba; (i) i (ii) bez testu i bez markera.
+
+
+---
+
+# Runda R11-3 (2026-11-30)
+
+**Źródło:** odpowiedź autora 2026-11-30 na Q1-76 (treść z polecenia rundy R11-3).
+
+**Rozstrzygnięte:** Q1-76 zamknięte.
+- (i) (a) mapa i `context_seed` = liczba → `ValueError` przed pierwszym zapytaniem; lista i `context_seed=None` →
+  `ValueError` przed pierwszym zapytaniem.
+- (ii) (b) przy mapie `context_generator` w manifeście = `None`.
+
+Testy w `test_r11_calibration.py` (opis w COVERAGE_1.md, stan R11-3).
+
+**Nowe pytania:** brak.
+
+
+---
+
+# Runda R13-1 (2026-11-30)
+
+**Źródła:** interfejs §13.22 (I1-18 (b)) i §13.23 (I-D37–I-D40, W-D30, W-D31, R12-C); rejestr R5-B, G1-O10, A7, R12-A, R12-C;
+karta D-G4f, D-G10a. Testy w `test_r13_oracle.py` i `test_r11_calibration.py` (opis w COVERAGE_1.md, stan R13-1).
+
+## Q1-77 — sygnatury i postać pliku `save_oracle_strengths` / `load_oracle_strengths`
+
+I-D38 podaje nazwy funkcji, katalog i pola, bez sygnatur, wyniku i zapisu `<instancja>` w nazwie.
+- (i) Zapis: (a) `save_oracle_strengths(base_strengths, *, root, target, q_star, manifest)`, nazwa pliku tworzona w funkcji;
+  (b) `save_oracle_strengths(base_strengths, path, *, target, q_star, manifest)` jak `save_base_strengths`;
+  (c) argument = cały wynik `measure_oracle`.
+- (ii) Odczyt: (a) `load_oracle_strengths(path, *, target)` → mapa z `"base_strengths"`, `"q_star"` (I-B6 bez `q_r_star`);
+  (b) `load_oracle_strengths(target, *, root)`.
+- (iii) `<instancja>` = `<przestrzeń>__<zbiór>` (jak §12.1), `strengths` = `{"f1": [[i, j, D], …], "f2": …}` (jak I-B6),
+  manifest pod kluczem `"manifest"`: tak?
+- **W testach:** (i) (a), (ii) (a), (iii) tak, w dwóch adapterach `_save`, `_load` (zmiana odpowiedzi = zmiana w jednym
+  miejscu); (i) (a), bo polecenie R13 mówi „katalog … jest parametrem (root)”. Marker: 22 przypadki W-D31 / I-D40.
+
+## Q1-78 — suma pliku oracle i rodzaj odmowy w `load_base_strengths`
+
+- (i) Co obejmuje `strengths_hash`: (a) `{"strengths", "q_star"}`; (b) `{"strengths", "q_star", "q_r_star"}` jak I-B6; (c) tylko
+  `strengths`; (d) także `target` / `manifest`. Skutek praktyczny: przy (c) podmiana `q_star` w pliku nie jest wykrywana.
+- (ii) `load_base_strengths` jest „bez zmian”, a plik oracle nie ma `sources` ani `q_r_star`: czy odmowa ma być `ValueError`
+  (wtedy może wymagać zmiany kodu), czy wystarczy dowolny wyjątek?
+- (iii) Czy `load_base_strengths` ma odrzucać plik I-B6 z dopisanym `"oracle": true` (tak oznaczają plik testy sesji 3,
+  `test_v006_g4d.py::_with_oracle_flag`), a `load_oracle_strengths` taki plik przyjmować? Po I-D39 plik oracle powstaje
+  tylko przez `save_oracle_strengths`.
+- **W testach:** (i) (a) albo (b): zmiana `q_star` → `ValueError` (1 przypadek z markerem); dokładna formuła sumy bez testu.
+  (ii) `ValueError` albo `KeyError` (przypadek ma marker Q1-77, zależy też od Q1-78 (ii)). (iii) bez testu.
+
+## Q1-79 — NHB-II i II-Plus a `EXCLUDED_EVERYWHERE`
+
+I-D37 (1) odrzuca zawsze nazwy z `EXCLUDED_EVERYWHERE`. Według I-S7 (runda 3) i `rej:186` „Wykluczone wszędzie” zawiera
+`NAS-HPO-Bench-II/cifar10` i `NAS-HPO-Bench-II-Plus/cifar10`, a te cele mają mieć oracle (A7, R12-C; `rej:186`: „wyjątek: oracle”).
+- (a) W oracle zawsze odrzucane jest tylko `NB201/cifar10`; NHB-II i II-Plus podlegają (3); (b) literalnie (1), czyli oracle
+  na NHB-II i II-Plus niemożliwy; (c) inna zawartość stałej (której treści nie widzę).
+- **W testach:** (a) w `test_W_D30_nhb_targets_accepted_after_g6b` (2 przypadki, marker). Odmowa tych nazw bez hasha G6b
+  obowiązuje w każdym wariancie (bez markera).
+
+## Q1-80 — odmowy kontekstów i manifest w `measure_oracle`
+
+- (i) Czy odmowy `measure_source` (brak / obca para, pusta lista, mapa z liczbowym seedem, lista z `None`) obowiązują też
+  `measure_oracle`: (a) tak, przed pierwszym zapytaniem; (b) tylko te z rdzenia (które?).
+- (ii) Manifest oracle: czy zawiera `target`, `measured_at`, `g6b_hash_at`?
+- (iii) „bez drugiej repliki” (R12-C): co podaje wywołujący jako `rep2`: (a) ten sam obiekt co `rep1`; (b) `None`?
+- **W testach:** (i) (a) w `test_W_D30_context_errors_refused_before_query` (5 przypadków, marker). (ii) bez testu. (iii) (a) bez
+  markera: ten sam obiekt jako obie repliki daje σ = 0 z definicji σ; wywołanie z `rep2=None` bez testu.
+
+## Uwagi bez pytania
+
+- **Pusta lista zamiast mapy** (`contexts=[]`): I1-18 (b) mówi o mapie; bez testu.
+- **σ = 0 i pusta lista pary w `calibrate_c_quantile`:** czytam I1-18 (b) bezwarunkowo, więc `ValueError`, nie 0,0.
+- **Czas bez strefy, przyrostek „Z”:** reguła `stages._time` nie jest opisana; testy używają ISO 8601 ze strefą i zakładają
+  porównanie chwil, nie napisów [MÓJ WNIOSEK].
+- **Nadpisanie istniejącego pliku oracle, brak katalogu `root`, instancja wykluczona w `save_oracle_strengths`:** nieopisane, bez testu.
+
+
+---
+
+# Runda R13-2 (2026-12-01)
+
+**Źródło:** odpowiedzi autora 2026-11-30 / 2026-12-01 na Q1-77–Q1-80 (treść z polecenia rundy R13-2, przekazana przez
+koordynatora; pierwszeństwo przed §13.23).
+
+**Rozstrzygnięte i odznaczone (markerów `needs_clarification` w testach sesji 1: 0):**
+- **Q1-77:** `save_oracle_strengths(base_strengths, path, *, target, q_star, manifest)`, `load_oracle_strengths(path, *, target)`
+  → `{"base_strengths", "q_star"}`; `path` = plik `oracle__<przestrzeń>__<zbiór>.json`, katalog i nazwę wybiera wywołujący.
+- **Q1-78:** `strengths_hash` jak w bazie, obejmuje `q_star`; `load_base_strengths` na pliku oracle → `ValueError`; plik bazy
+  z dopisanym `"oracle": true` → `ValueError` w `load_oracle_strengths` (zła suma).
+- **Q1-79:** zawsze odrzucane tylko `NB201/cifar10` i nazwy spoza znanych; NHB-II i II-Plus jak pozostałe cele.
+- **Q1-80:** odmowy kontekstów i `context_seed` jak w `measure_source`; manifest oracle zawiera `target`, `measured_at`,
+  `g6b_hash_at`; bez drugiej repliki rep2 = rep1 (σ = 0).
+
+**Uwagi bez pytania:**
+- Odmowa pliku bazy z flagą „przez sumę” wymaga, żeby suma oracle różniła się od sumy bazy także przy `q_r_star = null`
+  (np. `{"strengths", "q_star"}` bez `q_r_star`) [MÓJ WNIOSEK]. Dokładna formuła bez testu.
+- `target` w manifeście oracle sprawdzany jako równy instancji mierzonej [MÓJ WNIOSEK z G1-O10].
+
+**Nowe pytania:** brak.

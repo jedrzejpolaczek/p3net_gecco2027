@@ -218,12 +218,15 @@ def test_W_H1_v006_kinds_go_through_build_v006_method(nb201_v0_run):
     """W-H1 (W-C3, I-C1; §12.3 I-H2: `run_experiment_v006.V006_METHODS is methods.v006_adapter.V006_METHODS`):
     `kind ∈ V006_METHODS` idzie przez `build_v006_method` — metoda runu ma `config()`
     ramienia v006 (`arm`, `seed`, `space`, `dataset`); każdy `kind` plików `configs/methods/v006_*.yaml` jest
-    w `V006_METHODS`, a `kind` MO-LS v005 — nie."""
+    w `V006_METHODS`, a `kind` MO-LS v005 — nie. Jedyny wyjątek: plik `v006_p3net_gate_q.yaml` (bramka, I-D41 §13.24;
+    Q3-64, R13)."""
     rx = _rx()
     from methods import v006_adapter
 
     assert rx.V006_METHODS is v006_adapter.V006_METHODS  # §12.3 I-H2
-    kinds = {_load(p)["method"] for p in (CONFIGS / "methods").glob("v006_*.yaml")}
+    by_file = {p.name: _load(p)["method"] for p in (CONFIGS / "methods").glob("v006_*.yaml")}
+    by_file.pop("v006_p3net_gate_q.yaml", None)  # R13, Q3-64: metoda obok V006_METHODS (I-D41)
+    kinds = set(by_file.values())
     assert kinds and kinds <= set(rx.V006_METHODS), kinds - set(rx.V006_METHODS)
     assert _load(CONFIGS / "methods" / "v005_mo_ls.yaml")["method"] not in set(rx.V006_METHODS)
     conf = nb201_v0_run["result"].method.config()

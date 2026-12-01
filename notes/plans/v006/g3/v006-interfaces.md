@@ -972,3 +972,148 @@ z §13.19 i §13.20 obowiązuje §13.21.
 - **W-H9 (I2-34, R9-I):** dla `scripts`, `substrates`, `methods`, `configs`, `measurement`, `analysis_v005`
   w `implementation/experiments/`: żaden plik istniejący w commicie `f6925d70b` nie jest zmieniony ani usunięty w drzewie
   roboczym względem tego commitu. Pliki nowsze nie podlegają.
+
+### 13.22 Kalibracja c i konteksty bazy (R11; 2026-11-30)
+
+Zapis na polecenie autora „zapisz wszystko” (2026-11-30); decyzje autora do propozycji: R11-D–R11-J (rejestr). Przy sprzeczności
+z §13.19–13.21 obowiązuje §13.22. Reguła wyniku D-G4c (R11-C) jest w skrypcie D-G4c, nie w bibliotece.
+
+**Stałe (`p3net.v006.measure_base`):** `C_QUANTILE = 0.99`, `C_STEP = 0.25` (R11-A), `N_CONTEXT_JAHS = 64`,
+`JAHS_CONTEXT_SEED = 6061`, `NHB_CONTEXT_SEED = 6062` (R11-H), `N_BUD_MIN = 4` (R11-B). Usunięte z kodu (R11-E): `N_GRID_KAL`,
+`C_GRID`, `JACCARD_MIN`, `N_CONTEXT_LIST`, `BASE_CONTEXT_SEED` oraz `graph.CALIBRATION_ALPHA`.
+
+- **I-D31 — `graph.calibrate_c_quantile(f_rep1, f_rep2, space, contexts, *, sigma, quantile=0.99, step=0.25) -> float`**
+  (R11-A, R11-G). `contexts` = lista albo mapa `{(i, j): lista}` jak w I-D33.
+  1. e(x) = (f_rep1(x) − f_rep2(x)) / √2.
+  2. Przypadki: wszystkie pary (i, j) razem, oba kierunki a ← b, pary wartości (u, w) zmiennej a i (b, b′) zmiennej b, konteksty;
+     przypadek z niepoprawną komórką pominięty (jak D). Przypadek wchodzi, gdy zmienia się znak (sign(e_u,b − e_w,b) ≠
+     sign(e_u,b′ − e_w,b′)); wartość x = |Δe| / (2σ), Δe jak w D-G4.
+  3. σ = 0 albo brak przypadków → `0.0`. Inaczej q = `numpy.quantile(x, quantile, method="linear")` i c = ⌈q / step − 1e−12⌉ · step.
+     Bez górnego limitu; zawsze liczba (reguła „brak c” D-G4a dla kalibracji odpada).
+- **I-D32 — `graph.pair_contexts(space, i, j) -> list[Genotype]`** (R11-B): wszystkie ustawienia pozostałych zmiennych, zmienne i, j
+  na pierwszej wartości domeny, porządek leksykograficzny, bez powtórzeń (NB201: 625; FCNet: 1 728–15 552 na parę).
+- **I-D33 — `measure_source(..., contexts, *, c, ...)`** (R11-D, R11-B): `contexts` = lista (JAHS, NHB) albo mapa
+  `{(i, j): lista}` z kluczami = wszystkie pary (tablice); brak pary albo obca para → `ValueError` przed zapytaniem. `c` pozostaje
+  mapą `{0: c_0, 1: c_1}` (R9-G, W-D22 bez zmian); c liczy osobno `calibrate_c_quantile` i nie jest liczone w `measure_source`.
+  Manifest: `"context_mode": "all" | "sampled"`, `"n_contexts"` (liczba albo mapa par).
+- **I-D34 — wspólny rdzeń** (R11-J): `_measure_core(rep1, rep2, space, contexts, c)` bez strażnika; `measure_source` =
+  `SOURCE_ONLY_GUARD` + rdzeń + manifest. Z rdzenia skorzysta moduł oracle (§13.23).
+- **I-D35 — sterownik NB201** (`v006_measure_nb201_base.py`): tryb `calibrate` i plik `n_kal__NB201.json` nie są używane
+  (tryb usunięty; plik zostaje jako ślad zatrzymanej kalibracji, R9-B). `measure`: konteksty `pair_contexts`; per źródło
+  c_k = `calibrate_c_quantile` (repliki 777 / 888, k ∈ {0, 1}) i `measure_source` z tym c; odmowa `-dirty`, klucze `substrates`,
+  `check_base_measurement`, bazy pilotażowe i pliki `measure__NB201__<dataset>.json` jak w I-D26; plik zyskuje `"c_quantile"`
+  ~~i `"n_noise_cases"`~~ (usunięte, Q3-59, 2026-11-30).
+- **I-D36 — reguła n dla NHB** (`stages.n_contexts_nhb(total_ms, count, *, budget_gpu_h, s_tr=2, per_context=417) -> int | None`):
+  n_bud = ⌊B_ms · count / (417 · s_tr · total_ms)⌋ jak SP2, w ułamkach dokładnych; n = n_bud, **bez limitu** (R11-F). `count = 0`,
+  `total_ms = 0` albo n_bud < `N_BUD_MIN` → `None` (stop do autora).
+- **JAHS:** `context_lists(space, 64, seed=6061)`, pomiar po G6a (A4 bez zmian). **NHB:** `context_lists(space, n_bud, seed=6062)`.
+  **FCNet:** `pair_contexts`, c per fold jak D-G4b / D-G4e (inną regułą); koszt zmierzony przed „uruchom”; > 3 h na źródło → powrót do
+  autora. Sterowniki JAHS i FCNet: osobna runda (§13.25).
+- **Stary kod (R11-E):** usunąć z biblioteki `calibrate_c`, `calibrate_from_replicas`, `calibrate_n` i ich testy; `noise_strength`,
+  `noise_level`, `sigma_estimate`, `calibration_plan`, `reference_graph` zostają. Skrypt D-G4c (dawna reguła) i skrypt diagnozy
+  `nb201_noise_diag.py` odtwarzalne tylko z commitów `f39a5b191` / `3568b9627`; nowy skrypt D-G4c: po implementacji.
+- **W (nowe):**
+  - W-D25 (I-D31): kwantyl ręczny na małym przykładzie; zaokrąglenie w górę; σ = 0 → 0; brak zmian znaku → 0; oba kierunki wchodzą;
+    kontrola negatywna: kwantyl z przypadkami bez zmiany znaku daje inny wynik.
+  - W-D26 (I-D32): 625 kontekstów na parę NB201 bez powtórzeń; i, j na pierwszej wartości; D z `pair_contexts` = D z całej siatki
+    15 625 ustawień (powtórzenia nie zmieniają wyniku).
+  - W-D27 (I-D33): mapa i lista dają to samo przy tych samych kontekstach; brak pary w mapie → odmowa; `c[k]` filtruje tylko D_k
+    (W-D22); odmowa celu przed pierwszym zapytaniem; kod `measure_source` nie wywołuje kalibracji.
+  - W-D28 (I-D35): `measure` bez pliku n_kal; tryb `calibrate` nie istnieje; odmowa `-dirty`; baza cifar100 zawiera D ImageNet16-120
+    i odwrotnie; c_k z `calibrate_c_quantile` na tych samych kontekstach co D.
+  - W-D29 (I-D36): n_bud dokładne; < 4 → `None`; `count = 0` → `None`; większy budżet nie obniża n; brak limitu górnego.
+- **Zastępuje:** W-D21, W-D23 (części o n_kal i trybie `calibrate`), W-G7, W-G7a, I-D24, kalibrację c w I-D25; R9-B–R9-E w kodzie.
+  Bez zmian: W-D22, jednostki (zbiór, seed) kalibracji rozłączne z walidacją (Q1-29), D-G4b, D-G4d, D-G4e, D-G15, D-G16.
+- **Claim C-V03** (reguła „≤ 5 % par”): do przepisania razem z testami; do tego czasu niezmieniony.
+- **Koszt:** pomiar bazy NB201 ok. 20 min [SZACUNEK]; FCNet ok. 33 mln odczytów celu na przebieg D [MÓJ RACHUNEK], ok. 7 przebiegów na
+  źródło [SZACUNEK]; czas NIESPRAWDZONY.
+
+**Doprecyzowania R11-1 / R11-2 (decyzje autora 2026-11-30, AskUserQuestion; przy sprzeczności z tekstem wyżej obowiązują one):**
+
+- Q1-71: `calibrate_c_quantile` odmawia mapy z brakującą albo obcą parą (`ValueError` przed zapytaniem) jak `measure_source`.
+- Q1-72: porządek leksykograficzny w `pair_contexts` po pozycji wartości w domenie (ostatnia zmienna najszybciej).
+- Q1-73: `context_mode` wynika z postaci `contexts`: lista → `"sampled"`, mapa → `"all"`.
+- Q1-74, Q3-61: `n_contexts` przy mapie = lista `[[i, j, liczba], …]` posortowana po (i, j); przy liście liczba.
+- Q1-75: `_measure_core` w `measure_base`, wynik = mapa z kluczami `"D"`, `"N"`, `"sigma"`.
+- Q1-76: mapa z liczbowym `context_seed` → `ValueError`; lista z `context_seed = None` → `ValueError`; oba przed pierwszym
+  zapytaniem. Przy mapie w manifeście `context_seed = None` i `context_generator = None`.
+- Q3-57: σ_k dla `calibrate_c_quantile` = σ_k z tego samego przebiegu D bez filtra co w `measure_source` (na tych samych kontekstach).
+- Q3-58: `"c_quantile"` = 0,99 (rząd). Q3-59: pole `"n_noise_cases"` usunięte. Q3-60: `budget_gpu_h` jako liczba dziesiętna
+  (`Fraction(str(x))`). Odmowa `main(["calibrate"])` = `ValueError` albo kod wyjścia ≠ 0.
+- **I1-18 (b), decyzja autora 2026-11-30:** mapa z pustą listą dla którejkolwiek pary → `ValueError` przed zapytaniem
+  (`contexts_by_pair`; W-D27; runda R13). Zdejmuje `# OPEN I1-18`.
+
+### 13.23 Moduł oracle (R10; R12-A; 2026-11-30)
+
+Zapis na polecenie autora „zapisz” (2026-11-30); decyzje autora: R12-A i rejestr R12-C. Interfejs wspólny z §13.22 (I-D34).
+
+- **I-D37 — `p3net.v006.oracle.measure_oracle(rep1, rep2, space, contexts, *, c, instance, replicas, context_seed, measured_at,
+  g6b_hash_at=None) -> dict`** = `_measure_core` + strażnik; bez `SOURCE_ONLY_GUARD`. Strażnik przed pierwszym zapytaniem:
+  (1) instancja spoza `KNOWN_INSTANCES` albo ~~z `EXCLUDED_EVERYWHERE` (np. `NB201/cifar10`)~~ → równa `NB201/cifar10` → `ValueError`
+  (poprawka 2026-12-01, Q1-79: `EXCLUDED_EVERYWHERE` zawiera też NHB-II i II-Plus, gdzie oracle jest dozwolony po G6b, A7); (2) źródła NB201
+  (cifar100, ImageNet16-120) → zawsze; (3) pozostałe znane instancje → tylko z `g6b_hash_at` i `measured_at` później niż hash
+  (`stages._time`), inaczej `ValueError`. Wyjście jak `measure_source` z `"oracle": true`.
+- **I-D38 — plik:** katalog `results/v006/oracle/` (nie `base/`: katalog bazy jest zamrażany na G6b), plik `oracle__<instancja>.json`;
+  `save_oracle_strengths` / `load_oracle_strengths` w `p3net.v006.oracle`; pola `"oracle": true`, `"target"`, `"strengths"`,
+  `"strengths_hash"`, `"q_star"`, manifest. Istniejące `save_base_strengths` / `load_base_strengths` bez zmian (dalej odrzucają źródło
+  równe celowi).
+- **I-D39 — odczyt:** `oracle-KG` czyta wyłącznie plik oracle (`_strengths_file` i adapter przez `load_oracle_strengths`); każde inne
+  ramię odrzuca plik z flagą, oracle-KG odrzuca plik bez flagi (I-D2 bez zmian). Zamyka `OPEN I2-25`.
+- **I-D40 — q:** `q_star` pliku oracle = `q_star` głównej bazy tego celu (G1-O10).
+- **R12-C — decyzje autora 2026-11-30:**
+  - EX5: bazy pilotażowe (`measure_nb201`) zapisują `q_star = q_r_star = 30` (wybór autora kart: 30; EX5 zwraca tylko pass/fail, EX2 / EX4
+    nadpisują q przez `params.q`). Powód [SPR, `arms.py` `_kg_graph`]: przy `q_star = None` ramiona z grafem w EX5 mają pusty graf (= V0).
+    Zastępuje `q_star = q_r_star = None` z I-D26; test `test_v006_r9.py` (asercja `is None`) do zmiany przez autora testów 3.
+  - c dla oracle: z szumu samej instancji docelowej (jak NB201 c_A / c_B); σ i c jak D-G4f.
+  - Konteksty na celach: NB201 i FCNet wszystkie na parę; JAHS 64 (seed 6061); NHB-II wszystkie (tablica); II-Plus 28 par, 64 konteksty
+    (seed 6063, wybór autora kart; zamiast przykładowych 8, A7).
+  - Repliki: NB201 777 / 888; FCNet A / B; NHB-II: seedy `seeds[0]` i `seeds[1]` API [SPR, `nashpobench2api/api.py:42-50, 122-165`:
+    klucz tabeli zawiera seed; domyślnie `seeds[0]`; wartości seedów nieczytane]; JAHS i II-Plus bez drugiej repliki → σ = 0, c = 0
+    (II-Plus: surogat uczony na średniej z 3 seedów, karta N-1 s. 5–6).
+- **W:** W-D30 (I-D37): odmowa celu przed G6b i przed zapytaniem; źródła NB201 bez hasha; `cifar10` zawsze; `measured_at` nie później niż
+  hash → odmowa; D, N, σ na cifar100 = `measure_source` przy tych samych wejściach. W-D31 (I-D38): zapis i odczyt; zła suma → odmowa;
+  plik oracle nie przechodzi przez `load_base_strengths`. W-D32 (I-D39, I-D40): oracle-KG czyta tylko plik oracle, KG odmawia;
+  `q_star` przepisany z bazy celu. W-D33 (R12-C): bazy pilotażowe mają `q_star = q_r_star = 30`, KG w EX5 ma niepusty graf przy P⁺ > 0.
+
+### 13.24 Q-3 na NAS-HPO-Bench-II-Plus (R12-B; 2026-11-30)
+
+Zapis na polecenie autora „zapisz” (2026-11-30); rejestr R12-B, R12-D.
+
+- **I-D41 — metoda:** `configs/methods/v006_p3net_gate_q.yaml` (`method: v006_p3net_gate_q`); adapter `methods/v006_gate_adapter.py`
+  opakowuje `P3NetQuantileGate` kodekiem `_Codec` z `v005_adapter`; `run_experiment_v006` rozpoznaje tę metodę obok `V006_METHODS`.
+  Ramiona toru G, `ITEMS` i A11a bez zmian; `gate.py` bez zmian.
+- **I-D42 — plany:** `configs/pipeline/v006-q3-iiplus.yaml`: 1 metoda × `nas_hpo_bench_ii_plus_v006` × b ∈ {50, 100, 200, 350} × seedy 62–91
+  = 120 runów, run root `<commit>-q3`, `RUN_ROOT_ITEMS` + `"q3"`. `configs/pipeline/v006-q3-spaces9.yaml`: ta sama metoda na 9 przestrzeniach
+  v005 (1 080 runów, seedy 62–91, S19). Plan N-5 bajtowo bez zmian.
+- **I-D43 — koszt R3-Q3:** konfiguracje `q3cost__*` (źródła NB201 cifar100, ImageNet16-120; b = 350; seedy 31–33; 6 runów), pozycja
+  `Q3COST` z własnym strażnikiem (`stages.check_q3cost_manifest`): tylko ta metoda, te instancje i seedy; raport: `item`, `runs`,
+  `failures`, `seconds_total` (bez wartości celów). Przed N-4; nie należy do A11a.
+- **I-D44 — zapis:** rekord runu ma `stop_reason` (`budget` / `exploration_collapse`), liczbę ewaluacji i przeuczeń surogatu; run krótszy
+  niż b z `exploration_collapse` zostaje w siatce z tym samym formatem (R12-D).
+- **R12-D — decyzje autora 2026-11-30:** R3-Q3 = b = 350, 2 źródła × 3 seedy; zgodność `is_valid` v005 na II-Plus sprawdzają testy W przed
+  kodem, rozbieżność → stop do autora; `exploration_collapse` = własność metody, nie awaria.
+- **W:** W-D34 (I-D41): metoda budowana na II-Plus i NB201; kodek indeksy ↔ wartości; komórki niepoprawne nie kosztują ewaluacji; run
+  deterministyczny przy seedzie. W-D35 (I-D42): 120 i 1 080 pozycji, seedy 62–91, plan N-5 niezmieniony (bajtowo). W-D36 (I-D43): odmowa
+  innej metody / instancji / seeda; raport ma dokładnie 4 pola. W-D37 (I-D44): `stop_reason` w rekordzie; `exploration_collapse` nie jest
+  liczony jako awaria.
+
+**Doprecyzowania R13 (decyzje autora 2026-11-30 / 2026-12-01; przy sprzeczności z §13.22–13.24 obowiązują one):**
+
+- Q1-77, Q3-62: `save_oracle_strengths(base_strengths, path, *, target, q_star, manifest)`; `load_oracle_strengths(path, *, target)` →
+  `{"base_strengths", "q_star"}`; plik `oracle__<przestrzeń>__<zbiór>.json`; katalog wybiera wywołujący.
+- Q1-78: `strengths_hash` obejmuje `q_star` (jak w bazie); `load_base_strengths` na pliku oracle → `ValueError`; plik bazy z dopisanym
+  `"oracle": true` → `load_oracle_strengths` odmawia (zła suma).
+- Q1-79: zawsze wykluczone tylko `NB201/cifar10`; NHB-II i II-Plus przed G6b odmowa, po G6b wolno.
+- Q1-80: odmowy kontekstów i `context_seed` jak w `measure_source`; manifest oracle: `target`, `measured_at`, `g6b_hash_at`; brak drugiej
+  repliki: wywołujący podaje `rep2 = rep1` (σ = 0).
+- Q3-63: `run_single_v006(..., oracle_dir=None)`; domyślnie `ORACLE_DIR = results/v006/oracle`.
+- Q3-64: dwa testy zmienione przez autora testów 3 (`v006_p3net_gate_q.yaml` poza regułą `V006_METHODS`; 14 konfiguracji źródeł NB201).
+- Q3-65: `v006-q3-spaces9.yaml` używa konfiguracji `*_v005` (te same przestrzenie co rekordy v005); run root `<commit>-q3s9`.
+- Q3-66: manifest Q3COST: `method`, `instances`, `seeds`, `b`; raport `closed_report("Q3COST", …)`: `item`, `runs`, `failures`, `seconds_total`;
+  run root `<commit>-q3cost`. `RUN_ROOT_ITEMS` + `"q3"`, `"q3s9"`, `"q3cost"`.
+- Q3-67: `"v006"["surrogate_fits"]`. Q3-68: awaria = wyjątek potoku; `exploration_collapse` nie jest awarią.
+- **Pamięć jobu bazy NB201** (§13.22 I-D35): przy `substrates=None` sterownik tworzy jedną instancję API `nats_bench` (po strażnikach)
+  i przekazuje ją jako `api=` do wszystkich czterech `NB201SourceSubstrate`; W-D28.
+- **I2-35:** plik `measure__NB201__<dataset>.json` nie ma pola `n_kal`.
+- R12-D, warunek stopu: `is_valid` v005 zgodne na wszystkich 4 096 komórkach II-Plus (test `test_W_D34_v005_is_valid_agrees_on_iiplus`,
+  przechodzi 2026-12-01 [SPR]).

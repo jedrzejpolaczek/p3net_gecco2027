@@ -544,3 +544,22 @@ I2-19 (1) wdrożone w `scripts/run_pipeline_v006.py`: `main` podmienia na czas w
 - **(a)** W-H9 dotyczy plików v005 (zawęzić test do plików śledzonych sprzed v006, np. AST `c674c91e`) — decyzja
   autora testów. **(b)** autor commituje zmianę
   przed testem (W-H9 zielony do następnej zmiany).
+
+### Sesja 1, runda R11 (po §13.22; 2026-11-30)
+
+### I1-18 — mapa kontekstów z pustą listą dla pary
+- **Karta / wiersz:** I-D31, I-D33, Q1-71: odmowa dotyczy brakującej albo obcej pary; karta nie mówi o parze z pustą listą
+  kontekstów.
+- **(a) wdrożone** (`graph.py` `contexts_by_pair`, `# OPEN I1-18`): pusta lista przyjęta; para nie ma przypadków, więc D = N = 0
+  i nie wnosi nic do c. Wszystkie pary puste → `ValueError` z `sigma_estimate` (brak konfiguracji), `calibrate_c_quantile` → 0.0.
+- **(b)** pusta lista dla którejkolwiek pary → `ValueError` przed zapytaniem.
+- **Testy:** nie rozróżniają (a) i (b); `pair_contexts` nigdy nie daje pustej listy.
+
+### Sesja 2, runda R11 (po §13.22; 2026-11-30)
+
+### I2-35 — pole `n_kal` w `measure__NB201__<dataset>.json`
+- **Karta / wiersz:** I-D35 („pliki `measure__NB201__<dataset>.json` jak w I-D26; plik zyskuje `"c_quantile"`”) wobec formatu
+  przyjętego w §13.21 (I2-33 pkt 1), który ma pole `n_kal`. §13.22 nie mówi, czy pole znika; n_kal już nie istnieje (R11-B, R11-E).
+- **(a) wdrożone** (`v006_measure_nb201_base.py` `measure_nb201`, `# OPEN I2-35`): pola `n_kal` nie ma; pozostałe pola jak w I2-33.
+- **(b)** `"n_kal": null`.
+- **Testy:** nie rozróżniają (a) i (b).

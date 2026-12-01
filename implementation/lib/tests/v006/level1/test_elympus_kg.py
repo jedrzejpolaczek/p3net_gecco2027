@@ -328,7 +328,7 @@ def test_W_G4a_vig_empty_flag_equals_no_discovered_dependency():
 # W-G8 — filtr B poza biegiem metody
 # ---------------------------------------------------------------------------
 
-_FILTER_NAMES = {"filter_b_counts", "calibrate_c", "pair_strength", "noise_level"}
+_FILTER_NAMES = {"filter_b_counts", "calibrate_c_quantile", "pair_strength", "noise_level"}
 
 
 def _referenced_names(module: str) -> set[str]:
@@ -353,7 +353,7 @@ def _referenced_names(module: str) -> set[str]:
 def test_W_G8_run_code_does_not_reference_filter():
     """W-G8 (D-G4: „działa tylko w pomiarze bazy (ewaluacja w biegu deterministyczna)”; U-4 (3)):
     kod biegu (`p3net.v006.elympus`) nie importuje ani nie odwołuje się do filtra B ani do
-    pomiaru siły par (`filter_b_counts`, `calibrate_c`, `pair_strength`, `noise_level`)."""
+    pomiaru siły par (`filter_b_counts`, `calibrate_c_quantile`, `pair_strength`, `noise_level`; R11-E)."""
     assert not (_referenced_names("p3net.v006.elympus") & _FILTER_NAMES)
 
 
